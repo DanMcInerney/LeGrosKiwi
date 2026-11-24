@@ -61,8 +61,8 @@ cam = bpy.context.object
 track = cam.constraints.new("TRACK_TO")
 track.target = target
 scene.camera = cam
-views = {"front": ((1.9, -1.5, 1.25), (0.0, 0, 0.45)),
-         "rear": ((-2.0, -1.4, 1.1), (-0.1, 0, 0.35)),
+views = {"front": ((2.4, -1.9, 1.6), (0.0, 0, 0.65)),
+         "rear": ((-2.3, -1.6, 1.3), (-0.1, 0, 0.5)),
          "under": ((1.3, -1.2, 0.03), (0.0, 0, 0.12)),
          "top": ((0.01, 0, 3.2), (0.0, 0, 0.1))}
 for name, (pos, look) in views.items():

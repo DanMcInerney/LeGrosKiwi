@@ -6,23 +6,26 @@ mast_foot                  1      75 x   119 x   160      267.2     yes
 strut_crown                1      55 x   114 x   144      204.7     yes
 strut_foot_left            1      80 x    70 x    63       74.6     yes
 strut_foot_right           1      80 x    70 x    63       74.6     yes
-arm_shelf                  1     170 x   250 x   136      674.1     yes
+arm_shelf                  1     187 x   250 x   165      711.2     yes
 clamp_bar                  2     140 x    33 x    20       79.2     yes
 battery_stop               3      75 x    32 x    45       33.8     yes
 electronics_tray_pi        1     120 x   230 x    16      113.4     yes
 electronics_tray_plain     1     120 x   230 x    10      112.3     yes
-connector_stand            1      61 x   190 x   120      138.0     yes
-dock_keel                  1      45 x   120 x    40      210.4     yes
-funnel_wall_left           1     110 x    75 x    88      149.7     yes
-funnel_wall_right          1     110 x    75 x    88      149.7     yes
+connector_stand            1      61 x   190 x   162      145.8     yes
+lidar_riser                1      84 x    84 x    60       63.3     yes
+camera_head                1      58 x    61 x    97       55.0     yes
+dock_keel                  1      45 x    90 x    40      156.4     yes
+funnel_wall_left           1     110 x    70 x    88      149.7     yes
+funnel_wall_right          1     110 x    70 x    88      149.7     yes
 dock_holder                1      75 x   146 x   240      370.5     yes
 post_foot                  1      60 x    60 x    49       56.0     yes
 tag_plate                  1      27 x   170 x   170       96.9     yes
-27 pieces in 18 designs; 3504 cm3 if printed solid, about 2.2 kg of PETG at roughly half density (walls plus infill)
+29 pieces in 20 designs; 3613 cm3 if printed solid, about 2.3 kg of PETG at roughly half density (walls plus infill)
 
-DECK: 610 mm square, each corner cut back 155 mm along both edges, 48 holes (cad/out/deck_holes.csv)
+DECK: 610 mm long x 610 mm wide; each corner cut runs from 190 mm along the end to 190 mm along the side; 48 holes (cad/out/deck_holes.csv)
 closest hole to a deck edge: 17 mm (electronics tray)
 holes closer than 6 mm to each other: none
+bolts that would land on a wheel mount: none
 
 OVERLAP between robot parts (lift shown both down and up)
   none
@@ -34,8 +37,12 @@ TRAVEL
   carriage top edge at the top of travel: 755 mm; the stage body is 779 mm long
   shelf underside above the deck with the lift down: 40 mm
 
-ROBOT ENVELOPE: 645 long x 645 wide x 1102 tall (mm)
-brace struts: 2 pieces of 20 x 20 extrusion, each 490 mm long
+ROBOT ENVELOPE: 610 long x 610 wide (24.0 in); 1102 mm tall with the lift down, 1416 mm with it fully up
+wheel contact points: 237 mm fore and aft of centre, 237 mm either side
+brace struts: 2 pieces of 20 x 20 extrusion, each 490 mm long; tag post 410 mm
+lidar scan plane: 220 mm above the floor; top of the lidar 231 mm
+overview camera: rides the lift, 800 to 1400 mm above the floor, 130 mm left of centre, tilted 40 deg down, turned 17 deg inward; camera post 450 mm
+rear camera: 274 mm above the floor; tag centre: 346 mm
 ground clearance: 42 mm under the wheel pods, 72 mm under the dock keel
 
 DIMENSIONS STILL ASSUMED (measure the real part before printing)
@@ -45,4 +52,5 @@ DIMENSIONS STILL ASSUMED (measure the real part before printing)
   carriage_holes_across            90.0     scaled from the drawing; shelf uses slots
   carriage_centre_min              90.0     lowest carriage centre above the stage's bottom end
   stepper_driver_hole_spacing      112.0    CL57T-V41; tray uses a hole grid instead
-vendor dimensions: 28 from drawings or models, 4 from listings, 6 assumed
+  camera_depth                     22.0     board plus lens; depends on the lens fitted
+vendor dimensions: 33 from drawings or models, 4 from listings, 7 assumed

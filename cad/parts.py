@@ -4,7 +4,7 @@ Millimetres throughout. build.py places them on the robot.
 """
 import math
 
-from build123d import Box, Cylinder, Plane, Polygon, Pos, extrude
+from build123d import Box, Cylinder, Plane, Polygon, Pos, Rot, extrude
 
 import params as P
 
@@ -51,9 +51,9 @@ def ring(n, bolt_circle, phase=0.0):
 # --- deck ----------------------------------------------------------------------
 def deck(holes=()):
     """Plywood deck, top face at z = 0, with the four corners cut for the wheels."""
-    h = P.DECK / 2
-    cut = P.WHEEL_FACE_R * math.sqrt(2) - h          # where the corner cut meets each edge
-    pts = [(h, cut), (cut, h), (-cut, h), (-h, cut), (-h, -cut), (-cut, -h), (cut, -h), (h, -cut)]
+    hx, hy, c = P.DECK_X / 2, P.DECK_Y / 2, P.CORNER_CUT
+    a, b = c - hx, c - hy                            # where each corner cut meets the side and the end
+    pts = [(hx, a), (b, hy), (-b, hy), (-hx, a), (-hx, -a), (-b, -hy), (b, -hy), (hx, -a)]
     d = prism_xy(pts, -P.DECK_T, 0)
     for x, y, dia in holes:
         d -= Pos(x, y, 0) * cyl_z(dia, P.DECK_T + 2, -P.DECK_T - 1)
@@ -226,10 +226,11 @@ CLAMP_BOLTS = [(45, 112.5), (-45, 112.5), (45, -112.5), (-45, -112.5)]
 
 
 def arm_shelf():
-    """Carries the arm on the lift carriage. The origin is the centre of the
-    arm's mounting face (on its joint 1 axis); +X points forward. Four M6 bolts
-    go into the carriage through sideways slots, because the hole spacing
-    across the carriage is not dimensioned on the vendor's drawing."""
+    """Carries the arm on the lift carriage, and the post for the overview
+    camera. The origin is the centre of the arm's mounting face (on its joint 1
+    axis); +X points forward. Four M6 bolts go into the carriage through
+    sideways slots, because the hole spacing across the carriage is not
+    dimensioned on the vendor's drawing."""
     part = box(SHELF_BACK, SHELF_FRONT, -SHELF_HALF_W, SHELF_HALF_W, -SHELF_T, 0)
     part += box(SHELF_BACK, SHELF_BACK + SHELF_WALL, -SHELF_WALL_HALF_W, SHELF_WALL_HALF_W, -SHELF_DROP, 0)
     x0 = SHELF_BACK + SHELF_WALL
@@ -243,6 +244,8 @@ def arm_shelf():
             part -= box(SHELF_BACK - 1, SHELF_BACK + SHELF_WALL + 1, y - 7, y + 7, z - P.M6 / 2, z + P.M6 / 2)
     for x, y in CLAMP_BOLTS:
         part -= Pos(x, y, 0) * cyl_z(P.INSERT_M5, SHELF_T + 2, -SHELF_T - 1)
+    # socket for the overview camera's post, at the rear-left corner beside the lift
+    part += Pos(SHELF_BACK, P.CAM_POST_Y, 0) * _socket((0, 0, 1), (1, 0, 0))
     return part
 
 
@@ -302,7 +305,84 @@ def electronics_tray(with_pi=True):
     return part
 
 
+# --- sensors ---------------------------------------------------------------------------
+PAD_T = 3.0              # pad plate thickness
+PAD_STANDOFF = 3.0       # the board sits this far off the plate, clear of the parts on its back
+
+
+def camera_pad():
+    """Pad for a 32 x 32 mm USB camera board. The camera looks along +X; the
+    pad's front face is the plane x = 0 and its centre is the origin. Four
+    standoffs take M2 self-tapping screws on the board's 28 mm hole square;
+    the middle is open for the board's cable."""
+    half = P.CAMERA_BOARD / 2 + 3
+    pad = box(-PAD_T, 0, -half, half, -half, half) - box(-PAD_T - 1, 1, -9, 9, -9, 9)
+    h = P.CAMERA_HOLES / 2
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            pad += Pos(0, sy * h, sz * h) * cyl_x(6.0, PAD_STANDOFF)
+            pad -= Pos(0, sy * h, sz * h) * cyl_x(1.8, PAD_T + PAD_STANDOFF + 2, -PAD_T - 1)
+    return pad
+
+
+def camera_body():
+    """Stand-in for the camera, in the pad's frame, for fit checks."""
+    b = P.CAMERA_BOARD / 2
+    return box(PAD_STANDOFF + 0.3, PAD_STANDOFF + 0.3 + P.CAMERA_DEPTH, -b, b, -b, b)
+
+
+CAM_PAD = (24.0, 22.0, 46.0)       # camera centre relative to the top of its post
+
+
+def head_cam_yaw():
+    """Turn the camera inward so it faces the middle of the arm's work area."""
+    x = P.ARM_X + SHELF_BACK + CAM_PAD[0]
+    y = P.CAM_POST_Y + CAM_PAD[1]
+    return math.degrees(math.atan2(-y, P.DECK_X / 2 + 250 - x))
+
+
+def camera_head():
+    """Caps the camera post and holds the overview camera, tilted down and
+    turned in toward the work area. The origin is the top of the post; axes
+    match the robot's."""
+    part = _socket((0, 0, -1), (1, 0, 0))                      # cap over the post, cross bolt through it
+    part += box(-8, CAM_PAD[0] - 16, CAM_PAD[1] - 12, CAM_PAD[1] + 12, 0, CAM_PAD[2] - 17)   # stalk from the cap to the pad's lower edge
+    part += Pos(*CAM_PAD) * (Rot(0, 0, head_cam_yaw()) * (Rot(0, P.HEAD_CAM_TILT, 0) * camera_pad()))
+    return part
+
+
+RISER_SIDE = 62.0
+RISER_TABS = [(-45, 0), (0, -45)]      # screw tabs point inboard, away from the deck's cut corner
+
+
+def lidar_riser():
+    """Short tower that lifts the lidar above the wheels and the electronics.
+    The origin is on the deck top under the lidar's centre. Screw the lidar on
+    first: four M2.5 x 8 screws go up through the top into its base, reached
+    from inside the tower. Then fix the tower with two short wood screws; they
+    must not go through the deck, because a wheel mount is underneath."""
+    h, r = P.LIDAR_RISER, RISER_SIDE / 2
+    part = box(-r, r, -r, r, 0, h) - box(-r + 3, r - 3, -r + 3, r - 3, -1, h - 5)
+    hole = P.LIDAR_HOLES / 2
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            part -= Pos(sx * hole, sy * hole, 0) * cyl_z(2.8, 12, h - 8)
+    part -= box(-r - 1, -r + 4, -10, 10, h - 22, h - 8)        # cable window, inboard side
+    part += box(-r - 22, -r, -14, 14, 0, 5) + box(-14, 14, -r - 22, -r, 0, 5)
+    for x, y in RISER_TABS:
+        part -= Pos(x, y, 0) * cyl_z(3.6, 8, -1)
+    return part
+
+
 # --- charging: robot side ---------------------------------------------------------------
+REAR_CAM = (28.0, 144.0)    # rear camera pad: forward of the rear edge, above the deck
+
+
+def rear_cam_turn(shape):
+    """Face a pad-frame shape backwards and tip it up toward the dock's tag."""
+    return Rot(0, 0, 180) * (Rot(0, -P.REAR_CAM_TILT, 0) * shape)
+
+
 STAND_W = 130.0
 STAND_H = 120.0
 STAND_PANEL_X = 4.0      # panel's rear face, inboard of the deck's rear edge
@@ -329,13 +409,16 @@ def connector_stand(reach):
             part -= Pos(0, sy * hw / 2, zc + sz * hh / 2) * cyl_x(4.4, 8, STAND_PANEL_X - 1)
     for x, y in STAND_TAB_BOLTS:
         part -= Pos(x, y, 0) * cyl_z(P.M5, 8, -1)
+    # rear camera pad above the panel, facing backwards and tipped up toward the dock's tag
+    part += box(STAND_PANEL_X, REAR_CAM[0] + 4, -12, 12, STAND_H - 2, STAND_H + 5)
+    part += Pos(REAR_CAM[0], 0, REAR_CAM[1]) * rear_cam_turn(camera_pad())
     return part
 
 
-KEEL_HALF_W = 60.0
+KEEL_HALF_W = 45.0
 KEEL_DEPTH = 45.0
 KEEL_DROP = 40.0
-KEEL_BOLTS = [(25, 40), (25, -40)]
+KEEL_BOLTS = [(25, 28), (25, -28)]
 
 
 def dock_keel():

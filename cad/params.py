@@ -19,7 +19,9 @@ def v(name, value, status, note=""):
 
 
 # --- deck -----------------------------------------------------------------
-DECK = 610.0
+WIDTH = 609.6                      # overall width of the robot: 24.0 in
+LENGTH = 609.6                     # overall length: 24.0 in
+DECK_X = LENGTH                    # deck is as long as the wheels' outer edges
 DECK_T = 18.0                      # birch plywood
 DECK_TOP = 130.0                   # above the floor
 DECK_BOTTOM = DECK_TOP - DECK_T
@@ -31,8 +33,12 @@ HUB_BORE = v("wheel_hub_bore", 25.0, "sheet", "Nexus drawing")
 HUB_BC = v("wheel_hub_bolt_circle", 47.5, "sheet", "6 holes of 5.2 mm")
 HUB_N = 6
 HUB_BOLT = v("wheel_hub_bolt", 5.0, "assumed", "M5 through the 5.2 mm holes; bolt size not published")
-WHEEL_XY = 255.0                   # contact point, each corner
 AXLE_Z = WHEEL_D / 2
+# Each wheel sits at 45 degrees, so it reaches this far sideways from its contact point.
+WHEEL_REACH = (WHEEL_W / 2 + WHEEL_D / 2) / math.sqrt(2)
+WHEEL_X = LENGTH / 2 - WHEEL_REACH # contact point, forward of centre
+WHEEL_Y = WIDTH / 2 - WHEEL_REACH  # contact point, left of centre
+DECK_Y = WIDTH                     # deck is as wide as the wheels' outer edges
 
 # --- wheel motors: Damiao DM-J4310-2EC ---------------------------------------
 MOTOR_D = v("wheel_motor_diameter", 57.0, "sheet", "Damiao drawing")
@@ -80,8 +86,26 @@ BATT_CX = -156.0
 # --- electronics ----------------------------------------------------------------
 PI_HOLES = (58.0, 49.0)            # Raspberry Pi 5, M2.5 (Raspberry Pi drawing)
 DRIVER_HOLES = v("stepper_driver_hole_spacing", 112.0, "assumed", "CL57T-V41; tray uses a hole grid instead")
-TRAY_X = 10.0
+TRAY_X = 5.0
 TRAY_Y = 181.0
+
+# --- sensors ---------------------------------------------------------------------
+LIDAR_BODY = v("lidar_body", (55.6, 55.6, 41.3), "sheet", "RPLIDAR C1 datasheet")
+LIDAR_HOLES = v("lidar_holes", 43.0, "sheet", "4 x M2.5 on a 43 mm square; screws at most 4 mm in")
+LIDAR_SCAN = v("lidar_scan_plane", 29.8, "sheet", "above the lidar's base")
+LIDAR_XY = (165.0, 185.0)          # lidar centre: front-left of the deck, beside the arm's shelf
+LIDAR_RISER = 60.0                 # riser height; the scan plane ends up 220 mm above the floor
+# All three cameras are the same generic 32 x 32 mm USB camera board, the size
+# Seeed's own wrist mount for this arm is made for.
+CAMERA_BOARD = v("camera_board", 32.0, "sheet", "32 x 32 mm board, per Seeed's UVC32 wrist mount")
+CAMERA_HOLES = v("camera_holes", 28.0, "sheet", "28 x 28 mm, M2, per Seeed's UVC32 wrist mount; check on the camera you buy")
+CAMERA_DEPTH = v("camera_depth", 22.0, "assumed", "board plus lens; depends on the lens fitted")
+# The overview camera rides the lift on a post at the shelf's rear-left corner,
+# so it sees the arm from the same place at every height.
+CAM_POST_Y = 108.0                 # post centre, left of the arm's axis
+HEAD_CAM_HEIGHT = 500.0            # camera centre above the arm's mounting face
+HEAD_CAM_TILT = 40.0               # degrees below level
+REAR_CAM_TILT = 15.0               # degrees above level, toward the dock's tag
 
 # --- charging connector: TE blind-mating pair ------------------------------------
 # Robot side is the receptacle 2399991-1; dock side is the floating plug 2399992-1.
@@ -94,7 +118,7 @@ PLUG_PLATE = v("dock_connector_plate", (111.6, 102.6), "sheet")
 PLUG_DEPTH = v("dock_connector_depth", 60.5, "sheet")
 MATED = v("connector_mated_distance", 28.0, "sheet", "panel to panel is my reading of the reference dimension")
 CONN_Z = DECK_TOP + 60.0           # connector centre above the floor
-FUNNEL_MOUTH = 45.0                # extra half-width at the funnel mouth
+FUNNEL_MOUTH = 40.0                # extra half-width at the funnel mouth
 TAG = 150.0                        # AprilTag side
 
 # --- fasteners --------------------------------------------------------------------
@@ -104,10 +128,12 @@ INSERT_M5 = 6.4                          # heat-set insert bore
 # --- derived ------------------------------------------------------------------------
 POD_WALL = 6.0
 HUB_FLANGE_X = 20.0                # wheel's inner face, measured out from the pod wall
-WHEEL_CENTRE_R = WHEEL_XY * math.sqrt(2)
-WHEEL_FACE_R = WHEEL_CENTRE_R - WHEEL_W / 2 - HUB_FLANGE_X   # pod outer face = deck corner cut
+POD_INSET = (WHEEL_W / 2 + HUB_FLANGE_X) / math.sqrt(2)     # wheel centre to pod face, along x and along y
+POD_FACE_X = WHEEL_X - POD_INSET   # pod outer face centre; the deck's corner cut passes through it
+POD_FACE_Y = WHEEL_Y - POD_INSET
+CORNER_CUT = POD_FACE_X + POD_FACE_Y                        # the cut is the line |x| + |y| = this
 CARRIAGE_FACE_X = MAST_REAR_X + MAST_TO_CARRIAGE
 STRUT_TOP = 470.0                  # struts meet the stage this far above the deck
 STRUT_FOOT_X = -100.0
 STRUT_FOOT_Y = 200.0
-BATT_SIDE_STOP_X = -185.0      # side stops sit behind the strut feet
+BATT_SIDE_STOP_X = -110.0      # side stops sit beside the strut feet, clear of the rear wheel mounts

@@ -68,7 +68,7 @@ def main():
         lines.append(s)
 
     zt = P.DECK_TOP
-    rear = -P.DECK / 2
+    rear = -P.DECK_X / 2
     batt_rear = P.BATT_CX - P.BATT_X / 2
     batt_front = P.BATT_CX + P.BATT_X / 2
     stand_reach = batt_rear - rear
@@ -89,6 +89,8 @@ def main():
         "electronics_tray_pi": (K.electronics_tray(True), 1),
         "electronics_tray_plain": (K.electronics_tray(False), 1),
         "connector_stand": (K.connector_stand(stand_reach), 1),
+        "lidar_riser": (K.lidar_riser(), 1),
+        "camera_head": (K.camera_head(), 1),
         "dock_keel": (K.dock_keel(), 1),
         "funnel_wall_left": (K.funnel_wall(), 1),
         "funnel_wall_right": (mirror(K.funnel_wall(), Plane.XZ), 1),
@@ -116,10 +118,13 @@ def main():
     deck_holes = []        # (x, y, diameter, what for)
 
     # wheels, motors, bearings, pods, adapters
+    pods = []
     for i, ang in enumerate((45, 135, 225, 315)):
         a = math.radians(ang)
         ux, uy = math.cos(a), math.sin(a)
-        face = Pos(P.WHEEL_FACE_R * ux, P.WHEEL_FACE_R * uy, P.AXLE_Z) * Rot(0, 0, ang)
+        fx, fy = math.copysign(P.POD_FACE_X, ux), math.copysign(P.POD_FACE_Y, uy)
+        pods.append((fx, fy, ux, uy))
+        face = Pos(fx, fy, P.AXLE_Z) * Rot(0, 0, ang)
         t = P.POD_WALL
         asm.append(placed(K.wheel_pod(), f"wheel_pod_{i}", "printed", face))
         asm.append(placed(K.cyl_x(P.MOTOR_D, P.MOTOR_L, -t - P.MOTOR_L), f"wheel_motor_{i}", "motor", face))
@@ -129,8 +134,7 @@ def main():
         wheel = K.cyl_x(P.WHEEL_D, P.WHEEL_W, P.HUB_FLANGE_X) - K.cyl_x(P.HUB_BORE, P.WHEEL_W + 2, P.HUB_FLANGE_X - 1)
         asm.append(placed(wheel, f"wheel_{i}", "bought", face))
         for x, y in K.POD_BOLTS:
-            r = P.WHEEL_FACE_R + x
-            deck_holes.append((r * ux - y * uy, r * uy + y * ux, P.M5, "wheel pod"))
+            deck_holes.append((fx + x * ux - y * uy, fy + x * uy + y * ux, P.M5, "wheel pod"))
 
     # lift stage (the mast), its coupler housing and brake motor
     xr = P.MAST_REAR_X
@@ -161,6 +165,7 @@ def main():
 
     # carriage, shelf, clamps and the arm's base, at both ends of travel
     cf = P.CARRIAGE_FACE_X
+    cam_post_len = P.HEAD_CAM_HEIGHT - K.CAM_PAD[2] - 4
     for tag, lift in (("down", 0.0), ("up", P.STROKE)):
         z = P.ARM_BASE_MIN + lift
         here = Pos(P.ARM_X, 0, z)
@@ -173,6 +178,13 @@ def main():
         asm.append(placed(K.cyl_z(92, 71, P.ARM_PLATE_T), f"arm_base_motor_{tag}", "arm", here))
         asm.append(placed(K.clamp_bar(), f"clamp_bar_left_{tag}", "printed", here * Pos(0, P.ARM_PLATE_Y / 2, 0)))
         asm.append(placed(K.clamp_bar(), f"clamp_bar_right_{tag}", "printed", here * Pos(0, -P.ARM_PLATE_Y / 2, 0) * Rot(0, 0, 180)))
+        # overview camera on its post, riding the shelf
+        px, py = P.ARM_X + K.SHELF_BACK, P.CAM_POST_Y
+        asm.append(placed(K.box(px - 10, px + 10, py - 10, py + 10, z + 2, z + 2 + cam_post_len), f"camera_post_2020_{tag}", "bought"))
+        top = Pos(px, py, z + 4 + cam_post_len)
+        asm.append(placed(K.camera_head(), f"camera_head_{tag}", "printed", top))
+        cam = top * Pos(*K.CAM_PAD) * (Rot(0, 0, K.head_cam_yaw()) * (Rot(0, P.HEAD_CAM_TILT, 0) * K.camera_body()))
+        asm.append(placed(cam, f"head_camera_{tag}", "bought"))
     low = zt + P.CARRIAGE_MIN
     carriage_low = P.ARM_BASE_MIN - K.SHELF_DROP / 2
     carriage_high = carriage_low + P.STROKE + P.CARRIAGE / 2
@@ -208,6 +220,17 @@ def main():
     for x, y in K.KEEL_BOLTS:
         deck_holes.append((rear + x, y, P.M5, "dock keel"))
 
+    # sensors: lidar on a riser at the front-left corner, overview camera on a post at the top of the stage
+    lxy = P.LIDAR_XY
+    asm.append(placed(K.lidar_riser(), "lidar_riser", "printed", Pos(lxy[0], lxy[1], zt)))
+    lx, ly, lz = P.LIDAR_BODY
+    lid_base = zt + P.LIDAR_RISER
+    asm.append(placed(K.box(lxy[0] - lx / 2, lxy[0] + lx / 2, lxy[1] - ly / 2, lxy[1] + ly / 2, lid_base, lid_base + lz), "lidar", "bought"))
+    pilot_holes = [(lxy[0] + x, lxy[1] + y, 2.5, "lidar riser (pilot hole, 12 mm deep, not through)") for x, y in K.RISER_TABS]
+
+    rear_cam = Pos(rear + K.REAR_CAM[0], 0, zt + K.REAR_CAM[1]) * K.rear_cam_turn(K.camera_body())
+    asm.append(placed(rear_cam, "rear_camera", "bought"))
+
     robot = list(asm)
 
     # --- dock, placed where the robot sits when charging --------------------------------
@@ -224,7 +247,7 @@ def main():
     board_half = throat + P.FUNNEL_MOUTH + 34
     dock.append(placed(K.box(board_x0, board_x1, -board_half, board_half, 0, board_t), "dock_baseboard", "wood"))
     post_x = panel_x - 115
-    post_h = 470.0
+    post_h = 410.0                                             # puts the tag just above the connector upright
     dock.append(placed(K.post_foot(), "post_foot", "dock", Pos(post_x, 0, board_t)))
     dock.append(placed(K.box(post_x - 10, post_x + 10, -10, 10, board_t + 14, board_t + 14 + post_h), "tag_post_2020", "bought"))
     dock.append(placed(K.tag_plate(), "tag_plate", "dock", Pos(post_x + 12, 0, board_t + 14 + post_h - 175)))
@@ -243,17 +266,30 @@ def main():
     with open(os.path.join(OUT, "deck_holes.csv"), "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["x_mm_from_centre_forward", "y_mm_from_centre_left", "drill_mm", "for"])
-        for x, y, d, what in sorted(deck_holes, key=lambda h: (h[3], h[0], h[1])):
+        for x, y, d, what in sorted(deck_holes + pilot_holes, key=lambda h: (h[3], h[0], h[1])):
             wr.writerow([round(x, 1), round(y, 1), d, what])
-    h, cut = P.DECK / 2, P.WHEEL_FACE_R * math.sqrt(2)
-    margin = lambda x, y: min(h - abs(x), h - abs(y), (cut - abs(x) - abs(y)) / math.sqrt(2))
+    hx, hy, cut = P.DECK_X / 2, P.DECK_Y / 2, P.CORNER_CUT
+    margin = lambda x, y: min(hx - abs(x), hy - abs(y), (cut - abs(x) - abs(y)) / math.sqrt(2))
+
+    def under_pod(x, y):
+        # True if a bolt here would come down through a wheel mount's flange.
+        for fx, fy, ux, uy in pods:
+            along = (x - fx) * ux + (y - fy) * uy
+            across = -(x - fx) * uy + (y - fy) * ux
+            if -K.POD_FLANGE - 4 <= along <= 4 and abs(across) <= K.POD_W / 2 + 4:
+                return True
+        return False
+
+    blocked = sorted({h[3] for h in deck_holes if h[3] != "wheel pod" and under_pod(h[0], h[1])})
     worst = min(deck_holes, key=lambda hole: margin(hole[0], hole[1]))
     close = [(a, b) for i, a in enumerate(deck_holes) for b in deck_holes[i + 1:]
              if math.hypot(a[0] - b[0], a[1] - b[1]) < (a[2] + b[2]) / 2 + 6]
     say()
-    say(f"DECK: {P.DECK:.0f} mm square, each corner cut back {h - (cut - h):.0f} mm along both edges, {len(deck_holes)} holes (cad/out/deck_holes.csv)")
+    say(f"DECK: {P.DECK_X:.0f} mm long x {P.DECK_Y:.0f} mm wide; each corner cut runs from {hx - (cut - hy):.0f} mm along the end "
+        f"to {hy - (cut - hx):.0f} mm along the side; {len(deck_holes)} holes (cad/out/deck_holes.csv)")
     say(f"closest hole to a deck edge: {margin(worst[0], worst[1]):.0f} mm ({worst[3]})")
     say("holes closer than 6 mm to each other: " + ("none" if not close else "; ".join(f"{a[3]} / {b[3]}" for a, b in close)))
+    say("bolts that would land on a wheel mount: " + ("none" if not blocked else ", ".join(blocked)))
 
     # --- fit checks ---------------------------------------------------------------------------
     say()
@@ -277,8 +313,17 @@ def main():
 
     allbb = Compound(children=robot).bounding_box()
     say()
-    say(f"ROBOT ENVELOPE: {allbb.size.X:.0f} long x {allbb.size.Y:.0f} wide x {allbb.max.Z:.0f} tall (mm)")
-    say(f"brace struts: 2 pieces of 20 x 20 extrusion, each {strut_len:.0f} mm long")
+    down_top = max(p.bounding_box().max.Z for p in robot if not p.label.endswith("_up"))
+    say(f"ROBOT ENVELOPE: {allbb.size.X:.0f} long x {allbb.size.Y:.0f} wide ({allbb.size.Y/25.4:.1f} in); "
+        f"{down_top:.0f} mm tall with the lift down, {allbb.max.Z:.0f} mm with it fully up")
+    say(f"wheel contact points: {P.WHEEL_X:.0f} mm fore and aft of centre, {P.WHEEL_Y:.0f} mm either side")
+    say(f"brace struts: 2 pieces of 20 x 20 extrusion, each {strut_len:.0f} mm long; tag post {post_h:.0f} mm")
+    say(f"lidar scan plane: {lid_base + P.LIDAR_SCAN:.0f} mm above the floor; top of the lidar {lid_base + lz:.0f} mm")
+    say(f"overview camera: rides the lift, {P.ARM_BASE_MIN + P.HEAD_CAM_HEIGHT:.0f} to {P.ARM_BASE_MIN + P.STROKE + P.HEAD_CAM_HEIGHT:.0f} mm above the floor, "
+        f"{P.CAM_POST_Y + K.CAM_PAD[1]:.0f} mm left of centre, tilted {P.HEAD_CAM_TILT:.0f} deg down, turned {-K.head_cam_yaw():.0f} deg inward; "
+        f"camera post {cam_post_len:.0f} mm")
+    say(f"rear camera: {zt + K.REAR_CAM[1]:.0f} mm above the floor; "
+        f"tag centre: {board_t + 14 + post_h - 175 + (P.TAG + 20) / 2:.0f} mm")
     say(f"ground clearance: {P.AXLE_Z - (P.MOTOR_D/2 + 6):.0f} mm under the wheel pods, {P.DECK_BOTTOM - K.KEEL_DROP:.0f} mm under the dock keel")
 
     say()

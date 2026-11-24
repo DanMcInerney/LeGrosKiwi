@@ -17,9 +17,9 @@ import matplotlib.pyplot as plt
 import params as P
 
 holes = list(csv.DictReader(open(os.path.join(ROOT, "cad", "out", "deck_holes.csv"))))
-h = P.DECK / 2
-cut = P.WHEEL_FACE_R * math.sqrt(2) - h
-outline = [(h, cut), (cut, h), (-cut, h), (-h, cut), (-h, -cut), (-cut, -h), (cut, -h), (h, -cut), (h, cut)]
+hx, hy, c = P.DECK_X / 2, P.DECK_Y / 2, P.CORNER_CUT
+a, b = c - hx, c - hy
+outline = [(hx, a), (b, hy), (-b, hy), (-hx, a), (-hx, -a), (-b, -hy), (b, -hy), (hx, -a), (hx, a)]
 
 fig, ax = plt.subplots(figsize=(9, 9))
 # plotted with robot-left to the left and robot-forward up
@@ -36,7 +36,13 @@ ax.axvline(0, color="#bbb", lw=0.6)
 ax.set_aspect("equal")
 ax.set_xlabel("mm from centre (robot's left is on the left)")
 ax.set_ylabel("mm from centre (front of robot at the top)")
-ax.set_title(f"Deck: {P.DECK:.0f} mm square, {P.DECK_T:.0f} mm plywood, corners cut back {h - cut:.0f} mm")
+ax.set_title(f"Deck: {P.DECK_X:.0f} mm long x {P.DECK_Y:.0f} mm wide, {P.DECK_T:.0f} mm plywood")
+for sx in (1, -1):
+    for sy in (1, -1):
+        ax.annotate(f"({sx*hx:.0f}, {sy*a:.0f})", (-sy * a, sx * hx), fontsize=7, color="#555", ha="center",
+                    va="bottom" if sx > 0 else "top")
+        ax.annotate(f"({sx*b:.0f}, {sy*hy:.0f})", (-sy * hy, sx * b), fontsize=7, color="#555",
+                    ha="right" if sy > 0 else "left", va="center")
 ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), fontsize=9, frameon=False)
 ax.grid(alpha=0.25)
 fig.tight_layout()

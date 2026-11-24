@@ -108,7 +108,11 @@ On every power-up the lift homes: drive down slowly to the bottom switch, set ze
 - **Power.** The Pololu D36V50F5 regulator feeds 5 V to the Pi 5's header: pins 2 and 4 for 5 V, pin 6 for ground, with short 18 AWG leads. The Pi cannot negotiate with a plain 5 V rail, so tell it the supply is good for 5 A: set `PSU_MAX_CURRENT=5000` in the bootloader configuration and `usb_max_current_enable=1` in `config.txt`.
 - **Known weak point.** The regulator's output is 5.0 V ±4%, and the Pi 5 wants 5.1 V. If the Pi logs under-voltage warnings, shorten the leads first. I found no ready-made 24 V to 5.1 V 5 A USB-C supply.
 - **Powering by the header bypasses the Pi's own input protection.** A wiring mistake here kills the Pi.
-- **USB.** The Pi has four ports and this robot has seven or eight devices: two CAN adapters, the Pico, two or three cameras, and the lidar. Use a powered hub fed from the 5 V rail. Put the two CAN adapters on the Pi's own ports.
+- **USB.** The Pi has four ports and this robot has eight devices: three cameras, two CAN adapters, the Pico, the lidar, and a hub. Cameras need the bandwidth, so they get the Pi's own ports:
+  - The Pi 5 has two USB controllers, each serving one blue port and one black port, paired diagonally. Put two cameras on one controller and the third camera on the other. Check the layout with `lsusb -t`.
+  - Put a powered hub, fed from the 5 V rail, on the fourth port. The CAN adapters, the Pico and the lidar go on the hub; they are slow serial devices.
+  - Set every camera to MJPEG at 640 × 480, 30 frames a second. Uncompressed video from two cameras will not fit on one controller, and the error looks like "no space left on device".
+  - This arrangement is from Raspberry Pi forum reports and Seeed's advice not to share a hub between cameras. I found no measured figures for four cameras on a Pi 5.
 
 ## Charging dock
 

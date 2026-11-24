@@ -67,19 +67,24 @@ B = dict(
 # drawings; masses are from listings except where marked est.
 C = dict(
     DECK, name="LeGrosKiwi-24M (B601-DM, ball-screw mast)", arm="DM", volts=24,
+    deck=(0.6096, 0.6096, 0.018), deck_mass=4.2,        # 24 in square, corners cut
+    wheels=[(0.2375, 0.2375), (0.2375, -0.2375), (-0.2375, 0.2375), (-0.2375, -0.2375)],
     wheel_mass=1.1,                 # wheel 0.63 + motor 0.30 + bearing, pod and adapter (est)
     stroke=0.600,
     parts=[
         dict(name="battery", size=(0.168, 0.26, 0.211), pos=(-0.156, 0, 0), mass=9.6, rgba=BLUE),    # LiTime 24 V 50 Ah
-        dict(name="electronics_left", size=(0.12, 0.23, 0.06), pos=(0.01, 0.181, 0), mass=1.0, rgba=GREY),   # est
-        dict(name="electronics_right", size=(0.12, 0.23, 0.06), pos=(0.01, -0.181, 0), mass=1.2, rgba=GREY), # est
+        dict(name="electronics_left", size=(0.12, 0.23, 0.06), pos=(0.005, 0.181, 0), mass=1.0, rgba=GREY),   # est
+        dict(name="electronics_right", size=(0.12, 0.23, 0.06), pos=(0.005, -0.181, 0), mass=1.2, rgba=GREY), # est
         dict(name="mast", size=(0.0672, 0.112, 0.779), pos=(0.0736, 0, 0), mass=8.5, rgba=STEEL),     # shipping weight is 9.9 kg with its motor
         dict(name="lift_motor", size=(0.057, 0.057, 0.1935), pos=(0.0736, 0, 0.779), mass=1.6, rgba=GREY),   # est, with coupler housing
         dict(name="mast_foot_and_struts", size=(0.075, 0.112, 0.16), pos=(0.0025, 0, 0), mass=0.9, rgba=ORANGE),  # est
         dict(name="connector_stand", size=(0.061, 0.13, 0.12), pos=(-0.2745, 0, 0), mass=0.5, rgba=ORANGE),  # est, with connector
         dict(name="dock_keel", size=(0.045, 0.12, 0.04), pos=(-0.2825, 0, -0.058), mass=0.15, rgba=ORANGE),
+        dict(name="lidar_and_riser", size=(0.062, 0.062, 0.101), pos=(0.165, 0.185, 0), mass=0.2, rgba=GREY),   # est
     ],
     carriage_parts=[
+        dict(name="camera_post", size=(0.02, 0.02, 0.45), pos=(-0.09, 0.108, 0.227), mass=0.25, rgba=STEEL),   # est
+        dict(name="camera_head", size=(0.03, 0.04, 0.05), pos=(-0.097, 0.108, 0.455), mass=0.1, rgba=ORANGE),  # est, with camera; kept behind the lens
         dict(name="arm_shelf", size=(0.17, 0.25, 0.008), pos=(-0.005, 0, -0.004), mass=0.45, rgba=ORANGE),   # est
         dict(name="shelf_back", size=(0.012, 0.14, 0.13), pos=(-0.084, 0, -0.065), mass=0.25, rgba=ORANGE),
         dict(name="carriage", size=(0.0078, 0.10, 0.10), pos=(-0.0939, 0, -0.065), mass=0.6, rgba=GREY),      # est
