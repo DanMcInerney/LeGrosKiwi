@@ -1,0 +1,44 @@
+section,part,qty_minimal,qty_recommended,unit_usd,total_minimal_usd,total_recommended_usd,source,price_status,notes
+Drivetrain,"Damiao DM-J4310-2EC V1.1 motor, 24 V, driver built in",4,4,129.00,516.00,516.00,Foxtech (store.foxtech.com/damiao),Verified,"Same motor family and CAN protocol as the arm. 3 N·m rated, 7 N·m peak, 120 rpm."
+Drivetrain,"Nexus 152 mm double aluminium omni wheel, #14085",4,4,70.40,281.60,281.60,"OzRobotics; alternative RobotShop RB-Nex-10 at $83.47, in stock",Verified,Rated 40 kg each. 19 mm rubber rollers.
+Drivetrain,Shipping for the wheels (OzRobotics),1,1,22.00,22.00,22.00,OzRobotics,Verified,Not needed if bought from RobotShop.
+Drivetrain,"Outboard wheel bearing, 6907-2RS (35x55x10) or AndyMark am-2986",4,4,4.00,16.00,16.00,AndyMark / bearing supplier,Reported,Takes the wheel load off the motor's output bearing.
+Drivetrain,XT30(2+2) motor cable,4,4,3.60,14.40,14.40,Foxtech,Verified,Power and CAN in one cable.
+Drivetrain,"Wheel mount hardware allowance (axle stubs, flange bolts)",1,1,30.00,30.00,30.00,Hardware store,Estimate,Printed mounts are counted under filament.
+Drivetrain,Damiao USB-CAN adapter for the wheel bus,1,1,23.90,23.90,23.90,Foxtech,Verified,The arm ships with its own adapter; wheels get a second bus.
+Chassis,"Birch plywood, 18 mm (3/4 in), 2x2 ft",1,1,15.89,15.89,15.89,Home Depot 311925829,Reported,"Deck, 610 x 610 mm with corners cut at 45 degrees for the wheels."
+Chassis,"2020 aluminium extrusion, 500 mm, 4-pack",0,1,30.99,0.00,30.99,Amazon B08CMZ2D8N,Reported,Four posts for a 350 mm arm riser.
+Chassis,"PETG or ASA filament, per kg",2.5,3,18.00,45.00,54.00,Bambu or similar,Estimate,See printed parts list.
+Chassis,"Stainless screw kit, M2 to M5, 1,290 pieces",1,1,22.72,22.72,22.72,Home Depot 334334772,Reported,
+Chassis,"Brass heat-set insert kit, M3/M4/M5",1,1,23.99,23.99,23.99,Walmart,Reported,
+Chassis,2020 slide-in M5 T-nuts,0,1,22.00,0.00,22.00,Amazon,Estimate,For the riser.
+Power,"Battery, minimal: ExpertPower EP2410, 24 V 10 Ah LFP",1,0,94.99,94.99,0.00,ExpertPower,Reported,10 A continuous. Needs motor current limits and 3 to 5 kg of ballast.
+Power,"Battery, recommended: LiTime 24 V 50 Ah Smart LFP with Bluetooth",0,1,349.99,0.00,349.99,litime.com,Verified,"About 10 kg, which also serves as ballast. 260 x 168 x 211 mm."
+Power,"Charger: ExpertPower EPC245, 28.8 V 5 A",1,1,46.99,46.99,46.99,ExpertPower,Reported,28.8 V keeps headroom under the motors' 32 V limit.
+Power,"Main fuse holders and ATC fuse kit, 1 to 40 A",1,1,17.99,17.99,17.99,eBay 222692967775,Reported,
+Power,"Battery switch, Blue Sea 6006",1,1,26.95,26.95,26.95,Blue Sea,Reported,
+Power,"Fuse block, Blue Sea 5025, 6 circuits",0,1,34.99,0.00,34.99,Powerwerx,Reported,"Branches: wheels 25 A, arm 15 A, Pi converter 3 A."
+Power,"Emergency-stop button, 22 mm latching, generic",1,0,9.49,9.49,0.00,Newegg,Reported,
+Power,"Emergency-stop button, 22 mm latching, Dayton",0,1,17.79,0.00,17.79,Zoro,Reported,
+Power,"Relay, 24 V coil, 40 A, with socket",1,1,8.99,8.99,8.99,eBay,Reported,Drops wheel power when the stop is pressed.
+Power,"Seeed Circuit Protection and Emergency Stop Switch Module, B601-DM",0,1,59.90,0.00,59.90,Seeed SKU 100050746,Verified,Absorbs the arm's braking energy.
+Power,"XT60H connectors, 5 pairs",1,1,8.99,8.99,8.99,GetFPV,Reported,
+Power,"12 AWG silicone wire, red and black, 10 ft each",1,2,14.99,14.99,29.98,Amazon,Reported,
+Power,"5 V converter for the Pi: Pololu D36V50F5, 5.5 A",1,1,39.95,39.95,39.95,Pololu,Reported,Cheaper 12 V-class converters cannot take a 29 V battery.
+Power,Battery monitor: Adafruit INA228,1,1,14.95,14.95,14.95,Adafruit,Reported,
+Compute and cameras,"Raspberry Pi 5, 4 GB",1,0,110.00,110.00,0.00,PiShop,Verified,Shown out of stock on 2026-11-24.
+Compute and cameras,"Raspberry Pi 5, 8 GB",0,1,175.00,0.00,175.00,PiShop,Verified,Shown out of stock on 2026-11-24.
+Compute and cameras,Raspberry Pi Active Cooler,1,1,12.95,12.95,12.95,PiShop,Verified,
+Compute and cameras,"microSD card, 64 GB A2",1,1,34.95,34.95,34.95,SparkFun,Reported,
+Compute and cameras,"Front camera: Seeed X10 USB, 1080p",1,1,16.31,16.31,16.31,RobotShop,Reported,
+Compute and cameras,"Wrist camera: Seeed RGB USB, 100 degrees, 720p",1,1,30.00,30.00,30.00,Seeed,Verified,
+Compute and cameras,Wrist camera mount kit,1,1,5.00,5.00,5.00,Seeed,Verified,
+Arm,"Seeed reBot Arm B601-DM, assembled with gripper",1,1,1599.00,1599.00,1599.00,Seeed,Verified,"Includes its USB-CAN adapter. Unassembled kit is $1,256."
+Optional: Teleoperation,Seeed Star Arm 102 leader arm,,1,200.00,,200.00,Seeed,Verified,Needed to record demonstrations by hand.
+Optional: Teleoperation,12 V 2 A adapter for the leader arm,,1,9.90,,9.90,Seeed,Verified,
+Optional: Navigation,RPLIDAR C1 lidar,,1,69.00,,69.00,DFRobot / RobotShop,Reported,
+Optional: Navigation,Adafruit BNO085 motion sensor,,1,29.50,,29.50,Adafruit,Reported,
+Optional: Self-docking,Mean Well NPB-450-24 charger with remote enable,,1,138.00,,138.00,Bravo Electro,Reported,Replaces the plug-in charger for a dock.
+Optional: Self-docking,"Rosenberger RoPD C003 magnetic connector, wall and robot halves",,1,140.75,,140.75,DigiKey,Verified,25 A. A 5 A RS PRO pair is about $50 (estimate).
+Optional: Drivetrain upgrade,"Damiao DM-J6006-2EC in place of the DM-J4310, extra cost for four",,1,120.00,,120.00,Foxtech,Verified,$159 each. More torque margin.
+Optional: Chassis,Rocker pivot hardware for one wheel pair,,1,10.00,,10.00,Hardware store,Estimate,Keeps four wheels on the floor on rugs.
