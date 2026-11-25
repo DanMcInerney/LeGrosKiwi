@@ -2,11 +2,28 @@
 
 A home-built mobile manipulator: one Seeed reBot B601-DM arm on a vertical ball-screw lift, on a 24 in square plywood deck with four omni wheels, with a charging dock it backs onto. It runs Hugging Face LeRobot, with a Raspberry Pi 5 on the robot and heavy compute on a separate GPU machine. It is meant to be cheap, built from off-the-shelf parts, and buildable by one hobbyist.
 
-![The robot from the front](docs/img/cad_front.png)
+![The finished robot from the front right: deck, four wheel modules, battery, lift, arm on its shelf, and the cables](docs/img/final_front.png)
+
+## The finished robot
+
+Drawn by `uv run python tools/guide/robot.py`, which needs `vendor/` for the arm's meshes.
+
+| | |
+|---|---|
+| ![From the rear left](docs/img/final_rear.png) | ![The deck from above, shelf and arm left out, every part labelled](docs/img/final_wiring.png) |
+| From the rear left: battery, dock connector, rear camera, stop button. | The deck from above with the shelf and arm left out. The front is on the left. |
+
+![The base from below: the wheel motors' cable chain](docs/img/final_under.png)
+
+What is exact in these pictures and what is not:
+
+- **Exact:** the deck, wheel modules, lift, shelf, struts, battery, dock connector, lidar and cameras are placed by the same numbers as `cad/build.py`. The arm is Seeed's own mesh, posed from Seeed's joint layout.
+- **About right:** the electronics are plain boxes of roughly the right size, placed as [WIRING.md](WIRING.md#where-things-go) says.
+- **Not designed yet:** the cables show what connects to what. Their exact routes, the cable hole through the deck, and the positions of the parts from stages 6 to 12 are not settled.
 
 ## Status
 
-2026-11-24: designed in CAD and checked in simulation. **Nothing has been bought, printed, wired or run.** Fifteen vendor dimensions are still assumed. The next step is to buy the lift stage, the arm, one wheel motor and one wheel, and measure them ([BUILD.md](BUILD.md#order-of-work)).
+2026-11-25: designed in CAD and checked in simulation. The parts for stages 1 to 3 of the [build manual](instructions/) are bought or ordered; [BOM.md](BOM.md) has each part's status. **Nothing has been printed, wired or run.** Fifteen vendor dimensions are still assumed ([BUILD.md](BUILD.md)). The manual covers stages 1 to 5; stages 6 to 12 are not written.
 
 ## What it must do
 
