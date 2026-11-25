@@ -7,9 +7,10 @@ Run:  uv run python tools/size_sweep.py
 
 Everything on the centreline is chained back from the arm: arm, lift stage,
 stage foot, battery stop, battery, charging connector. That chain needs
-606 mm of deck with the arm 100 mm behind the front edge. A shorter deck is
-modelled by letting the arm stand closer to the front edge (or past it); the
-arm rides on the lift's shelf, not on the deck, so that is buildable.
+about 605 mm of deck with the arm 100 mm behind the front edge (CHAIN below).
+A shorter deck is modelled by letting the arm stand closer to the front edge
+(or past it); the arm rides on the lift's shelf, not on the deck, so that is
+buildable.
 """
 import math
 import os
@@ -18,26 +19,32 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robot_model as R            # sets the graphics backend before mujoco loads
 import mujoco
-import numpy as np
-from designs import C
+from designs import C, MM, deck_mass
+import params as P
+import parts as K
 
-WHEEL_REACH = (38.4 / 2 + 152 / 2) / math.sqrt(2) / 1000    # contact point to the wheel's outer edge
-CHAIN = 0.606                                               # deck needed behind an arm set back 100 mm
+WHEEL_REACH = P.WHEEL_REACH * MM                            # contact point to the wheel's outer edge
+POD_INSET = P.POD_INSET * MM                                # wheel contact point to the deck's corner cut
+SETBACK = C["arm_setback"]
+# Deck needed from the front edge to the rear edge: the arm's setback, the arm
+# back to the battery's rear face, and room behind the battery for the
+# connector's body.
+CHAIN = SETBACK + (P.ARM_X - (P.BATT_CX - P.BATT_X / 2) + K.STAND_PANEL_X + 6 + P.RCPT_DEPTH) * MM
 ARM0 = C["arm_xy"][0]
 
 
 def design(length, width, deck_len=None, rear_extra=0.0):
     """Envelope length and width in metres. deck_len defaults to the envelope
-    (wheels flush with the deck's ends); the current build has a 610 mm deck
-    with the wheels standing 17 mm past each end."""
+    (wheels flush with the deck's ends)."""
     deck_len = deck_len or length
-    setback = 0.100 - max(0.0, CHAIN - deck_len)
+    setback = SETBACK - max(0.0, CHAIN - deck_len)
     arm_x = deck_len / 2 - setback
     shift = arm_x - ARM0                       # everything on the centreline moves with the arm
     cx, cy = length / 2 - WHEEL_REACH, width / 2 - WHEEL_REACH
     d = dict(C)
-    d["deck"] = (deck_len, width, 0.018)
-    d["deck_mass"] = 680 * deck_len * width * 0.018 * 0.93
+    d["deck"] = (deck_len, width, C["deck"][2])
+    leg = deck_len / 2 + width / 2 - (cx - POD_INSET) - (cy - POD_INSET)    # each corner cut's two legs
+    d["deck_mass"] = deck_mass(deck_len * width - 2 * leg * leg)
     d["wheels"] = [(cx, cy), (cx, -cy), (-cx, cy), (-cx, -cy)]
     d["arm_xy"] = (arm_x, 0.0)
     d["arm_setback"] = setback
@@ -46,13 +53,13 @@ def design(length, width, deck_len=None, rear_extra=0.0):
         p = dict(p)
         x, y, z = p["pos"]
         if p["name"] in ("connector_stand", "dock_keel"):
-            x = x + (0.305 - deck_len / 2)     # fixed to the rear edge
-        elif p["name"] == "battery":
+            x = x + (C["deck"][0] - deck_len) / 2      # fixed to the rear edge
+        elif p["name"].startswith("battery"):       # the battery and its stops
             x = x + shift - rear_extra         # extra deck behind lets the battery sit further back
         else:
             x = x + shift
         if p["name"].startswith("electronics"):
-            y = math.copysign(min(abs(y), width / 2 - 0.113), y)
+            y = math.copysign(min(abs(y), (width - P.ELEC_ZONE[1] * MM) / 2), y)
         p["pos"] = (x, y, z)
         parts.append(p)
     d["parts"] = parts
@@ -73,7 +80,7 @@ def measure(d, payload):
 CASES = [
     ("25.4 x 25.4 in (first drawing)", 0.645, 0.645, 0.610, 0.0),
     ("25.4 long x 22 wide", 0.645, 0.5588, 0.610, 0.0),
-    ("24 x 24 in square (chosen)", 0.6096, 0.6096, None, 0.0),
+    ("this build", P.LENGTH * MM, P.WIDTH * MM, None, 0.0),
     ("23 x 23 in square", 0.5842, 0.5842, None, 0.0),
     ("22 x 22 in square", 0.5588, 0.5588, None, 0.0),
     ("27 long x 22 wide, battery 40 mm further back", 0.685, 0.5588, 0.650, 0.040),

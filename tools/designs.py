@@ -1,8 +1,19 @@
-"""The two LeGrosKiwi designs under test.
+"""The LeGrosKiwi designs under test.
 
 Lengths in metres, masses in kg. x forward, y left. Numbers marked "est" are
 my estimates, not vendor figures; DESIGNS.md lists which ones to measure.
+
+Designs A and B are earlier designs, kept as they were. Design C, the build,
+takes every size and position from cad/params.py and cad/parts.py, so a
+change there reaches every tool that checks it; its masses are here.
 """
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cad"))
+import params as P
+import parts as K
+from build123d import Pos, Rot
 
 DECK = dict(
     deck=(0.61, 0.61, 0.018), deck_top=0.13, deck_mass=4.6,     # 18 mm birch ply
@@ -63,32 +74,111 @@ B = dict(
 )
 
 # Design C: 24 V, B601-DM arm, ball-screw mast. This is the build chosen on
-# 2026-11-24. Sizes and positions match cad/params.py, which uses the vendors'
-# drawings; masses are from listings except where marked est.
-C = dict(
-    DECK, name="LeGrosKiwi-24M (B601-DM, ball-screw mast)", arm="DM", volts=24,
-    deck=(0.6096, 0.6096, 0.018), deck_mass=4.2,        # 24 in square, corners cut
-    wheels=[(0.2375, 0.2375), (0.2375, -0.2375), (-0.2375, 0.2375), (-0.2375, -0.2375)],
-    wheel_mass=1.1,                 # wheel 0.63 + motor 0.30 + bearing, pod and adapter (est)
-    stroke=0.600,
-    parts=[
-        dict(name="battery", size=(0.168, 0.26, 0.211), pos=(-0.156, 0, 0), mass=9.6, rgba=BLUE),    # LiTime 24 V 50 Ah
-        dict(name="electronics_left", size=(0.12, 0.23, 0.06), pos=(0.005, 0.181, 0), mass=1.0, rgba=GREY),   # est
-        dict(name="electronics_right", size=(0.12, 0.23, 0.06), pos=(0.005, -0.181, 0), mass=1.2, rgba=GREY), # est
-        dict(name="mast", size=(0.0672, 0.112, 0.779), pos=(0.0736, 0, 0), mass=8.5, rgba=STEEL),     # shipping weight is 9.9 kg with its motor
-        dict(name="lift_motor", size=(0.057, 0.057, 0.1935), pos=(0.0736, 0, 0.779), mass=1.6, rgba=GREY),   # est, with coupler housing
-        dict(name="mast_foot_and_struts", size=(0.075, 0.112, 0.16), pos=(0.0025, 0, 0), mass=0.9, rgba=ORANGE),  # est
-        dict(name="connector_stand", size=(0.061, 0.13, 0.12), pos=(-0.2745, 0, 0), mass=0.5, rgba=ORANGE),  # est, with connector
-        dict(name="dock_keel", size=(0.045, 0.12, 0.04), pos=(-0.2825, 0, -0.058), mass=0.15, rgba=ORANGE),
-        dict(name="lidar_and_riser", size=(0.062, 0.062, 0.101), pos=(0.165, 0.185, 0), mass=0.2, rgba=GREY),   # est
-    ],
-    carriage_parts=[
-        dict(name="camera_post", size=(0.02, 0.02, 0.45), pos=(-0.09, 0.108, 0.227), mass=0.25, rgba=STEEL),   # est
-        dict(name="camera_head", size=(0.03, 0.04, 0.05), pos=(-0.097, 0.108, 0.455), mass=0.1, rgba=ORANGE),  # est, with camera; kept behind the lens
-        dict(name="arm_shelf", size=(0.17, 0.25, 0.008), pos=(-0.005, 0, -0.004), mass=0.45, rgba=ORANGE),   # est
-        dict(name="shelf_back", size=(0.012, 0.14, 0.13), pos=(-0.084, 0, -0.065), mass=0.25, rgba=ORANGE),
-        dict(name="carriage", size=(0.0078, 0.10, 0.10), pos=(-0.0939, 0, -0.065), mass=0.6, rgba=GREY),      # est
-    ],
-)
+# 2026-11-24. Masses are from listings except where marked est.
+MM = 0.001
+PLY_DENSITY = 680.0      # kg/m3, birch plywood (est)
+STEEL_DENSITY = 7850.0   # kg/m3
+
+
+def deck_mass(area_m2):
+    return PLY_DENSITY * area_m2 * P.DECK_T * MM
+
+
+def _area(points):
+    return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1]))) / 2
+
+
+def _base_box(name, size, centre_xy, z_bottom, mass, rgba):
+    """A box on the base, in mm: size, centre in plan, underside above the deck top."""
+    return dict(name=name, size=tuple(s * MM for s in size), pos=(centre_xy[0] * MM, centre_xy[1] * MM, z_bottom * MM),
+                mass=mass, rgba=rgba)
+
+
+def _carriage_box(name, size, centre, mass, rgba):
+    """A box on the carriage, in mm: size and centre relative to the arm's mounting face."""
+    return dict(name=name, size=tuple(s * MM for s in size), pos=tuple(c * MM for c in centre), mass=mass, rgba=rgba)
+
+
+def _size(solid):
+    bb = solid.bounding_box()
+    return (bb.size.X, bb.size.Y, bb.size.Z), bb
+
+
+def _base_cad(name, solid, mass, rgba):
+    """A base box around a CAD solid placed in robot coordinates."""
+    size, bb = _size(solid)
+    return _base_box(name, size, (bb.center().X, bb.center().Y), bb.min.Z - P.DECK_TOP, mass, rgba)
+
+
+def _carriage_cad(name, solid, mass, rgba):
+    """A carriage box around a CAD solid placed in the shelf frame."""
+    size, bb = _size(solid)
+    c = bb.center()
+    return _carriage_box(name, size, (c.X, c.Y, c.Z), mass, rgba)
+
+
+# kg; est unless a listing is cited
+SHELF_MASS = {
+    "carriage": 0.6,
+    "shelf_plate": PLY_DENSITY * K.shelf_plate().volume * 1e-9,
+    "shelf_bracket_left": STEEL_DENSITY * K.shelf_bracket().volume * 1e-9,
+    "shelf_bracket_right": STEEL_DENSITY * K.shelf_bracket().volume * 1e-9,
+    "shelf_stop_strip": PLY_DENSITY * K.stop_strip().volume * 1e-9,
+    "clamp_bar_left": 0.06,             # with two M5 bolts, washers and nuts
+    "clamp_bar_right": 0.06,
+    "camera_socket": 0.05,              # with its bolts
+}
+SHELF_RGBA = dict(wood=[0.78, 0.63, 0.4, 1], printed=ORANGE, bought=GREY)
+
+
+def _design_c():
+    rear = -P.DECK_X / 2
+    mast_x = P.MAST_REAR_X + P.MAST_PROFILE / 2
+    stand_reach = P.BATT_CX - P.BATT_X / 2 - rear
+    parts = [
+        _base_box("battery", (P.BATT_X, P.BATT_Y, P.BATT_Z), (P.BATT_CX, 0), 0, 9.6, BLUE),    # LiTime 24 V 50 Ah
+        _base_box("electronics_left", P.ELEC_ZONE, (P.ELEC_X, P.ELEC_Y), 0, 1.0, GREY),        # est
+        _base_box("electronics_right", P.ELEC_ZONE, (P.ELEC_X, -P.ELEC_Y), 0, 1.2, GREY),      # est
+        _base_box("mast", (P.MAST_PROFILE, P.MAST_W, P.MAST_BODY), (mast_x, 0), 0, 8.5, STEEL),  # shipping weight is 9.9 kg with its motor
+        _base_box("lift_motor", (P.LIFT_MOTOR, P.LIFT_MOTOR, P.MAST_COUPLER + P.LIFT_MOTOR_L), (mast_x, 0), P.MAST_BODY, 1.4, GREY),  # est, with coupler housing
+        _base_box("mast_foot_and_struts", (K.FOOT_PLATE, P.MAST_W, K.FOOT_H), (P.MAST_REAR_X - K.FOOT_PLATE / 2, 0), 0, 0.9, ORANGE),  # est
+        _base_cad("estop", Pos(P.MAST_REAR_X, 0, P.ESTOP_Z) * (K.estop_bracket() + K.estop_button()), 0.2, ORANGE),  # est, bracket and button
+        _base_cad("drag_chain", K.drag_chain(0.0), 0.15, GREY),     # est, with its cables; carried on the base
+        _base_box("connector_stand", (stand_reach, K.STAND_W, K.STAND_H), (rear + stand_reach / 2, 0), 0, 0.5, ORANGE),  # est, with connector
+        _base_box("dock_keel", (K.KEEL_DEPTH, 2 * K.KEEL_HALF_W, K.KEEL_DROP), (rear + K.KEEL_DEPTH / 2, 0), -P.DECK_T - K.KEEL_DROP, 0.15, ORANGE),
+        _base_box("lidar_and_riser", (K.RISER_SIDE, K.RISER_SIDE, P.LIDAR_RISER + P.LIDAR_BODY[2]), P.LIDAR_XY, 0, 0.2, GREY),   # est
+    ]
+    block = K.battery_block()
+    for j, (x, y, rot) in enumerate(K.battery_block_places()):
+        parts.append(_base_cad(f"battery_block_{j}", Pos(x, y, P.DECK_TOP) * Rot(0, 0, rot) * block, 450.0 * block.volume * 1e-9, ORANGE))  # pine, 450 kg/m3
+
+    # Carriage parts are placed relative to the arm's mounting face.
+    carriage = [_carriage_cad(label, loc * part if loc is not None else part, SHELF_MASS[label], SHELF_RGBA[kind])
+                for label, kind, part, loc in K.shelf_layout()
+                if label not in ("arm_base_plate", "arm_base_motor", "camera_post_2020", "camera_head", "head_camera")]
+    # The camera's post and head are drawn as boxes that stop behind the lens, so
+    # camera_view.py's rays start outside them.
+    sx, sy = P.CAM_POST_X - P.ARM_X, P.CAM_POST_Y
+    post = K.camera_post_length()
+    post_z = K.SOCKET_FLOOR + 2
+    carriage += [
+        _carriage_box("camera_post", (P.EXTRUSION, P.EXTRUSION, post), (sx, sy, post_z + post / 2), 0.5 * post * MM, STEEL),  # 2020 extrusion, 0.5 kg/m
+        _carriage_box("camera_head", (30, 40, 50), (sx - 7, sy, post_z + post + 3), 0.1, ORANGE),       # est, with camera
+    ]
+    hx, hy = P.WHEEL_X * MM, P.WHEEL_Y * MM
+    return dict(
+        DECK, name="LeGrosKiwi-24M (B601-DM, ball-screw mast)", arm="DM", volts=24,
+        deck=(P.DECK_X * MM, P.DECK_Y * MM, P.DECK_T * MM), deck_top=P.DECK_TOP * MM,
+        deck_mass=deck_mass(_area(K.deck_outline()) * MM * MM),
+        wheel_radius=P.WHEEL_D / 2 * MM, wheel_width=P.WHEEL_W * MM,
+        wheels=[(hx, hy), (hx, -hy), (-hx, hy), (-hx, -hy)],
+        wheel_mass=1.1,                 # wheel 0.63 + motor 0.30 + bearing, pod and adapter (est)
+        arm_xy=(P.ARM_X * MM, 0.0), arm_setback=(P.DECK_X / 2 - P.ARM_X) * MM,
+        arm_base_min=P.ARM_BASE_MIN * MM, stroke=P.STROKE * MM,
+        parts=parts, carriage_parts=carriage,
+    )
+
+
+C = _design_c()
 
 DESIGNS = {"A": A, "B": B, "C": C}

@@ -1,6 +1,14 @@
 # LeGrosKiwi: lift, arm placement and self-docking
 
-Two designs were tested. Both use the same 610 mm plywood deck on four 152 mm omni wheels from [BOM.md](BOM.md).
+> **A decision record, not a current document.** This is the comparison of 2026-11-24 that chose the layout. The build has moved on since; for anything current use [BUILD.md](BUILD.md) (dimensions and parts), [BOM.md](BOM.md) (what to buy and prices), [WIRING.md](WIRING.md) (electrics and charging) and [SOFTWARE.md](SOFTWARE.md). Changes since this was written:
+> - The lift motor is the 1.2 N·m StepperOnline 23HS22-4004D-E1000-B280, not the 2 N·m part first named here.
+> - The arm shelf is a plywood plate on steel brackets, not a print; the dock's funnel walls are wood blocks; the tag is on the wall.
+> - The charger is set to 28.0 V; "docked" is a wire loop through the connector, not charge current; a battery monitor and a charge-stop relay were added.
+> - Design C's reach and balance figures are in BUILD.md; the A and B figures here are as they were.
+>
+> Statements below that would now mislead are corrected in place and marked *(corrected)*.
+
+Two designs were tested. Both use the same 610 mm plywood deck on four 152 mm omni wheels.
 
 **Chosen on 2026-11-24: the 24 V robot from design A with the ball-screw mast from design B.** That build is detailed in [BUILD.md](BUILD.md) and [WIRING.md](WIRING.md). Where those documents differ from this one, they are newer and use the vendors' drawings.
 
@@ -40,7 +48,7 @@ Same layout in both designs:
 - **Arm at the front edge, on the centreline.** Its joint 1 axis is 100 mm behind the front edge of the deck. Further back, the deck gets in the way of the floor: at the centre of the deck the arm would reach only about 170 mm past the edge.
 - **Lift directly behind the arm.** The column or mast stands about 150 mm behind the arm's axis, so the load path is short.
 - **Battery at the rear** as the counterweight, over the rear wheels.
-- **Dock connector under the rear edge**, with a rear-facing camera above the battery. The robot backs onto the dock with the arm facing the room.
+- **Dock connector on a stand at the rear edge**, with the rear-facing camera on top of the stand *(corrected)*. The robot backs onto the dock with the arm facing the room.
 - **Arm parks sideways.** The arm's folded home pose swings the upper arm backwards, where the lift now stands. Turning joint 1 by 90° first folds it across the front of the deck, inside the footprint.
 
 ## Design A: 24 V, B601-DM, standing-desk column
@@ -90,14 +98,14 @@ Same layout in both designs:
 
 **Lift:** VXB enclosed linear stage, 600 mm travel, 1605 ball screw (5 mm per turn), two MGN15 rails, $544.88, in stock (vendor page, 2026-11-24). The carriage runs the full height of a fixed mast, so the arm's shelf bolts straight to it and comes down to 300 mm without a sled.
 
-**Motor:** the stage ships with a plain stepper, which would let the carriage fall when power is cut. Swap it for a StepperOnline 23HS30-5004D-E1000-B280: NEMA 23, 2 N·m, encoder, and a 24 V brake that clamps when unpowered ($68.10, in stock, vendor page 2026-11-24). Drive it with a CL57T-V41 closed-loop driver ($36.39), which accepts 24 to 48 V, so it runs straight off the 48 V bus. Lifting the RS arm, a 2.5 kg load and the carriage takes about 0.1 N·m at the screw. At 600 rpm the carriage moves 50 mm/s.
+**Motor:** the stage ships with a plain stepper, which would let the carriage fall when power is cut. Swap it for a StepperOnline brake stepper with an encoder and a 24 V brake that clamps when unpowered. *(Corrected: this named a 2 N·m part at $68.10 whose part number could not be found; the cited page is the 1.2 N·m 23HS22-4004D-E1000-B280, which the build uses; see [BOM.md](BOM.md).)* Drive it with a CL57T-V41 closed-loop driver ($36.39), which accepts 24 to 48 V, so it runs straight off the 48 V bus. Lifting the RS arm, a 2.5 kg load and the carriage takes about 0.1 N·m at the screw. At 600 rpm the carriage moves 50 mm/s.
 
 **Parts for the lift**
 
 | Part | Price | Status |
 |---|---|---|
 | VXB enclosed stage, 600 mm travel | $544.88 | checked 2026-11-24 |
-| StepperOnline 23HS30-5004D-E1000-B280 brake stepper | $68.10 | checked 2026-11-24 |
+| StepperOnline brake stepper (the build uses 23HS22-4004D-E1000-B280; see BOM.md) *(corrected)* | $68.10 as priced then | |
 | StepperOnline CL57T-V41 driver | $36.39 | from research, not rechecked |
 | Raspberry Pi Pico for step pulses | about $5 | estimate |
 | 2 limit switches | about $10 | estimate |
@@ -135,7 +143,7 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 
 **Magnetic connectors are the wrong tool here.** The research found three problems:
 - The well-made ones (Rosenberger RoPD) must not be connected or disconnected under load.
-- The cheap magnetic pogo connectors are rated to about 28 to 30 V. That is too low for the 48 V robot and marginal for the 24 V one, which charges at 29.2 V.
+- The cheap magnetic pogo connectors are rated to about 28 to 30 V. That is too low for the 48 V robot and marginal for the 24 V one, which charges at 28.0 V *(corrected)*.
 - All of them tolerate only a few millimetres of misalignment.
 
 **What works unattended is a funnel, wide contacts, and contacts that stay dead until the robot is seated.**
@@ -143,9 +151,9 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 | Piece | Choice | Price |
 |---|---|---|
 | Contacts | TE Connectivity blind-mating AMR charging connector: receptacle 2399991-1 on the robot, plug 2399992-1 on the dock. 40 A, rated to 100 V, tolerates ±15 mm sideways, has 8 signal pins. | about $85 + $87.35 |
-| Alignment | Printed V-funnel on the dock, about 60 mm wide at the mouth. Dock screwed to the wall or floor. | about $20, estimate |
+| Alignment | V-funnel on the dock, 98 mm wide at the throat and 178 mm at the mouth, made of two wood blocks *(corrected; this said a printed funnel about 60 mm wide at the mouth)*. Dock screwed to the wall or floor. | about $20, estimate |
 | Finding the dock | AprilTag about 150 mm square above the dock, seen by a rear camera | $16.31 camera |
-| Charger, 24 V | Mean Well NPB-450-24, 13.5 A, LiFePO4 preset at 29.2 V | $134.90 |
+| Charger, 24 V | Mean Well NPB-450-24, 13.5 A, set to its 28.0 V preset *(corrected)* | $134.90 |
 | Charger, 48 V | Mean Well NPB-450-48NFC, 6.8 A, LiFePO4 preset at 58.4 V | $147.80 |
 | Dead-until-seated | Loop the charger's remote-on input through two of the connector's signal pins. The charger only turns on when the robot closes the loop. | wire |
 | Robot side | Ideal-diode controller (LTC4359 class) and fuse, so the robot's own contacts carry no battery voltage | about $25, estimate |
@@ -155,7 +163,7 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 1. Drive to a staging point about 0.7 m in front of the dock.
 2. Detect the tag with OpenCV or pupil-apriltags and run three proportional loops: sideways speed from lateral offset, turn rate from yaw, reverse speed from distance.
 3. Do the last 100 to 150 mm slowly.
-4. Call it docked when charge current rises above about 0.5 A. Otherwise back off and retry, and raise an alert after three failures.
+4. Call it docked when the connector's "seated" loop closes *(corrected; this said when charge current rises above about 0.5 A, which a full battery does not draw)*. Otherwise back off and retry, and raise an alert after three failures. The current docking plan is in [SOFTWARE.md](SOFTWARE.md).
 
 **How reliable to expect.** A published camera-and-marker system docked to within 2 cm on average, which is outside the connector's ±15 mm, so the funnel is doing real work. Home-built docks of this kind work after a period of tuning, not on day one. The usual failures are the dock being pushed away, the robot stopping short, a hidden or badly lit tag, and rugs changing ride height.
 

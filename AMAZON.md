@@ -1,5 +1,8 @@
 # LeGrosKiwi-24M: what can come from Amazon
 
+> **Superseded for buying (2026-11-25).** This page is kept as a record of the research. The only parts list is [BOM.md](BOM.md), written from `bom.csv`; the build steps are in [instructions/](instructions/index.html). Where this page disagrees with them, they are right.
+
+
 Checked on amazon.com on 2026-11-24, for the 24 V build in [BUILD.md](BUILD.md). Prices, ratings and "bought in past month" figures are what the search results showed that day and will move. Nothing was added to a cart or ordered.
 
 "Ratings" is the number of customer ratings. "Monthly" is Amazon's "bought in past month" badge, where it showed one. Links go to the listing.
@@ -10,6 +13,23 @@ Checked on amazon.com on 2026-11-24, for the 24 V build in [BUILD.md](BUILD.md).
 - **Three expensive items are worth buying elsewhere:** the arm, the wheel motors and the omni wheels. Amazon has them, but with one rating or none, and for about $680 more in total.
 - **One big saving:** the lift stage I priced at $544.88 from VXB is an Amazon listing at $250.
 - **Four things are not on Amazon:** the charging connector pair, the brake stepper motor, and Seeed's two small boards.
+
+## How the build uses this list (added 2026-11-24)
+
+The tables below are the search results as recorded and are not edited. [BOM.md](BOM.md) is what to buy. Since this was written:
+
+- **Now the first choice:** the FBX100 lift stage ($250; VXB is the fallback), the ideal diode module (to be bench-tested first), and every well-reviewed row not named below.
+- **No longer used:**
+  - Raspberry Pi 5 8 GB kit: the build uses a 4 GB Pi.
+  - APIELE e-stop button: the listing names one normally closed contact; the build needs two.
+  - 24 V 30/40 A relay for the e-stop: replaced by a contactor with a stated DC rating.
+  - ACS712 current sensor: "seated" is now a wire loop and charge current comes from a battery monitor.
+  - 24 V to 5 V converter: the Pololu regulator stays; the converter is an option only after a load test.
+  - Stepper kit with a 2 N·m motor, and the FUYU FSL40 stage.
+  - CANable-type USB-CAN adapter: the wheels use Damiao's own adapter.
+  - Amazon plywood: a hardware store's panel is about a third of the price.
+  - ELP fisheye camera, XT30(2+2) connector pairs, and the Coolgear 7 to 48 V hub.
+- **Corrections to the text below:** the lift motor is now StepperOnline's 23HS22-4004D-E1000-B280, not the 23HS30 named under "Not on Amazon"; the extrusion four-pack is now three-quarters used, not all; the lidar is a phase 2 purchase.
 
 ## Buy on Amazon: well reviewed
 

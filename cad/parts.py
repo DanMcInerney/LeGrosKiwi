@@ -1,4 +1,5 @@
-"""The parts you print or cut for LeGrosKiwi, each in its own local frame.
+"""The parts you print or cut for LeGrosKiwi, and stand-ins for bought parts,
+each in its own local frame.
 
 Millimetres throughout. build.py places them on the robot.
 """
@@ -49,12 +50,16 @@ def ring(n, bolt_circle, phase=0.0):
 
 
 # --- deck ----------------------------------------------------------------------
-def deck(holes=()):
-    """Plywood deck, top face at z = 0, with the four corners cut for the wheels."""
+def deck_outline():
+    """The deck's corners, (x, y) in mm, going round anticlockwise from the front right."""
     hx, hy, c = P.DECK_X / 2, P.DECK_Y / 2, P.CORNER_CUT
     a, b = c - hx, c - hy                            # where each corner cut meets the side and the end
-    pts = [(hx, a), (b, hy), (-b, hy), (-hx, a), (-hx, -a), (-b, -hy), (b, -hy), (hx, -a)]
-    d = prism_xy(pts, -P.DECK_T, 0)
+    return [(hx, a), (b, hy), (-b, hy), (-hx, a), (-hx, -a), (-b, -hy), (b, -hy), (hx, -a)]
+
+
+def deck(holes=()):
+    """Plywood deck, top face at z = 0, with the four corners cut for the wheels."""
+    d = prism_xy(deck_outline(), -P.DECK_T, 0)
     for x, y, dia in holes:
         d -= Pos(x, y, 0) * cyl_z(dia, P.DECK_T + 2, -P.DECK_T - 1)
     return d
@@ -65,14 +70,17 @@ POD_W = 100.0        # across the axle
 POD_FLANGE = 60.0    # how far the top flange runs inboard
 POD_BOLTS = [(-18, 32), (-18, -32), (-46, 32), (-46, -32)]   # x inboard, y across
 BRG_BOSS_OD = P.BRG_OD + 12
+CSK_POCKET = (P.M3_CSK_HEAD[0] + 0.5, P.M3_CSK_HEAD[1] + 0.4)   # flat pocket for a countersunk M3 head
 
 
 def wheel_pod():
-    """Holds one wheel motor under the deck and carries the wheel's weight on a
-    6907 bearing, so the motor only has to turn the wheel. +X points outward
+    """Holds one wheel motor under the deck, with a 6907 bearing that shares the
+    wheel's load with the motor's own bearings (the wheel overhangs the bearing,
+    so the motor still carries part of it). +X points outward
     along the axle; the origin is on the axle at the pod wall's outer face.
     The motor's output-side face bolts to the inner face with six countersunk
-    M3 x 10 screws that end up under the bearing."""
+    M3 x 10 screws that end up under the bearing; their heads sit in flat
+    pockets below the face the bearing seats on."""
     t = P.POD_WALL
     top = P.DECK_BOTTOM - P.AXLE_Z                   # deck underside above the axle
     bottom = -(P.MOTOR_D / 2 + 6)
@@ -85,34 +93,49 @@ def wheel_pod():
     pod -= cyl_x(P.MOTOR_OUT_D + 2, t + 2, -t - 1)                  # output disc passes through
     for y, z in ring(P.MOTOR_MOUNT_N, P.MOTOR_MOUNT_BC, P.MOTOR_HOLE_PHASE):
         pod -= Pos(0, y, z) * cyl_x(P.M3, t + 2, -t - 1)
-        pod -= Pos(0, y, z) * cyl_x(6.6, 1.8, -1.8)                 # countersink, cut as a flat pocket
+        pod -= Pos(0, y, z) * cyl_x(CSK_POCKET[0], CSK_POCKET[1], -CSK_POCKET[1])
     for x, y in POD_BOLTS:
         pod -= Pos(x, y, 0) * cyl_z(P.M5, 10, top - 8)
     return pod
 
 
-HUB_FLANGE_T = 8.0
 HUB_FLANGE_OD = P.HUB_BC + 15
+HUB_PILOT = 6.0                                  # length of the spigot in the wheel's bore
+HUB_DISC_X = -P.POD_WALL + 1.0                   # face of the motor's output disc
+HUB_HEAD_POCKET = (P.M3_SHCS_HEAD[0] + 0.7, P.M3_SHCS_HEAD[1] + 0.3)
+HUB_SCREW_SEAT = P.HUB_FLANGE_X - HUB_HEAD_POCKET[1]     # where the M3 heads bear
 
 
 def hub_adapter():
     """Joins the motor's output disc to the wheel. Drawn in the pod's frame.
-    The 35 mm journal runs in the 6907 bearing; the flange carries six M5
-    heat-set inserts for the wheel bolts; six M3 x 16 screws, sunk deep in the
-    journal, hold it to the motor."""
-    x0 = -P.POD_WALL + 1.0                      # face of the motor's output disc
-    f0 = P.HUB_FLANGE_X - HUB_FLANGE_T
-    part = cyl_x(P.BRG_ID, P.BRG_W + 0.3 - x0, x0)                     # journal
+    The 35 mm journal runs in the 6907 bearing and is solid apart from six M3
+    clearance holes. The flange carries six M5 heat-set inserts for the wheel
+    bolts. Six M3 socket head screws go in from the wheel side, before the
+    wheel; their heads sit in pockets in the flange, just under the wheel's hub
+    face, which notches the spigot that centres the wheel."""
+    f0 = P.HUB_FLANGE_X - P.HUB_FLANGE_T
+    part = cyl_x(P.BRG_ID, P.BRG_W + 0.3 - HUB_DISC_X, HUB_DISC_X)     # journal
     part += cyl_x(P.BRG_ID + 5, f0 - P.BRG_W - 0.3, P.BRG_W + 0.3)     # shoulder against the inner race
-    part += cyl_x(HUB_FLANGE_OD, HUB_FLANGE_T, f0)
-    part += cyl_x(P.HUB_BORE - 0.2, 6, P.HUB_FLANGE_X)                 # pilot in the wheel's bore
-    part -= cyl_x(6, 60, x0 - 1)
+    part += cyl_x(HUB_FLANGE_OD, P.HUB_FLANGE_T, f0)
+    part += cyl_x(P.HUB_BORE - 0.2, HUB_PILOT, P.HUB_FLANGE_X)         # spigot in the wheel's bore
+    part -= cyl_x(6, 60, HUB_DISC_X - 1)
     for y, z in ring(P.MOTOR_OUT_N, P.MOTOR_OUT_BC, P.MOTOR_HOLE_PHASE):
-        part -= Pos(0, y, z) * cyl_x(P.M3, 60, x0 - 1)
-        part -= Pos(0, y, z) * cyl_x(6.2, 40, x0 + 12)                 # head pocket; 12 mm left under it
+        part -= Pos(0, y, z) * cyl_x(P.M3, 60, HUB_DISC_X - 1)
+        part -= Pos(0, y, z) * cyl_x(HUB_HEAD_POCKET[0], HUB_PILOT + 10, HUB_SCREW_SEAT)
     for y, z in ring(P.HUB_N, P.HUB_BC, 30):
-        part -= Pos(0, y, z) * cyl_x(P.INSERT_M5, HUB_FLANGE_T + 2, f0 - 1)
+        part -= Pos(0, y, z) * cyl_x(P.INSERT_M5, P.HUB_FLANGE_T + 2, f0 - 1)
     return part
+
+
+def hub_numbers():
+    """Wheel overhang past the bearing's centre, the plastic between the M3
+    holes and the journal's surface, and the M3 screw's grip (head seat to the
+    motor's output disc), all in mm."""
+    overhang = P.HUB_FLANGE_X + P.WHEEL_W / 2 - P.BRG_W / 2
+    wall = (P.BRG_ID - P.MOTOR_OUT_BC - P.M3) / 2
+    return overhang, wall, HUB_SCREW_SEAT - HUB_DISC_X
+
+
 
 
 # --- mast ------------------------------------------------------------------------
@@ -205,104 +228,248 @@ def strut_crown():
     return part
 
 
-def post_foot():
-    """Holds an upright 20 x 20 extrusion on the dock's baseboard."""
-    part = box(-30, 30, -30, 30, 0, 6) + Pos(0, 0, 14) * _socket((0, 0, 1), (1, 0, 0))
-    part -= box(-60, 60, -60, 60, -30, 0)
-    for x, y in ((-22, -22), (22, 22), (-22, 22), (22, -22)):
-        part -= Pos(x, y, 0) * cyl_z(P.M4, 8, -1)
+ESTOP_PLATE_Z = (-70.0, 28.0)      # bracket plate, relative to the button's centre
+ESTOP_SLOTS_Z = [(-62, -46), (-6, 10)]
+ESTOP_PLATE_Y = (-110.0, P.MAST_W / 2)
+ESTOP_TAB_Z = (-46.0, -40.0)       # shelf for the drag chain's fixed end
+ESTOP_TAB_X = P.CHAIN_FIXED_X - P.MAST_REAR_X + 15
+
+
+def estop_bracket():
+    """Carries the emergency-stop button on the stage's rear face, to the right
+    of the stage, and the drag chain's fixed end on a shelf under it. The
+    origin is on the stage's rear face on its centreline, level with the
+    button's centre; the stage is in +X. Four M6 bolts go into the stage's
+    tapped holes through slots, as on mast_foot. The button faces backwards;
+    its switch body sits beside the stage."""
+    y0, y1 = ESTOP_PLATE_Y
+    part = box(-8, 0, y0, y1, *ESTOP_PLATE_Z)
+    for y in (-P.MAST_ROWS / 2, P.MAST_ROWS / 2):
+        for z0, z1 in ESTOP_SLOTS_Z:
+            part -= box(-9, 1, y - P.M6 / 2, y + P.M6 / 2, z0, z1)
+    # the panel is thinned around the button to suit its ring nut
+    part -= Pos(0, P.ESTOP_Y, 0) * cyl_x(P.ESTOP_BODY_D + 2, 8 - P.ESTOP_PANEL + 1, -8 + P.ESTOP_PANEL)
+    part -= Pos(0, P.ESTOP_Y, 0) * cyl_x(P.ESTOP_HOLE, 10, -9)
+    # shelf for the chain's fixed end, with a rib each side
+    ch, cw = P.CHAIN_OUTER
+    c0, c1 = P.CHAIN_Y - cw / 2 - 2, P.CHAIN_Y + cw / 2 + 2
+    part += box(0, ESTOP_TAB_X, c0, c1, *ESTOP_TAB_Z)
+    for r0 in (c0, c1 - 4):
+        part += prism_xz([(0, ESTOP_TAB_Z[1]), (ESTOP_TAB_X - 10, ESTOP_TAB_Z[1]), (0, ESTOP_TAB_Z[1] + 15)], r0, r0 + 4)
+    for dy in (-12, 12):
+        part -= Pos(P.CHAIN_FIXED_X - P.MAST_REAR_X, P.CHAIN_Y + dy, 0) * cyl_z(P.M4, 10, ESTOP_TAB_Z[0] - 1)
     return part
 
 
-# --- arm ---------------------------------------------------------------------------
-SHELF_T = 8.0
-SHELF_BACK = -90.0       # carriage face, relative to the arm's axis
+def estop_button():
+    """Stand-in for the button: head in front of the panel, switch body behind
+    it. Same frame as estop_bracket."""
+    face = -8 + P.ESTOP_PANEL
+    head = cyl_x(P.ESTOP_HEAD_D, P.ESTOP_HEAD_H, -8 - P.ESTOP_HEAD_H)
+    body = cyl_x(P.ESTOP_BODY_D, P.ESTOP_DEPTH, face)
+    return Pos(0, P.ESTOP_Y, 0) * (head + body)
+
+
+# --- drag chain ------------------------------------------------------------------
+CHAIN_FIXED_TOP = P.ESTOP_Z + ESTOP_TAB_Z[0]          # fixed end, under the e-stop bracket's shelf
+CHAIN_MOVING_TOP = P.ARM_BASE_MIN - P.SHELF_PLATE_T   # moving end, under the shelf plate, lift down
+CHAIN_MOVING_X = P.CHAIN_FIXED_X + 2 * P.CHAIN_R
+
+
+def chain_length():
+    """Length of chain along its centreline, mm: two straight runs that reach
+    from the fixed end to CHAIN_SLACK below the moving end's lowest position,
+    plus the half turn."""
+    straight = CHAIN_FIXED_TOP - CHAIN_MOVING_TOP + 2 * P.CHAIN_SLACK
+    return straight + math.pi * P.CHAIN_R
+
+
+def drag_chain(lift):
+    """Stand-in for the drag chain that carries the arm's power lead and USB
+    cables from the stage to the shelf, in robot coordinates, with the shelf
+    `lift` mm above its lowest position. It hangs in a U to the right of the
+    stage: the fixed run beside the stage, the moving run under the shelf."""
+    h, w = P.CHAIN_OUTER
+    r = P.CHAIN_R
+    top_m = CHAIN_MOVING_TOP + lift
+    turn = (CHAIN_FIXED_TOP + top_m - (chain_length() - math.pi * r)) / 2    # centre of the half turn
+    if turn > min(CHAIN_FIXED_TOP, top_m):
+        raise ValueError(f"drag chain too short at lift {lift}: its turn would be above an end")
+    y0, y1 = P.CHAIN_Y - w / 2, P.CHAIN_Y + w / 2
+    xf, xm = P.CHAIN_FIXED_X, CHAIN_MOVING_X
+    part = box(xf - h / 2, xf + h / 2, y0, y1, turn, CHAIN_FIXED_TOP)
+    part += box(xm - h / 2, xm + h / 2, y0, y1, turn, top_m)
+    ring_ = cyl_y(2 * r + h, w, y0) - cyl_y(2 * r - h, w + 2, y0 - 1)
+    part += (Pos(xf + r, 0, turn) * ring_) & box(xf - h, xm + h, y0 - 1, y1 + 1, turn - r - h, turn)
+    return part
+
+
+# --- arm shelf -----------------------------------------------------------------------
+# Shelf frame: origin at the centre of the arm's mounting face (on its joint 1
+# axis), which is the shelf plate's top; +X forward.
 SHELF_FRONT = 80.0
+SHELF_BACK = P.CARRIAGE_FACE_X - P.ARM_X     # the plate's back edge is on the carriage face
 SHELF_HALF_W = 125.0
-SHELF_WALL = 12.0
-SHELF_WALL_HALF_W = 70.0
-SHELF_DROP = 130.0       # back wall height below the shelf top
-CLAMP_BOLTS = [(45, 112.5), (-45, 112.5), (45, -112.5), (-45, -112.5)]
+EAR_Y = P.MAST_W / 2 + 8                     # rear-left ear beside the stage, for the camera post
+EAR_BACK = SHELF_BACK - 45
+SOCKET_XY = (P.CAM_POST_X - P.ARM_X, P.CAM_POST_Y)
+SOCKET_FLOOR = 14.0
+SOCKET_BOLTS = [(-30, 4), (-30, -18), (0, -31)]     # relative to the post's centre
+CLAMP_BOLT = (45.0, 12.5)                    # in the clamp bar's frame
+CLAMP_BOLTS = [(sx * CLAMP_BOLT[0], sy * (P.ARM_PLATE_Y / 2 + CLAMP_BOLT[1])) for sx in (1, -1) for sy in (1, -1)]
+BRACKET_BOLTS_X = (-65.0, 35.0)              # countersunk M5, flush under the arm's base plate
+STOP_STRIP = (18.0, 12.0, 120.0)             # stop behind the arm's base plate: x, z, y; cut from the shelf plywood
+STOP_SCREWS_Y = (-20.0, 20.0)
 
 
-def arm_shelf():
-    """Carries the arm on the lift carriage, and the post for the overview
-    camera. The origin is the centre of the arm's mounting face (on its joint 1
-    axis); +X points forward. Four M6 bolts go into the carriage through
-    sideways slots, because the hole spacing across the carriage is not
-    dimensioned on the vendor's drawing."""
-    part = box(SHELF_BACK, SHELF_FRONT, -SHELF_HALF_W, SHELF_HALF_W, -SHELF_T, 0)
-    part += box(SHELF_BACK, SHELF_BACK + SHELF_WALL, -SHELF_WALL_HALF_W, SHELF_WALL_HALF_W, -SHELF_DROP, 0)
-    x0 = SHELF_BACK + SHELF_WALL
-    for y0, y1 in ((SHELF_WALL_HALF_W - 8, SHELF_WALL_HALF_W), (-SHELF_WALL_HALF_W, -SHELF_WALL_HALF_W + 8)):
-        part += prism_xz([(x0, -SHELF_T), (60, -SHELF_T), (x0, -SHELF_DROP + 5)], y0, y1)
-    part += box(-P.ARM_PLATE_X / 2 - 8, -P.ARM_PLATE_X / 2 - 0.5, -60, 60, 0, 6)     # stop rib behind the arm
-    zc = -SHELF_DROP / 2
-    for sy in (-1, 1):
-        y = sy * P.CARRIAGE_HOLES_Y / 2
-        for z in (zc - P.CARRIAGE_HOLES_Z / 2, zc + P.CARRIAGE_HOLES_Z / 2):
-            part -= box(SHELF_BACK - 1, SHELF_BACK + SHELF_WALL + 1, y - 7, y + 7, z - P.M6 / 2, z + P.M6 / 2)
-    for x, y in CLAMP_BOLTS:
-        part -= Pos(x, y, 0) * cyl_z(P.INSERT_M5, SHELF_T + 2, -SHELF_T - 1)
-    # socket for the overview camera's post, at the rear-left corner beside the lift
-    part += Pos(SHELF_BACK, P.CAM_POST_Y, 0) * _socket((0, 0, 1), (1, 0, 0))
+def shelf_outline():
+    """The shelf plate's corners, (x, y) in mm in the shelf frame."""
+    return [(SHELF_FRONT, -SHELF_HALF_W), (SHELF_FRONT, SHELF_HALF_W), (EAR_BACK, SHELF_HALF_W),
+            (EAR_BACK, EAR_Y), (SHELF_BACK, EAR_Y), (SHELF_BACK, -SHELF_HALF_W)]
+
+
+def shelf_plate_holes():
+    """Holes through the shelf plate: (x, y, drill mm, what for), shelf frame."""
+    holes = [(x, y, P.M5, "clamp bar bolt") for x, y in CLAMP_BOLTS]
+    holes += [(x, sy * P.CARRIAGE_HOLES_Y / 2, P.M5, "shelf bracket (countersink from the top)")
+              for x in BRACKET_BOLTS_X for sy in (1, -1)]
+    x_strip = SHELF_BACK + 1 + STOP_STRIP[0] / 2
+    holes += [(x_strip, y, P.M4, "stop strip (wood screw from below)") for y in STOP_SCREWS_Y]
+    holes += [(SOCKET_XY[0] + x, SOCKET_XY[1] + y, P.M5, "camera post socket") for x, y in SOCKET_BOLTS]
+    holes += [(CHAIN_MOVING_X - P.ARM_X, P.CHAIN_Y + dy, P.M4, "drag chain moving end (countersink from the top)") for dy in (-12, 12)]
+    return holes
+
+
+def bracket_clearances():
+    """How far the top carriage bolt's head stays below the bracket's gusset,
+    and how far the bracket's short leg runs past the lower carriage bolt, mm."""
+    top_bolt = -P.CARRIAGE_DROP + P.CARRIAGE_HOLES_Z / 2
+    low_bolt = -P.CARRIAGE_DROP - P.CARRIAGE_HOLES_Z / 2
+    gusset_low = -P.SHELF_PLATE_T - P.BRACKET_T - P.BRACKET_GUSSET
+    leg_end = -P.SHELF_PLATE_T - P.BRACKET_LEGS[1]
+    return gusset_low - (top_bolt + P.M6_SHCS_HEAD[0] / 2), low_bolt - leg_end
+
+
+def shelf_plate():
+    """Plywood plate that carries the arm, on two steel shelf brackets bolted
+    to the lift carriage. Top face at z = 0."""
+    part = prism_xy(shelf_outline(), -P.SHELF_PLATE_T, 0)
+    for x, y, d, _ in shelf_plate_holes():
+        part -= Pos(x, y, 0) * cyl_z(d, P.SHELF_PLATE_T + 2, -P.SHELF_PLATE_T - 1)
+    return part
+
+
+def shelf_bracket():
+    """Stand-in for a bought gusseted steel shelf bracket. The origin is the
+    outside of its corner; the long leg runs along +X, the short leg down -Z.
+    Drill the short leg for the carriage's M6 holes and the long leg for two
+    M5 countersunk bolts through the plate."""
+    h, v = P.BRACKET_LEGS
+    w, t, g = P.BRACKET_W, P.BRACKET_T, P.BRACKET_GUSSET
+    part = box(0, h, -w / 2, w / 2, -t, 0) + box(0, t, -w / 2, w / 2, -v, 0)
+    part += prism_xz([(t, -t), (t + g, -t), (t, -t - g)], -t / 2, t / 2)
+    return part
+
+
+def stop_strip():
+    """Wood strip screwed to the plate behind the arm's base plate, so the arm
+    cannot slide back. Shelf frame."""
+    x0 = SHELF_BACK + 1
+    lx, lz, ly = STOP_STRIP
+    return box(x0, x0 + lx, -ly / 2, ly / 2, 0, lz)
+
+
+def camera_socket():
+    """Holds the overview camera's 20 x 20 post upright on the plate's rear-left
+    ear. The origin is on the plate top under the post's centre; three M5 bolts
+    go through tabs and the plate, with nuts underneath."""
+    part = Pos(0, 0, SOCKET_FLOOR) * _socket((0, 0, 1), (1, 0, 0))
+    part += box(-40, -17, -25, 17, 0, 8) + box(-17, 17, -44, -17, 0, 8)
+    for x, y in SOCKET_BOLTS:
+        part -= Pos(x, y, 0) * cyl_z(P.M5, 10, -1)
     return part
 
 
 def clamp_bar():
     """Pins one short edge of the arm's base plate to the shelf, the same way
-    Seeed clamps the arm to a table. Local +Y points away from the arm; y = 0
-    is the plate's edge; z = 0 is the shelf top."""
+    Seeed clamps the arm to a table. Two M5 bolts go down through the bar and
+    the plate, with washers and nuts underneath. Local +Y points away from the
+    arm; y = 0 is the plate's edge; z = 0 is the shelf top."""
     t = P.ARM_PLATE_T
     # the heel stops 0.5 mm short of the shelf, so tightening the bolts squeezes the plate
     part = box(-70, 70, 0.3, 25, 0.5, t + 8) + box(-70, 70, -8, 0.3, t, t + 8)
-    for x in (-45, 45):
-        part -= Pos(x, 12.5, 0) * cyl_z(P.M5, t + 10, -1)
+    for x in (-CLAMP_BOLT[0], CLAMP_BOLT[0]):
+        part -= Pos(x, CLAMP_BOLT[1], 0) * cyl_z(P.M5, t + 10, -1)
     return part
 
 
-# --- battery and electronics ----------------------------------------------------------
-def battery_stop():
-    """Block that stops the battery sliding; one at the middle of the front and
-    side faces. The battery's face is the plane y = 0 and the battery sits in
-    +Y. The slot takes a 25 mm strap over the top of the battery."""
-    part = box(-35, 35, -6, 0, 0, 45) + box(-35, 35, -32, 0, 0, 6)
-    for x0, x1 in ((-35, -30), (30, 35)):
-        part += prism_yz([(-6, 6), (-32, 6), (-6, 45)], x0, x1)
-    part -= box(-13.5, 13.5, -7, 1, 30, 35)
-    for x in (-18, 18):
-        part -= Pos(x, -19, 0) * cyl_z(P.M5, 8, -1)
-    return part
+def camera_post_length():
+    """Post cut length: puts the camera HEAD_CAM_HEIGHT above the mounting face."""
+    return P.HEAD_CAM_HEIGHT - CAM_PAD[2] - 4 - SOCKET_FLOOR
 
 
-TRAY = (120.0, 230.0, 4.0)
+def shelf_layout():
+    """Everything that rides the lift: (label, kind, part, location in the
+    shelf frame). build.py places it at both ends of travel; tools/designs.py
+    weighs it."""
+    sx, sy = SOCKET_XY
+    post_len = camera_post_length()
+    head = Pos(sx, sy, SOCKET_FLOOR + 4 + post_len)
+    e = P.EXTRUSION / 2
+    car_x0 = P.MAST_REAR_X + P.MAST_PROFILE - P.ARM_X
+    c = P.CARRIAGE / 2
+    return [
+        ("carriage", "bought", box(car_x0, SHELF_BACK, -c, c, -P.CARRIAGE_DROP - c, -P.CARRIAGE_DROP + c), None),
+        ("shelf_plate", "wood", shelf_plate(), None),
+        ("shelf_bracket_left", "bought", shelf_bracket(), Pos(SHELF_BACK, P.CARRIAGE_HOLES_Y / 2, -P.SHELF_PLATE_T)),
+        ("shelf_bracket_right", "bought", shelf_bracket(), Pos(SHELF_BACK, -P.CARRIAGE_HOLES_Y / 2, -P.SHELF_PLATE_T)),
+        ("shelf_stop_strip", "wood", stop_strip(), None),
+        ("arm_base_plate", "arm", box(-P.ARM_PLATE_X / 2, P.ARM_PLATE_X / 2, -P.ARM_PLATE_Y / 2, P.ARM_PLATE_Y / 2, 0, P.ARM_PLATE_T), None),
+        ("arm_base_motor", "arm", cyl_z(92, 71, P.ARM_PLATE_T), None),
+        ("clamp_bar_left", "printed", clamp_bar(), Pos(0, P.ARM_PLATE_Y / 2, 0)),
+        ("clamp_bar_right", "printed", clamp_bar(), Pos(0, -P.ARM_PLATE_Y / 2, 0) * Rot(0, 0, 180)),
+        ("camera_socket", "printed", camera_socket(), Pos(sx, sy, 0)),
+        ("camera_post_2020", "bought", box(sx - e, sx + e, sy - e, sy + e, SOCKET_FLOOR + 2, SOCKET_FLOOR + 2 + post_len), None),
+        ("camera_head", "printed", camera_head(), head),
+        ("head_camera", "bought", Pos(*CAM_PAD) * (Rot(0, 0, head_cam_yaw()) * (Rot(0, P.HEAD_CAM_TILT, 0) * camera_body())), head),
+    ]
 
 
-def electronics_tray(with_pi=True):
-    """Flat tray on four feet. A 20 mm grid of pilot holes takes M3 self-tapping
-    screws, so boards can go anywhere; one tray has Raspberry Pi 5 standoffs."""
-    lx, ly, t = TRAY
-    part = box(-lx / 2, lx / 2, -ly / 2, ly / 2, 6, 6 + t)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            x, y = sx * (lx / 2 - 8), sy * (ly / 2 - 8)
-            part += Pos(x, y, 0) * cyl_z(14, 6)
-            part -= Pos(x, y, 0) * cyl_z(P.M4, t + 8, -1)
-    pi_c = (0.0, ly / 2 - 45)
-    nx, ny = int((lx - 30) // 20), int((ly - 30) // 20)
-    for i in range(nx + 1):
-        for j in range(ny + 1):
-            x, y = -nx * 10 + i * 20, -ny * 10 + j * 20
-            if with_pi and abs(x - pi_c[0]) < 45 and abs(y - pi_c[1]) < 32:
-                continue
-            part -= Pos(x, y, 0) * cyl_z(2.6, t + 2, 5)
-    if with_pi:
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                x, y = pi_c[0] + sx * P.PI_HOLES[0] / 2, pi_c[1] + sy * P.PI_HOLES[1] / 2
-                part += Pos(x, y, 0) * cyl_z(6.5, 6, 6 + t)
-                part -= Pos(x, y, 0) * cyl_z(2.2, 12, 6)
-    return part
+# --- battery -----------------------------------------------------------------------------
+BATT_BLOCK_SCREWS = [(-25.0, -P.BATT_BLOCK_CUT / 2), (25.0, -P.BATT_BLOCK_CUT / 2)]
+
+
+def battery_block():
+    """Wood block that stops the battery sliding: a 30 mm slice of a 2x4 stud,
+    lying on its wide face, screwed to the deck from below with two wood
+    screws. The battery's face is the plane y = 0 and the battery sits in +Y."""
+    thick, wide = P.STUD
+    return box(-wide / 2, wide / 2, -P.BATT_BLOCK_CUT, 0, 0, thick)
+
+
+def battery_block_places():
+    """(x, y, turn in degrees) of the three blocks on the deck: one at the
+    middle of the battery's front face and one on each side."""
+    front = P.BATT_CX + P.BATT_X / 2
+    return [(P.BATT_SIDE_STOP_X, -P.BATT_Y / 2, 0), (front, 0, 90), (P.BATT_SIDE_STOP_X, P.BATT_Y / 2, 180)]
+
+
+def strap_loop():
+    """Stand-in for a bought screw-in loop that anchors the battery strap.
+    Centred on its footprint, on the deck."""
+    lx, ly, lz = P.STRAP_LOOP
+    return box(-lx / 2, lx / 2, -ly / 2, ly / 2, 0, lz)
+
+
+def strap_loop_places():
+    """(x, y) of the two loops, one each side of the battery."""
+    y = P.BATT_Y / 2 + 2 + P.STRAP_LOOP[1] / 2
+    return [(P.STRAP_X, y), (P.STRAP_X, -y)]
+
+
+def strap_loop_screws(x, y):
+    s = P.STRAP_LOOP_SCREWS / 2
+    return [(x - s, y), (x + s, y)]
 
 
 # --- sensors ---------------------------------------------------------------------------
@@ -336,7 +503,7 @@ CAM_PAD = (24.0, 22.0, 46.0)       # camera centre relative to the top of its po
 
 def head_cam_yaw():
     """Turn the camera inward so it faces the middle of the arm's work area."""
-    x = P.ARM_X + SHELF_BACK + CAM_PAD[0]
+    x = P.CAM_POST_X + CAM_PAD[0]
     y = P.CAM_POST_Y + CAM_PAD[1]
     return math.degrees(math.atan2(-y, P.DECK_X / 2 + 250 - x))
 
@@ -375,7 +542,7 @@ def lidar_riser():
 
 
 # --- charging: robot side ---------------------------------------------------------------
-REAR_CAM = (28.0, 144.0)    # rear camera pad: forward of the rear edge, above the deck
+REAR_CAM = (29.0, 144.0)    # rear camera pad: forward of the rear edge, above the deck; the tilted camera stays inside the deck
 
 
 def rear_cam_turn(shape):
@@ -434,21 +601,26 @@ def dock_keel():
 
 # --- charging: dock side -------------------------------------------------------------------
 FUNNEL_DEPTH = 110.0
-FUNNEL_H = 88.0
 FUNNEL_GAP = 4.0         # clearance each side of the keel at the throat
 
 
-def funnel_wall():
-    """One guide wall of the dock. The robot's keel slides between two of these.
-    The origin is at the narrow end on the side facing the keel; +X points out
-    toward the approaching robot, +Y away from the centreline. Mirror it for
-    the other side."""
-    m = P.FUNNEL_MOUTH
-    part = prism_xy([(0, 0), (FUNNEL_DEPTH, m), (FUNNEL_DEPTH, m + 8), (0, 20)], 0, FUNNEL_H)
-    part += prism_xy([(0, 0), (FUNNEL_DEPTH, m), (FUNNEL_DEPTH, m + 30), (0, 50)], 0, 5)
-    for x, y in ((20, 36), (90, m + 20)):
-        part -= Pos(x, y, 0) * cyl_z(P.M4, 7, -1)
-    return part
+def funnel_block_outline():
+    """Plan outline of one funnel block: a length of 2x4 stud standing on edge,
+    set at an angle. The origin is at the throat on the face toward the keel;
+    +X points out toward the approaching robot, +Y away from the centreline.
+    The inner face runs from the throat to FUNNEL_MOUTH further out at
+    FUNNEL_DEPTH; the ends are cut square."""
+    thick, _ = P.STUD
+    length = math.hypot(FUNNEL_DEPTH, P.FUNNEL_MOUTH)
+    ux, uy = FUNNEL_DEPTH / length, P.FUNNEL_MOUTH / length
+    nx, ny = -uy * thick, ux * thick
+    return [(0, 0), (FUNNEL_DEPTH, P.FUNNEL_MOUTH), (FUNNEL_DEPTH + nx, P.FUNNEL_MOUTH + ny), (nx, ny)]
+
+
+def funnel_block():
+    """One funnel block, left of the centreline; mirror it for the right. Two
+    wood screws come up through the baseboard into it."""
+    return prism_xy(funnel_block_outline(), 0, P.STUD[1])
 
 
 HOLDER_W = 140.0
@@ -475,11 +647,3 @@ def dock_holder(height):
     return part
 
 
-def tag_plate():
-    """Flat plate for the printed AprilTag, with a clip for 20 x 20 extrusion.
-    The tag faces +X."""
-    s = P.TAG + 20
-    part = box(0, 3, -s / 2, s / 2, 0, s)
-    part += box(-24, 0, -14, 14, 20, 60) - box(-22, -1.8, -10.2, 10.2, 19, 61)
-    part -= Pos(-12, 0, 40) * cyl_y(P.M5, 30, -15)
-    return part

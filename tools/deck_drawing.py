@@ -4,7 +4,6 @@ Run:  uv run python tools/deck_drawing.py   (after cad/build.py)
 Writes docs/deck_drilling.png. Front of the robot is at the top.
 """
 import csv
-import math
 import os
 import sys
 
@@ -15,11 +14,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import params as P
+import parts as K
 
 holes = list(csv.DictReader(open(os.path.join(ROOT, "cad", "out", "deck_holes.csv"))))
-hx, hy, c = P.DECK_X / 2, P.DECK_Y / 2, P.CORNER_CUT
-a, b = c - hx, c - hy
-outline = [(hx, a), (b, hy), (-b, hy), (-hx, a), (-hx, -a), (-b, -hy), (b, -hy), (hx, -a), (hx, a)]
+corners = K.deck_outline()
+outline = corners + corners[:1]
+(hx, a), (b, hy) = corners[0], corners[1]
 
 fig, ax = plt.subplots(figsize=(9, 9))
 # plotted with robot-left to the left and robot-forward up

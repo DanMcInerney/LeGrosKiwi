@@ -16,7 +16,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 
 colors = {}
 with open(os.path.join(src, "colors.csv")) as f:
-    for label, hexcol in csv.reader(f):
+    for label, hexcol, _ in csv.reader(f):
         h = hexcol.lstrip("#")
         colors[label] = tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 mats = {}

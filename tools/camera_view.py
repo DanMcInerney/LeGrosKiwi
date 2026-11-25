@@ -8,8 +8,8 @@ robot or the arm. It also saves what each camera would see.
 Run:  uv run python tools/camera_view.py [--pictures docs/img]
 
 Work area: a 400 x 500 mm patch starting 50 mm ahead of the robot's front
-edge, on the floor or on the counter top. Field of view: 100 degrees across,
-80 degrees up and down, a common wide-angle USB camera.
+edge, on the floor or on the counter top. Field of view: 103 degrees across,
+77 degrees up and down (4:3), the innoMaker board's 130 degree diagonal lens.
 """
 import argparse
 import math
@@ -20,28 +20,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import robot_model as R            # sets the graphics backend before mujoco loads
 import mujoco
 import numpy as np
-from designs import C
+from designs import C, MM
+import params as P
+import parts as K
 
-HFOV, VFOV = 100.0, 80.0
+HFOV, VFOV = 103.0, 77.0
 COUNTER = 0.914
 FRONT = C["deck"][0] / 2
-ARM_X = C["arm_xy"][0]
-MAST_X = 0.0736
-MAST_TOP = C["deck_top"] + 0.779 + 0.1935
+MAST_X = (P.MAST_REAR_X + P.MAST_PROFILE / 2) * MM
+MAST_TOP = (P.DECK_TOP + P.MAST_BODY + P.MAST_COUPLER + P.LIFT_MOTOR_L) * MM
+CAM_X = (P.CAM_POST_X + K.CAM_PAD[0]) * MM        # overview camera, on the shelf's post
+CAM_Y = (P.CAM_POST_Y + K.CAM_PAD[1]) * MM
 
 
 def cameras(lift):
     """Candidate overview cameras: name, position, whether it rides the lift.
     Positions in metres; a riding camera's height is given with the lift down."""
     base = C["arm_base_min"] + lift
-    back = ARM_X - 0.066          # on a post at the shelf's rear-left corner, beside the lift
+    back = CAM_X                  # on a post at the shelf's rear-left corner, beside the lift
+    chosen = (CAM_X, CAM_Y, base + P.HEAD_CAM_HEIGHT * MM)
     return [
         ("A  side of the lift, fixed (first drawing)", (0.102, 0.102, C["deck_top"] + 0.735), False),
         ("B  top of the lift, centred, fixed", (MAST_X + 0.04, 0.0, MAST_TOP + 0.05), False),
         ("C  top of the lift, 150 mm to the left, fixed", (MAST_X + 0.04, 0.15, MAST_TOP + 0.05), False),
         ("D  shelf post, centred, 500 mm, rides", (back, 0.0, base + 0.50), True),
         ("E  shelf post, 130 mm left, 400 mm, rides", (back, 0.13, base + 0.40), True),
-        ("F  shelf post, 130 mm left, 500 mm, rides (chosen)", (back, 0.13, base + 0.50), True),
+        ("F  shelf post, this build", chosen, True),
         ("G  shelf post, 180 mm left, 500 mm, rides", (back, 0.18, base + 0.50), True),
         ("H  shelf post, 180 mm left, 600 mm, rides", (back, 0.18, base + 0.60), True),
     ]

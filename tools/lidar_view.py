@@ -6,13 +6,11 @@ blocked if it crosses any part of the robot.
 
 Run:  uv run python tools/lidar_view.py [--plot docs/lidar_view.png]
 
-Not in the CAD, so not in this test: the arm itself above its base, wiring,
-and whatever is bolted to the electronics trays (modelled here as a box
-60 mm tall on each tray).
+Not in the CAD, so not in this test: the arm itself above its base and
+loose wiring. The boards on the deck are in the CAD as keep-out boxes.
 """
 import argparse
 import csv
-import glob
 import math
 import os
 import sys
@@ -21,26 +19,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
 import numpy as np
 import trimesh
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 import params as P
 
 STL = os.path.join(ROOT, "cad", "out", "assembly_stl")
-DOCK = {"dock_holder", "dock_connector_plate", "funnel_wall_left", "funnel_wall_right", "dock_baseboard",
-        "post_foot", "tag_post_2020", "tag_plate"}
 OWN = {"lidar", "lidar_riser"}
 
 
 def load(lift):
-    """Robot parts as meshes in metres -> millimetres, with the lift down or up."""
+    """Robot parts as meshes in millimetres, with the lift down or up."""
     skip = "_up" if lift == "down" else "_down"
     meshes = {}
-    for path in glob.glob(os.path.join(STL, "*.stl")):
-        name = os.path.basename(path)[:-4]
-        if name in DOCK or name in OWN or name.endswith(skip):
-            continue
-        meshes[name] = trimesh.load(path, force="mesh")
+    with open(os.path.join(STL, "colors.csv")) as f:
+        for name, _, group in csv.reader(f):
+            if group != "robot" or name in OWN or name.endswith(skip):
+                continue
+            meshes[name] = trimesh.load(os.path.join(STL, name + ".stl"), force="mesh")
     return meshes
 
 
@@ -59,12 +55,6 @@ def outline(meshes, z):
                 poly = Polygon(pts)
                 if poly.is_valid and poly.area > 1:
                     polys.append(poly)
-    # things on the electronics trays: a 60 mm tall box on each
-    top = P.DECK_TOP + 10
-    if top < z < top + 60:
-        from parts import TRAY
-        for sy in (1, -1):
-            polys.append(box(P.TRAY_X - TRAY[0] / 2, sy * P.TRAY_Y - TRAY[1] / 2, P.TRAY_X + TRAY[0] / 2, sy * P.TRAY_Y + TRAY[1] / 2))
     return unary_union(polys) if polys else None
 
 
@@ -97,14 +87,14 @@ def sectors(seen, step=0.5):
 
 
 UNDER = P.DECK_BOTTOM - 13 - P.LIDAR_SCAN           # scan height when hung upside down under the deck
-CORNER = (165.0, 185.0)                             # front-left of the deck, beside the arm's shelf
+CORNER = P.LIDAR_XY                                 # front-left of the deck, beside the arm's shelf
 CANDIDATES = [
     # label, x, y, scan height above the floor
     ("A  under the front edge, upside down (first drawing)", 268.0, 0.0, UNDER),
     ("B  under the deck, dead centre, upside down", 0.0, 0.0, UNDER),
     ("C  under the front edge, 70 mm proud of it", P.DECK_X / 2 + 42, 0.0, UNDER),
     ("D  on the deck, front-left corner", CORNER[0], CORNER[1], P.DECK_TOP + 5 + P.LIDAR_SCAN),
-    ("E  front-left corner on a 60 mm riser", CORNER[0], CORNER[1], P.DECK_TOP + 60 + P.LIDAR_SCAN),
+    ("E  front-left corner on the riser (this build)", CORNER[0], CORNER[1], P.DECK_TOP + P.LIDAR_RISER + P.LIDAR_SCAN),
     ("F  on top of the lift", P.MAST_REAR_X + P.MAST_PROFILE / 2, 0.0,
      P.DECK_TOP + P.MAST_BODY + P.MAST_COUPLER + P.LIFT_MOTOR_L + 12 + P.LIDAR_SCAN),
 ]

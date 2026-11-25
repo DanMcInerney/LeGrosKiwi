@@ -1,56 +1,68 @@
 PRINTED PARTS
 part                     qty   size x*y*z mm        solid cm3   fits 256 mm bed
-wheel_pod                  4      70 x   100 x    70       99.4     yes
-hub_adapter                4      31 x    62 x    62       38.6     yes
+wheel_pod                  4      70 x   100 x    70       99.2     yes
+hub_adapter                4      30 x    62 x    62       38.6     yes
 mast_foot                  1      75 x   119 x   160      267.2     yes
 strut_crown                1      55 x   114 x   144      204.7     yes
 strut_foot_left            1      80 x    70 x    63       74.6     yes
 strut_foot_right           1      80 x    70 x    63       74.6     yes
-arm_shelf                  1     187 x   250 x   165      711.2     yes
+estop_bracket              1      58 x   166 x    98      133.9     yes
 clamp_bar                  2     140 x    33 x    20       79.2     yes
-battery_stop               3      75 x    32 x    45       33.8     yes
-electronics_tray_pi        1     120 x   230 x    16      113.4     yes
-electronics_tray_plain     1     120 x   230 x    10      112.3     yes
-connector_stand            1      61 x   190 x   162      145.8     yes
+camera_socket              1      57 x    61 x    49       56.3     yes
+connector_stand            1      61 x   190 x   162      146.0     yes
 lidar_riser                1      84 x    84 x    60       63.3     yes
 camera_head                1      58 x    61 x    97       55.0     yes
 dock_keel                  1      45 x    90 x    40      156.4     yes
-funnel_wall_left           1     110 x    70 x    88      149.7     yes
-funnel_wall_right          1     110 x    70 x    88      149.7     yes
 dock_holder                1      75 x   146 x   240      370.5     yes
-post_foot                  1      60 x    60 x    49       56.0     yes
-tag_plate                  1      27 x   170 x   170       96.9     yes
-29 pieces in 20 designs; 3613 cm3 if printed solid, about 2.3 kg of PETG at roughly half density (walls plus infill)
+21 pieces in 14 designs; 2312 cm3 if printed solid, about 1.5 kg of PETG at roughly half density (walls plus infill)
 
-DECK: 610 mm long x 610 mm wide; each corner cut runs from 190 mm along the end to 190 mm along the side; 48 holes (cad/out/deck_holes.csv)
-closest hole to a deck edge: 17 mm (electronics tray)
+DECK: 610 mm long x 610 mm wide; each corner cut runs from 189 mm along the end to 189 mm along the side; 40 holes through it and 6 pilot holes (cad/out/deck_holes.csv)
+closest through-hole to a deck edge: 15 mm from the hole's edge (wheel pod; at least 15 required)
 holes closer than 6 mm to each other: none
 bolts that would land on a wheel mount: none
+SHELF PLATE: 12 mm plywood, 215 x 250 mm overall with a 45 x 61 mm ear at the rear left; 15 holes (cad/out/shelf_plate_holes.csv); holes closer than 6 mm to each other: none
+SHELF BRACKETS: the top carriage bolt's head clears the gusset by 4 mm; the short leg runs 27 mm past the lower carriage bolt
 
 OVERLAP between robot parts (lift shown both down and up)
   none
 OVERLAP between the docked robot and the dock
   none
+CONTAINMENT: robot parts that reach past the deck's outline (wheel assemblies excepted)
+  none
 
 TRAVEL
-  carriage centre at the bottom of travel: 105 mm above the stage's lower end (assumed minimum 90)
-  carriage top edge at the top of travel: 755 mm; the stage body is 779 mm long
-  shelf underside above the deck with the lift down: 40 mm
+  carriage centre at the bottom of travel: 95 mm above the stage's lower end (assumed minimum 90)
+  carriage top edge at the top of travel: 745 mm; the stage body is 779 mm long
+  lowest moving part with the lift down: shelf_bracket_left, 33 mm above the deck
+  drag chain: 725 mm long on its centreline (20 x 38 mm outside, R38); fixed end 834 mm above the floor beside the stage, moving end under the shelf plate; its loop is 80 mm above the deck with the lift down
 
-ROBOT ENVELOPE: 610 long x 610 wide (24.0 in); 1102 mm tall with the lift down, 1416 mm with it fully up
+ROBOT ENVELOPE: 610 long x 610 wide (24.0 in); 1082 mm tall with the lift down, 1416 mm with it fully up
 wheel contact points: 237 mm fore and aft of centre, 237 mm either side
-brace struts: 2 pieces of 20 x 20 extrusion, each 490 mm long; tag post 410 mm
+wheel hub: wheel centre 33.2 mm outboard of the bearing's centre; 2.3 mm of plastic between the M3 holes and the journal; M3 grip 20.7 mm (head seat to the motor's output disc), which suits M3 x 25 into the motor's 5 mm deep holes
+brace struts: 2 pieces of 20 x 20 extrusion, each 490 mm long
 lidar scan plane: 220 mm above the floor; top of the lidar 231 mm
-overview camera: rides the lift, 800 to 1400 mm above the floor, 130 mm left of centre, tilted 40 deg down, turned 17 deg inward; camera post 450 mm
-rear camera: 274 mm above the floor; tag centre: 346 mm
+overview camera: rides the lift, 800 to 1400 mm above the floor, 130 mm left of centre, tilted 40 deg down, turned 17 deg inward; camera post 436 mm
+emergency stop: 880 mm above the floor on the stage's rear face, 85 mm right of centre, facing backwards
+rear camera: 274 mm above the floor; AprilTag (150 mm) on the wall behind the dock, centre 346 mm above the floor
+dock baseboard: 220 x 259 x 12 mm; funnel blocks: 2 pieces of 2x4, 117 mm long, on edge
 ground clearance: 42 mm under the wheel pods, 72 mm under the dock keel
 
 DIMENSIONS STILL ASSUMED (measure the real part before printing)
-  wheel_hub_bolt                   5.0      M5 through the 5.2 mm holes; bolt size not published
-  wheel_motor_hole_angle           0.0      angle of the first hole; check on the motor
-  mast_base_hole_pitch             None     spacing along the stage is illegible; brackets use slots
-  carriage_holes_across            90.0     scaled from the drawing; shelf uses slots
-  carriage_centre_min              90.0     lowest carriage centre above the stage's bottom end
-  stepper_driver_hole_spacing      112.0    CL57T-V41; tray uses a hole grid instead
-  camera_depth                     22.0     board plus lens; depends on the lens fitted
-vendor dimensions: 33 from drawings or models, 4 from listings, 7 assumed
+  wheel_hub_bolt                   5.0          M5 through the 5.2 mm holes; bolt size not published
+  wheel_motor_hole_angle           0.0          angle of the first hole; check on the motor
+  mast_base_hole_pitch             None         spacing along the stage is illegible; brackets use slots
+  carriage_holes_across            90.0         scaled from the drawing; shelf uses slots
+  carriage_centre_min              90.0         lowest carriage centre above the stage's bottom end
+  shelf_bracket_legs               (150.0, 125.0) gusseted steel shelf bracket; 150 leg under the plate, 125 leg on the carriage
+  shelf_bracket_width              30.0         heavy-duty brackets are 25 to 30 wide
+  shelf_bracket_thickness          4.0          heavy-duty brackets are 3 to 4 thick
+  shelf_bracket_gusset             15.0         gusset size in the inside corner; the top carriage bolt head must clear it
+  strap_loop                       (38.0, 16.0, 14.0) screw-in strap loop for a 25 mm strap
+  strap_loop_screw_spacing         26.0         two wood screws into the deck
+  camera_depth                     22.0         board plus lens; depends on the lens fitted
+  estop_head_height                35.0         head and bezel in front of the panel
+  estop_body_diameter              42.0         contact blocks behind the panel
+  estop_depth                      60.0         behind the panel; an IDEC XW with four contacts is 46
+vendor dimensions: 35 from drawings or models, 7 from listings, 15 assumed
+
+CHECKS: all passed
