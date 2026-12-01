@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LeGrosKiwi — the side lift</title>
+<style>
+  * { box-sizing: border-box }
+  html { background: #f8f8f4; color: #142c30; font: 17px/1.55 system-ui,sans-serif }
+  body { margin: 0 }
+  header, main, footer { max-width: 1240px; margin: auto; padding: 0 clamp(18px,4vw,64px) }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; padding-top: 22px; padding-bottom: 18px; border-bottom: 1px solid #cad0c8 }
+  nav { display: flex; gap: .55em 1.4em; flex-wrap: wrap }
+  header strong { font-family: Georgia,serif; font-size: 1.35rem }
+  a { color: #135e62; text-decoration-thickness: 1px; text-underline-offset: .22em }
+  a:hover { color: #7f381c }
+  a:focus-visible { outline: 3px solid #3c8989; outline-offset: 4px }
+  h1,h2 { font-family: Georgia,serif; color: #122e32; font-weight: 500; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance }
+  h1 { font-size: clamp(2.6rem,5.5vw,5rem); max-width: 16ch; margin: .48em 0 .24em }
+  h2 { font-size: clamp(2rem,3.2vw,3rem); margin: 1.2em 0 .4em }
+  p { max-width: 78ch }
+  .intro { font-size: clamp(1.05rem,1.65vw,1.38rem); max-width: 69ch; margin: 0 }
+  .files { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin: 1.1em 0 1.5em; align-items: center }
+  .download { display: inline-block; padding: .5em .85em; background: #173f40; color: white; border-radius: .25rem; text-decoration: none }
+  .download:hover { background: #25575a; color: white }
+  figure { margin: 1.1rem 0 2.3rem }
+  figure a { display: block; background: #e9ece8 }
+  figure img { display: block; width: 100%; height: auto }
+  figcaption { color: #3e5251; font-size: .93rem; max-width: 86ch; margin-top: .6em }
+  .facts { border-top: 1px solid #bbc7c2; border-bottom: 1px solid #bbc7c2; margin: 1.8rem 0; padding: 1rem 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
+  .facts div { display: grid; gap: .08rem } .facts b { font: 500 clamp(1.6rem,3.4vw,2.7rem)/1.15 Georgia,serif }
+  .facts span { color: #3c5351; font-size: .9rem }
+  section { scroll-margin-top: 20px }
+  .links { padding-left: 1.2em } .links li { margin: .35rem 0 }
+  footer { margin-top: 2.5rem; padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid #cad0c8; color: #435453; font-size: .86rem }
+  @media(max-width:680px) { header { align-items:flex-start; flex-direction:column; gap:.45em } .facts { gap:.45rem } .facts span { font-size:.8rem } figure { margin-bottom:1.5rem } }
+</style>
+<header><strong>LeGrosKiwi</strong><nav aria-label="Gallery sections"><a href="#counter">Counter reach</a><a href="#mast">Inside the lift</a><a href="#bench">CAD &amp; parts</a></nav></header>
+<main>
+  <h1>A lift that leaves room for the elbow</h1>
+  <p class="intro">Fold the B601-DM with the gripper facing forward and the shoulder sticks out behind its base. LeGrosKiwi puts the mast on the right and brings the arm back to the center on a short metal bridge.</p>
+  <div class="files"><a class="download" href="../../cad/out/consumer-lift/robot-folded.FCStd">Open the folded robot in FreeCAD</a><a href="../../cad/out/consumer-lift/robot-raised.FCStd">Raised robot</a><a href="engineering.html#design">Engineering notes</a></div>
+  <figure><a href="images/folded-at-dock.png"><img src="images/folded-at-dock.png" alt="Full robot with the arm folded forward beside the mast, four omni wheels, battery and rear charging station"></a><figcaption><strong>Returning to the dock.</strong> The station sits 75 mm back from its nominal docked location so both halves are visible. Translucent volumes reserve space for electronics. The prototype build is at the chassis stage.</figcaption></figure>
+  <div class="facts"><div><b>272.5 mm</b><span>Arm behind the mount when folded</span></div><div><b>600 mm</b><span>Vertical carriage travel</span></div><div><b>609.6 mm</b><span>Chassis width</span></div></div>
+  <section id="counter"><h2>From floor to countertop</h2><p>The lower pose puts the tool reference 44 mm above the floor. At full lift, the shoulder sits 900 mm high and the tool reaches 287 mm beyond the front of the chassis. The base stays parked during raised work.</p>
+  <figure><a href="images/raised-at-counter.png"><img src="images/raised-at-counter.png" alt="Complete raised robot reaching over a counter toward a small block"></a><figcaption><strong>At a 914 mm worktop.</strong> The tool reference sits 982 mm above the floor. The 45 mm block gives the gripper a scale reference. The pose has been checked in simulation. A physical grasp still needs testing.</figcaption></figure></section>
+  <section id="mast"><h2>Inside the side lift</h2><p>Four bearing blocks on two steel rails resist the moment of the arm reaching off the shelf. The screw provides vertical thrust. Braces, a through-bolted foot and backing plates take the load back into the plywood deck.</p>
+  <figure><a href="images/lift-cutaway.png"><img src="images/lift-cutaway.png" alt="Labeled cutaway and detailed views of the guides, carriage, ball screw, brake motor and shelf"></a><figcaption><strong>The load path.</strong> Select the illustration to inspect the full-size details. Some parts are hidden in the cutaway.</figcaption></figure>
+  <figure><a href="images/layout.png"><img src="images/layout.png" alt="Dimensioned plan and right elevation of the robot with its arm folded"></a><figcaption><strong>The parking envelope.</strong> The forward-facing gripper overhangs the front of the deck by about 160 mm. Other folded yaw angles cross the mast or camera post.</figcaption></figure></section>
+  <section id="bench"><h2>Open it on the bench</h2>
+  <ul class="links">
+    <li>Inspect the complete FreeCAD robot <a href="../../cad/out/consumer-lift/robot-folded.FCStd">folded</a> or <a href="../../cad/out/consumer-lift/robot-raised.FCStd">raised</a>. Exchange the mechanical assembly as <a href="../../cad/out/consumer-lift/assembly-low.step">lowered STEP</a> or <a href="../../cad/out/consumer-lift/assembly-high.step">raised STEP</a>.</li>
+    <li>Compare the <a href="engineering.html#design">retail lift options</a> and <a href="engineering.html#parts">itemized shopping list</a>. The <a href="https://www.vevor.com/linear-guide-rail-c_10531/2x-linear-rail-hgr20-1000mm-4x-blocks-ballscrew-rm1605-1000mm-bf12-bk12-cnc-set-p_010531549953">VEVOR screw and rail kit</a> was $119.90 at the research check on December 1, 2026.</li>
+    <li>Inspect the <a href="engineering.html#traction">wheel loads and floor friction assumptions</a>, <a href="engineering.html#structure">joint and beam calculations</a>, <a href="engineering.html#wiring">brake wiring</a> and <a href="analysis.json">sampled clearances</a>.</li>
+  </ul></section>
+</main>
+<footer>LeGrosKiwi by Dan McInerney. The renders are views of a proposed engineering assembly. Seeed Studio supplied the reBot B601-DM geometry. <a href="../../LICENSE">Licenses and source credits</a>.</footer>
+</html>

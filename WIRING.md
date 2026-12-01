@@ -18,10 +18,10 @@ flowchart LR
 
   NA --> K["Contactor contacts<br/>100 A rated"] --> MB(("motor<br/>bus"))
   MB --> FB["Fuse block"]
-  FB -->|15 A| PDM["Seeed discharge<br/>module"] -->|drag chain| SBA["Separation board<br/>on the shelf"] --> ARM["Arm<br/>7 motors"]
+  FB -->|fused arm branch| AS["Qualified 24 V arm supply<br/>verify regen and peak current"] --> PDM["Seeed discharge<br/>module"] -->|drag chain| SBA["Separation board<br/>on the shelf"] --> ARM["Arm<br/>7 motors"]
   FB -->|15 A| SBW["Separation board"] --> WH["4 wheel motors"]
   FB -->|10 A| DRV["Stepper driver"] --> LM["Lift motor"]
-  FB -->|10 A, shared| BR["Brake relay"] --> RB["22 ohm 2 W"] --> BK["Lift brake"]
+  FB -->|same fused lift branch| BC["18–36 V input DC/DC<br/>24 V brake rail"] --> BR["Normally open relay contact"] --> BK["Power-off lift brake"]
 
   ES2["Stop button<br/>contact 2 (NC)"] -.-> PICO["Pico inputs"]
   MB -.->|divider| PICO
@@ -64,7 +64,7 @@ The Blue Sea 5025 fuse block and ATO/ATC blade fuses are rated 32 V DC. The batt
 
 ## Emergency stop
 
-This circuit was drawn around a TE Kilovac LEV100A5ANG contactor and an IDEC XW1E-BV402MR button. The stage 6 parts list proposes a different contactor and button. Check the actual coil, suppression and contact ratings before applying the component-specific details below. The proposed button mount is 880 mm above the floor on the rear of the lift. [Stage 6 parts](BOM.md#stage-6-stop-button-instructions-not-written-yet) · [Mechanical layout](BUILD.md#layout)
+This circuit was drawn around a TE Kilovac LEV100A5ANG contactor and an IDEC XW1E-BV402MR button. The stage 6 parts list proposes a different contactor and button. Check the actual coil, suppression and contact ratings before applying the component-specific details below. The proposed button sits 880 mm above the floor on a rear-facing bracket on the robot’s right-side upright. Verify access from the operator position. [Stage 6 parts](BOM.md#stage-6-stop-button-instructions-not-written-yet) · [Side-mast layout](docs/lift/README.md#where-the-steel-goes)
 
 A generic automotive relay is not acceptable here. Many are 12 V coil, 14 V contacts, and the ones that claim 40 A rarely state a DC voltage rating. A relay whose contacts weld or cannot break a 28 V arc fails silently: the button does nothing.
 
@@ -106,47 +106,39 @@ Use **two USB-CAN adapters**, one per chain. The software expects one Damiao ada
 
 ## Cables that ride the lift
 
-The arm, the wrist camera and the overview camera ride the carriage through 600 mm of travel. Their cables cross it in a 15 × 30 mm drag chain, 725 mm long on its centreline (buy 1 m), hanging in a U to the right of the stage ([BUILD.md](BUILD.md#layout)).
+The arm, wrist camera and overview camera ride through 600 mm of travel. On the side lift, the carrier runs along the right edge, with its stationary anchor 1,075 mm above the floor. The CAD centerline is **954.4 mm** at a nominal 38 mm bend radius. A 1 m length leaves about 46 mm for link pitch and termination differences. The retail carrier is listed as 20 × 39 mm outside. The inherited CAD body is 20 × 38 mm, so allow another 0.5 mm on either side and include the real chain end mounts in the mock-up. Verify the delivered carrier’s actual bend, link pitch, inner dimensions and usable length against a full-stroke mock-up. [Carrier and anchors](cad/consumer_lift.py) · [Retail chain](https://makerstore.cc/product/us-hard-dragchain-1530/)
 
 In the chain:
 - the arm's 24 V lead, 14 AWG flexible silicone pair, from the discharge module on the deck to the arm's separation board on the shelf;
-- three USB cables, flexible, about 2 m each: the arm's USB-CAN adapter, the wrist camera and the overview camera.
+- three USB runs for the arm's USB-CAN adapter, wrist camera and overview camera. The fixed rise from deck to chain plus the carrier already consumes about 1.9 m. Measure the remaining routes to the electronics, cameras and wrist, including service loops, before choosing lead lengths.
 
-The arm's separation board and its USB-CAN adapter mount on the shelf plate, so only one power pair and USB cross the travel. Their positions on the plate are not drawn in the CAD; screw them to the plate where they clear the arm, the brackets and the stop strip.
+The arm's separation board and USB-CAN adapter mount on the shelf plate. Their exact mounts and the final arm harness need layout. Strain-relieve all leads at both carrier ends, keep joints and plugs outside the bend, and check every lead's continuous-flex radius against its actual path. For scale, a Cicoil USB-2000 flat lead is 7.87 mm wide and wants 38.1 mm for continuous flex. Three occupy 23.6 mm of a 30 mm carrier before power conductors, separators and clearance. The candidate carrier's vendor does not specify its radius. A loaded bend and fill check may call for a wider carrier or a separate arm power carrier. Cycle the wrist and log camera link errors while the lift moves. [Cicoil cable dimensions and bending limits](https://www.cicoil.com/usb-cable/flex)
 
 ## Lift
 
-Stepper: StepperOnline 23HS22-4004D-E1000-B280 (NEMA 23, 1.2 N·m, 4 A, 1000-line encoder, 24 V 2.8 N·m power-off brake, 8 mm shaft). Driver: CL57T-V41. Controller: a Raspberry Pi Pico on USB to the Pi 5.
+![Electrical block diagram for the side-lift driver, regulated brake release, direction inhibits and operating feedback](docs/lift/images/lift-power.svg)
 
-| From | To | Note |
-|---|---|---|
-| Fuse block, 10 A | Driver +Vdc, GND | 24 to 48 V recommended; the unit's label reads 18 to 50 V |
-| Motor plug pins 1, 2, 3, 4 | Driver A+, A−, B+, B− | **Check** against the 23HS22 motor's own wiring diagram; these come from the CL57T kit manual |
-| Encoder plug pins 1, 13, 11, 12 | Driver EA+, EA−, EB+, EB− | **Check**, as above |
-| Encoder plug pins 2, 3 | Driver VCC, EGND | **Check**, as above |
-| Pico step, direction, enable pins | 74AHCT125 buffer at 5 V, then driver PUL+, DIR+, ENA+ | Driver's signal switch set to **5 V**. PUL−, DIR−, ENA− to Pico ground |
-| Driver BRK and COM− | Coil of a small 24 V relay | BRK can sink only 100 mA; the brake needs about 190 mA |
-| Brake relay contact | Lift branch (after the contactor), then a 22 Ω 2 W resistor, then the brake's red lead; black lead to the negative bus bar | Flyback diode across the brake and across the relay coil |
-| Driver ALM | Pico input | Through a divider if the output is pulled to 5 V |
-| 2 limit switches, top and bottom | Pico inputs with pull-ups | Wire them normally closed, so a broken wire reads as "at the limit" |
+The side lift uses the StepperOnline **23HS30-5004D-E1000-B280**, CL57T-V41 closed-loop driver and a 5 mm lead screw. The motor’s 8 mm shaft drives the screw through a clamping jaw coupling. The motor brake holds when its coil loses power. The screw’s BK12 fixed-end bearing takes axial thrust. The main motor bus and the brake coil have different allowable voltages. [Retail lift design and BOM](docs/lift/README.md) · [CL57T-V41 manual](https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf)
 
-**Brake resistor.** The brake coil is 24 V, 4.5 W: about 0.19 A, about 128 Ω. Fed straight from the battery it would see up to 28 V. The 22 Ω resistor drops about 4 V, so the coil sees about 24 V at a 28 V bus and the resistor dissipates under 1 W. **Check:** at a low battery (about 24 V) the coil sees only about 20.5 V. Confirm on the bench that the brake releases fully at the lowest voltage you will run at; if not, use a smaller resistor.
+| Connection | Proposed implementation |
+|---|---|
+| Motor bus to driver | Feed the CL57T through the switched, fused lift branch. The drive specifies 18–50 V DC with 24–48 V recommended. Size the branch for the cable and connector, then measure DC input current and voltage at full pack, at minimum pack voltage and on a loaded stop. Motor phase current and battery current are different quantities. |
+| Motor and encoder | Use the matching CE2-M2-20 harness. Identify A+/A− and B+/B−, encoder supply/return and differential A/B pairs against the purchased motor drawing and driver terminal labels. Keep motor leads separate from the encoder cable and never unplug a powered drive. |
+| Direction and end limits | In double-pulse CW/CCW mode, each direction has its own pulse input. Set the driver signal selector to 5 V and buffer Pico 3.3 V outputs with a 5 V SN74ACT244. Route one normally closed directional travel switch in series with each buffered pulse circuit. Confirm which circuit drives up on the supported carriage. An open switch blocks further pulses into that end. Provide readable home/limit feedback for software and a mechanical overrun allowance. |
+| Brake and alarm | Supply the brake circuit from a switched Mean Well SD-15B-24 regulated to 24 V. The manufacturer lists 0.155 A nominal for the brake and a **100 mA** ceiling on the driver’s BRK output. Use BRK to operate a compatible low-current 24 V relay coil. Feed the motor brake through its normally open contact. Provide inductive suppression on coil and brake matched to the relay/driver ratings and measured apply time. Use the isolated ALM output with a 3.3 V interface. |
+| Stop and restart | On normal stop, hold supporting motor torque until the brake engages. On start, establish torque before release. A hardware stop must remove brake-release power even with an externally powered Pico. After power or reference loss, latch motion off, inspect the load, and re-home slowly before enabling height commands. The motor-side brake cannot support the shelf after a coupling or nut failure. Install a rated mechanical support for service. |
 
-**Driver current: as low as works.** At full current the motor on the 5 mm screw pushes about 1,360 N; lifting the carriage's 8.4 kg load takes about 0.07 N·m, a small fraction of the motor's 1.2 N·m. A closed-loop stepper does not limit force; it pushes until it stalls, and the shelf comes down onto a 33 mm gap ([BUILD.md](BUILD.md#lift-safety)). So:
-- **Current:** set rotary switch S1 to the lowest setting that lifts the load reliably. Start at the positions the driver's label gives as 2.8 A peak, and go lower if it still lifts with margin. (The switch table is on the driver's label; not checked against a unit.)
-- **Stall:** the Pico stops the motor at once when the driver raises its following-error alarm (ALM).
-- **Lowering:** slow over the last 100 mm above the bottom of travel. Speed numbers are in [SOFTWARE.md](SOFTWARE.md#lift-firmware-on-the-pico).
+For the proposed common-anode pulse circuit, set S3 to 5 V, SW6 OFF for closed loop and SW7 ON for CW/CCW input. Feed each optocoupler '+' via its respective normally closed final switch. Sink the '−' inputs with the buffer. Hold the buffer disabled during reset, bias the Pico pulse inputs to idle at 3.3 V, and decouple the 5 V buffer. Buffer output-enable needs a pull-up on the 5 V side and the specified open-collector transistor interface. Keep 5 V and 24 V away from Pico pins. Identify the physical up direction on the supported slide. Place the normal switches before the final switches and the stops. The operating range has only 5 mm of modeled overtravel per end. Measure switch repeatability, latency and stopping travel before setting them. [Driver manual](https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf) · [Buffer data](https://www.ti.com/product/SN74ACT244)
 
-Other driver settings:
-- **Steps:** 3200 per turn (SW1 off, SW2 off, SW3 on, SW4 on). The screw moves 5 mm per turn, so one step is 1.6 µm and 50 mm/s is 32,000 steps per second.
-- **Closed loop:** SW6 off. **Pulse and direction mode:** SW7 off.
+The 24 V relay's normally open contact feeds the brake. Wire the isolated converter return to the drive's COMO per its brake diagram. Suppress the relay and brake coils with the specified flyback components and check apply time under load. At minimum pack voltage and at full charge, record brake voltage, drive bus voltage and vertical travel when the contactor opens. A drive or regulator input capacitor and flyback current can delay application. [Omron relay](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1-E-DC24/154284) · [Brake output, Figure 9](https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf#page=11)
 
-**Check before power:**
-- The terminal names and switch table come from the driver's label and a kit manual. The input-level rule (3.3 V is marginal, so buffer to 5 V) comes from the manual of the smaller CL42T driver, because StepperOnline's site blocked the CL57T manual. Compare with the manual in the box.
-- With the signal switch on 5 V, never let 24 V reach PUL, DIR or ENA. That destroys the driver's inputs.
-- The stage ships with its own plain motor. The brake motor's shaft is 8 mm; the coupling's bore is not published, so you may need a new coupling.
+Use four **Omron D2F-01FL2-D** low-force roller switches with solder terminals. The contact's minimum applicable load reference is 1 mA at 5 V DC. For each of the two operating-feedback switches, feed +5 V into COM. Connect NC to a sense node with two 4.7 kΩ pulldowns in parallel, drawing about 2.13 mA through that branch when closed. Pass the node through a 10 kΩ / 10 kΩ divider to the Pico. The powered input then sees approximately 2.5 V closed and 0 V when tripped or disconnected. Keep the sense supply off while the Pico is unpowered. Verify thresholds and noise margins on the actual controller. The other two switches interrupt the separate 5 V optocoupler circuits for the two drive directions. Use the drawing for the COM/NC/NO terminal positions and check continuity before fitting the leads. [Orderable switch](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2F-01FL2-D/368436) · [Manufacturer dimensions and contact ratings](https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf)
 
-On every power-up the lift homes: drive down slowly to the bottom switch, set zero, then count steps. The encoder lets the driver detect a stall, but it does not remember position across a power cycle.
+Nominal trigger heights, measured from the floor at the arm mounting face, are 300 and 900 mm for normal operation and 297.5 and 902.5 mm for the independent final limits. The physical stops lie at 295 and 905 mm. Each bracket adjusts across the roller and along the direction of travel. The catalog operating-position tolerance is ±2 mm, larger than the cam's intended 0.35 mm dwell past operation. With an independent carriage support, gauge each switch, traverse by hand in both directions and record trip and release heights. Two neighboring M2 fastener envelopes have 0.50 mm clearance. The straight wire-sleeve allowance comes within 0.125 mm of an M3 adjuster head. Dress and strain-relieve insulated leads away from this screw, then recheck across the adjustment slots. The final contact has only 2.5 mm of commanded-direction travel left before its stop. The machine needs a shorter stopping distance than the measured remaining reserve. Check the unpowered hold and this sequence again with a warm brake and a dummy load. [Cam and stop checks](cad/out/consumer-lift/mechanical-fit.json)
+
+At 3,200 command pulses per revolution and 5 mm of travel per revolution, **25 mm/s takes 16,000 pulses/s**. Choose current and speed from a supported, loaded test at the lowest operating pack voltage; neither holding torque nor the microstep size establishes achievable torque, accuracy or allowable pinch force. Guard the screw and moving shelf, confirm both direction limits independently, and measure power-off travel before operating the arm above the base. [Structural and drive calculations](docs/lift/structure.md)
+
+The LiTime 25.6 V nominal pack can reach 29.2 V at the upper end of its charge specification. Keep charging upstream of the motor contactor. For the complete arm and its discharge board, Seeed specifies a 24 V follower supply. Verify the complete assembly’s allowable input before any direct-pack wiring, or provide a regulated 24 V arm branch sized for the 15 A supply recommendation, inrush and regeneration. Keep the Seeed brake resistor on the arm side. The driver’s 50 V rating does not protect other equipment on the shared bus. Check regenerated bus peaks at a full pack with the contactor open and with charging inhibited. [Seeed follower quick start](https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/) · [LiTime battery](https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery)
 
 ## Computer
 
@@ -242,7 +234,7 @@ The speed caps in [SOFTWARE.md](SOFTWARE.md#limits-the-host-enforces) limit the 
 - Seeed arm hardware and parts list: https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/readme.md
 - Arm drops on power loss: https://github.com/Seeed-Projects/reBot-DevArm/issues/91
 - HEI ReBot Lift parts list: https://github.com/lipengdong/hei-rebot-lift/blob/main/hardware/HEI_ReBot_Lift_BOM.md
-- StepperOnline 23HS22-4004D-E1000-B280: https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-1-2nm-169-97oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs22-4004d-e1000-b280
+- [StepperOnline 23HS30-5004D-E1000-B280 motor and brake](https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280)
 - StepperOnline CL57T-V41 (24 to 48 V in its title): https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41
 - CL57T kit manual (label and connector pins): https://manuals.plus/asin/B0C693HJTL.pdf
 - CL42T V4.1 manual (input levels, brake output): https://forum.linuxcnc.org/media/kunena/attachments/36700/CL42T-V41Manual2.pdf

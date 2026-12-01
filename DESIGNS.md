@@ -1,8 +1,10 @@
 # LeGrosKiwi: lift, arm placement and self-docking
 
+The current retail side-mast design and its calculations are in the [side-lift engineering package](docs/lift/README.md).
+
 > **A decision record, not a current document.** This is the comparison of 2026-11-24 that chose the layout. The build has moved on since; for anything current use [BUILD.md](BUILD.md) (dimensions and parts), [BOM.md](BOM.md) (what to buy and prices), [WIRING.md](WIRING.md) (electrics and charging) and [SOFTWARE.md](SOFTWARE.md). Changes since this was written:
-> - The lift motor is the 1.2 N·m StepperOnline 23HS22-4004D-E1000-B280, not the 2 N·m part first named here.
-> - The arm shelf is a plywood plate on steel brackets, not a print; the dock's funnel walls are wood blocks; the tag is on the wall.
+> - The December DM side lift uses a 2.0 N·m StepperOnline 23HS30-5004D-E1000-B280 and a four-block carriage. The original comparison below used a different axis.
+> - The current arm shelf uses aluminum plate and square tubes. The dock concept keeps the wood funnel and wall marker.
 > - The charger is set to 28.0 V; "docked" is a wire loop through the connector, not charge current; a battery monitor and a charge-stop relay were added.
 > - Design C's reach and balance figures are in BUILD.md; the A and B figures here are as they were.
 >
@@ -98,7 +100,7 @@ Same layout in both designs:
 
 **Lift:** VXB enclosed linear stage, 600 mm travel, 1605 ball screw (5 mm per turn), two MGN15 rails, $544.88, in stock (vendor page, 2026-11-24). The carriage runs the full height of a fixed mast, so the arm's shelf bolts straight to it and comes down to 300 mm without a sled.
 
-**Motor:** the stage ships with a plain stepper, which would let the carriage fall when power is cut. Swap it for a StepperOnline brake stepper with an encoder and a 24 V brake that clamps when unpowered. *(Corrected: this named a 2 N·m part at $68.10 whose part number could not be found; the cited page is the 1.2 N·m 23HS22-4004D-E1000-B280, which the build uses; see [BOM.md](BOM.md).)* Drive it with a CL57T-V41 closed-loop driver ($36.39), which accepts 24 to 48 V, so it runs straight off the 48 V bus. Lifting the RS arm, a 2.5 kg load and the carriage takes about 0.1 N·m at the screw. At 600 rpm the carriage moves 50 mm/s.
+**Motor:** the stage ships with a plain stepper, which would let the carriage fall when power is cut. Swap it for a StepperOnline brake stepper with an encoder and a 24 V brake that clamps when unpowered. The earlier RS proposal used the 1.2 N·m 23HS22. Its CL57T-V41 drive specifies 18–50 V DC. A nominal 48 V battery can exceed that limit at full charge or during a stop. This RS branch needs a suitably rated drive or a qualified supply before connection. Lifting the RS arm, a 2.5 kg load and the carriage takes about 0.1 N·m at the screw. At 600 rpm the carriage moves 50 mm/s.
 
 **Parts for the lift**
 

@@ -1,5 +1,7 @@
 # LeGrosKiwi-24M: build document
 
+**Building the side-mounted lift?** Use the [consumer lift assembly, current shop list and engineering checks](docs/lift/README.md). The centered-mast drawings, drilling pattern, shelf and stability numbers below document the earlier layout. The wheel modules and rear docking hardware carry forward. Use the side-lift deck file for its mounting holes.
+
 The 24 V build chosen on 2026-11-24: a Seeed reBot B601-DM arm on a ball-screw lift, on a plywood deck with four omni wheels, with a charging dock it backs onto.
 
 This document owns the robot's dimensions, printed and cut parts, fasteners and layout. Other facts live elsewhere:

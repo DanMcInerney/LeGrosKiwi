@@ -40,10 +40,10 @@ HEI ReBot Lift's LeRobot fork (https://github.com/lipengdong/hei-rebot-lift, LeR
 
 What the firmware must do. Numbers here are starting values to tune on the bench.
 
-- **Step generation** at up to 32,000 steps per second (50 mm/s), with acceleration ramps.
+- **Step generation** targets 16,000 pulses/s for 25 mm/s at 3,200 pulses/rev and 5 mm lead. Ramp acceleration. Use the driver's independent CW and CCW pulse inputs so a normally closed final-limit switch can interrupt travel toward that end while preserving retreat.
 - **Homing** at every power-up: down slowly to the bottom switch, set zero, then count steps.
 - **Limits:** stop at either limit switch, and at software limits a few millimetres inside them. Switches are wired normally closed, so a broken wire reads as "at the limit".
-- **Slow over the last 100 mm** above the bottom of travel, about 10 mm/s, because the 33 mm gap under the shelf brackets is a pinch point ([BUILD.md](BUILD.md#lift-safety)).
+- **Lower-end approach.** Home on the operating switch at creep speed. Keep normal travel inside final switch operation and reserve the physical overrun for faults. Set the slowdown distance from measured worst-case stopping travel. [Side-lift checks](docs/lift/README.md)
 - **Alarm:** stop at once and report when the driver raises its following-error alarm. Do not retry automatically.
 - **Brake:** release only while the motor is enabled and holding; engage before disabling.
 - **Serial protocol** to the host: move to height, stop, report height, switches, alarm and brake state. Also report the stop button's contact, the seated loop and the motor-bus voltage, and accept commands for the enable relay and the charge-loop relay.
@@ -52,15 +52,15 @@ What the firmware must do. Numbers here are starting values to tune on the bench
 
 ## Limits the host enforces
 
-These live in the host process on the Pi, not in a policy, so no trained model or teleoperator can exceed them. They are starting values.
+The planned host on the Pi will apply these limits to both policy and teleoperator commands. The base is being built. Final values require tests with the completed robot.
 
 | Limit | Value | Why |
 |---|---|---|
-| Base speed | 0.3 m/s whenever the lift is above its lowest 100 mm or the arm is extended; 0.6 m/s otherwise | The robot tips at 0.32 g with the lift up, the arm out and 1.5 kg ([BUILD.md](BUILD.md#what-the-checks-cover)), but those are static figures. If a wheel stops dead against a threshold, a crude energy bound (the review's, ignoring losses) says the robot can go over from about 0.68 m/s with the lift up and the arm out, 1.06 m/s with the lift up and the arm stowed, and 1.19 m/s with the lift down and stowed. The motors could drive it at about 1.35 m/s. LeKiwi's fastest teleoperation mode is 0.3 m/s |
-| Acceleration and braking | 0.5 m/s² with the lift up; 1.0 m/s² otherwise | Well under the 0.32 g (about 3.1 m/s²) static limit, leaving room for bumps and for rubber rollers gripping harder than expected |
+| Base speed | Park while performing raised or extended arm work. Qualify low, folded travel first. | The heavier side lift and front overhang change clearance and braking. Tune with the actual floor and payload. [Traction checks](docs/lift/traction.md) |
+| Acceleration and braking | Trial inputs of 0.5 and 1.0 m/s² with a restrained load. Commissioning determines drive limits. | Grip, slope, wheel load and available wheel torque constrain a stop. The raised stress case needs less than 0.5 m/s² on the modeled 3° grade. [Results](docs/lift/traction.md) |
 | Command watchdog | Stop the wheels if commands stop arriving; HEI's host uses 1 s, shorter is better | A crashed client or a dropped network link must not leave the robot driving |
-| Arm keep-out zones | The lift stage behind the arm; the camera post on the shelf's rear left, about 140 mm from the arm's axis; the stop button and drag chain beside the stage on the right | The arm can reach all three ([BUILD.md](BUILD.md#layout)) |
-| Park before releasing torque | Move the arm to a low folded pose, turned 90° so it clears the stage, before torque is released: on shutdown, and on a host crash where possible | The arm has no brakes and falls when torque goes. LeRobot's default is `disable_torque_on_disconnect = True`, which drops it. **Check** what the Damiao motors do when CAN commands stop |
+| Arm keep-out zones | Right-side uprights, inner switch bracket, bridge, camera post, cable carrier, operator button and deck | Check the full links and cable envelopes over the current lift height. Unfold forward before slewing. The tested zero-yaw fold is the default park pose. [Clearance cases](docs/lift/analysis.json) |
+| Park before releasing torque | For the side mast, enter a clearance pose, point joint 1 forward, then fold onto a verified support. Use measured joint and cable limits. | A folded yaw sweep can hit the mast or camera. On power loss the arm may settle before software can park it. The lift brake holds only the lift. [Side-lift geometry](docs/lift/README.md) |
 | Motor temperatures | Stop and alert above a threshold for each motor | Needed before any unattended running. Damiao's feedback includes temperature (**check** the manual); thresholds are not chosen |
 | Lift | Speed and the slow zone as in [Lift firmware](#lift-firmware-on-the-pico) | Pinch point under the shelf |
 

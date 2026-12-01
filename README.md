@@ -8,13 +8,17 @@ LeGrosKiwi is my next build after LeKiwi. LeKiwi is a lovely first robot because
 
 | The base I'm building | Where I want to take it |
 | --- | --- |
-| ![CAD of the bare plywood deck on four powered omni wheels](instructions/img/base-done.png) | ![Assembly render with the B601 arm on a shelf halfway up the lift, and the battery behind the mast](docs/img/final_front.png) |
+| ![CAD of the bare plywood deck on four powered omni wheels](instructions/img/base-done.png) | ![Engineering render of the complete LeGrosKiwi with its B601-DM folded over the side-mounted lift](docs/lift/images/folded-at-dock.png) |
 
-*Both views are renders. The one on the right uses [Seeed's arm meshes](https://github.com/Seeed-Projects/reBotArm_control_py/tree/main/urdf). Cable paths and electronics placement are provisional.*
+*Both views are renders. The side lift is modeled with the actual Seeed arm geometry. The base is the part being built today.* [Side-lift renders, CAD and shopping list](docs/lift/README.md) · [Seeed arm model](https://github.com/Seeed-Projects/reBotArm_control_py/tree/main/urdf)
+
+Open the [local render gallery](docs/lift/index.html) after downloading the project, or open the complete robot directly in FreeCAD. [Folded robot](cad/out/consumer-lift/robot-folded.FCStd) · [Raised robot](cad/out/consumer-lift/robot-raised.FCStd)
 
 ## Start with one wheel
 
 The chassis is a 24-inch square of birch plywood with the corners cut off. A 152 mm omni wheel sits in each cutout at 45 degrees. The four wheels let the base slide along the face of a workbench while keeping the gripper pointed at the work. The battery sits low and behind the lift. Moving the arm out over the front wheels makes that placement matter.
+
+If you're at the drill press now, use the wheel-pod pattern for the base and leave the old center-mast holes out of a fresh deck. The side-lift drawing locates its foot, backstays and shifted battery mounts. A deck already drilled for the original design needs a check of the remaining plywood around the new rear bolts. [Side-lift deck STEP](cad/out/consumer-lift/parts/deck.step) · [Existing-deck measurements](docs/lift/structure.md)
 
 ![Exploded wheel assembly, from the omni wheel through the printed hub and bearing to the orange motor mount and motor](instructions/stage-02-one-wheel/img/exploded.png)
 
@@ -22,15 +26,15 @@ The little silver ring in the middle is a bearing. The printed hub runs through 
 
 ## A bigger arm still needs a lift
 
-Seeed Studio's reBot B601 family is the step up from LeKiwi's SO-101 arm. Seeed rates the **B601-DM** at **1.5 kg payload** with **767 mm reach**. Its **B601-RS** sibling is rated at **2.5 kg** with **755 mm reach**. I chose the 24 V DM for this build. The 48 V RS has its own design study. [Seeed's specifications](https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_2/) · [DM and RS layout comparison](DESIGNS.md)
+Seeed Studio's reBot B601 family is the step up from LeKiwi's SO-101 arm. The **B601-DM reaches 767 mm** with the gripper fitted. Seeed quotes **1.5 kg without the gripper** and recommends working at 70% reach. Its B601-RS sibling is rated at 2.5 kg with 755 mm reach. I chose the 24 V DM for this build. The 48 V RS has its own design study. [DM specifications](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) · [Seeed family comparison](https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_2/) · [DM and RS layouts](DESIGNS.md)
 
-The catch is the shoulder. In the arm model it can't pitch below horizontal. To get the gripper down to the screwdriver, the upper arm has to reach *out* before the elbow can bend *down*. Mount the arm low enough to do that and a tabletop gets in the way of a grasp from above.
+The surprise came when I tried to park the arm. Point the gripper forward and fold the shoulder, and the upper arm sticks out **273 mm behind its base**. My first mast ran right through that space. The new design puts a pair of steel guides on the robot’s right and carries the arm on a bridge. The screw and its four bearing blocks can then lift the shoulder from 300 to 900 mm while the arm stays on the centerline.
 
-| Floor pick | Workbench pick |
-| --- | --- |
-| ![Simulation with the arm shelf lowered and the gripper reaching down in front of the wheels](docs/img/design_C_floor.png) | ![Simulation with the shelf raised and the gripper reaching over a counter](docs/img/design_C_counter.png) |
+![CAD render of LeGrosKiwi reaching over a counter with the side lift raised](docs/lift/images/raised-at-counter.png)
 
-The proposed ball-screw lift moves the arm mount from 300 to 900 mm above the floor. With a 0.5 kg load and the gripper pointing down, the model predicts a sustained hold 195 mm ahead of the deck at floor level, or 287 mm into a 914 mm counter with the lift up. Those numbers are a better guide to where I'd park than the reach on the arm's box. The open mechanical question is how far the lift carriage flexes with a loaded arm sticking out sideways. [Reach calculations, assumptions and bench checks](BUILD.md#what-the-checks-cover)
+The rails and screw cost about $120. The lift around them takes roughly $800 in retail parts before freight or machining. Where does the rest go? Start with the pair of square aluminum tubes that carry the twisting load from the robot’s shoulder back into the deck. Then follow the load all the way to the wheels. The battery gets a second job here. Moving it 60 mm to the left puts weight back onto the wheel most likely to lift during a stop. [Side-lift renders, parts and engineering results](docs/lift/README.md)
+
+![Cutaway of the right-side lift showing the four sliding blocks, ball screw, brake motor and arm bridge](docs/lift/images/lift-cutaway.png)
 
 ## The job after the job is charging
 
@@ -45,7 +49,7 @@ There's another version I'd like to try. Leave a **low-voltage charging plug** i
 ## On the bench
 
 - **Build along.** Start with the [manual overview (PDF)](instructions/pdf/00-overview.pdf). Five illustrated stages cover one motor, one wheel, four wheels, the deck and first drive, and battery power. After cloning, open [the HTML manual](instructions/index.html) locally to use it offline.
-- **Inspect a part.** Open the [STEP assembly](cad/out/step/assembly.step) in a CAD viewer or rotate the [wheel pod STL](cad/out/print/wheel_pod.stl) on GitHub. The [CAD report](cad/out/report.txt) lists the fifteen vendor dimensions that still need a measurement before making the affected parts.
+- **Inspect a part.** Open the [side-lift assembly](cad/out/consumer-lift/assembly-low.step) in FreeCAD or rotate the [wheel pod STL](cad/out/print/wheel_pod.stl) on GitHub. The [engineering drawings](docs/lift/README.md) show where the arm, mast and cable carrier sit.
 - **Price or change the build.** The [parts list](BOM.md) groups purchases by stage. The [CAD parameters](cad/params.py) control the geometry, and the [rebuild instructions](BUILD.md#rebuilding-everything) reproduce the exports.
 - **Try the software.** The [base scripts](instructions/scripts/README.md) cover wheel bring-up and keyboard driving, with tests against simulated motor responses. The [software plan](SOFTWARE.md) covers the later LeRobot integration, lift control and autonomous docking.
 

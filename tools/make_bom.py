@@ -62,7 +62,7 @@ def markdown():
     rs = rows()
     md = ["# LeGrosKiwi-24M: the parts list", "",
           "The [source CSV](bom.csv) lists the parts and tools for the LeGrosKiwi prototype. Each stage of the [build manual](instructions/index.html) uses the same list. Edit the CSV to update the generated lists.", "",
-          "Prices were read on 24 and 25 November 2026. The totals include only rows with a price.", "",
+          "The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the 24–25 November 2026 prices. Totals include priced rows, before shipping, taxes and fabrication. [Side-lift CAD, alternatives and checks](docs/lift/README.md)", "",
           "## How to read it", "",
           "- **Status** records the prototype builder's inventory and buying plans. When planning your own build, count the parts and tools you already have against the quantities for each stage.",
           "- **How sure** says how far to trust the row: a *checked listing* is a specific product whose page was read; *no listing picked* means what to get is known but no product has been chosen; *not settled* means it depends on a choice or a measurement that has not been made.",
@@ -96,7 +96,7 @@ def markdown():
            "| 2 and 3 | `wheel_pod` x 4, `hub_adapter` x 4 |",
            "| 6 | `estop_bracket` |", "| 8 | `lidar_riser` |",
            "| 9 | `connector_stand`, `dock_keel`, `dock_holder` |",
-           "| 10 | `mast_foot`, `strut_crown`, `strut_foot_left`, `strut_foot_right` |",
+           "| 10 | The retail side-lift frame uses drilled metal stock. Open the [side-lift fabrication parts](cad/out/consumer-lift/parts/) for its individual shapes. |",
            "| 11 | `clamp_bar` x 2, `camera_socket`, `camera_head`; the wrist camera mount is Seeed's own file |", ""]
     return "\n".join(md) + "\n"
 
