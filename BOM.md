@@ -20,7 +20,7 @@ Prices are in US dollars. The stop controls, docking interface and side-lift bas
 | Do not buy yet | $1,828.30 |
 | **Compact build, priced purchases** | **$6,528.07** |
 
-11 compact-build rows still need a price, excluding items on hand. Allow for runner and strap hardware, the removable upper tray, qualified mobile actuator power and the fitted dock adapters and wiring. Totals include the $12 allowance for loose lugs if the crimper kit lacks the required sizes.
+12 compact-build rows still need a price, excluding items on hand. Allow for runner and strap hardware, the removable upper tray, qualified mobile actuator power and the fitted dock adapters and wiring. Totals include the $12 allowance for loose lugs if the crimper kit lacks the required sizes.
 
 | Stage | Total with a price | Still to buy now |
 |---|---|---|
@@ -271,18 +271,19 @@ The following rows belong only to the TE comparison. They add **$278.79** to the
 | Cameras, innoMaker 1080p USB, 32 x 32 mm board | 2 | $18.99 | [Amazon](https://www.amazon.com/dp/B0CNCSFQC1) | Do not buy yet | checked listing | One fixed overview on the upper motor support and one on the gripper in Seeed's UVC32 bracket. The S1 manual specifies four 2.2 mm holes on a 32 mm board. Check 28 x 28 mm centers, lens height and plugged USB cable exit on the delivered boards. Fit four M2 screws per board and wrist clamp hardware from existing stock after checking grip and clearance. |
 | Flexible USB cables, length and cable-carrier bend radius to verify | 3 | $8.00 | not picked | Do not buy yet | no listing picked | One fixed overview USB run along the upright and two moving runs for wrist and arm CAN. The camera manual lists a 1 m lead. Allow for the actual hub routes and strain relief at each board. Source continuous-flex wire for the moving runs and provide a wrist service loop clear of fingers and joints. Verify plugs, bend and carrier fill. |
 | Table clamps for the arm, Seeed | 1 | $14.70 | Seeed | Do not buy yet | checked listing | Holds the arm on a bench for its first tests. |
+| Mechanical rest for the tucked arm, including retention and mounting hardware | 1 |  | Design pending | Do not buy yet | not settled | One fitted assembly for the empty arm at the 300 mm travel park. Check that it carries the arm with power off and clears the wrist camera and cable throughout deployment. Record its installed mass and position before updating the balance study. |
 
 The wrist uses Seeed's printable UVC32 clamp. Its CAD has a 28 × 28 mm hole pattern. The innoMaker S1 manual specifies the board size, four Ø2.2 mm holes and a 1 m USB lead. Verify the delivered board pitch, lens and mated cable clearance before fitting eight M2 board screws across the two cameras. Check the wrist clamp and strain relief through the motion range. The shelf-post extrusion and three M5 × 25 socket fasteners remain in the source CSV for the earlier layout. [Seeed UVC32 interface](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera/README.md) · [innoMaker S1 manual](https://github.com/INNO-MAKER/U20CAM-1080P-S1/blob/main/U20CAM-1080P-S1%20UserManual-v1.1.pdf)
 
-## Printed parts
+## Printed and fabricated parts
 
-Printed in PETG from the files in `cad/out/print/`. They cost filament only.
+The [base print files](cad/out/print/) cover the wheel pods, hub adapters, lidar riser and dock keel. The lift and camera parts have separate drawings below.
 
 | Stage | Parts |
 |---|---|
 | 2 and 3 | `wheel_pod` x 4, `hub_adapter` x 4 |
 | 8 | `lidar_riser` |
 | 9 | `dock_keel`. The rear camera and battery-restraint stand uses the TE geometry as its reference. The Anderson connector needs fitted adapter faces and pilot boards. |
-| 10 | The retail side-lift frame uses drilled metal stock. Open the [side-lift fabrication parts](cad/out/consumer-lift/parts/) for its individual shapes. |
-| 11 | `overview_fixed_bracket` on the stationary motor support and Seeed’s UVC32 mount at the gripper. The side lift uses metal toe clamps. |
+| 10 | Cut the lift frame from [metal stock](docs/lift/fabrication.md). Use the [selected motor support plate](cad/out/24x22/motor_lower_plate.step) for the two fixed-camera mounting holes. |
+| 11 | Print one [fixed overview bracket](cad/out/24x22/overview_fixed_bracket.stl) and one [Seeed UVC32 wrist mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera/meshes/mounts/UVC32_mount.stl). The mechanical arm rest is awaiting design. The Stage 10 service pin supports the lift carriage only. [Transport pose and clearance checks](docs/footprint/motion.md) |
 

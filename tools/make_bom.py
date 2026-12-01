@@ -107,13 +107,13 @@ def markdown():
         if n == 11:
             md += ["", "The wrist uses Seeed's printable UVC32 clamp. Its CAD has a 28 × 28 mm hole pattern. The innoMaker S1 manual specifies the board size, four Ø2.2 mm holes and a 1 m USB lead. Verify the delivered board pitch, lens and mated cable clearance before fitting eight M2 board screws across the two cameras. Check the wrist clamp and strain relief through the motion range. The shelf-post extrusion and three M5 × 25 socket fasteners remain in the source CSV for the earlier layout. [Seeed UVC32 interface](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera/README.md) · [innoMaker S1 manual](https://github.com/INNO-MAKER/U20CAM-1080P-S1/blob/main/U20CAM-1080P-S1%20UserManual-v1.1.pdf)"]
         md.append("")
-    md += ["## Printed parts", "", "Printed in PETG from the files in `cad/out/print/`. They cost filament only.", "",
+    md += ["## Printed and fabricated parts", "", "The [base print files](cad/out/print/) cover the wheel pods, hub adapters, lidar riser and dock keel. The lift and camera parts have separate drawings below.", "",
            "| Stage | Parts |", "|---|---|",
            "| 2 and 3 | `wheel_pod` x 4, `hub_adapter` x 4 |",
            "| 8 | `lidar_riser` |",
            "| 9 | `dock_keel`. The rear camera and battery-restraint stand uses the TE geometry as its reference. The Anderson connector needs fitted adapter faces and pilot boards. |",
-           "| 10 | The retail side-lift frame uses drilled metal stock. Open the [side-lift fabrication parts](cad/out/consumer-lift/parts/) for its individual shapes. |",
-           "| 11 | `overview_fixed_bracket` on the stationary motor support and Seeed’s UVC32 mount at the gripper. The side lift uses metal toe clamps. |", ""]
+           "| 10 | Cut the lift frame from [metal stock](docs/lift/fabrication.md). Use the [selected motor support plate](cad/out/24x22/motor_lower_plate.step) for the two fixed-camera mounting holes. |",
+           "| 11 | Print one [fixed overview bracket](cad/out/24x22/overview_fixed_bracket.stl) and one [Seeed UVC32 wrist mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera/meshes/mounts/UVC32_mount.stl). The mechanical arm rest is awaiting design. The Stage 10 service pin supports the lift carriage only. [Transport pose and clearance checks](docs/footprint/motion.md) |", ""]
     return "\n".join(md) + "\n"
 
 

@@ -434,11 +434,11 @@ def export():
         raise ValueError("Component lists differ between release geometry and mass")
     current = read(ROOT / "bom.csv")
     identity = sha256("\n".join(r["part"] for r in current).encode()).hexdigest()
-    if identity != "d4efe7f7bc877428ffb71d2c0bbe6be19db060ce8be426476da5409fd9f42032":
+    if identity != "30e2d6c07ad20c7a34e5c11f05b02e7c6fa8a57ba4e70143abb913e379244e63":
         raise ValueError("BOM lines or order changed; review item-number mapping before rebuilding")
     # The dock revision itemized five additional lines between pre-existing entries.
     # Keep the installation decisions stable; export actual current 1-based BOM rows.
-    keys = [*range(1,70),157,158,159,70,160,161,*range(71,157),*range(162,175)]
+    keys = [*range(1,70),157,158,159,70,160,161,*range(71,157),*range(162,176)]
     bom = dict(zip(keys, current, strict=True))
     line_number = {key:n for n,key in enumerate(keys,1)}
     out = []
@@ -516,6 +516,7 @@ def export():
         172: ("4 pads", "Four signal targets on robot. Included in contact allowance."),
         173: ("Robot-side fittings only", "Replace the reference stand, connector, contact and cable allowances with the weighed finished installation. Station fixtures, hard stop and anchors stay behind."),
         174: ("1 provisional arm supply; wheel hardware open", "0.6 kg arm supply provision. Further wheel conditioning and braking hardware is a separate balance sensitivity. Weigh shared equipment once."),
+        175: ("1 planned", "The arm rest and its fixings have no mass or position in the current model. Add the fitted assembly at its measured center before recalculating wheel loads."),
     }
     use = bom_use()
     reconciled = []
