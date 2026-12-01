@@ -41,17 +41,20 @@ dest=vendor/reBot-DevArm
 if [ ! -d "$dest/.git" ]; then
   git clone --depth 1 --filter=blob:none --no-checkout \
     https://github.com/Seeed-Projects/reBot-DevArm.git "$dest"
-  git -C "$dest" sparse-checkout set --no-cone \
-    '/Rebot_Arm_description/Camera/README.md' \
-    '/Rebot_Arm_description/Camera/source.json' \
-    '/Rebot_Arm_description/Camera/licenses/' \
-    '/Rebot_Arm_description/Camera/urdf/' \
-    '/Rebot_Arm_description/Camera/meshes/mounts/' \
-    '/Rebot_Arm_description/Camera/meshes/uvc32/' \
-    '/Rebot_Arm_description/Camera/source/seeed_projects/' \
-    '/Rebot_Arm_description/Camera/source/uvc32_description/'
-  git -C "$dest" checkout
+  git -C "$dest" sparse-checkout init --no-cone
 fi
 select_revision "$dest" 9b530bbfd3150d4383e1dadb7fce864c2f64c638
-git -C "$dest" sparse-checkout add '/hardware/reBot_B601_DM/3D_Printed_Parts/01_BASE_Plate.step'
+# Read patterns from stdin so Git Bash does not turn /Rebot_Arm_description
+# into an absolute Windows path. Reapplying these also repairs older checkouts.
+git -C "$dest" sparse-checkout add --stdin <<'PATTERNS'
+/Rebot_Arm_description/Camera/README.md
+/Rebot_Arm_description/Camera/source.json
+/Rebot_Arm_description/Camera/licenses/
+/Rebot_Arm_description/Camera/urdf/
+/Rebot_Arm_description/Camera/meshes/mounts/
+/Rebot_Arm_description/Camera/meshes/uvc32/
+/Rebot_Arm_description/Camera/source/seeed_projects/
+/Rebot_Arm_description/Camera/source/uvc32_description/
+/hardware/reBot_B601_DM/3D_Printed_Parts/01_BASE_Plate.step
+PATTERNS
 git -C "$dest" log -1 --format='reBot-DevArm at %h (%cs)'

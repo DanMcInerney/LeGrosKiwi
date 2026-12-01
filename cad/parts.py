@@ -131,7 +131,7 @@ def hub_numbers():
     """Wheel overhang past the bearing's centre, the plastic between the M3
     holes and the journal's surface, and the M3 screw's grip (head seat to the
     motor's output disc), all in mm."""
-    overhang = P.HUB_FLANGE_X + P.WHEEL_W / 2 - P.BRG_W / 2
+    overhang = P.HUB_FLANGE_X + P.WHEEL_HUB_GRIP / 2 - P.BRG_W / 2
     wall = (P.BRG_ID - P.MOTOR_OUT_BC - P.M3) / 2
     return overhang, wall, HUB_SCREW_SEAT - HUB_DISC_X
 

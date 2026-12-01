@@ -3,9 +3,9 @@
 Lengths in metres, masses in kg. x forward, y left. Numbers marked "est" are
 my estimates, not vendor figures; DESIGNS.md lists which ones to measure.
 
-Designs A and B are earlier designs, kept as they were. Design C, the build,
-takes every size and position from cad/params.py and cad/parts.py, so a
-change there reaches every tool that checks it; its masses are here.
+A, B and C are historical square-deck studies. C takes its centered-mast
+geometry from the preserved cad/params.py and cad/parts.py. Current rectangular
+mass and wheel loads are computed by tools/footprint_balance.py.
 """
 import os
 import sys

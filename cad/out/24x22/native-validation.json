@@ -1,0 +1,107 @@
+{
+  "parked": {
+    "solid_components": 358,
+    "solids": 358,
+    "mesh_components": 37,
+    "envelope": {
+      "xy_bounds_mm": [
+        -304.8,
+        -279.4,
+        304.8,
+        279.4
+      ],
+      "length_mm": 609.6,
+      "width_mm": 558.8,
+      "centered_turn_diameter_mm": 805.727,
+      "yaw_aperture_worst_of_both_signs_mm": {
+        "1": 565.021,
+        "3": 578.912,
+        "5": 594.438
+      }
+    },
+    "arm_joint_degrees": [
+      0.0,
+      -20.0,
+      -20.0,
+      -80.0,
+      30.0,
+      0.0
+    ],
+    "mount_xyz_mm": [
+      206.0,
+      25.4,
+      300.0
+    ],
+    "mechanical_source_sha256": "8aad7e7f5a728ca17b84e541ce27f25d79dff6a1d7626f490914c1643299175a"
+  },
+  "folded": {
+    "solid_components": 358,
+    "solids": 358,
+    "mesh_components": 37,
+    "envelope": {
+      "xy_bounds_mm": [
+        -304.8,
+        -279.4,
+        466.306,
+        279.4
+      ],
+      "length_mm": 771.106,
+      "width_mm": 558.8,
+      "centered_turn_diameter_mm": 933.997,
+      "yaw_aperture_worst_of_both_signs_mm": {
+        "1": 565.021,
+        "3": 578.912,
+        "5": 594.438
+      }
+    },
+    "arm_joint_degrees": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mount_xyz_mm": [
+      206.0,
+      25.4,
+      300.0
+    ],
+    "mechanical_source_sha256": "8aad7e7f5a728ca17b84e541ce27f25d79dff6a1d7626f490914c1643299175a"
+  },
+  "raised": {
+    "solid_components": 358,
+    "solids": 358,
+    "mesh_components": 37,
+    "envelope": {
+      "xy_bounds_mm": [
+        -304.8,
+        -279.4,
+        659.284,
+        279.4
+      ],
+      "length_mm": 964.084,
+      "width_mm": 558.8,
+      "centered_turn_diameter_mm": 1321.256,
+      "yaw_aperture_worst_of_both_signs_mm": {
+        "1": 565.021,
+        "3": 578.912,
+        "5": 594.438
+      }
+    },
+    "arm_joint_degrees": [
+      0,
+      -95.6,
+      -63.8,
+      33.6,
+      0,
+      0
+    ],
+    "mount_xyz_mm": [
+      206.0,
+      25.4,
+      900.0
+    ],
+    "mechanical_source_sha256": "ec5741cee2624389508891b9cf19101371ba85d40ebeffd2fd08a47ccaa114db"
+  }
+}

@@ -1,5 +1,4 @@
-"""Test both designs: can the arm reach the floor and the counter, and does
-the robot stay upright while it does?
+"""Reproduce the historical square-deck A/B/C reach and balance studies.
 
 Run:  uv run python tools/check_designs.py [--pictures docs/img]
 """
@@ -30,7 +29,7 @@ def main():
         arm = d["arm"]
         rated = arm_reach.ARMS[arm]["payload"]
         lo, hi = d["arm_base_min"], d["arm_base_min"] + d["stroke"]
-        print(f"\n===== Design {key}: {d['name']}")
+        print(f"\n===== Historical square Design {key}: {d['name']}")
         print(f"arm base travels {lo*1000:.0f} to {hi*1000:.0f} mm above the floor")
 
         # Reach, in mm ahead of the robot's front edge.

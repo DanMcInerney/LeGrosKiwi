@@ -1,15 +1,13 @@
 """Render the extended DM pose from the footprint analysis using Blender Cycles."""
 import json
-import os
-import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from render_consumer_lift import DATA, ROOT, arm_meshes, detailed_base, font, models
+from render_consumer_lift import ROOT, arm_meshes, font
+from render_footprint_compact import render, scene
 
 
 def plate(work, results, target):
@@ -17,7 +15,7 @@ def plate(work, results, target):
     canvas = Image.new("RGB", (2000, 1450), paper)
     draw = ImageDraw.Draw(canvas)
     draw.text((58, 38), "Full reach at the top of the lift", font=font(61, True), fill=ink)
-    draw.text((62, 127), "B601-DM   /   609.6 mm chassis   /   stationary, level floor",
+    draw.text((62, 127), "B601-DM   /   24 × 22 inch chassis   /   stationary, level floor",
               font=font(30), fill=grey)
     draw.line((60, 192, 1940, 192), fill="#aab9b5", width=2)
     x0, y0 = 15, 196
@@ -69,19 +67,15 @@ def plate(work, results, target):
 def main():
     out = ROOT / "docs/footprint"
     results = json.loads((out / "arm.json").read_text())
-    executable = os.environ.get("BLENDER") or shutil.which("blender")
-    if not executable:
-        raise SystemExit("Set BLENDER to the Blender executable.")
     # Blender interprets braces in some Windows sandbox temporary paths as templates.
     with tempfile.TemporaryDirectory(prefix="kiwi_mass_render_", dir=out) as folder:
         work = Path(folder)
-        detailed_base(work / "details.npz")
-        config = dict(cad=str(DATA), out=str(out), arm=arm_meshes(np.deg2rad(results["joint_degrees"])),
-                      guide_battery_origin=[models.P.BATT_CX, 0, models.P.DECK_TOP],
-                      datums_m=results["datums_m"], views=["footprint-stress"], preview=False)
-        (work / "config.json").write_text(json.dumps(config))
-        subprocess.run([executable, "-b", "--python-exit-code", "1", "-P",
-                        str(ROOT / "tools/consumer_lift_blender.py"), "--", str(work)], check=True)
+        config, mount = scene(work, raised=True)
+        shift = mount - np.array(results["datums_m"]["mount"])
+        config.update(arm=arm_meshes(np.deg2rad(results["joint_degrees"]), include_wrist=True),
+                      datums_m={name:(np.array(point)+shift).tolist() for name,point in results["datums_m"].items()},
+                      views=["footprint-stress"])
+        render(work, config)
         plate(work, results, out / "full-reach.png")
 
 

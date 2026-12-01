@@ -47,6 +47,8 @@ def main():
     blanks, lines = [], []
     for item in items:
         name = item['label']
+        if name == 'deck':
+            continue  # Deck geometry and its hole schedule belong to the selected chassis export.
         size = [round(b-a, 2) for a,b in zip(item['min_mm'], item['max_mm'])]
         if name in ('shelf_plate','carriage_plate','motor_lower_plate','motor_face_plate','chain_travel_clip') or name.startswith('arm_toe_clamp_'):
             w,h = sorted(size)[1:]
@@ -61,7 +63,8 @@ def main():
             # Reserve plate stock if this part is faced down on a mill.
             blanks.append((name,size[1],size[2]))
         dims = ' × '.join(f'{v:g}' for v in size)
-        lines.append(f'| [{name}](../../cad/out/consumer-lift/parts/{name}.step) | {dims} |')
+        folder = '24x22' if name == 'motor_lower_plate' else 'consumer-lift/parts'
+        lines.append(f'| [{name}](../../cad/out/{folder}/{name}.step) | {dims} |')
     placements = nest(blanks)
     for i, (_,x,y,w,h) in enumerate(placements):
         assert x >= EDGE and y >= EDGE and x+w <= SHEET_WIDTH-EDGE and y+h <= SHEET_LENGTH-EDGE
@@ -80,6 +83,8 @@ def main():
     svg += ['</g></svg>']
     (DOC/'images/plate-stock.svg').write_text('\n'.join(svg)+'\n',encoding='utf-8')
     document = ['# Stock and fabrication references', '',
+        'Stage 10 is a preliminary stock estimate. Fit the delivered hardware before drilling, tapping or ordering finished machining. '
+        '[Current rectangular deck, hole schedule and assemblies](../../BUILD.md#layout)', '',
         'The ¼ in aluminum plate blank is 304.8 × 914.4 mm. The arrangement below fits the major flat plates, '
         'the moving chain anchor, twelve truck spacer layers, four heel-packer layers, both arm clamps and a blank for the nut-housing shim. '
         'Grainger specifies ±0.084 in width and ±3 in length. The layout fits the minimum 302.67 × 838.2 mm blank, '
@@ -87,14 +92,17 @@ def main():
         'saw kerf, workholding and edge finishing allowances. The nut-housing shim is faced to fit. Measure the arm '
         'plate and truck stack before sizing the shims. Other thin folded tabs, the structural angles, the sleeves '
         'and the steel parts need their own stock. [Supplier dimensions and tolerances](https://www.grainger.com/product/Aluminum-Plate-6061-2ARH9)', '',
+        'The fixed overview camera mounts on the 6.35 mm motor support plate. Its two new Ø5.5 mm through-holes are at (112, −215) and (138, −215) mm in chassis x-forward, y-left coordinates. Transfer from the selected plate solid when marking the local blank. '
+        'Print the ribbed bracket and check the delivered camera and cable before fastening it to the cap. The moving post and its socket are omitted. '
+        '[Print the camera bracket (STL)](../../cad/out/24x22/overview_fixed_bracket.stl) · [Bracket STEP](../../cad/out/24x22/overview_fixed_bracket.step) · [Cap plate STEP](../../cad/out/24x22/motor_lower_plate.step)', '',
         '## Plate layout', '', '![Numbered rectangular blanks on the minimum-size ordered sheet](images/plate-stock.svg)', '',
         'Coordinates in millimetres from the top-left of the drawing. The table gives x across the short side (down in the picture), then y along the long side (to the right).', '',
         '| Drawing | Blank | x, y | Width × length |','|---:|---|---:|---:|', *cut, '',
         '## Individual part files', '', 'The three dimensions below are the installed chassis-axis extents x × y × z. '
         'These extents describe the finished solids and include any flanges or inclination. For a diagonal stay, '
         'measure the axis length in the STEP before sawing. For a bent or welded part, lay out its flat pattern or '
-        'blanks from the profile and the chosen process. The deck file includes both previous holes and the new lift pattern. '
-        'When starting a fresh panel, omit obsolete holes after verifying all retained wheel, battery and dock interfaces. '
+        'blanks from the profile and the chosen process. These local lift shapes carry over from the earlier assembly. '
+        'For absolute placements and the fresh rectangular deck use the [selected mechanical STEP](../../cad/out/24x22/assembly-lowered.step). '
         '[Materials and purchase quantities](../../BOM.md#stage-10-lift-instructions-not-written-yet) · [Load checks](structure.md)', '',
         '| STEP file | Installed extents (mm) |','|---|---:|', *lines, '']
     (DOC/'fabrication.md').write_text('\n'.join(document),encoding='utf-8')

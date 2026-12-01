@@ -1,7 +1,6 @@
 """Flat drawings for the build manuals: wiring diagrams, the deck's cutting and
 drilling drawings, a 1:1 corner template, the wheel-direction chart and the
-stage map. Drawn with matplotlib; every deck number comes from cad/params.py
-through tools/manual_parts.py.
+stage map. Deck drawings use the selected outline and drilled CAD schedule.
 
     uv run python tools/manual_diagrams.py            # all of them
     uv run python tools/manual_diagrams.py --list
@@ -25,6 +24,7 @@ from PIL import Image  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import manual_parts as M  # noqa: E402
+from guide import layout
 from manual_parts import P  # noqa: E402
 from manual_render import ACCENT, CALLOUT, COLORS, INK, MAX_KB, MAX_WIDTH, ROOT  # noqa: E402
 
@@ -137,27 +137,14 @@ def frac(v: float, den: int = 16) -> str:
 
 # --- deck numbers -----------------------------------------------------------------------------
 
-HALF = P.DECK_X / 2                      # deck is square
-CUT_BACK = HALF * 2 - P.CORNER_CUT       # how far each corner cut starts from the corner, along both edges
+HX, HY = layout.LENGTH / 2, layout.WIDTH / 2
+CUT_BACK = layout.CHAMFER
 CUT_LEN = CUT_BACK * math.sqrt(2)
 
 
 def corner_holes():
-    """The four holes of the front-left corner as (from the front edge, from the left edge), mm."""
-    out = []
-    for x, y in M.wheel_pod_holes():
-        if x > 0 and y > 0:
-            out.append((HALF - x, HALF - y))
-    return sorted(out)
-
-
-def holes_from_cut():
-    """Same four holes measured from the corner cut: (along the cut from its middle, in from the cut)."""
-    out = []
-    for a, b in corner_holes():
-        x, y = HALF - a, HALF - b
-        out.append(((x - y) / math.sqrt(2), (P.CORNER_CUT - (x + y)) / math.sqrt(2)))
-    return out
+    """Distances from front and left stock edges to bore centres, front-left corner."""
+    return sorted((HX-x, HY-y) for x, y, _ in layout.wheel_bores() if x > 0 and y > 0)
 
 
 # --- wiring -----------------------------------------------------------------------------------
@@ -229,34 +216,27 @@ def wiring_deck():
     def at(xr, yr):                           # robot (x forward, y left) -> drawing (right, up), front up
         return (cx - yr * s, cy + xr * s)
 
-    c = P.CORNER_CUT
-    outline = [(HALF, c - HALF), (HALF, HALF - c), (c - HALF, -HALF), (HALF - c, -HALF),
-               (-HALF, HALF - c), (-HALF, c - HALF), (HALF - c, HALF), (c - HALF, HALF)]
-    ax.add_patch(Polygon([at(x, y) for x, y in outline], closed=True, fc=COLORS["wood"], ec=INK, lw=2))
-    ax.text(*at(HALF + 25, 0), "FRONT", ha="center", va="bottom", fontsize=15)
-    motors = []
+    ax.add_patch(Polygon([at(x, y) for x,y in layout.outline()], closed=True, fc=COLORS["wood"], ec=INK, lw=2))
+    ax.text(*at(HX + 25, 0), "FRONT", ha="center", va="bottom", fontsize=15)
+    from guide.scenes import socket_xyz
     for i in range(4):
         loc = M.pod_location(i)
         back = (loc * M.Pos(M.MOTOR_BACK, 0, 0)).position
         face = (loc * M.Pos(0, 0, 0)).position
         p0, p1 = at(back.X, back.Y), at(face.X, face.Y)
         ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=COLORS["motor"], lw=26, solid_capstyle="butt")
-        motors.append(p0)
-        name = M.WHEEL_NAMES[i]
         tx, ty = at(120 * math.copysign(1, back.X), 115 * math.copysign(1, back.Y))
-        ax.text(tx, ty, f"ID {i + 1}\n{name}", ha="center", va="center", fontsize=13)
-    # chain along the inside of the deck, motor back to motor back
-    for a, b in zip(motors[:-1], motors[1:]):
-        wire(ax, [a, b], "combo")
-    gap = math.dist(*[(lambda v: (v.X, v.Y))((M.pod_location(i) * M.Pos(M.MOTOR_BACK, 0, 0)).position) for i in (0, 1)])
-    ax.text(*at(0, HALF - 195), f"about {gap:.0f} mm\nback to back", ha="center", va="center", fontsize=11,
-            color=WIRE["combo"])
-    ax.text(*at(-HALF + 95, 0), f"about {gap:.0f} mm", ha="center", va="center", fontsize=11, color=WIRE["combo"])
-    # tether from the first motor to the bench gear
-    sep = box(ax, 88, 64, 28, 10, "Separation board", "stop module, supply,\nadapter, laptop: on the bench")
-    wire(ax, [motors[0], (motors[0][0], 69), (88, 69)], "combo", "tether: XT30(2+2)", label_side=(0, 0.8), label_at=0.6)
-    ax.text(88, 56, "check: is each cable long enough?\nMeasure the motors' cables first.\n"
-                    "Damiao's manual does not give a length.", fontsize=11, color=CHECK, va="top")
+        ax.text(tx, ty, f"ID {i + 1}\n{M.WHEEL_NAMES[i]}", ha="center", va="center", fontsize=13)
+    for i in range(3):
+        a, _ = socket_xyz(i, 1)
+        b, _ = socket_xyz(i+1, -1)
+        wire(ax, [at(*a[:2]), at(*b[:2])], "combo", f"{math.dist(a,b):.0f} mm", label_side=(0,1))
+    tether, _ = socket_xyz(0, -1)
+    lead = at(*tether[:2])
+    box(ax, 88, 64, 28, 10, "Bench connections", "supply and USB-CAN")
+    wire(ax, [lead, (lead[0], 69), (88, 69)], "combo", "factory motor lead", label_side=(0, .8), label_at=.6)
+    ax.text(88, 56, "Use the three 500 mm leads.\nMeasure each routed path with\nthe connectors and bends fitted.",
+            fontsize=11, color=CHECK, va="top")
     ax.text(2, 88, "Stage 4: the chain on the deck (seen from above, front up)", fontsize=17, va="top")
     legend(ax, 88, 30, ["combo"])
     ax.text(88, 24, "Motors are under the deck;\nthe chain runs under it too.", fontsize=11, fontweight="normal",
@@ -266,115 +246,101 @@ def wiring_deck():
 
 # --- deck drawings ----------------------------------------------------------------------------
 
-def _deck_outline(ax, o, s=1.0, **kw):
-    """Draw the cut deck with its lower-left (rear-right... see caller) at o; returns the outline points."""
-    c = P.CORNER_CUT
-    pts = [(HALF, c - HALF), (HALF, HALF - c), (c - HALF, -HALF), (HALF - c, -HALF),
-           (-HALF, HALF - c), (-HALF, c - HALF), (HALF - c, HALF), (c - HALF, HALF)]
-    ax.add_patch(Polygon([(o[0] + x * s, o[1] + y * s) for x, y in pts], closed=True, **kw))
-
-
-def dim(ax, a, b, text, off=(0, 0), colour=INK, size=12, ext=True):
-    """A dimension line from a to b with arrows both ends, text at the middle shifted by off."""
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="<|-|>", mutation_scale=16, color=colour, lw=1.6))
-    mx, my = (a[0] + b[0]) / 2 + off[0], (a[1] + b[1]) / 2 + off[1]
-    ax.text(mx, my, text, ha="center", va="center", fontsize=size, color=colour,
-            bbox=dict(fc="white", ec="none", pad=1.2))
+def deck_sheet(title, subtitle):
+    fig, ax = plt.subplots(figsize=(12, 7.1))
+    fig.subplots_adjust(left=.055, right=.60, bottom=.08, top=.82)
+    fig.text(.055, .935, title, fontsize=23, color=INK)
+    fig.text(.055, .885, subtitle, fontsize=12, weight="normal")
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_xlim(-HY-49, HY+49)
+    ax.set_ylim(-HX-35, HX+45)
+    ax.add_patch(Rectangle((-HY, -HX), 2*HY, 2*HX, fc="#f8edeb", ec="#a5665c", ls="--", lw=1.2))
+    ax.add_patch(Polygon([(-y,x) for x,y in layout.outline()], closed=True,
+                         fc="#ecd4a8", ec="#584735", lw=1.8))
+    ax.text(0,HX+12,"FRONT",ha="center",color="#365666",fontsize=13)
+    ax.text(0,-HX-25,"REAR",ha="center",color="#365666",fontsize=12)
+    return fig, ax
 
 
 @diagram
 def deck_cut():
-    """The square sheet, the four corner cuts, in mm and inches."""
-    fig, ax = canvas(1080, 820)
-    o = (410, 400)                                # sheet centre in drawing units (1 unit = 1 mm)
-    sq = Rectangle((o[0] - HALF, o[1] - HALF), P.DECK_X, P.DECK_X, fc="none", ec="#999999", lw=1.5, ls="--")
-    ax.add_patch(sq)
-    _deck_outline(ax, o, fc=COLORS["wood"], ec=INK, lw=2.5)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            corner = (o[0] + sx * HALF, o[1] + sy * HALF)
-            ax.add_patch(Polygon([corner, (corner[0] - sx * CUT_BACK, corner[1]), (corner[0], corner[1] - sy * CUT_BACK)],
-                                 closed=True, fc="#f3d0d0", ec=ACCENT, lw=0, hatch="//"))
-            ax.plot([corner[0] - sx * CUT_BACK, corner[0]], [corner[1], corner[1] - sy * CUT_BACK], color=ACCENT, lw=3)
-    # dimensions on the top-left corner (front-left): front is up
-    tl = (o[0] - HALF, o[1] + HALF)
-    dim(ax, (tl[0], tl[1] + 28), (tl[0] + CUT_BACK, tl[1] + 28),
-        f"{CUT_BACK:.1f} mm  ({frac(CUT_BACK / IN)})", off=(0, 16))
-    dim(ax, (tl[0] - 28, tl[1]), (tl[0] - 28, tl[1] - CUT_BACK), f"{CUT_BACK:.1f} mm\n({frac(CUT_BACK / IN)})",
-        off=(0, 0))
-    dim(ax, (o[0] - HALF, o[1] - HALF - 30), (o[0] + HALF, o[1] - HALF - 30),
-        f"{P.DECK_X:.1f} mm  (24\")", off=(0, -18))
-    dim(ax, (o[0] + HALF + 30, o[1] - HALF), (o[0] + HALF + 30, o[1] + HALF), f"{P.DECK_X:.1f} mm\n(24\")",
-        off=(0, 0))
-    ax.text(o[0], o[1] + HALF + 70, "FRONT", ha="center", fontsize=16)
-    ax.text(o[0], o[1], f"{P.DECK_T:.0f} mm plywood\nseen from above", ha="center", va="center", fontsize=14)
-    x0 = 800
-    ax.text(x0, 760, "Cutting the deck", fontsize=20, va="top")
-    lines = [f"Sheet: {P.DECK_X:.1f} mm (24 in) square,",
-             f"{P.DECK_T:.0f} mm (about 3/4 in) plywood.", "",
-             "Cut off all four corners.", "",
-             "Each cut starts",
-             f"{CUT_BACK:.1f} mm ({frac(CUT_BACK / IN)}) from",
-             "the corner on both edges,", "so every cut is at 45 degrees.", "",
-             f"Each cut edge is {CUT_LEN:.1f} mm", f"({frac(CUT_LEN / IN)}) long. Check it.", "",
-             "Red: wood you cut away.", "",
-             "Mark the holes first", "(drilling drawing), while", "the sheet is still square."]
-    ax.text(x0, 715, "\n".join(lines), fontsize=13, va="top", fontweight="normal", linespacing=1.35)
+    fig, ax = deck_sheet("Cut the 24 × 22 in deck", "Top face up   /   dimensions in millimetres   /   drawing reduced to fit")
+    tl = (-HY, HX)
+    for x, y in ((tl[0]+CUT_BACK,tl[1]), (tl[0],tl[1]-CUT_BACK)):
+        ax.plot(x,y,"o", color="#b14029", markersize=5)
+    ax.text(0,25,"609.6 × 558.8",ha="center",color="#493725",fontsize=17)
+    ax.text(0,-9,"18 mm plywood",ha="center",color="#493725",fontsize=12,weight="normal")
+    fig.text(.615,.74,"Fresh rectangular blank",fontsize=17)
+    fig.text(.615,.56,"24 in  /  609.6 mm front to rear\n22 in  /  558.8 mm left to right\nMark FRONT on a 22 in edge.",fontsize=12,weight="normal",linespacing=1.65)
+    fig.text(.615,.45,"Four equal cuts",fontsize=17)
+    fig.text(.615,.235,"Measure 188.66 mm along both edges\nfrom each original corner. Join the marks.\nEach diagonal measures 266.80 mm.\nThe pale triangles are waste.",fontsize=12,weight="normal",linespacing=1.6)
+    fig.text(.615,.105,"Mark the wheel bores before cutting.",fontsize=11,color="#305967")
     save(fig, "stage-04-deck-and-first-drive/img/deck-cut.png")
 
 
 @diagram
 def deck_drill():
-    """The 16 wheel-mount holes, each dimensioned from the deck's two nearest edges."""
-    fig, ax = canvas(1080, 820)
-    o = (410, 400)
-    ax.add_patch(Rectangle((o[0] - HALF, o[1] - HALF), P.DECK_X, P.DECK_X, fc="none", ec="#999999", lw=1.5, ls="--"))
-    _deck_outline(ax, o, fc=COLORS["wood"], ec=INK, lw=2.5)
-    for x, y in M.wheel_pod_holes():
-        p = (o[0] - y, o[1] + x)                # front up, left on the left
-        ax.add_patch(Circle(p, 9, fc="white", ec=INK, lw=2))
-        ax.plot([p[0] - 14, p[0] + 14], [p[1], p[1]], color=INK, lw=1)
-        ax.plot([p[0], p[0]], [p[1] - 14, p[1] + 14], color=INK, lw=1)
-    # dimension the front-left corner (top-left of the drawing)
-    letters = "ABCD"
-    tl = (o[0] - HALF, o[1] + HALF)
-    for k, (f, l) in enumerate(corner_holes()):
-        p = (tl[0] + l, tl[1] - f)
-        ax.text(p[0] + 13, p[1] + 13, letters[k], fontsize=13, color=CALLOUT)
-        if k == 0:   # show how A is measured
-            ax.plot([p[0], p[0]], [tl[1], p[1]], color=CALLOUT, lw=1, ls=":")
-            ax.plot([tl[0], p[0]], [p[1], p[1]], color=CALLOUT, lw=1, ls=":")
-            dim(ax, (p[0] - 0, tl[1] + 0), (p[0], p[1] + 10), "", colour=CALLOUT)
-            dim(ax, (tl[0], p[1] + 0), (p[0] - 10, p[1]), "", colour=CALLOUT)
-            ax.text(p[0] + 6, tl[1] + 14, f"A: {f:.1f} from front", fontsize=11, color=CALLOUT, ha="center")
-            ax.text(tl[0] - 6, p[1], f"A: {l:.1f}\nfrom left", fontsize=11, color=CALLOUT, ha="right", va="center")
-    ax.text(o[0], o[1] + HALF + 70, "FRONT", ha="center", fontsize=16)
-    ax.text(o[0], o[1] + 40, "16 holes, all the same:", ha="center", fontsize=14)
-    ax.text(o[0], o[1] - 5, f"drill {P.M5:.1f} mm\n(or 7/32\" = 5.56 mm)", ha="center", va="center", fontsize=14,
-            color=ACCENT)
-    ax.text(o[0], o[1] - 60, "each corner is the same,\nmirrored", ha="center", va="center", fontsize=12,
-            fontweight="normal")
-    x0 = 800
-    ax.text(x0, 760, "Drilling the deck", fontsize=20, va="top")
-    ax.text(x0, 718, "Front-left corner, measured\nfrom the FRONT edge and\nthe LEFT edge:", fontsize=13, va="top",
-            fontweight="normal")
-    rows = ["hole  from front   from left"]
-    for k, (f, l) in enumerate(corner_holes()):
-        rows.append(f"{letters[k]}     {f:5.1f} mm     {l:5.1f} mm")
-        rows.append(f"      {frac(f / IN):>8s}     {frac(l / IN):>8s}")
-    ax.text(x0, 630, "\n".join(rows), fontsize=12, va="top", family="DejaVu Sans Mono", linespacing=1.4)
-    ax.text(x0, 450, "Other corners: the same\nnumbers from that corner's\nend edge (front or rear)\n"
-                     "and side edge (left or right).", fontsize=13, va="top", fontweight="normal")
-    a = holes_from_cut()
-    along = sorted({round(abs(u), 1) for u, v in a})
-    inward = sorted({round(v, 1) for u, v in a})
-    ax.text(x0, 330, "Check after cutting: each\ncorner's holes are\n"
-                     f"{along[0]:.0f} mm either side of the\nmiddle of the cut edge, and\n"
-                     f"{inward[0]:.0f} mm and {inward[1]:.0f} mm in from it.", fontsize=13, va="top",
-            fontweight="normal", color=CALLOUT)
-    ax.text(x0, 160, "Inch sizes are rounded to\n1/16 in; the mm sizes are\nthe real ones.", fontsize=12, va="top",
-            fontweight="normal", color="#555555")
+    fig, ax = deck_sheet("Drill the 16 wheel-pod holes", "Top view   /   +x forward, +y left   /   measure table offsets from the two original blank edges")
+    for x,y,d in layout.wheel_bores():
+        ax.add_patch(Circle((-y,x),d/2,fc="white",ec=INK,lw=1))
+        ax.plot([-y-8,-y+8],[x,x],color="#3d6375",lw=.8)
+        ax.plot([-y,-y],[x-8,x+8],color="#3d6375",lw=.8)
+    for i,(f,l) in enumerate(corner_holes()):
+        ax.text(-HY+l-8,HX-f+9,"ABCD"[i],color="#24526a",fontsize=10,ha="right")
+    ax.annotate("", xy=(0,95),xytext=(0,0),arrowprops=dict(arrowstyle="->",lw=1.3))
+    ax.text(8,80,"+x",fontsize=11)
+    ax.annotate("", xy=(-95,0),xytext=(0,0),arrowprops=dict(arrowstyle="->",lw=1.3))
+    ax.text(-95,10,"+y",fontsize=11)
+    ax.plot(0,0,"+",color=INK,markersize=11)
+    fig.text(.615,.75,"Front-left wheel pod",fontsize=17)
+    fig.text(.615,.69,"Hole     From FRONT      From LEFT",fontsize=11,color="#315a6b")
+    for i,(f,l) in enumerate(corner_holes()):
+        fig.text(.615,.632-i*.054,f"{'ABCD'[i]}       {f:5.1f} mm       {l:5.1f} mm",family="DejaVu Sans Mono",fontsize=11)
+    fig.text(.615,.385,"Mirror at every corner",fontsize=17)
+    fig.text(.615,.163,"Measure from the nearest original end\nand side edges. Bore Ø5.5 mm through.\nThe two rows sit 18 and 46 mm inboard\nof the cut, with 64 mm between holes.",fontsize=12,weight="normal",linespacing=1.65)
+    fig.text(.615,.088,"Only wheel-pod holes are shown.",fontsize=11,color="#305967")
     save(fig, "stage-04-deck-and-first-drive/img/deck-drill.png")
+
+
+@diagram
+def power_layout():
+    """Compact tier reservation, pack restraints and adjacent hardware at Stage 5."""
+    import csv
+    fig, ax = deck_sheet("Place the battery and reserve the electronics bay",
+                         "24 × 22 in deck   /   top face up   /   x forward, y left   /   z heights above floor")
+    def plan_box(cx, cy, dx, dy, fill, edge):
+        ax.add_patch(Rectangle((-cy-dy/2,cx-dx/2),dy,dx,fc=fill,ec=edge,lw=1.4))
+    plan_box(-130,60,168,260,"#c2dce7","#315d73")
+    for x,y,dx,dy in ((-31,0,30,89),(-119,-85,89,30),(-119,205,89,30),(-229,60,30,89)):
+        plan_box(x,y,dx,dy,"#c19154","#855f3a")
+    for r in layout.SELECTED["pack_supports"]:
+        x,y=r["center_xy_mm"]
+        ax.add_patch(Rectangle((-y-10,x-65),20,130,fc="none",ec="#316981",lw=1.2,ls="--"))
+    shift=layout.SHIFTS["electronics_zone_left"]
+    ex,ey=5+shift["dx"],181+shift["dy"]
+    plan_box(ex,ey,120,230,"#bee1d3","#2e7364")
+    ax.text(-ey,ex,"Tray stack",ha="center",va="center",fontsize=11,color="#205e50")
+    ax.text(-60,-130,"Case",ha="center",va="center",fontsize=11,color="#244e61")
+    lx,ly=180,44
+    ax.add_patch(Circle((-ly,lx),27.8,fc="#cfcbe6",ec="#675e91",lw=1.4))
+    ax.text(-ly+33,lx,"Lidar",va="center",fontsize=10,color="#524770")
+    with (layout.ROOT / "cad/out/24x22/deck_holes.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            x,y=float(r["x_mm_from_centre_forward"]),float(r["y_mm_from_centre_left"])
+            if r["for"] == "lift anchor":
+                ax.plot(-y,x,"o",ms=4,mfc="white",mec="#765080")
+            elif r["for"] in ("connector stand","dock keel"):
+                ax.plot(-y,x,"s",ms=3,mfc="white",mec="#94613c")
+    ax.text(162,37,"Lift anchors",fontsize=9,ha="center",color="#633d6e")
+    ax.text(70,-272,"Dock",fontsize=9,ha="center",color="#7b4a2a")
+    fig.text(.615,.775,"Battery and restraint",fontsize=16)
+    fig.text(.615,.617,"Case centre (−130, +60)\nRunner top z140 · case top z351\nDashed strips sit beneath the case.",fontsize=11,weight="normal",linespacing=1.6)
+    fig.text(.615,.520,"Removable tray stack",fontsize=16)
+    fig.text(.615,.301,"Centre (+69, +109) · 120 × 230 mm\nLower equipment z140–200\nFeet + 6 mm tray z200–215\nUpper equipment z215–275",fontsize=11,weight="normal",linespacing=1.6)
+    fig.text(.615,.207,"Mock up the delivered devices",fontsize=14)
+    fig.text(.615,.078,"Check terminal access, cooling and cable bends.\nLocate equipment fixings after this check.",fontsize=11,weight="normal",linespacing=1.6)
+    save(fig,"stage-05-battery-power/img/layout.png")
 
 
 @diagram
@@ -411,21 +377,27 @@ def corner_template():
     # scale-check bars and instructions on the right
     x0 = cx + region + 12
     y = page_h - 22
-    ax.text(x0, y, "Corner template, 1:1", fontsize=13, va="top")
-    ax.text(x0, y - 9, "Print at 100 % ('actual size',\nnot 'fit to page'). Measure\nboth bars before use.",
+    ax.text(x0, y, "24 × 22 in deck\nCorner template, 1:1", fontsize=13, va="top")
+    ax.text(x0, y - 13, "Print at 100 % ('actual size',\nnot 'fit to page'). Measure\nboth bars before use.",
             fontsize=8, va="top", fontweight="normal")
-    for k, (length, label) in enumerate(((100.0, "100 mm"), (4 * IN, "4 in"))):
-        bx = x0 + 6 + k * 24
-        top = y - 38
-        ax.plot([bx, bx], [top, top - length], color=INK, lw=2)
-        for t in (top, top - length):
-            ax.plot([bx - 4, bx + 4], [t, t], color=INK, lw=2)
-        ax.text(bx, top + 3, label, fontsize=9, va="bottom", ha="center")
+    # Check both print axes. The horizontal bar lies inside the waste triangle.
+    bx, by = cx+18, cy-20
+    ax.plot([bx,bx+100], [by,by], color=INK, lw=1.5)
+    for x in (bx,bx+100):
+        ax.plot([x,x],[by-2,by+2],color=INK,lw=1.4)
+    ax.text(bx+50,by+2,"100 mm",ha="center",va="bottom",fontsize=9)
+    bx, by = x0+15, y-35
+    ax.plot([bx,bx], [by,by-4*IN], color=INK, lw=1.5)
+    for h in (by,by-4*IN):
+        ax.plot([bx-3,bx+3],[h,h],color=INK,lw=1.4)
+    ax.text(bx+4,by-2*IN,"4 in",va="center",fontsize=9)
     ax.text(x0, 12, "Trim along the two thick\nlines. Tape it to the corner\nwith both edges flush. Punch\neach hole's centre. The\n"
                     f"holes are {P.M5:.1f} mm (7/32\").\nThe pattern is the same\nboth ways round, so it\n"
                     "fits all four corners.", fontsize=8, va="bottom", fontweight="normal")
     path = os.path.join(OUT, "stage-04-deck-and-first-drive", "corner-template.pdf")
     fig.savefig(path, format="pdf")
+    from shutil import copyfile
+    copyfile(path, os.path.join(OUT, "pdf", "04-corner-template-print-at-100-percent.pdf"))
     print(f"wrote {os.path.relpath(path, ROOT)}", file=sys.stderr)
     save(fig, "stage-04-deck-and-first-drive/img/corner-template.png", width_px=1100)
 
@@ -441,14 +413,12 @@ def wheel_directions():
     s = 0.055
     for k, (title, cmd) in enumerate(cases):
         cx, cy = 25 + k * 50, 28
-        c = P.CORNER_CUT
-        pts = [(HALF, c - HALF), (HALF, HALF - c), (c - HALF, -HALF), (HALF - c, -HALF),
-               (-HALF, HALF - c), (-HALF, c - HALF), (HALF - c, HALF), (c - HALF, HALF)]
-        ax.add_patch(Polygon([(cx - y * s, cy + x * s) for x, y in pts], closed=True, fc=COLORS["wood"], ec=INK, lw=1.5))
+        ax.add_patch(Polygon([(cx-y*s,cy+x*s) for x,y in layout.outline()], closed=True,
+                             fc=COLORS["wood"],ec=INK,lw=1.5))
         spins = kin.wheel_spins(*cmd)
         for i in range(4):
             th = math.radians(M.WHEEL_ANGLES[i])
-            wx, wy = P.WHEEL_X * math.copysign(1, math.cos(th)), P.WHEEL_Y * math.copysign(1, math.sin(th))
+            wx, wy = kin.HALF_LENGTH_M*1000*math.copysign(1, math.cos(th)), kin.HALF_WIDTH_M*1000*math.copysign(1, math.sin(th))
             p = (cx - wy * s, cy + wx * s)
             ang = math.degrees(math.atan2(math.cos(th), -math.sin(th)))   # wheel plane direction in the drawing
             ax.add_patch(Rectangle((p[0] - 4.2, p[1] - 1.1), 8.4, 2.2, angle=ang + 90, rotation_point="center",

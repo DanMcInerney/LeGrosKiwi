@@ -13,6 +13,8 @@ stage 1, with one motor on the table.
 | `kiwi_motors.py` | all | The safety layer every program goes through |
 | `kinematics.py` | 4 | Wheel speeds for a wanted base motion |
 
+Stage 4 uses the selected 24 × 22 in deck. Its nominal wheel centres sit at (±233.806, ±208.406) mm about the deck centre, with +x forward and +y left. The Nexus 14085 has 28 mm between the hub mounting faces and 38.4 mm across the rollers. Its centre plane lies 14 mm outboard of the adapter seat. The fixed 45° axles give a nominal yaw lever of 312.69 mm. Measure the assembled geometry on the bench. After the restrained drive checks pass, compare a slow, measured turn on the test floor with the commanded angle to calibrate for roller contact and slip.
+
 Every program takes `--read` (where it makes sense) to read the motors without
 moving them, and `--help` for its options.
 

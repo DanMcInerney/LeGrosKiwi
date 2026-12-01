@@ -18,6 +18,7 @@ from build123d import Box, Cone, Cylinder, Location, Pos, RegularPolygon, Rot, e
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
+import layout
 import params as P  # noqa: E402
 import parts as K   # noqa: E402
 
@@ -38,7 +39,7 @@ MOTOR_BACK = MOTOR_FACE - P.MOTOR_L
 DISC_FACE = MOTOR_FACE + 1.0               # output disc stands 1 mm proud
 HUB_FACE = P.HUB_FLANGE_X                  # wheel sits against this face of the hub adapter
 WHEEL_IN = HUB_FACE
-HUB_LEN = 28.0                             # Nexus drawing: hub body, face to face
+HUB_LEN = P.WHEEL_HUB_GRIP
 WHEEL_MID = WHEEL_IN + HUB_LEN / 2
 ROLLER_D, ROLLER_L, ROLLERS = 19.0, 18.5, 14     # Nexus drawing: 19 x 14 and 18.5 x 14 per row
 M3_SEAT = K.HUB_SCREW_SEAT
@@ -252,11 +253,15 @@ def hub():
     return [(K.hub_adapter(), C["printed2"])]
 
 
-def pod_location(i: int) -> Location:
+def square_pod_location(i: int) -> Location:
     """Where wheel mount i (0 front-left, 1 rear-left, 2 rear-right, 3 front-right)
     sits on the robot: robot frame, z = 0 at the axle's height."""
     sx = (1, -1, -1, 1)[i]
     sy = (1, 1, -1, -1)[i]
     yaw = math.degrees(math.atan2(sy, sx))
-    wall_r = math.hypot(P.WHEEL_X, P.WHEEL_Y) - (P.HUB_FLANGE_X + P.WHEEL_W / 2)
-    return Location((sx * wall_r / math.sqrt(2), sy * wall_r / math.sqrt(2), 0), (0, 0, yaw))
+    return Location((sx * P.POD_FACE_X, sy * P.POD_FACE_Y, 0), (0, 0, yaw))
+
+
+def pod_location(i: int) -> Location:
+    shift = layout.SHIFTS[f"wheel_pod_{i}"]
+    return Pos(shift["dx"], shift["dy"], shift["dz"]) * square_pod_location(i)

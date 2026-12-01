@@ -324,7 +324,7 @@ def s4_upside_down():
         items.append(Item(it.name, flip * it.shape, it.color))
     labels = []
     for i in range(4):
-        p = world(i, (M.WHEEL_IN + P.WHEEL_W / 2, 0, 0))
+        p = world(i, (M.WHEEL_MIDDLE, 0, 0))
         q = (flip * Pos(*p)).position
         labels.append(Label(f"{i + 1}  {M.WHEEL_NAMES[i]}", (q.X, q.Y, q.Z + 90), (0, -40)))
     labels.append(Label("FRONT edge", (P.DECK_X / 2, 0, block + P.DECK_T), (150, -150), True))

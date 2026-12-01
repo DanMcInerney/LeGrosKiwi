@@ -1,64 +1,61 @@
 # LeGrosKiwi
 
-Put a screwdriver on a workbench three feet off the ground. Now knock it onto the floor. It's the same screwdriver, but a robot that can pick it up in one place may have no way to reach it in the other. I want a robot that can put it back on the bench, drive home, and plug itself in.
+Drop a screwdriver off a workbench. I want a robot that can pick it up, put it back, and go charge itself. That last part is how it gets a second job tomorrow.
 
-LeGrosKiwi is my next build after LeKiwi. LeKiwi is a lovely first robot because you can drive sideways up to something, look through a wrist camera, and try a grasp yourself. You also learn exactly where the little arm runs out of strength and reach. Driving closer helps until the wheels touch the workbench. Then you need a different robot. [The original LeKiwi by SIGRobotics](https://github.com/SIGRobotics-UIUC/LeKiwi)
+![LeGrosKiwi with the arm tucked, beside a plan of the 610 × 559 mm robot. The old zero-joint pose put the fingertips 161 mm past the front of the same deck.](docs/story/parked-layout.jpg)
 
-**I'm building the base now.** The chassis and wheel modules have CAD files and a staged build manual. The lift and charging dock are still design studies. The arm in the pictures is the planned Seeed Studio reBot B601-DM.
+LeKiwi can teach you to drive sideways up to a bench and look through a gripper. The harder question is what you can lift once the wheels touch the bench and the tool is still out of reach. **LeGrosKiwi is my next build after LeKiwi.** It puts Seeed Studio’s B601-DM on a side lift over a **24-inch-long, 22-inch-wide** base. I’m building the chassis now. The lift and dock are still in CAD. [Original LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) · [Open the tucked robot in FreeCAD](cad/out/24x22/robot-parked.FCStd)
 
-| The base I'm building | Where I want to take it |
-| --- | --- |
-| ![CAD of the bare plywood deck on four powered omni wheels](instructions/img/base-done.png) | ![Engineering render of the complete LeGrosKiwi with its B601-DM folded over the side-mounted lift](docs/lift/images/folded-at-dock.png) |
+## One wheel before four
 
-*Both views are renders. The side lift is modeled with the actual Seeed arm geometry. The base is the part being built today.* [Side-lift renders, CAD and shopping list](docs/lift/README.md) · [Seeed arm model](https://github.com/Seeed-Projects/reBotArm_control_py/tree/main/urdf)
+[![Exploded CAD animation of the omni wheel, hub, support bearing, printed pod and Damiao drive](docs/story/wheel.gif)](docs/story/wheel.mp4)
 
-Open the [local render gallery](docs/lift/index.html) after downloading the project, or open the complete robot directly in FreeCAD. [Folded robot](cad/out/consumer-lift/robot-folded.FCStd) · [Raised robot](cad/out/consumer-lift/robot-raised.FCStd)
+The little silver ring is a 6907 bearing. The printed hub runs through it. The Nexus wheel is **38.4 mm across the rollers** and **28 mm across the hub**. That difference puts each wheel center 5.2 mm closer to the chassis than my first model assumed. I’m printing one pod first. If a screw rubs or the hub creeps through the bearing, I’d like to find out before printing the other three. [Wheel film](docs/story/wheel.mp4) · [One-wheel workshop guide](instructions/pdf/02-one-wheel.pdf) · [Nexus wheel drawing and product](https://www.nexusrobot.com/product/6-inch152mm-double-aluminium-omni-wheel-basic-14085.html) · [Deck drawing](docs/deck_drilling.png)
 
-## What two inches of plywood buy you
+## The wheel that almost left the floor
 
-I wanted to know how much smaller I could make the base. I tried eight layouts, down to a 22-inch square, and put a 1.5 kg test weight at the end of the fully extended arm in the model. The little square still had about 96 mm to its tipping edge. Then I looked at the *individual wheels*. One of them could already be off the floor. A four-wheel robot can lose traction well before it falls over.
+[![Exploded view of the compact chassis showing how the battery and stacked electronics fit around the lift](docs/story/packing.gif)](docs/story/packing.mp4)
 
-The version I’d prototype for a narrow doorway is 24 inches long by 22 inches wide. It gives up two inches of width, carries more weight on its lightest wheel in the modeled stop than the square with its battery on runners, and turns in almost the same circle as the original. A 22-inch square takes more room to turn because its folded gripper sticks farther out from the center. I’d keep the first deck at 24 inches square until I’ve weighed the real hardware. [Eight layouts, wheel loads and the full parts ledger](docs/footprint/README.md) · [Offline engineering reader](docs/footprint/index.html)
+I tried a 22-inch square. The mast had to move forward, and the gripper took back almost every millimeter I’d cut off the plywood. With every joint at zero, the robot was still **770 mm long**. Fully extend the raised arm with a test weight and the rear-left wheel could even lose contact while parked. I kept the longer wheelbase.
 
-## Start with one wheel
+![Wheel-load chart comparing eight deck sizes. With the raised arm at full extension, the selected 24 × 22 build retains 32.1 N on its lightest wheel while stationary and 7.5 N during a nominal 0.5 m/s² stop.](docs/footprint/wheel-loads.png)
 
-The chassis is a 24-inch square of birch plywood with the corners cut off. A 152 mm omni wheel sits in each cutout at 45 degrees. The four wheels let the base slide along the face of a workbench while keeping the gripper pointed at the work. The battery sits low and behind the lift. Moving the arm out over the front wheels makes that placement matter.
+*Modeled at 900 mm lift with a 1.5 kg full-extension stress load. Under uneven preload and unfavorable roller contact, every layout can unload a wheel during the stop. My next test needs four scales.* [Packing film](docs/story/packing.mp4) · [Wheel loads](docs/footprint/balance.md) · [Mass distribution](docs/footprint/mass-distribution.png)
 
-If you're at the drill press now, use the wheel-pod pattern for the base and leave the old center-mast holes out of a fresh deck. The side-lift drawing locates its foot, backstays and shifted battery mounts. A deck already drilled for the original design needs a check of the remaining plywood around the new rear bolts. [Side-lift deck STEP](cad/out/consumer-lift/parts/deck.step) · [Existing-deck measurements](docs/lift/structure.md)
+## The elbow needs somewhere to park
 
-![Exploded wheel assembly, from the omni wheel through the printed hub and bearing to the orange motor mount and motor](instructions/stage-02-one-wheel/img/exploded.png)
+[![CAD animation of the B601-DM arm, its bridge and the side-mounted screw and linear guides](docs/story/lift.gif)](docs/story/lift.mp4)
 
-The little silver ring in the middle is a bearing. The printed hub runs through it, so the wheel load is shared with the motor's own bearings. The centre of the wheel still sits 33 mm outboard of that ring. That's the part I'd want to inspect after driving over a threshold. It's also why the manual starts with one motor and one wheel module before asking anyone to print the other three. [One-wheel illustrated guide (PDF)](instructions/pdf/02-one-wheel.pdf)
+Fold the Seeed arm with its gripper pointing forward. The first link sticks **273 mm behind its base**, right where I first put the mast. With the screw and guides off to the right, a bridge can lift the shoulder from **300 to 900 mm**.
 
-## A bigger arm still needs a lift
+Seeed quotes **767 mm reach with the gripper** and **1.5 kg payload with it removed**, and recommends working at 70% reach. My favorite half-kilo pickup in the simulation starts **62 mm closer** to the bench. A different wrist angle at the same height brings the shoulder below its 9 N·m continuous rating. [Lift film](docs/story/lift.mp4) · [Joint loads and poses](docs/footprint/arm.md) · [Seeed’s B601-DM](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html)
 
-Seeed Studio's reBot B601 family is the step up from LeKiwi's SO-101 arm. The **B601-DM reaches 767 mm** with the gripper fitted. Seeed quotes **1.5 kg without the gripper** and recommends working at 70% reach. Its B601-RS sibling is rated at 2.5 kg with 755 mm reach. I chose the 24 V DM for this build. The 48 V RS has its own design study. [DM specifications](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) · [Seeed family comparison](https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_2/) · [DM and RS layouts](DESIGNS.md)
+## Can it turn from rest?
 
-The surprise came when I tried to park the arm. Point the gripper forward and fold the shoulder, and the upper arm sticks out **273 mm behind its base**. My first mast ran right through that space. The new design puts a pair of steel guides on the robot’s right and carries the arm on a bridge. The screw and its four bearing blocks can then lift the shoulder from 300 to 900 mm while the arm stays on the centerline.
+[![Arm-motion film tracing the two sides of the fold and a checked route into a turning pose, with the wrist camera fitted](docs/story/park.gif)](docs/story/park.mp4)
 
-![CAD render of LeGrosKiwi reaching over a counter with the side lift raised](docs/lift/images/raised-at-counter.png)
+At joint zero, roughly **30° right** put the upper arm into the overview-camera post. **19° left** put the next link into a steel upright. I moved the overview camera onto the fixed mast. The wrist camera stayed with the fingers.
 
-The rails and screw cost about $120. The lift around them takes roughly $800 in retail parts before freight or machining. Where does the rest go? Start with the pair of square aluminum tubes that carry the twisting load from the robot’s shoulder back into the deck. Then follow the load all the way to the wheels. The battery gets a second job here. Moving it 60 mm to the left puts weight back onto the wheel most likely to lift during a stop. [Side-lift renders, parts and engineering results](docs/lift/README.md)
+Tuck the hand inward and it fits **inside the deck outline**. The turning circle drops from **934 to 806 mm**. Now a little clip on the cable chain traces the widest arc. At low lift, the tuck leaves room to turn right. A left turn still catches the upright at about 20°.
 
-![Cutaway of the right-side lift showing the four sliding blocks, ball screw, brake motor and arm bridge](docs/lift/images/lift-cutaway.png)
+I’d stop the wheels, take the tucked arm to either lift endpoint, then unfold straight ahead. This gives the empty arm **150° of modeled turn each way**. Partway up the lift, the same turn can hit the motor support plate. I’d command ±140° at the endpoints, return to center, then tuck before moving the lift. The tightest gap in the tuck is **4.4 mm** between a closed jaw and the wrist-camera bracket. The real loom and a support for the unbraked arm are the next bench checks. [Parking film](docs/story/park.mp4) · [Joint angles, clearances and route](docs/footprint/motion.md)
 
-## The job after the job is charging
+![Side view of Seeed’s wrist-camera bracket and gripper. The lens is 150 mm from the pinch point and the nominal optical axis passes within 6.5 degrees of it.](docs/footprint/wrist-view.png)
 
-If I have to find the robot and plug it in after every session, its next job starts whenever I remember to charge it. That's why the dock already gets space on the deck while the base is still on the bench.
+Turning the wrist toward a tool and picking it up are different motions. At the low lift setting, all six sideways and diagonal floor approaches I tried hit the robot. My starting rule is to turn the wheels toward a floor pickup, then reach forward. There the hand hid most of a 50 mm block from the overview camera. The wrist camera still saw **seven of nine points on its top face**. [Camera placement and sightlines](docs/footprint/cameras.md)
 
-The first design has the robot reverse toward a marker it can see with its rear camera. Two pieces of wood form a funnel. They catch a guide under the back of the chassis and line the connectors up for the last few centimetres. A separate pair of contacts tells the controller the plug is seated, even when a full battery draws almost no current. The first test will be to steer it into the dock by remote and see where it catches. [Dock geometry](BUILD.md#layout) · [Charging circuit](WIRING.md#charging-dock)
+## The last six inches to the charger
 
-<p align="center"><img src="docs/img/design_C_docked.png" width="570" alt="Docking simulation showing the robot backed up to a wall station, with its rear wheels straddling the dock"></p>
+[![Rear docking animation showing the tapered wooden guides, the under-deck keel and the connector mounting faces](docs/story/dock.gif)](docs/story/dock.mp4)
 
-There's another version I'd like to try. Leave a **low-voltage charging plug** in a cradle at the station, put a socket where the robot can reach it on its own chassis, and give the plug a handle the gripper can hold. The base would only have to park within arm's reach. Could the arm pick up the plug, seat it, and return it to the cradle before driving away? The cradle and plug handle still need a physical prototype. It would give the arm useful work to do even on a day when nobody drops a screwdriver.
+Could the robot pick up its own charging plug? The arm reaches the cradle and the socket. The catch is *unplugging* it. A 26 N pull on a 250 g handle asks the elbow for **13 N·m**. Its continuous rating is 9.
 
-I tried that reach in the model. The arm can make the trip. Pulling a snug plug back out could take more torque than the elbow is rated to hold. For the first prototype, I’d have the base back into a floating connector with the arm folded. The parts for the Anderson power interface and its four pilot contacts total about $81 before the charger and controls. [Dock layouts, hardware prices and the arm experiment](docs/footprint/docking.md)
+The first dock gets two wooden guides. Back in, let the guides catch the keel, then let a floating connector take up the last few millimeters. Confirm it’s seated before charging. I can test the fit with an **$8.99 unpowered lead**. The Anderson interface and pilots total **$81.44** before charger and controls. The film shows the TE reference mount. The Anderson adapter is still to be made. [Dock film](docs/story/dock.mp4) · [Connector basket and force study](docs/footprint/docking.md)
 
 ## On the bench
 
-- **Build along.** Start with the [manual overview (PDF)](instructions/pdf/00-overview.pdf). Five illustrated stages cover one motor, one wheel, four wheels, the deck and first drive, and battery power. After cloning, open [the HTML manual](instructions/index.html) locally to use it offline.
-- **Inspect a part.** Open the [side-lift assembly](cad/out/consumer-lift/assembly-low.step) in FreeCAD or rotate the [wheel pod STL](cad/out/print/wheel_pod.stl) on GitHub. The [engineering drawings](docs/lift/README.md) show where the arm, mast and cable carrier sit.
-- **Price or change the build.** The [parts list](BOM.md) groups purchases by stage. The [CAD parameters](cad/params.py) control the geometry, and the [rebuild instructions](BUILD.md#rebuilding-everything) reproduce the exports.
-- **Try the software.** The [base scripts](instructions/scripts/README.md) cover wheel bring-up and keyboard driving, with tests against simulated motor responses. The [software plan](SOFTWARE.md) covers the later LeRobot integration, lift control and autonomous docking.
+The ordered wheel drives can run from the **24 V bench supply**. The planned battery reaches **29.2 V**, above their **28 V maximum**. The mobile wheel circuit still needs voltage regulation and a way to absorb braking energy. The manual covers the powered bench work and a stationary battery test with the wheels disconnected. [Wiring review](WIRING.md) · [Illustrated build manual](instructions/index.html) · [Printable overview](instructions/pdf/00-overview.pdf)
 
-Original LeGrosKiwi hardware is licensed under CERN-OHL-P-2.0, code under MIT, and documentation under CC BY 4.0. [License scope and third-party credits](LICENSE)
+[Offline article and films](README.html) · [Bill of materials](BOM.md) · [Build drawings](BUILD.md) · [Raised FreeCAD assembly](cad/out/24x22/robot-raised.FCStd) · [Designs and alternatives](DESIGNS.md) · [Drive software](instructions/scripts/README.md)
+
+Original hardware is CERN-OHL-P-2.0, code is MIT, and documentation is CC BY 4.0. [Licenses and CAD credits](LICENSE)

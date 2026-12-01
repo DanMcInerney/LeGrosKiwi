@@ -19,6 +19,7 @@ import params as P
 
 CAD = ROOT / "cad/out/consumer-lift"
 OUT = ROOT / "docs/footprint"
+SELECTED = ROOT / "cad/out/24x22"
 FOLDED_REFERENCE = Path(os.environ.get("KIWI_FOLDED_REFERENCE", CAD / "private/arm-low.npz"))
 META = {s["label"]: s for s in json.loads((CAD / "geometry.json").read_text())["parts"]}
 N = np.array([[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]], float)
@@ -36,6 +37,11 @@ HEAD_STACK = 7.0
 TERMINAL_CLEAR = 40.0
 TAIL = 30.0
 PIVOTS = {"electronics_zone_left":(5,181), "electronics_zone_right":(173,-10)}
+
+
+def selected_layout():
+    fit = json.loads((OUT / "fit.json").read_text(encoding="utf-8"))
+    return next(row for row in fit["candidates"] if row["id"] == "24x22")
 
 
 def group(name):
@@ -407,15 +413,21 @@ def docking(layout,row,tip_width=None):
     return out
 
 
-def drilling(layout,row):
-    L,W=row["length_mm"],row["width_mm"]
-    deck=deck_shape(L,W)
+def placed_holes(row):
+    """Finished deck bore centres at the deck centre datum, in chassis millimetres."""
     table=row["transforms_by_label"]
     labels={LIFT:"upright_0",PACK:"battery",BLOCKS:"battery_block_0",LOOPS:"strap_loop_0",LIDAR:"lidar",DOCK:"dock_keel"}
     labels.update({W0+i:f"wheel_{i}" for i in range(4)})
-    holes=[(role,x+table[labels[g]]["dx"],y+table[labels[g]]["dy"],d) for role,x,y,d,g in layout.holes]
+    holes=[(role,x+table[labels[g]]["dx"],y+table[labels[g]]["dy"],d) for role,x,y,d,g in named_holes()]
     if row["id"]=="24x24":
         holes.extend(("strap loop pilot",x,y,2.5) for x in (-199,-173) for y in (-80,200))
+    return holes
+
+
+def drilling(layout,row):
+    L,W=row["length_mm"],row["width_mm"]
+    deck=deck_shape(L,W)
+    holes=placed_holes(row)
     def edge(rows):
         return round(min(deck.boundary.distance(Point(x,y))-d/2 for _,x,y,d in rows),3)
     baseline=[]

@@ -1,11 +1,18 @@
 {
-  "frame": "+X forward, +Y left, +Z up, TCP at the pinned Seeed end_link",
-  "description": "1.5 kg point load at gripped TCP is an off-rating chassis stress case",
-  "assembly": "pinned Seeed URDF, fitted gripper, 25 g wrist camera and installed wrist bracket/lead allowance",
+  "frame": "+X forward, +Y left, +Z up. TCP is the pinned Seeed end_link",
+  "chassis": "selected 24 x 22 in with fixed overview and registered UVC32 wrist",
+  "mount_origin_low_mm": [
+    206.0,
+    25.4,
+    300.0
+  ],
+  "description": "1.5 kg point load at TCP is an off-rating chassis stress case",
+  "wrist_board_kg": 0.025,
   "wrist_bracket_and_lead_kg": 0.042,
+  "assembly": "Camera mass at registered board centroid; bracket/fasteners/lead at registered printed-bracket centroid.",
   "lift_mount_height_mm": 900,
   "max_horizontal_TCP_radius_from_J1_mm": 794.3388410014163,
-  "TCP_height_above_floor_mm": 1040.6206537645314,
+  "TCP_height_above_floor_mm": 1040.6206537645317,
   "joint_degrees": [
     0.0,
     -179.90875,
@@ -16,53 +23,53 @@
   ],
   "datums_m": {
     "joint1": [
-      0.20491584,
-      0.0,
+      0.20591584,
+      0.0254,
       0.98465
     ],
     "joint2": [
-      0.22499983999999998,
-      0.031625,
+      0.22599983999999998,
+      0.057025,
       1.0402
     ],
     "joint3": [
-      0.4889995051760253,
-      0.03162500154443728,
+      0.4899995051760253,
+      0.05702500154443728,
       1.0406204603982936
     ],
     "joint4": [
-      0.7375367458463093,
-      0.030000001544316496,
+      0.7385367458463095,
+      0.0554000015443165,
       1.0406204305001843
     ],
     "joint5": [
-      0.8154830299468082,
-      1.4203055239900286e-07,
+      0.8164830299468083,
+      0.0254001420305524,
       1.0788667125165938
     ],
     "joint6": [
-      0.843871773364724,
-      -1.7777487558027595e-07,
+      0.8448717733647241,
+      0.02539982222512442,
       1.0391360277622448
     ],
     "mount": [
-      0.205,
-      0.0,
+      0.206,
+      0.0254,
       0.9
     ],
     "tcp": [
-      0.9992546810013511,
-      -3.2177451855291244e-07,
-      1.0406206537645315
+      1.000254681001351,
+      0.025399678225481455,
+      1.0406206537645317
     ]
   },
   "unloaded_signed_Nm": [
     0.0,
-    17.3448,
-    -8.3166,
-    -2.4106,
+    17.2953,
+    -8.2672,
+    -2.3612,
     0.0,
-    0.0002
+    0.0004
   ],
   "signed_demand_per_kg_Nm": [
     0.0,
@@ -73,6 +80,14 @@
     -0.0
   ],
   "loaded_signed_Nm": [
+    0.0,
+    28.6885,
+    -15.7756,
+    -6.2124,
+    0.0,
+    0.0004
+  ],
+  "historical_camera_proxy_and_42g_at_TCP_Nm": [
     0.0,
     28.7379,
     -15.825,
@@ -96,16 +111,16 @@
     7,
     7
   ],
-  "potential_energy_check_max_error_Nm": 5.565756405188666e-10,
+  "potential_energy_check_max_error_Nm": 1.3718626235004194e-09,
   "sensitivity_scaled_arm_mass_kg": 4.5,
   "sensitivity_nominal_arm_ex_camera_kg": 5.078881488843406,
   "sensitivity_4p5kg_loaded_signed_Nm": [
     0.0,
-    26.8159,
-    -14.9122,
-    -6.0036,
+    26.7665,
+    -14.8628,
+    -5.9541,
     0.0,
-    0.0002
+    0.0004
   ],
   "task_poses_at_0p5kg": {
     "counter_published": {
@@ -119,23 +134,42 @@
       ],
       "mount_mm": 900,
       "TCP_xyz_mm": [
-        592.07,
-        -0.0,
+        593.07,
+        25.4,
         982.0
       ],
       "signed_static_torque_Nm": [
         0.0,
-        9.594,
-        -8.547,
-        -1.75,
+        9.609,
+        -8.562,
+        -1.765,
         -0.0,
         0.0
       ],
-      "endpoint_min_gap_mm": 61.85,
+      "endpoint_min_gap_mm": 61.846,
       "gap_between": [
-        "dm_link1",
+        "link1",
         "carriage_plate"
-      ]
+      ],
+      "nearest_points_mm": [
+        [
+          171.9,
+          -13.01,
+          986.95
+        ],
+        [
+          132.4,
+          -60.6,
+          986.95
+        ]
+      ],
+      "self_clearance": {
+        "mm": 3.751,
+        "pair": [
+          "link4",
+          "wrist_camera_bracket"
+        ]
+      }
     },
     "counter_closer": {
       "q_deg": [
@@ -148,23 +182,42 @@
       ],
       "mount_mm": 900,
       "TCP_xyz_mm": [
-        529.99,
-        -0.0,
+        530.99,
+        25.4,
         982.0
       ],
       "signed_static_torque_Nm": [
         0.0,
-        8.159,
-        -8.087,
-        -1.181,
+        8.184,
+        -8.112,
+        -1.206,
         -0.0,
         0.0
       ],
-      "endpoint_min_gap_mm": 61.85,
+      "endpoint_min_gap_mm": 61.846,
       "gap_between": [
-        "dm_link1",
+        "link1",
         "carriage_plate"
-      ]
+      ],
+      "nearest_points_mm": [
+        [
+          171.9,
+          -13.01,
+          986.95
+        ],
+        [
+          132.4,
+          -60.6,
+          986.95
+        ]
+      ],
+      "self_clearance": {
+        "mm": 3.751,
+        "pair": [
+          "link4",
+          "wrist_camera_bracket"
+        ]
+      }
     },
     "floor_published": {
       "q_deg": [
@@ -177,23 +230,42 @@
       ],
       "mount_mm": 300,
       "TCP_xyz_mm": [
-        504.66,
-        -0.0,
+        505.66,
+        25.4,
         44.42
       ],
       "signed_static_torque_Nm": [
         0.0,
-        9.547,
-        0.321,
-        -1.755,
+        9.562,
+        0.306,
+        -1.771,
         -0.0,
         0.0
       ],
-      "endpoint_min_gap_mm": 44.32,
+      "endpoint_min_gap_mm": 44.317,
       "gap_between": [
-        "dm_finger_right_link",
+        "finger_right_link",
         "floor"
-      ]
+      ],
+      "nearest_points_mm": [
+        [
+          505.45,
+          25.43,
+          44.32
+        ],
+        [
+          505.45,
+          25.43,
+          0.0
+        ]
+      ],
+      "self_clearance": {
+        "mm": 3.751,
+        "pair": [
+          "link4",
+          "wrist_camera_bracket"
+        ]
+      }
     },
     "floor_closer": {
       "q_deg": [
@@ -206,142 +278,210 @@
       ],
       "mount_mm": 300,
       "TCP_xyz_mm": [
-        455.07,
-        -0.0,
+        456.07,
+        25.4,
         44.42
       ],
       "signed_static_torque_Nm": [
         0.0,
-        8.153,
-        1.996,
-        -1.773,
+        8.168,
+        1.98,
+        -1.788,
         -0.0,
         0.0
       ],
-      "endpoint_min_gap_mm": 35.18,
+      "endpoint_min_gap_mm": 35.182,
       "gap_between": [
-        "dm_link3",
+        "link3",
         "shelf_plate"
-      ]
+      ],
+      "nearest_points_mm": [
+        [
+          319.46,
+          -2.6,
+          286.57
+        ],
+        [
+          285.0,
+          -2.6,
+          293.65
+        ]
+      ],
+      "self_clearance": {
+        "mm": 3.751,
+        "pair": [
+          "link4",
+          "wrist_camera_bracket"
+        ]
+      }
     }
   },
   "full_reach_clearance": {
-    "mount_mm": 900,
-    "yaw_sampling": "2 degrees plus +/-45 degrees",
-    "endpoint_yaw_with_collision_deg": [
-      -150,
-      -148,
-      -146,
-      -144,
-      -142,
-      -140,
-      -138,
-      -136,
-      -134,
-      -132,
-      -130,
-      -128,
-      -126,
-      -124,
-      -122,
-      -120,
-      -118,
-      -116,
-      -114,
-      -112,
-      -110,
-      -108,
-      -106,
-      -104,
-      -102,
-      -100,
-      -98,
-      -96,
-      -94,
-      -92,
-      -90,
-      -88,
-      -86,
-      -84,
-      -82,
-      -80,
-      -78,
-      112,
-      114,
-      116,
-      118,
-      120,
-      122,
-      124,
-      126,
-      128,
-      130,
-      132,
-      134,
-      136,
-      138,
-      140,
-      142,
-      144,
-      146,
-      148
-    ],
-    "fold_extend_then_yaw": {
-      "-90": {
-        "tool_heading_deg": -90.01,
-        "endpoint_gap_mm": -46.58,
-        "closest_parts": [
-          "dm_link2",
-          "drag_chain"
-        ],
-        "path_gap_mm": -47.23,
-        "samples": 102
+    "900": {
+      "mount_mm": 900,
+      "endpoint_yaw_sampling_deg": 2,
+      "endpoint_yaw_collision_ranges_deg": [
+        [
+          -150,
+          -82
+        ]
+      ],
+      "endpoint_yaw_at_least_10mm_deg": [
+        [
+          -78,
+          150
+        ]
+      ],
+      "fold_extend_then_yaw": {
+        "-90": {
+          "tool_heading_deg": -90.0,
+          "endpoint_gap_mm": 0.0,
+          "closest_parts": [
+            "link3",
+            "chain_fixed_clip"
+          ],
+          "path_gap_mm": 0.0,
+          "self_gap_mm": 0.503,
+          "samples": 137
+        },
+        "-45": {
+          "tool_heading_deg": -45.0,
+          "endpoint_gap_mm": 74.17,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 60.227,
+          "self_gap_mm": 0.503,
+          "samples": 115
+        },
+        "0": {
+          "tool_heading_deg": -0.0,
+          "endpoint_gap_mm": 61.846,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 60.227,
+          "self_gap_mm": 0.503,
+          "samples": 93
+        },
+        "45": {
+          "tool_heading_deg": 45.0,
+          "endpoint_gap_mm": 74.724,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 60.227,
+          "self_gap_mm": 0.503,
+          "samples": 115
+        },
+        "90": {
+          "tool_heading_deg": 90.0,
+          "endpoint_gap_mm": 62.728,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 60.227,
+          "self_gap_mm": 0.503,
+          "samples": 137
+        }
       },
-      "-45": {
-        "tool_heading_deg": -45.0,
-        "endpoint_gap_mm": 74.17,
-        "closest_parts": [
-          "dm_link1",
-          "carriage_plate"
+      "right_side_contact": {
+        "yaw_deg": -90.0,
+        "pair": [
+          "link3",
+          "chain_fixed_clip"
         ],
-        "path_gap_mm": 50.37,
-        "samples": 102
-      },
-      "0": {
-        "tool_heading_deg": -0.0,
-        "endpoint_gap_mm": 61.85,
-        "closest_parts": [
-          "dm_link1",
-          "carriage_plate"
-        ],
-        "path_gap_mm": 50.37,
-        "samples": 102
-      },
-      "45": {
-        "tool_heading_deg": 45.0,
-        "endpoint_gap_mm": 74.72,
-        "closest_parts": [
-          "dm_link1",
-          "carriage_plate"
-        ],
-        "path_gap_mm": 50.37,
-        "samples": 102
-      },
-      "90": {
-        "tool_heading_deg": 90.01,
-        "endpoint_gap_mm": 46.24,
-        "closest_parts": [
-          "dm_link2",
-          "camera_post_2020_down"
-        ],
-        "path_gap_mm": 46.24,
-        "samples": 102
+        "vertex_inside_STEP_mm": [
+          174.291,
+          -273.4953,
+          1080.2751
+        ]
       }
     },
-    "link2_vertex_inside_raised_chain_at_minus90_mm": [
-      188.14089,
-      -269.09959,
-      1054.91639
-    ]
+    "300": {
+      "mount_mm": 300,
+      "endpoint_yaw_sampling_deg": 2,
+      "endpoint_yaw_collision_ranges_deg": [
+        [
+          -150,
+          -108
+        ],
+        [
+          -102,
+          -82
+        ]
+      ],
+      "endpoint_yaw_at_least_10mm_deg": [
+        [
+          -78,
+          150
+        ]
+      ],
+      "fold_extend_then_yaw": {
+        "-90": {
+          "tool_heading_deg": -90.0,
+          "endpoint_gap_mm": 0.0,
+          "closest_parts": [
+            "link3",
+            "drag_chain"
+          ],
+          "path_gap_mm": 0.0,
+          "self_gap_mm": 0.503,
+          "samples": 137
+        },
+        "-45": {
+          "tool_heading_deg": -45.0,
+          "endpoint_gap_mm": 74.17,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 59.698,
+          "self_gap_mm": 0.503,
+          "samples": 115
+        },
+        "0": {
+          "tool_heading_deg": -0.0,
+          "endpoint_gap_mm": 61.846,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 59.698,
+          "self_gap_mm": 0.503,
+          "samples": 93
+        },
+        "45": {
+          "tool_heading_deg": 45.0,
+          "endpoint_gap_mm": 74.724,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 59.698,
+          "self_gap_mm": 0.503,
+          "samples": 115
+        },
+        "90": {
+          "tool_heading_deg": 90.0,
+          "endpoint_gap_mm": 62.728,
+          "closest_parts": [
+            "link1",
+            "carriage_plate"
+          ],
+          "path_gap_mm": 59.698,
+          "self_gap_mm": 0.503,
+          "samples": 137
+        }
+      }
+    }
+  },
+  "step_sha256": {
+    "assembly-lowered.step": "8aad7e7f5a728ca17b84e541ce27f25d79dff6a1d7626f490914c1643299175a",
+    "assembly-raised.step": "ec5741cee2624389508891b9cf19101371ba85d40ebeffd2fd08a47ccaa114db"
   }
 }

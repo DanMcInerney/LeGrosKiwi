@@ -4,6 +4,8 @@ The DM shoulder is the first problem in a fully horizontal, 1.5 kg pick. With th
 
 ![CAD elevation of the complete robot with its arm extended, dimension from the yaw axis to the gripper, and gravity torque at the three loaded pitch joints](full-reach.png)
 
+*The image uses the raised 24 × 22 in assembly with its fixed mast overview and registered wrist camera. The body loads include 25 g at the board centroid and 42 g at the bracket centroid for the bracket, fasteners and lead.* [Rectangular chassis and loads](balance.md)
+
 ## The point we loaded
 
 We raised the mount to 900 mm and searched the pinned Seeed model for the greatest horizontal distance from the first joint's vertical axis to the gripper's tool frame. This gives **794.3 mm**, with the tool **1,040.6 mm above the floor**. Seeed's catalogue lists 767 mm with the gripper and 607 mm without it. Use the catalogue figures when comparing arms. Use the model's joint axis and tool frame when reproducing these moments. A payload whose center is another 50 mm out along the arm adds approximately 0.74 N·m at the shoulder at 1.5 kg. [Seeed's DM model](https://github.com/Seeed-Projects/reBot-DevArm/tree/main/Rebot_Arm_description/DM) · [Machine-readable pose and results](arm.json)
@@ -11,9 +13,9 @@ We raised the mount to 900 mm and searched the pinned Seeed model for the greate
 | Joint | Motor | Empty gripper and camera, N·m | With 1.5 kg at tool, N·m | Rated / peak, N·m |
 | --- | --- | ---: | ---: | ---: |
 | 1 · Base yaw | J4340P | 0.00 | 0.00 | 9 / 27 |
-| 2 · Shoulder | J4340P | 17.34 | 28.74 | 9 / 27 |
-| 3 · Elbow | J4340P | 8.32 | 15.83 | 9 / 27 |
-| 4 · Wrist pitch | J4310 | 2.41 | 6.26 | 3 / 7 |
+| 2 · Shoulder | J4340P | 17.30 | 28.69 | 9 / 27 |
+| 3 · Elbow | J4340P | 8.27 | 15.78 | 9 / 27 |
+| 4 · Wrist pitch | J4310 | 2.36 | 6.21 | 3 / 7 |
 | 5 · Wrist | J4310 | <0.01 | <0.01 | 3 / 7 |
 | 6 · Tool roll | J4310 | <0.01 | <0.01 | 3 / 7 |
 
@@ -21,19 +23,23 @@ The table gives torque magnitudes at zero speed on a level floor. MuJoCo calcula
 
 For scale, a 1.5 kg object alone creates 8.93 N·m about a horizontal axis 607 mm from its line of gravity, or 6.25 N·m at 70% of that distance. Those lever-arm figures omit the moving links. A flange-only payload rating would require the actual tool mass, center and manufacturer load curve. Seeed's retail data gives a recommended reach fraction and a payload figure for the arm with its gripper removed. [Seeed specifications](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html)
 
-**Can the arm actually get there?** The most demanding direction for the four wheel loads is front-right, about 45° from straight ahead. Starting folded, extending forward and turning to −45° gave at least 50 mm clearance to the release chassis across 102 sampled positions. A fully extended arm turned directly right strikes the cable carrier in the model. Open CASCADE found a vertex of Seeed's upper-arm collision mesh inside the carrier at its actual raised position. The all-heading support calculation includes that direction as an outer bound. A stationary external load could also pull in that direction. [Endpoint and path checks](arm.json)
+**Can the arm reach the worst load direction?** At the 900 mm mount, the 115 sampled positions from the all-zero fold through forward extension to −45° yaw kept at least 60.23 mm from the chassis. The equivalent sweep at the 300 mm mount kept 59.70 mm. The smallest arm-to-arm gap along these reference paths was only 0.503 mm in the all-zero pose. At full extension and −90° yaw the raised forearm (link 3) enters the fixed chain clip, and the lowered forearm meets the chain itself. Open CASCADE confirmed the raised interference with a vertex inside the clip. A fully extended arm therefore has a smaller usable yaw interval than the ready pose. The all-heading chassis stress calculation also considers loads that could be applied with a surrogate. [Clearance results by height and yaw](arm.json) · [Practical transport park and yaw transfer](motion.md)
 
-**How close is 28.7 to reality?** The simulated arm is 5.079 kg before the 25 g wrist camera and 42 g bracket, screws and lead allowance. Seeed describes the arm as about 4.5 kg. Scaling every arm link uniformly to that figure and preserving the payload and wrist accessories gives **26.82 N·m** at the shoulder. The real distribution could differ from either one. That uncertainty matters when comparing against 27 N·m peak. Both estimates are about three times rated torque. Peak torque is a short-duration motor specification and supplies no dwell-time rating for a pick. [Arm specification](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) · [Motor specifications](https://wiki.seeedstudio.com/damiao_series/)
+**How close is 28.7 to reality?** The simulated arm is 5.079 kg before the 25 g wrist camera and 42 g bracket, screws and lead allowance. Seeed describes the arm as about 4.5 kg. Scaling every arm link uniformly to that figure and preserving the payload and wrist accessories gives **26.77 N·m** at the shoulder. The real distribution could differ from either one. That uncertainty matters when comparing against 27 N·m peak. Both estimates are about three times rated torque. Peak torque is a short-duration motor specification and supplies no dwell-time rating for a pick. [Arm specification](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) · [Motor specifications](https://wiki.seeedstudio.com/damiao_series/)
 
 ## What moving closer buys
 
-For a more useful comparison we kept the pickup height and a 0.5 kg point load, and tried closer grasps with the parked chassis. Coordinates below use the original 609.6 mm deck, with its front edge 304.8 mm ahead of center. Counter height is 914 mm. The tool height leaves space for an object between the surface and the grasp.
+For a more useful comparison we kept the pickup height and a 0.5 kg point load, and tried closer grasps with the parked chassis. Coordinates use the selected 609.6 × 558.8 mm deck, with its front edge at x = +304.8 mm. Each tool endpoint is at y = +25.4 mm. Counter height is 914 mm. The tool height leaves space for an object between the surface and the grasp.
 
 | Stationary endpoint | Reach beyond front edge | Tool height from floor | Shoulder / elbow / wrist pitch | Smallest modeled clearance to robot or task surfaces |
 | --- | ---: | ---: | ---: | ---: |
-| Original counter pose | 287 mm | 982 mm | 9.59 / 8.55 / 1.75 N·m | 62 mm |
-| Counter, 62 mm closer and steeper approach | 225 mm | 982 mm | 8.16 / 8.09 / 1.18 N·m | 62 mm |
-| Original floor pose | 200 mm | 44 mm | 9.55 / 0.32 / 1.76 N·m | 44 mm |
-| Floor, 50 mm closer | 150 mm | 44 mm | 8.15 / 2.00 / 1.77 N·m | 35 mm |
+| Original counter pose | 288 mm | 982 mm | 9.61 / 8.56 / 1.77 N·m | 62 mm |
+| Counter, 62 mm closer and steeper approach | 226 mm | 982 mm | 8.18 / 8.11 / 1.21 N·m | 62 mm |
+| Original floor pose | 201 mm | 44 mm | 9.56 / 0.31 / 1.77 N·m | 44 mm |
+| Floor, 50 mm closer | 151 mm | 44 mm | 8.17 / 1.98 / 1.79 N·m | 35 mm |
 
-These are endpoint calculations on the released lift geometry. They leave modest motor headroom even with the closer grasps. A loaded motion needs collision-checked approach and retreat, measured joint current and temperature, and enough stopping margin. To validate the chassis at the extreme moment, use secured surrogate masses on a restrained fixture with the same mass and center of gravity. Keep the real arm inside its verified load envelope. [Joint angles, signed torques and closest parts](arm.json) · [Footprint decision](README.md)
+The tested off-axis floor approach paths at the 300 mm mount intersect chassis hardware. Face such low targets with the chassis before starting a verified forward approach. [Park, yaw and task paths](motion.md)
+
+A 40 mm lift following the forward 0.5 kg examples stayed within the static motor ratings. The two tested straight loaded return-to-park blends exceeded a continuous rating, so the pickup and carry paths need separate qualification.
+
+The four current endpoints leave 3.75 mm between link 4 and the wrist-camera bracket. The clearance column measures distance to the chassis or task surface separately. The closer grasps leave modest continuous torque headroom. A loaded motion needs collision-checked approach and retreat, measured joint current and temperature, and enough stopping margin. To validate the chassis at the extreme moment, use secured surrogate masses on a restrained fixture with the same mass and center of gravity. Keep the real arm inside its verified load envelope. [Joint angles, signed torques and closest parts](arm.json) · [Footprint decision](README.md)

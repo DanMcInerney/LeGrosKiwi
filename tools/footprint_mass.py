@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from check_consumer_lift import Machine
+import footprint_camera_mass
+from footprint_balance import mounting_hardware, nexus_wheel_center, removed_deck_mass, transform, xyz
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/footprint"
@@ -331,6 +333,97 @@ def adjustments(cad, bom, tip):
     return rows
 
 
+def compact_ledger(reference, case):
+    """Transplant the folded common ledger, then account for this deck and its mounts."""
+    out = []
+    dock_proxy = "Historical TE mass and centroid carried for the Anderson mock-up. Weigh the assembled robot face and replace this allowance."
+    for original in reference:
+        if original["group"] == "dock":
+            continue  # The station stays behind, including its new tapered guides.
+        row = original.copy()
+        name = row["label"]
+        anchor = "seeed_base_plate" if row["group"] == "arm" else row["anchor"]
+        pos = transform(case, anchor, xyz(row))
+        if re.fullmatch(r"wheel_\d", name):
+            pos = nexus_wheel_center(pos)
+            row["basis"] = "Nexus 14085 net mass; wheel midplane 14 mm from the inboard hub face at the pod adapter flange."
+        elif name.startswith("wheel_rim_screws_"):
+            row["basis"] += "; hardware retains the reference axial allowance with the adapter flange fixed."
+        elif name == "deck":
+            removed = removed_deck_mass(case)
+            prior_mass = row["mass_kg"]
+            row["mass_kg"] -= removed
+            pos = (prior_mass*pos - removed*np.array([0., 0., pos[2]]))/row["mass_kg"]
+            row["basis"] = "24 x 22 in cut panel. Remove the difference in blank area at deck center from the drilled reference at 680 kg/m3."
+            row["source"] = "tools/footprint_balance.py"
+        elif name in {"robot_connector_body", "robot_connector_flange", "te_contacts", "charge_cable", "connector_stand"}:
+            row["bom_rows"] = {
+                "robot_connector_body":"168 169", "robot_connector_flange":"168 173",
+                "te_contacts":"170 172 173", "charge_cable":"170 173", "connector_stand":"20 173",
+            }[name]
+            row["basis"] = dock_proxy + " Reference basis: " + row["basis"]
+            row["source"] = "docs/footprint/docking.md"
+            if name == "te_contacts":
+                row["label"] = "power_and_pilot_contact_allowance"
+        elif name == "te_charge_current_sensor":
+            row["label"] = "charge_branch_current_sensor"
+        elif name == "receiver_fixings":
+            row["bom_rows"] = "16 19 173"
+        elif name.startswith("strap_loop_screws_"):
+            row["bom_rows"] = "44 164"
+        elif name == "board_mounts":
+            row["bom_rows"] = "63 165"
+        elif name == "wheel_splitter":
+            row["basis"] = "25 g allowance carried from the reference wheel interface. The compact harness uses the motor breakout, with no second splitter ordered. Replace with as-built harness mass."
+            row["bom_rows"] = "1"
+        elif name == "arm_dc_supply_allowance":
+            row["bom_rows"] = "174"
+        row.update(zip(XYZ, np.round(pos, 5)))
+        out.append(row)
+
+    for label, mass, pos in mounting_hardware(case):
+        if label.startswith("pack_runner_"):
+            ids, basis, group = "26", "130 x 20 x 10 mm birch runner at 680 kg/m3, cut from panel rip or scrap.", "Battery and retention"
+        elif label.startswith("rear_stop_extension_"):
+            ids, basis, group = "166", "26 x 6 x 28 mm aluminum insert at 2700 kg/m3.", "Battery and retention"
+        elif label == "runner_and_extension_fixings":
+            ids, basis, group = "164 166", "20 g combined allowance for both runners and rear inserts. Strap-eye fixings already have a separate allowance.", "Battery and retention"
+        elif label == "upper_electronics_tray":
+            ids, basis, group = "165", "230 x 120 x 6 mm plywood allowance at 680 kg/m3.", "Mobile electrical and installation"
+        elif label == "upper_tray_supports":
+            ids, basis, group = "165", "60 g for support feet and hardware. Final grip, supports and panels depend on the actual devices.", "Mobile electrical and installation"
+        else:
+            raise ValueError(f"Unmapped installed hardware: {label}")
+        out.append(dict(entry="compact mount", label=label, group="retained", assembly=group,
+                        mass_kg=mass, **dict(zip(XYZ, np.round(pos, 5))), anchor=label, bom_rows=ids,
+                        basis=basis, source="tools/footprint_balance.py"))
+    return out
+
+
+def totals(ledger, *, reference):
+    result = []
+    for group in ["WHOLE ROBOT", *sorted({r["assembly"] for r in ledger})]:
+        part = [r for r in ledger if group == "WHOLE ROBOT" or r["assembly"] == group]
+        total = sum(r["mass_kg"] for r in part)
+        summary = dict(assembly=group)
+        if reference:
+            released = sum(r["mass_kg"] for r in part if r["entry"] != "adjustment")
+            summary.update(released_kg=round(released, 6), signed_adjustment_kg=round(total-released, 6))
+        summary["estimated_kg"] = round(total, 6)
+        for axis in XYZ:
+            summary[axis] = round(sum(r["mass_kg"]*r[axis] for r in part)/total, 3) if total > 0 else ""
+        result.append(summary)
+    return result
+
+
+def by_bom_row(ledger):
+    links = defaultdict(list)
+    for row in ledger:
+        for key in row["bom_rows"].split():
+            links[int(key)].append(row["label"])
+    return links
+
+
 def export():
     from hashlib import sha256
 
@@ -341,11 +434,11 @@ def export():
         raise ValueError("Component lists differ between release geometry and mass")
     current = read(ROOT / "bom.csv")
     identity = sha256("\n".join(r["part"] for r in current).encode()).hexdigest()
-    if identity != "1ee7806506901bbe7b48ef120616f818ce58f3aec7f75c732e8bc61400f3b790":
+    if identity != "d4efe7f7bc877428ffb71d2c0bbe6be19db060ce8be426476da5409fd9f42032":
         raise ValueError("BOM lines or order changed; review item-number mapping before rebuilding")
     # The dock revision itemized five additional lines between pre-existing entries.
     # Keep the installation decisions stable; export actual current 1-based BOM rows.
-    keys = [*range(1,70),157,158,159,70,160,161,*range(71,157),162,163]
+    keys = [*range(1,70),157,158,159,70,160,161,*range(71,157),*range(162,175)]
     bom = dict(zip(keys, current, strict=True))
     line_number = {key:n for n,key in enumerate(keys,1)}
     out = []
@@ -392,44 +485,80 @@ def export():
     if len({r["label"] for r in out}) != len(out):
         raise ValueError("Duplicate component names in ledger")
     OUT.mkdir(parents=True, exist_ok=True)
-    crossrefs = defaultdict(list)
-    for r in out:
-        for k in r["bom_rows"].split():
-            crossrefs[int(k)].append(r["label"])
+    for table in (changes, out):
+        for r in table:
+            r["bom_rows"] = " ".join(str(line_number[int(key)]) for key in r["bom_rows"].split())
+    fit = json.loads((OUT / "fit.json").read_text(encoding="utf-8-sig"))
+    case = next(c for c in fit["candidates"] if c["id"] == "24x22")
+    mount = transform(case, "seeed_base_plate", np.array(layout["arm_origin_mm"], dtype=float))
+    selected = footprint_camera_mass.install(compact_ledger(out, case), mount)
+    reference_links = by_bom_row(out)
+    compact_links = by_bom_row(selected)
+    compact_use = {
+        20: ("Finished prints only", "Pods, hubs, keel and camera parts. The TE stand mass holds the place for an adapted rear stand."),
+        16: ("40 of 60 + 4 stand bolts", "Four wheels, 16 pod-deck bolts and four dock stand bolts. The fixed overview uses two shorter M5 bolts."),
+        26: ("1 cut deck and 2 runners", "Machine two runners from the panel rip or suitable shop offcut."),
+        27: ("3 stops", "Two side stops and the front stop stay onboard. The temporary fourth is removed at dock installation. Tapered guides and test stands stay offboard."),
+        45: ("Selected stop screws", "Six permanent wood stop screws. Count runner, stand and strap-eye fixings at their own installed locations."),
+        116: ("46", "44 rail/motor/service screws and two fixed overview bracket screws."),
+        123: ("12", "Ten motor/clip/tang nuts and two fixed overview mounting nuts."),
+        124: ("28", "Remove six shelf-socket washers, add two below the fixed overview bracket."),
+        159: ("2 sensors and fitted board hardware", "One fixed upper overview, one gripper wrist. Rear docking board already covered at Stage 9."),
+        160: ("3 USB runs", "A stationary overview lead and two moving runs for wrist and arm CAN."),
+        164: ("1 fitted set", "Runner fixings share one 20 g allowance with the rear insert fixings. The two strap-eye screw pairs already appear separately."),
+        165: ("1 tray plus supports", "6 mm upper tray and its feet, with device mounts in the board-fixing allowance. The component packaging volumes have no additional installed mass."),
+        166: ("2 inserts + fixings", "Two aluminum inserts and a share of the runner/extension hardware allowance. Temporary rear stop removed."),
+        167: ("0", "Floating plug, springs and retaining pins on station."),
+        168: ("1 kit", "Fixed rear receptacle on robot. Modeled with the historical shell allowance pending a weigh-in."),
+        169: ("6 of 12", "Six spacers on robot and six in station plug. Included in shell proxy."),
+        170: ("1 of 2 tails", "One two-pole lead on robot, the other at the station. Charge harness mass remains a proxy."),
+        171: ("0", "Four probes on station, six spares."),
+        172: ("4 pads", "Four signal targets on robot. Included in contact allowance."),
+        173: ("Robot-side fittings only", "Replace the reference stand, connector, contact and cable allowances with the weighed finished installation. Station fixtures, hard stop and anchors stay behind."),
+        174: ("1 provisional arm supply; wheel hardware open", "0.6 kg arm supply provision. Further wheel conditioning and braking hardware is a separate balance sensitivity. Weigh shared equipment once."),
+    }
     use = bom_use()
     reconciled = []
     for i, item in bom.items():
         if i in use:
             qty, note = use[i].split("|")
+        elif i in (111, 118):
+            qty = {111:"44", 118:"13"}[i]
+            note = "Historical shelf-camera count; fasteners allocated per square CAD."
         elif item["kind"] == "tool":
             qty, note = "0", "Shop or test equipment."
         elif 110 <= i <= 148:
             qty, note = item["qty"], "BOM installed count. CAD uses simplified fastener geometry or integrated head/nut. See exact joint allocation in procurement note."
+        elif i >= 164:
+            qty, note = "0", "New compact purchase line, outside the historical square ledger."
         else:
             raise ValueError(f"Unclassified BOM line {i}")
-        reconciled.append(dict(bom_row=line_number[i], stage=item["stage"], part=item["part"], status=item["status"],
-                               purchase_qty=item["qty"], installed_qty=qty, disposition=note,
-                               cross_references=" ".join(crossrefs[i]), procurement_note=item["note"], source=item["link"]))
+        n = line_number[i]
+        if item["basket"] == "te-reference":
+            selected_use = ("0", "Alternative TE comparison. The Anderson installation carries a provisional proxy for its onboard mass.")
+        elif item["basket"] == "shelf-camera-reference":
+            selected_use = ("0", "Earlier moving shelf overview. The selected upper camera uses a fixed printed bracket and two M5 x 20 bolts.")
+        else:
+            selected_use = compact_use.get(n, (qty, note))
+        reconciled.append(dict(bom_row=n, stage=item["stage"], part=item["part"], status=item["status"],
+                               basket=item["basket"], purchase_qty=item["qty"], installed_qty=selected_use[0],
+                               disposition=selected_use[1], cross_references=" ".join(compact_links[n]),
+                               square_reference_qty=qty, square_reference_disposition=note,
+                               square_reference_links=" ".join(reference_links[n]), procurement_note=item["note"], source=item["link"]))
     write("mass-bom.csv", reconciled)
-    for table in (changes, out):
-        for r in table:
-            r["bom_rows"] = " ".join(str(line_number[int(key)]) for key in r["bom_rows"].split())
+    write("mass-24x22.csv", selected)
+    compact_totals = totals(selected, reference=False)
+    write("mass-24x22-groups.csv", compact_totals)
     write("mass-adjustments.csv", changes)
     mesh_masses = mesh_mass_crosscheck(cad)
     for r in out:
         r["mesh_density_crosscheck_kg"] = mesh_masses.get(r["label"], "")
     write("mass-ledger.csv", out)
-    summaries = []
-    for a in ["WHOLE ROBOT", *sorted({r["assembly"] for r in out})]:
-        part = [r for r in out if a == "WHOLE ROBOT" or r["assembly"] == a]
-        total = sum(r["mass_kg"] for r in part)
-        rz = sum(r["mass_kg"] for r in part if r["entry"] != "adjustment")
-        cg = [round(sum(r["mass_kg"]*r[k] for r in part)/total, 3) if total > 0 else "" for k in XYZ]
-        summaries.append(dict(assembly=a, released_kg=round(rz, 6), signed_adjustment_kg=round(total-rz, 6),
-                              estimated_kg=round(total, 6), **dict(zip(XYZ, cg))))
+    summaries = totals(out, reference=True)
     write("mass-groups.csv", summaries)
     print(f"{len(raw)} release rows, {len(arm)} articulated rows, {len(changes)} corrections, {len(bom)} BOM decisions")
     print(summaries[0])
+    print("24 x 22 in:", compact_totals[0])
 
 
 if __name__ == "__main__":

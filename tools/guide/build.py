@@ -145,7 +145,7 @@ def shopping_page():
     b += '<p class="goal">Every part, wire, connector and tool, stage by stage, from <code>bom.csv</code>. Purchase status and totals describe the prototype build. For your own build, compare the quantities with what you already have.</p>'
     b += "<table><tr><th></th><th>Total</th></tr>" + "".join(
         f"<tr><td>{e(label)}</td><td>{make_bom.money(sum(make_bom.line_total(r) for r in rs if r['status'] == k))}</td></tr>" for k, label in make_bom.STATUS.items() if k != "have" and any(r["status"] == k for r in rs)) + "</table>"
-    b += f"<p>Stages 1 to {make_bom.WRITTEN[-1]} have written instructions and their lists are complete. Stages after that are not written: their rows are the main parts from the design, and the small wiring parts are added when each stage is written. Buy nothing from those stages yet.</p>"
+    b += f"<p>Stages 1 to {make_bom.WRITTEN[-1]} have written instructions. Stage 4 uses a fresh 24 × 22 in deck. Stage 5 requires fitting the delivered equipment and choosing its mount and retention hardware. Later stages have preliminary parts lists. Defer their purchases until the relevant fit and bench checks pass.</p>"
     for n, name in make_bom.STAGES.items():
         if any(r["stage"] == n for r in rs):
             b += f"<h2>Stage {n}: {e(name)}</h2>" + shopping_html(n)

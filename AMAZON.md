@@ -1,6 +1,6 @@
-# LeGrosKiwi-24M: what can come from Amazon
+# November 2026 Amazon research archive
 
-> **Superseded for buying (2026-11-25).** This page is kept as a record of the research. The only parts list is [BOM.md](BOM.md), written from `bom.csv`; the build steps are in [instructions/](instructions/index.html). Where this page disagrees with them, they are right.
+> **Buying for the 24 × 22 in build?** Start with the current BOM for the ordered 8 GB Pi, four wheel modules, side-lift rail kit, deck stock and rear Anderson dock. The prices and selections below record the earlier square-deck search. [Current purchases and alternatives](BOM.md) · [Build manual](instructions/index.html)
 
 
 Checked on amazon.com on 2026-11-24, for the 24 V build in [BUILD.md](BUILD.md). Prices, ratings and "bought in past month" figures are what the search results showed that day and will move.
@@ -14,9 +14,9 @@ Checked on amazon.com on 2026-11-24, for the 24 V build in [BUILD.md](BUILD.md).
 - **One big saving:** the lift stage I priced at $544.88 from VXB is an Amazon listing at $250.
 - **Four things are not on Amazon:** the charging connector pair, the brake stepper motor, and Seeed's two small boards.
 
-## How the build uses this list (added 2026-11-24)
+## Buying decisions recorded on 24 November
 
-The tables below are the search results as recorded and are not edited. [BOM.md](BOM.md) is what to buy. Since this was written:
+The notes below reflect the parts under consideration on that date.
 
 - **Now the first choice:** the FBX100 lift stage ($250; VXB is the fallback), the ideal diode module (to be bench-tested first), and every well-reviewed row not named below.
 - **No longer used:**

@@ -39,6 +39,17 @@ def rotation(deg):
     return np.array([[c, -s], [s, c]])
 
 
+def nexus_inset_mm():
+    """Inward shift along each chassis coordinate at the four fixed pod flanges."""
+    return (P.WHEEL_W - P.WHEEL_HUB_GRIP) / (2 * np.sqrt(2))
+
+
+def nexus_wheel_center(pos):
+    center = pos.copy()
+    center[:2] -= np.sign(center[:2])*nexus_inset_mm()
+    return center
+
+
 def transform(case, label, point):
     ts = case["transforms_by_label"]
     if not ts:
@@ -52,6 +63,30 @@ def transform(case, label, point):
     return result
 
 
+def removed_deck_mass(case):
+    # All deck candidates retain the same four corner cuts.
+    area_removed = P.LENGTH*P.WIDTH-case["length_mm"]*case["width_mm"]
+    return area_removed * P.DECK_T * 680 / 1e9
+
+
+def mounting_hardware(case):
+    """Yield each additional installed piece with mass in kg and folded CG in mm."""
+    shifts = case["transforms_by_label"]
+    for i, pad in enumerate(case["pack_supports"]):
+        mass = np.prod(pad["dimensions_mm"])*680/1e9
+        yield f"pack_runner_{i}", mass, np.array([*pad["center_xy_mm"], 135.])
+    for i, y in enumerate((-62., 62.)):
+        center = [shifts["dock_keel"]["dx"]-227., y, 154.]
+        yield f"rear_stop_extension_{i}", 26*6*28*2700/1e9, np.array(center)
+    pack = transform(case, "battery", np.array([-156., 60., 135.]))
+    yield "runner_and_extension_fixings", .020, pack
+    if "stacked" in case["layout"]:
+        tray = transform(case, "electronics_zone_left", np.array([5., 181., 202.]))
+        tray[2] = 212.
+        yield "upper_electronics_tray", 120*230*6*680/1e9, tray
+        yield "upper_tray_supports", .060, tray - [0., 0., 40.]
+
+
 def chain_delta():
     with np.load(CAD/"geometry.npz") as z:
         com = [trimesh.Trimesh(z[n+"__vertices"], z[n+"__faces"], process=False).center_mass
@@ -59,7 +94,7 @@ def chain_delta():
     return com[1] - com[0]
 
 
-def carried(case, ledger, adjustments, chain, folded_tip):
+def carried(case, ledger, adjustments, chain, folded_tip, nexus=False):
     """Height-adjusted non-articulated first moment (kg m), plus TCP-travelling mass."""
     nonarm_mass, moment = 0., np.zeros(3)
     wrist_mass = 0.
@@ -68,8 +103,7 @@ def carried(case, ledger, adjustments, chain, folded_tip):
     # Symmetric corner clips stay the same at a fixed 45-degree wheel setback.
     # Remove the difference in blank areas at deck centre. The released drilled
     # deck supplies the remaining hole mass and small nonzero first moment.
-    area_removed = P.LENGTH*P.WIDTH-case["length_mm"]*case["width_mm"]
-    removed_kg = area_removed * P.DECK_T * 680 / 1e9
+    removed_kg = removed_deck_mass(case)
     for r in [*ledger, *adjustments]:
         if r["group"] == "dock":
             continue
@@ -81,6 +115,8 @@ def carried(case, ledger, adjustments, chain, folded_tip):
             moment += kg*(pos/1000-folded_tip)
             continue
         pos = transform(case, label, pos)
+        if nexus and r["label"] in {"wheel_0", "wheel_1", "wheel_2", "wheel_3"}:
+            pos = nexus_wheel_center(pos)
         if anchor[label]["group"] == "moving":
             pos[2] += HEIGHT-ORIGIN[2]
         if label == "drag_chain":
@@ -92,6 +128,24 @@ def carried(case, ledger, adjustments, chain, folded_tip):
     nonarm_mass -= removed_kg
     moment[2] -= removed_kg*(P.DECK_TOP-P.DECK_T/2)/1000
     return nonarm_mass, moment, wrist_mass, deck_mass
+
+
+def installed_loads(ledger, height, chain_displacement):
+    """The current ledger is already in compact coordinates, including its mounts."""
+    mass, moment = 0., np.zeros(3)
+    for r in ledger:
+        if r["group"] == "arm":
+            continue  # The registered camera, bracket and arm are all in InstalledArm.
+        pos = xyz(r)
+        if r["group"] == "moving":
+            pos[2] += height-ORIGIN[2]
+        if r["anchor"] == "drag_chain":
+            pos += chain_displacement
+        kg = float(r["mass_kg"])
+        mass += kg
+        moment += kg*pos/1000
+    deck = next(float(r["mass_kg"]) for r in ledger if r["label"] == "deck")
+    return mass, moment, 0., deck
 
 
 def search(machine, wrist_mass):
@@ -253,7 +307,7 @@ def serial(v):
     return v
 
 
-def study(release_only):
+def study(release_only, current=False, nexus_comparison=False):
     ledger = rows(CAD/"mass.csv")
     blank = dict(id="24x24", length_mm=P.LENGTH, width_mm=P.WIDTH, transforms_by_label={})
     if release_only:
@@ -261,37 +315,53 @@ def study(release_only):
     else:
         fit = json.loads((DOC/"fit.json").read_text(encoding="utf-8-sig"))
         cases = [*fit["candidates"], fit["serviced_reference"]]
+        if current:
+            cases = [next(c for c in cases if c["id"] == "24x22")]
     adjustments = [] if release_only else rows(DOC/"mass-adjustments.csv")
     wrist = sum(float(r["mass_kg"]) for r in adjustments if r["anchor"] == "arm_end")
-    machine = Machine(ORIGIN)
+    if current:
+        from footprint_camera_mass import InstalledArm
+        selected = rows(DOC/"mass-24x22.csv")
+        weights = {r["label"]:float(r["mass_kg"]) for r in selected}
+        machine = InstalledArm(ORIGIN, weights["dm_wrist_camera"], weights["wrist_bracket_tail"])
+        wrist = 0.  # Both accessory masses already travel with end_link.
+    else:
+        machine = Machine(ORIGIN)
     poses, pose_data, folded = search(machine, wrist)
     delta = chain_delta()
     row_shift = json.loads((DOC/"roller.json").read_text())["max_single_chassis_axis_shift_mm"]/1000
+    # The historical sweeps registered the inner roller-envelope face at the
+    # adapter. The two narrower hub faces actually clamp around the wheel midplane.
+    wheel_setback = (P.WHEEL_W/2 + P.WHEEL_D/2) / np.sqrt(2)
+    if current or nexus_comparison:
+        wheel_setback += nexus_inset_mm()
     out = dict(poses=pose_data, arm_kg=machine.arm_mass, wrist_correction_kg=wrist, payload_stress_kg=1.5,
                height_mm=HEIGHT, roller_row_xy_mm=1000*row_shift, chain_delta_mm=delta, cases={})
+    if current or nexus_comparison:
+        out["wheel_datum"] = dict(mounting="Nexus 14085 hub clamped to the existing adapter flange",
+                                  grip_mm=P.WHEEL_HUB_GRIP, roller_envelope_mm=P.WHEEL_W,
+                                  inward_shift_along_axle_mm=(P.WHEEL_W-P.WHEEL_HUB_GRIP)/2,
+                                  inward_shift_per_chassis_axis_mm=nexus_inset_mm(),
+                                  contact_to_deck_edge_mm=wheel_setback)
+    if nexus_comparison:
+        out["configuration"] = "Original layout comparison replayed with the Nexus hub mounting geometry, moving shelf overview and reference wrist mass locations."
     for case in cases:
-        loads = carried(case, ledger, adjustments, delta, folded)
-        halfspan = np.array([case["length_mm"], case["width_mm"]])/2000-P.WHEEL_REACH/1000
+        loads = installed_loads(selected, HEIGHT, delta) if current else carried(case, ledger, adjustments, delta, folded, nexus_comparison)
+        halfspan = np.array([case["length_mm"], case["width_mm"]])/2000-wheel_setback/1000
         wheels = halfspan*SIGNS
+        if current:
+            installed_centers = {r["label"]: xyz(r)[:2] for r in selected if r["label"].startswith("wheel_")}
+            ledger_xy = [installed_centers[f"wheel_{index}"] for index in (0, 3, 1, 2)]
+            np.testing.assert_allclose(ledger_xy, 1000*wheels, atol=.001, rtol=0)
         common = orbit(machine, poses["full_reach"], 1.5, case, loads)
         records = {"full_reach":summary(common, wheels, row_shift, True)}
         fitted = records["full_reach"]
-        if case.get("pack_supports"):
+        if case.get("pack_supports") and not current:
             # Differential mounting hardware for a new deck. Keep the original
             # ledger case above so changes due to moving components are traceable.
-            ts = case["transforms_by_label"]
-            extras = [(130*20*10*680/1e9, [*pad["center_xy_mm"], 135.]) for pad in case["pack_supports"]]
-            for y in (-62., 62.):
-                extras.append((26*6*28*2700/1e9, [ts["dock_keel"]["dx"]-227., y, 154.]))
-            # Additional screws and washers for runners and stop extensions.
-            pack = transform(case, "battery", np.array([-156., 60., 135.]))
-            extras.append((.020, pack))
-            if "stacked" in case["layout"]:
-                tray = transform(case, "electronics_zone_left", np.array([5., 181., 202.]))
-                tray[2] = 212.
-                extras += [(120*230*6*680/1e9, tray), (.060, tray - [0., 0., 40.])]
-            kg = sum(m for m, _ in extras)
-            first_moment = sum(m*np.asarray(p)/1000 for m,p in extras)
+            extras = list(mounting_hardware(case))
+            kg = sum(m for _, m, _ in extras)
+            first_moment = sum(m*p/1000 for _, m, p in extras)
             trial = (loads[0]+kg, loads[1]+first_moment, *loads[2:])
             with_hardware = orbit(machine, poses["full_reach"], 1.5, case, trial)
             guide_pos = transform(case, "upright_0", np.array([90., -180., 630.]))/1000
@@ -355,31 +425,61 @@ def study(release_only):
         frozen = {}
         for tag,q in (("parked",0.),("level_stop",Q_LEVEL),("grade_stop",Q_GRADE)):
             def preload_headroom(side_mm):
-                span = side_mm/2000-P.WHEEL_REACH/1000
+                span = side_mm/2000-wheel_setback/1000
                 options = (SIGNS*(span + np.array(signs)[:,None]*row_shift)
                            for signs in itertools.product((-1.,1.), repeat=4))
                 return min(contact_geometry(w, (mass,ctr,radial,h), .02)["signed_first_unload_m_s2"]
                            for w in options) - G*q
-            frozen[tag] = dict(ideal_tip_square_mm=2*(np.max(abs(ctr))+r+h*q)*1000+2*P.WHEEL_REACH,
-                               first_unload_square_mm=2*(sum(abs(ctr))+np.sqrt(2)*(r+h*q))*1000+2*P.WHEEL_REACH,
+            frozen[tag] = dict(ideal_tip_square_mm=2*(np.max(abs(ctr))+r+h*q)*1000+2*wheel_setback,
+                               first_unload_square_mm=2*(sum(abs(ctr))+np.sqrt(2)*(r+h*q))*1000+2*wheel_setback,
                                first_unload_square_rows_and_preload_mm=brentq(preload_headroom, 250., 1200.))
         records["fixed_mass_square_thresholds"] = frozen
         out["cases"][case["id"]] = records
+    if current:
+        out["configuration"] = "Fixed upper overview, registered UVC32 wrist board and bracket. Empty gripper in reference stow; raised full-reach case carries the specified surrogate."
+        out["wrist_at_board_and_bracket_kg"] = machine.camera_weights
+        low_mass, low_moment, _, _ = installed_loads(selected, ORIGIN[2], np.zeros(3))
+        mount_shift = (transform(case, "seeed_base_plate", ORIGIN)-ORIGIN)/1000
+        def lowered(q):
+            arm, tip = machine.pose(np.radians(q), ORIGIN[2])
+            mass = low_mass+machine.arm_mass
+            cg = (low_moment+machine.arm_mass*(arm+mount_shift))/mass
+            scales = np.linalg.pinv(np.vstack((np.ones(4), wheels.T))) @ [1., *cg[:2]]
+            proxy = np.array([machine.data.xipos[machine.reference_camera], tip])
+            registered = machine.camera_world_m()
+            return dict(q_deg=q, height_mm=ORIGIN[2], mass_kg=mass, cg_mm=cg*1000,
+                        level_wheel_loads_N=dict(zip(WHEEL_NAMES, scales*mass*G)),
+                        board_and_bracket_mm=1000*(registered+mount_shift),
+                        proxy_and_tcp_mm=1000*(proxy+mount_shift),
+                        wrist_relocation_cg_change_mm=1000*(machine.camera_weights @ (registered-proxy))/mass,
+                        gravity=machine.gravity_comparison(np.radians(q), ORIGIN[2], 0.))
+        out["zero_joint_reference"] = lowered([0.]*6)
+        transport = json.loads((DOC/"motion.json").read_text())["poses"]["transport"]
+        if transport["h_mm"] != ORIGIN[2]:
+            raise ValueError("Travel pose requires a new lift-height distribution.")
+        out["travel_park"] = lowered(transport["q_deg"])
+        out["full_reach_gravity_1_5kg"] = machine.gravity_comparison(poses["full_reach"], HEIGHT, 1.5)
     return serial(out)
 
 
-def headlines(report, original):
+def headlines(report, original, current, nexus):
     """One row per mass/geometry variant; as-fitted rows include their own mounts."""
     variants = [("24x24", "released CAD masses and positions", original["cases"]["24x24"]["full_reach"])]
     for name, record in report["cases"].items():
         variants.append((name, "corrected common ledger", record["full_reach"]))
         if "with_candidate_mounting_hardware" in record:
             variants.append((name, "as fitted", record["with_candidate_mounting_hardware"]))
-    for name, basis, data in variants:
+    archive = [(name, basis, "historical roller-envelope face", data) for name, basis, data in variants]
+    corrected = []
+    for name, record in nexus["cases"].items():
+        fitted = record.get("with_candidate_mounting_hardware", record["full_reach"])
+        corrected.append((name, "reference camera as fitted", "Nexus hub grip", fitted))
+    corrected.append(("24x22", "selected fixed overview and registered wrist", "Nexus hub grip", current["cases"]["24x22"]["full_reach"]))
+    for name, basis, datum, data in [*archive, *corrected]:
         nom, adverse = data["nominal"], data["roller_rows_and_preload"]
         grip_data = data["grip"]
         scale = data["parked_scale_witness"]
-        yield dict(layout=name, basis=basis, loaded_kg=data["mass_kg"], z_cg_mm=data["cg_height_mm"],
+        yield dict(layout=name, basis=basis, wheel_datum=datum, loaded_kg=data["mass_kg"], z_cg_mm=data["cg_height_mm"],
                    static_edge_mm=nom["static_edge_mm"], tip_deg=nom["tip_deg"], tip_level_m_s2=nom["tip_level_m_s2"],
                    rest_min_N=nom["rest_lightest_N"], adverse_rest_min_N=adverse["rest_lightest_N"],
                    first_unload_m_s2=nom["first_unload_m_s2"], adverse_first_unload_m_s2=adverse["first_unload_m_s2"],
@@ -391,16 +491,26 @@ def headlines(report, original):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release-only", action="store_true", help="use released CAD masses in the existing footprint")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--release-only", action="store_true", help="use released CAD masses in the existing footprint")
+    variant.add_argument("--current", action="store_true", help="evaluate the selected camera-equipped chassis from mass-24x22.csv")
+    variant.add_argument("--nexus-comparison", action="store_true", help="replay the reference camera layouts at the Nexus hub mounting datum")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    out = args.out or DOC/("balance-released.json" if args.release_only else "balance.json")
-    report = study(args.release_only)
+    name = "balance.json"
+    if args.current:
+        name = "balance-24x22.json"
+    elif args.nexus_comparison:
+        name = "balance-nexus.json"
+    elif args.release_only:
+        name = "balance-released.json"
+    out = args.out or DOC/name
+    report = study(args.release_only, args.current, args.nexus_comparison)
     out.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
-    if not args.release_only and args.out is None:
-        # The release-only calculation uses the unadjusted arm accessory mass.
-        archive = json.loads((DOC/"balance-released.json").read_text())
-        lines = list(headlines(report, archive))
+    sources = [DOC/filename for filename in ("balance.json", "balance-released.json", "balance-24x22.json", "balance-nexus.json")]
+    if args.out is None and all(path.is_file() for path in sources):
+        comparison, archive, current, nexus = (json.loads(path.read_text()) for path in sources)
+        lines = list(headlines(comparison, archive, current, nexus))
         with (DOC/"balance-headlines.csv").open("w", newline="", encoding="utf-8") as dest:
             writer = csv.DictWriter(dest, fieldnames=list(lines[0]))
             writer.writeheader()

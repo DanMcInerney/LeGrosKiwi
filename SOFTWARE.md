@@ -1,4 +1,4 @@
-# LeGrosKiwi-24M: software plan
+# Control software for the 24 × 22 in chassis
 
 What runs the robot, what already exists, what still has to be written, and the limits the host process must enforce. This document owns the software plan and those limits. Dimensions are in [BUILD.md](BUILD.md), wiring in [WIRING.md](WIRING.md), parts in [BOM.md](BOM.md).
 
@@ -28,13 +28,13 @@ HEI ReBot Lift's LeRobot fork (https://github.com/lipengdong/hei-rebot-lift, LeR
 ## What still has to be written, in order
 
 1. **Lift firmware on the Pico**, and a lift class in the fork to replace HEI's. See [below](#lift-firmware-on-the-pico). YOR publishes a MicroPython lift controller for a Pico, written for a different actuator, that is a starting point: https://build.yourownrobot.ai/6.-pico-lift-controller-setup.md
-2. **Integrate the wheel maths into the host.** The [base scripts](instructions/scripts/kinematics.py) implement the four-wheel geometry. Each wheel sits 336 mm from the robot's centre and has a 76 mm radius. Use this mapping in the host and check each motor's sign on the bench. [Chassis geometry](BUILD.md#footprint-24-inches-square)
+2. **Integrate the wheel maths into the host.** The [base scripts](instructions/scripts/kinematics.py) implement the four-wheel geometry. The nominal contacts are at (±233.81, ±208.41) mm with x forward and y left. Projecting rigid-body velocity onto the 45° rolling directions gives a yaw lever of (233.806 + 208.406)/√2 = 312.69 mm. Use the 76 mm nominal wheel radius and verify each motor's sign and yaw response on the bench. [Chassis geometry](BUILD.md#layout)
 3. **The host limits** listed below.
 4. **Battery monitor reading:** the Victron SmartShunt's VE.Direct text output on the Pi's UART ([WIRING.md](WIRING.md#computer)). State of charge decides when to go and charge.
 5. **Docking, teleoperated first,** then **tag-guided**: drive to a staging point about 0.7 m in front of the dock, detect the tag with the rear camera at 1080p (OpenCV or pupil-apriltags), and close three proportional loops: sideways speed from lateral offset, turn rate from yaw, reverse speed from distance. Creep the last 100 to 150 mm. Docked means the "seated" loop reads closed, not that charge current flows. Before leaving, open the charge loop and confirm a fresh near-zero **charge-branch** current for the measured shutdown interval. The battery shunt measures net current from charging and onboard loads. Hold position on stale sensor data, reset, pilot bounce or timeout. [Charge inhibit and current sensing](WIRING.md#charging-dock) After three failed attempts, stop and raise an alert.
 6. **A second project: localisation and navigation.** Getting to the staging point from elsewhere in the house needs the robot to know where it is. LeRobot has none of this. That is what the phase 2 lidar is for. The approach (a ROS 2 navigation stack or something lighter) is not chosen.
 
-**First docking test.** A geometry check found clearance for up to 40 mm of sideways error over the last 150 mm of a straight approach. Teleoperated trials still need to establish how much yaw the funnel can tolerate and whether the connector seats reliably. Returning to the dock from elsewhere also needs the localisation in item 6.
+**First docking test.** The selected tapered-guide model has 6.1 mm projected clearance to the rear pod at ±4 mm lateral offset and ±1° yaw in the final 140 mm of a straight approach. The result measures guide-to-pod clearance. Test keel capture, actual Anderson mating, pilot timing, cable forces and guide deflection with power disconnected before assigning controller tolerances. [Dock geometry](docs/footprint/fit.md#dock-capture) Returning to the dock from elsewhere also needs the localisation in item 6.
 
 ## Lift firmware on the Pico
 
@@ -56,13 +56,21 @@ The planned host on the Pi will apply these limits to both policy and teleoperat
 
 | Limit | Value | Why |
 |---|---|---|
-| Base speed | Park while performing raised or extended arm work. Qualify low, folded travel first. | The heavier side lift and front overhang change clearance and braking. Tune with the actual floor and payload. [Traction checks](docs/lift/traction.md) |
-| Acceleration and braking | Trial inputs of 0.5 and 1.0 m/s² with a restrained load. Commissioning determines drive limits. | Grip, slope, wheel load and available wheel torque constrain a stop. The raised stress case needs less than 0.5 m/s² on the modeled 3° grade. [Results](docs/lift/traction.md) |
+| Base speed | Park while performing raised or extended arm work. Qualify low, folded travel first. | The heavier side lift and front overhang change clearance and braking. Tune with the actual floor and payload. [Rectangular wheel loads](docs/footprint/balance.md) |
+| Acceleration and braking | Trial inputs of 0.5 and 1.0 m/s² with a restrained load. Commissioning determines drive limits. | Grip, slope, wheel load and available wheel torque constrain a stop. The nominal raised stress case has a modeled downhill braking ceiling of 0.308 m/s² on 3° at μ = 0.30 and 3 N·m per wheel. [Results](docs/footprint/balance.md) |
 | Command watchdog | Stop the wheels if commands stop arriving; HEI's host uses 1 s, shorter is better | A crashed client or a dropped network link must not leave the robot driving |
-| Arm keep-out zones | Right-side uprights, inner switch bracket, bridge, camera post, cable carrier, operator button and deck | Check the full links and cable envelopes over the current lift height. Unfold forward before slewing. The tested zero-yaw fold is the default park pose. [Clearance cases](docs/lift/analysis.json) |
-| Park before releasing torque | For the side mast, enter a clearance pose, point joint 1 forward, then fold onto a verified support. Use measured joint and cable limits. | A folded yaw sweep can hit the mast or camera. On power loss the arm may settle before software can park it. The lift brake holds only the lift. [Side-lift geometry](docs/lift/README.md) |
+| Arm keep-out zones | Mast, fixed overview bracket, bridge, cable carrier, switches, operator controls and deck | Model full arm links, both jaws, the UVC32 assembly and the installed cable loop. Enforce the selected park, transfer and yaw sequence below. [Motion study](docs/footprint/motion.md) |
+| Park before releasing torque | Return yaw to zero in the ready pose, then enter park on a verified support. | On power loss the arm can settle before a software maneuver. The lift brake acts on the lift screw. Check the indexed arm support or restraint with power removed. [Side-lift geometry](docs/lift/README.md) |
 | Motor temperatures | Stop and alert above a threshold for each motor | Needed before any unattended running. Damiao's feedback includes temperature (**check** the manual); thresholds are not chosen |
 | Lift | Speed and the slow zone as in [Lift firmware](#lift-firmware-on-the-pico) | Pinch point under the shelf |
+
+### Park and turn sequence
+
+On the selected geometry, low transport uses a **300 mm arm mounting height**, an empty closed gripper and joint targets **[0, −20, −20, −80, +30, 0]°** in Seeed J1–J6 order. The model fits inside the wheel outline in this posture. A physical indexed support or restraint must carry the arm before releasing torque. The stowed configuration is a travel pose. Unfold before commanding yaw.
+
+1. Stop the base. With measured J1 at zero, move the other joints together from park to the checked ready pose **[0, −90, −150, −55, +30, 0]°**. The modeled empty-hand transfer used an 18 s smooth interpolation. Match the verified trajectory and joint signs when implementing it.
+2. Hold the ready joint angles when turning J1. The current proposed software limit is **±140°**. The study samples out to ±150°, with 20 s to move from center to either tested endpoint. The sampled ready sweeps kept at least 21.9 mm from the chassis at the 300 mm mount and 56.2 mm at 900 mm. During intermediate-height ready sweeps the arm hits the fixed motor plate at 375, 400, 475 and 500 mm mount heights. At 350, 425 and 525 mm the model gives less than 10 mm. Permit the ready yaw sequence only at the verified 300 or 900 mm endpoints. These clearances exclude flex and dressed cable motion. Change lift height with the arm in park and J1 at zero. Reposition the chassis for work outside the verified yaw range. Face low floor picks with the chassis. Tested off-axis floor approach trajectories at the 300 mm mount intersected the chassis.
+3. Rewind J1 in ready. Confirm measured yaw has returned to zero, then reverse the 18 s transfer and confirm park before transport. The tested 40 mm forward pickup lifts with 0.5 kg met the static motor limits, but both modeled loaded straight returns to park exceeded continuous ratings. Return empty or qualify a separate carrying path before transport. Commission the sequence at the 300 and 900 mm mounts, including stall/error handling, the real bracket, the wrist lead, wire slack and jaws. Block simultaneous lift and yaw until that complete combination has been verified. [Sampled clearances, directions and limits](docs/footprint/motion.md)
 
 **Voltage headroom** depends on the wheel supply, regeneration path and speed limits. A full pack can exceed the wheel drives’ 28 V maximum even after the charger stops. Qualify the motor rail and measure braking transients before enabling mobile drive. [Wheel-bus qualification](WIRING.md#voltage-headroom)
 

@@ -63,16 +63,25 @@ def transform(origin):
     return t
 
 
-def arm_visuals(high):
+HOME_Q_DEG = (0, 0, 0, 0, 0, 0)
+COUNTER_Q_DEG = (0, -95.6, -63.8, 33.6, 0, 0)
+
+
+def arm_frames(q_deg):
     urdf = ET.parse(URDF).getroot()
     world = {"base_link": np.eye(4)}
-    angles = dict(zip(("joint2", "joint3", "joint4"), np.radians((-95.6,-63.8,33.6)))) if high else {}
+    angles = dict(zip((f"joint{i}" for i in range(1, 7)), np.radians(q_deg), strict=True))
     for j in urdf.findall("joint"):
         t = transform(j.find("origin"))
         if j.get("name") in angles:
             axis = np.fromstring(j.find("axis").get("xyz"), sep=" ")
             t[:3,:3] = t[:3,:3] @ Rotation.from_rotvec(axis*angles[j.get("name")]).as_matrix()
         world[j.find("child").get("link")] = world[j.find("parent").get("link")] @ t
+    return urdf, world
+
+
+def arm_visuals(high, q_deg=None):
+    urdf, world = arm_frames(q_deg if q_deg is not None else (COUNTER_Q_DEG if high else HOME_Q_DEG))
     palette = dict(matte_black="#30383a", hardware_black="#222628", anodized_grey="#819099",
                    silver_trim="#b5c4c7", seeed_yellow="#b9d51e", gripper_seeed_yellow="#b9d51e",
                    gripper_finger_black="#292e2f", gripper_carriage_grey="#68767a",

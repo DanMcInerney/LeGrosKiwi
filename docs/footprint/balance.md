@@ -1,8 +1,49 @@
-# How much wheel contact does the raised robot have?
+# Wheel loads on the 24 × 22 in chassis
 
-The **24 × 22 in** robot carries **10.46 N** on its lightest wheel during a nominal 0.5 m/s² level stop with the arm raised and extended. The serviced **24 × 24 in** square carries **6.20 N** there. While parked, the two shapes retain **18.5 and 12.8 N** respectively across the tested roller positions and diagonal preloads. The square has more distance to its outer tipping edge, **116 versus 108 mm**. By comparison, the **22 × 22 in** square has 96 mm to a tipping edge yet can unload a wheel while parked. The rectangle saves 50.8 mm of width and requires the stacked electronics and revised dock guides. [Fitted layouts](fit.md) · [Headline results by mass and geometry](balance-headlines.csv)
+The selected chassis with the fixed mast overview camera, wrist camera and registered UVC32 bracket weighs **55.54 kg empty in the model**. With the arm mounting face raised to 900 mm and a 1.5 kg surrogate at the extended tool it weighs **57.04 kg**. At the weakest parked corner, the center of gravity is (+77.1, −91.9, 536.9) mm in x-forward, y-left, floor-height coordinates. Pending measured installed hardware, the dock retains the TE mass allowance. [Installed masses](mass.md) · [Current robot calculation](balance-24x22.json)
 
-These are chassis stress tests with the mounting face at 900 mm and an additional 1.5 kg centered at the extended gripper tool frame. Seeed specifies 1.5 kg with the gripper removed and recommends 70% reach. At the modeled extension the shoulder needs **28.7 N·m** to hold the load. Its rated and peak torques are **9 and 27 N·m**. A wider base cannot make that pick sustainable. A 0.5 kg full-extension comparison is included below. [Seeed B601-DM specifications](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) · [Arm joint loads and clearances](arm.md)
+| Raised, fully extended surrogate | Level floor | Scope |
+|---|---:|---|
+| Lightest wheel while parked | 32.07 N nominal, 15.57 N adverse | Rear-left is lightest nominally at arm yaw −48.31°. The adverse case searches roller rows and ±2% diagonal preload. |
+| Lightest wheel during a 0.5 m/s² level stop | 7.46 N nominal, zero adverse | The first nominal wheel unload is at 0.652 m/s². Some tested adverse configurations reach first unload at 0.312 m/s². |
+| Distance to outer tipping edge, parked | 103.0 mm nominal | The result assumes all available contacts on level ground. It does not specify traction or controller performance. |
+| Modeled braking ceiling | 0.822 m/s² level, 0.308 m/s² downhill on 3° | Assumes μ = 0.30, up to 3 N·m per wheel and an optimized force split. |
+
+For a four-scale check at the governing −48.31° arm yaw, the nominal readings are **124.3 N front-left, 247.7 N front-right, 32.07 N rear-left and 155.4 N rear-right**. Restrain against a fall and use a secured surrogate to reproduce that moment. With a gripper fitted, the modeled shoulder demand at full reach exceeds its continuous rating. Fold into the low transport pose for driving and park the base during raised work. [Arm torque](arm.md) · [Park and transfer motion](motion.md)
+
+At the lowered travel park the robot carries 55.54 kg with an empty gripper and its center at (+33.7, −55.1, 404.1) mm. Moving the same wrist camera and bracket mass to the registered board and bracket centroids changes vehicle CG by less than 0.1 mm per axis in this pose. At the raised 1.5 kg full-reach test it reduces the modeled shoulder gravity demand from 28.74 to 28.69 N·m. The shoulder’s peak rating is 27 N·m. [Current pose and load calculations](balance-24x22.json) · [Wrist mass assumptions](mass.md)
+
+## Comparing deck shapes with the Nexus hub measurement
+
+The 28 mm Nexus hub clamps against the adapter flange. The 38.4 mm roller envelope overhangs each face by 5.2 mm. Registering the hub moves the wheel center 5.2 mm inward along its 45° axle at each existing pod. On the selected rectangle the nominal floor contacts are (±233.8065, ±208.4065) mm, a **467.613 × 416.813 mm** rectangle. Roller phase changes contact by up to another 6.72 mm on each chassis axis. [CAD datum checks](../../cad/out/24x22/cad-validation.json) · [Roller-row sweep](roller.json)
+
+With the earlier shelf camera in both models, the serviced 24 × 24 in square carries 4.08 N at the nominal 0.5 m/s² stop and the 24 × 22 in rectangle carries 8.27 N. Installing the fixed mast overview and registered wrist on the rectangle gives 7.46 N. These cases all locate the wheel midplane from the 28 mm mounting grip. The serviced square retains a larger distance to the tipping edge, 111.9 mm versus 103.0 mm on the selected rectangle. Its adverse parked reserve is 10.91 N versus 15.57 N. Both can unload a wheel during the adverse stop. [All deck sizes under the same wheel datum](README.md) · [Machine-readable cases](balance-nexus.json)
+
+The same-datum serviced square’s weakest parked heading is −45.03°. Its nominal front-left, front-right, rear-left and rear-right readings are 126.58, 255.21, 27.44 and 156.07 N. The tighter 22-inch square can unload a corner while stationary in the adverse case. All tested layouts unload a corner in at least one adverse 0.5 m/s² level stop. [Corner loads by camera, deck and wheel datum](balance-headlines.csv)
+
+## Selected rectangle under other loads
+
+| Case | Model result |
+|---|---|
+| Empty gripper in the low transport park | Front-left 119.86 N, front-right 191.84 N, rear-left 80.58 N, rear-right 152.56 N on level scales |
+| Fully extended 1.5 kg load, parked on 3° | Nominal minimum 6.76 N and 74.9 mm to the downhill tipping edge |
+| 0.5 m/s² stop downhill on 3° | A corner unloads, with 47.5 mm to the nominal tipping edge and 40.8 mm in the adverse test. The modeled traction ceiling is 0.308 m/s². |
+| 0.30 g level stop | The required center of pressure passes the nominal edge by 58.0 mm and the adverse edge by 64.8 mm |
+| Three contacts, parked | Worst signed edge clearance with one wheel held clear is −42.1 mm for front-left, −119.9 mm for front-right, +13.4 mm for rear-left and −64.4 mm for rear-right |
+| Accelerate only the 1.5 kg payload upward by 1 m/s² | Minimum parked wheel load falls from 32.07 to 30.24 N |
+| Horizontal tool force at 1,041 mm height | Wheel unload at 19.18 N and ideal tipping at 55.39 N in the governing directions |
+| Replace the surrogate with 0.5 kg at the same extension | Nominal 0.5 m/s² level-stop minimum rises to 20.23 N. Modeled downhill braking on 3° reaches 0.385 m/s². |
+| Change installed allowances individually | Adding 2.6 kg at the guide kit gives 5.31 N in the nominal level stop. Removing the 0.6 kg arm supply gives 5.77 N. Fitting a 1.6 kg supply or adding a separate 1 kg wheel supply gives 10.28 N. |
+
+Across the separate arm pose search for worst level-stop moment, the lightest nominal wheel reaches **7.43 N**, compared with **7.46 N** at maximum horizontal reach. The adverse roller and preload cases allow a corner to unload at this demand in either pose. Ground clearance, structural deflection, usable arm torque and a collision-free arm path further limit a physical test. [Selected full solver output](balance-24x22.json) · [Arm travel and collision checks](motion.md)
+
+## Archived eight-layout comparison using the roller-width proxy
+
+The following tables use the earlier 38.4 mm roller envelope at the flange. Its **6.20 N** serviced-square and **10.46 N** shelf-camera rectangle stop results belong to that datum. The Nexus hub calculations above supersede those numbers for the build. [Original comparison](balance.json) · [Original released masses](balance-released.json)
+
+<details>
+<summary>Earlier geometry, comparison tables and original sensitivity results</summary>
+
 
 ## Which 24-inch square is being compared?
 
@@ -10,7 +51,7 @@ The original CAD ledger gives **52.32 kg folded and empty**, or 53.82 kg with th
 
 The **serviced 24 × 24** keeps the wheel, mast and arm locations. Its battery moves 26 mm forward and 10 mm up to clear the wiring and fixings. The battery supports, rear stop extensions, strap eyes, electronics and lidar follow the serviced layout. At the new positions the common equipment alone gives **5.85 N** during the stop. Installing the runners and retention hardware takes that to **6.20 N**. The complete empty serviced estimate is **56.12 kg**. [Serviced fit and pack supports](fit.json)
 
-All redesign rows below include the hardware they need. Two 130 × 20 × 10 mm birch runners, two 26 × 6 × 28 mm aluminum rear-stop extensions and 20 g of retention fixings add 79 g. The stacked layouts also carry a 120 × 230 × 6 mm birch tray and 60 g in feet and fixings, for a total addition of 252 g. The density inputs are 680 kg/m³ for birch and 2,700 kg/m³ for aluminum. Station-side guides add no onboard mass. On **24 × 22**, including the mounts takes the common-ledger stop result from **9.62 to 10.46 N**. On the 23.5-inch square it changes zero to **0.29 N**. [CAD packaging](fit.md) · [Common-ledger and fitted variants](balance-headlines.csv)
+All redesign rows below include the hardware they need. Two 130 × 20 × 10 mm birch runners, two 26 × 6 × 28 mm aluminum rear-stop extensions and 20 g of retention fixings add 79 g. The stacked layouts also carry a 120 × 230 × 6 mm birch tray and 60 g in feet and fixings, for a total addition of 252 g. The density inputs are 680 kg/m³ for birch and 2,700 kg/m³ for aluminum. Station-side guides add no onboard mass. The earlier moving-camera rectangle weighed 55.92 kg empty and 57.42 kg with the 1.5 kg surrogate. On **24 × 22**, including the mounts takes the common-ledger stop result from **9.62 to 10.46 N**. On the 23.5-inch square it changes zero to **0.29 N**. [CAD packaging](fit.md) · [Common-ledger and fitted variants](balance-headlines.csv)
 
 ## Parked on a level floor
 
@@ -83,16 +124,18 @@ For reference, freezing the corrected **original** positions instead gives 579 m
 
 ## Mass, geometry and independent checks
 
-- The original wheel centres form a 475.0 mm square. They form a 424.2 mm square on the 22-inch deck, or a 475.0 × 424.2 mm rectangle on 24 × 22. The 152 mm diameter, 38.4 mm wide wheels keep their 45° axles and corner setback as each deck changes. The four 45° corner cutouts remove a constant 71,182 mm². An 18 mm deck at 680 kg/m³ loses 0.73 kg between 24 square and 22 square. The calculation retains the released deck's small first moment from its holes. New hole details have sub-gram effects on the exposed deck comparison. The material density and actual mass of tray, runners, spacers and screws still need checking. [CAD dimensions](../../cad/params.py) · [Fit transforms and clipped areas](fit.json)
+- The original comparison placed the wheel midplanes too far out by using roller width for the axial position of the hub. Its original wheel centres form a 475.0 mm square. They form a 424.2 mm square on the 22-inch deck, or a 475.0 × 424.2 mm rectangle on 24 × 22. The 152 mm diameter, 38.4 mm wide wheels keep their 45° axles and corner setback as each deck changes. The four 45° corner cutouts remove a constant 71,182 mm². An 18 mm deck at 680 kg/m³ loses 0.73 kg between 24 square and 22 square. The calculation retains the released deck's small first moment from its holes. New hole details have sub-gram effects on the exposed deck comparison. The material density and actual mass of tray, runners, spacers and screws still need checking. [CAD dimensions](../../cad/params.py) · [Fit transforms and clipped areas](fit.json)
 - All installed CAD parts and signed BOM adjustments follow their own translated or rotated placement, including the battery, dock hardware on the robot, wheel assemblies and reoriented electrical bay. The wall-side dock stays offboard. The moving shelf group rises 600 mm. The chain centre shifts about 24 mm forward and 151 mm up between end poses, measured from the two exported meshes. The arm uses the pinned link inertias with gripper and 25 g camera, totaling **5.104 kg**. The ledger adds 42 g at the wrist and applies the test load at the tool. The corrected reference empty mass is **56.05 kg** in the released positions, compared with **52.32 kg** using the earlier mass estimates. [Mass adjustments](mass-adjustments.csv) · [Release-only calculation](balance-released.json)
 - Optimizing joints 2–6 from two independent differential-evolution seeds gives a maximum horizontal distance of **794.34 mm from the vertical yaw axis**, or **774.90 mm in plan from the joint-2 anchor**. The released end-stop pose reaches 788.39 mm from yaw. With base yaw zero, the maximum-reach tool is 794.25 mm forward and 140.62 mm above the mounting face. The arm's own CG is only 356.13 mm forward and 130.19 mm above it. The model's gripper frame and vendor's 767 mm catalog reach have different stated references. The published 607 mm applies without the gripper. [Pinned arm model](https://github.com/Seeed-Projects/reBotArm_control_py/blob/131dcf2c252802be54903e3f14c3222e16ce4125/urdf/DM/urdf/ReBot_Arm_DM.urdf) · [Seeed specifications](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html)
 - At fixed extension the full robot's horizontal CG traces a circle. For the serviced 24-inch square its centre is **(+44.7, −69.1) mm**, radius **52.8 mm**, height **536.2 mm**. On 24 × 22 those figures become **(+42.2, −50.7), 53.0 and 540.8 mm**. For 22 square they become **(+62.7, −51.0), 53.3 and 543.4 mm**. At its weakest nominal contact heading, the rectangle's CG is **(+77.5, −90.2, 540.8) mm**. A separate joint search maximizes horizontal moment plus the height contribution for each stop. Compared with maximum reach, this consumes less than 0.02 mm more parked margin and about 0.2 mm more margin during the 3° stop. [Stress poses and CGs](balance.json)
-- The full circle gives a conservative chassis envelope. Seeed lists ±150° for yaw. The released interference check found a clear 50.4 mm minimum along the checked path to −45° and a 46.6 mm overlap with the reserved cable-chain volume at the −90° endpoint. The latter heading contributes to the theoretical edge bound. Cable routing, arm capability and clear paths on a particular build determine its usable headings. [Raised full-reach path checks](arm.json)
+- The full circle gives a conservative chassis envelope. Seeed lists ±150° for yaw. On the current fixed-camera chassis, the reference extension path to −45° yaw at the 900 mm mount cleared chassis components by 60.23 mm while the all-zero arm itself had only 0.503 mm of internal clearance. At the −90° full-extension endpoint, link 3 enters the fixed cable-chain clip. The latter heading contributes to the theoretical edge bound. Cable routing, arm capability and clear paths on a particular build determine its usable headings. [Raised full-reach path checks](arm.json)
 - The Nexus 14085 STEP contains 28 rubber rollers in two rows. A plane-contact calculation sampled a full two-row period at 0.0714° increments. The undeformed model puts contact **9.50 mm either side of the wheel midplane**, with tangential displacement below 0.001 mm. The shift projects to **6.72 mm** on each chassis axis. The roller model radius is 76.2 mm and the drive calculation uses the released 76 mm nominal radius. Rubber deflection, roller wear, floor height, wheel mounting and deck warp require measurements on the built chassis. [Nexus wheel and STEP download](https://www.nexusrobot.com/product/6-inch152mm-double-aluminium-omni-wheel-basic-14085.html) · [Contact measurements](roller.json)
 
 ## What can change the result
 
 The VEVOR guide and screw kit's quoted net mass exceeds the identifiable CAD items by about 2.6 kg before accounting for uninstalled pieces. Adding the full difference at the shifted mast position, initially (+90, −180, 630) mm, takes the nominal 0.5 m/s² level-stop wheel load from **6.20 to 4.11 N** on serviced 24 square and **10.46 to 8.45 N** on 24 × 22. In the parked roller/preload sensitivity the 22.5-inch square drops from **3.32 to 0.99 N**, with no physical margin for unmeasured installation variation implied by this result. Replacing the provisional 0.6 kg arm supply with 0 or 1.6 kg gives **8.78 to 13.27 N** in the 24 × 22 nominal level stop. Independently adding 1 kg of wheel-supply and energy-sink hardware to the same bay gives **13.27 N**. Those components must physically fit the bay and deliver the specified braking current. These are one-at-a-time mass trials in the fitted layouts. [Installed mass inputs](mass-adjustments.csv) · [Sensitivity cases](balance.json)
+
+</details>
 
 For an assembled prototype, match scale heights and weigh all four corners with the battery, routed cables and a secured dummy load in the intended poses. Repeat as the rollers change rows. On a nominal rectangle the measured diagonal bias is (FL + RR − FR − RL) divided by four times total weight. Fit that value and the measured CG to the wheel model, then measure actual braking force and stopping distance on the intended floor and grade. A powered hold and power-cut coast require separate tests. [Wheel weighing and braking protocol](../lift/traction.md#measure-the-running-chassis)
 
@@ -102,8 +145,11 @@ Run the commands from the repository root in its Python environment. The first c
 
 ```console
 python tools/footprint_roller.py path/to/14085.zip
+python tools/footprint_mass.py
 python tools/footprint_balance.py --release-only
 python tools/footprint_balance.py
+python tools/footprint_balance.py --nexus-comparison
+python tools/footprint_balance.py --current
 ```
 
 For a floor slope θ and downhill brake acceleration a, the required tangential-to-normal force ratio is q = (a + g sin θ)/(g cos θ). The centre of pressure moves by hq, with h the CG height. The edge test minimizes the signed perpendicular distance from that point to the four support edges. Equal-stiffness corner reactions are the affine equilibrium solution for the four contact coordinates. An independent diagonal preload is applied along the single zero-force, zero-moment mode, up to 0.02 times total weight at the most affected corner. The heading yielding the minimum of each affine reaction on the CG circle has a closed-form solution. Each hypothetical row state uses its own support edges and reaction equations.

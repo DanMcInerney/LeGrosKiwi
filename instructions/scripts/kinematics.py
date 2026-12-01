@@ -1,11 +1,9 @@
 """Wheel maths for the LeGrosKiwi base: four omni wheels at 45 degrees.
 
-Geometry from cad/params.py (checked by tests/test_scripts.py):
-  wheel contact points 237.5 mm fore/aft and either side of the centre,
-  so each wheel is 335.9 mm from the centre; wheel radius 76 mm.
-Wheel i sits at angle THETA[i] from the robot's forward axis, counter-
-clockwise seen from above, and its axle points straight out along that angle:
-  i = 0 front-left 45, 1 rear-left 135, 2 rear-right 225, 3 front-right 315.
+On the 24 × 22 in deck the nominal wheel centres are ±233.806 mm fore/aft
+and ±208.406 mm laterally. The Nexus 14085 centre plane lies 14 mm from
+the flange seating face. Axles point outward at fixed diagonal headings, in
+front-left, rear-left, rear-right, front-right order. Wheel radius is 76 mm.
 Motor CAN IDs are i + 1.
 
 Sign convention for a wheel's spin: positive means counter-clockwise when you
@@ -13,17 +11,17 @@ look at the wheel's outer face from outside the robot (right-hand rule about
 the axle pointing outward).
 
 The robot's speed is (forward m/s, leftward m/s, turn rad/s with
-counter-clockwise from above positive). BUILD.md gives the wheel's rim speed
-along its rolling direction as -sin(theta)*forward + cos(theta)*left +
-R*turn; the spin that produces it is minus that divided by the wheel radius.
-"""
+counter-clockwise from above positive). Project each contact's rigid-body velocity onto its rolling direction
+(-sin(theta), cos(theta)). Divide by minus the wheel radius for spin."""
 from __future__ import annotations
 
 import math
 
 WHEEL_RADIUS_M = 0.076
-WHEEL_CONTACT_M = 0.2374834        # params.WHEEL_X = params.WHEEL_Y
-WHEEL_DIST_M = WHEEL_CONTACT_M * math.sqrt(2)
+# Drawing-based starting calibration. The engaged roller changes with wheel phase.
+HALF_LENGTH_M = 0.233806479
+HALF_WIDTH_M = 0.208406479
+YAW_LEVER_M = (HALF_LENGTH_M + HALF_WIDTH_M) / math.sqrt(2)
 THETA_DEG = (45.0, 135.0, 225.0, 315.0)
 NAMES = ("front-left", "rear-left", "rear-right", "front-right")
 IDS = (1, 2, 3, 4)
@@ -35,7 +33,7 @@ def wheel_spins(forward: float, left: float, turn: float) -> list[float]:
     out = []
     for th in THETA_DEG:
         t = math.radians(th)
-        rim = -math.sin(t) * forward + math.cos(t) * left + WHEEL_DIST_M * turn
+        rim = -math.sin(t) * forward + math.cos(t) * left + YAW_LEVER_M * turn
         out.append(-rim / WHEEL_RADIUS_M)
     return out
 

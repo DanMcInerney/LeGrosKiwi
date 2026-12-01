@@ -1,4 +1,7 @@
-"""Every dimension the CAD uses, in millimetres.
+"""Square reference chassis and common hardware dimensions, in millimetres.
+
+The selected rectangle is the 24x22 candidate in docs/footprint/fit.json.
+Its dimensions and rigid placement deltas are applied by cad/compact.py.
 
 Each vendor dimension carries a status:
   "sheet"    read from the vendor's drawing, datasheet or 3D model
@@ -29,6 +32,7 @@ DECK_BOTTOM = DECK_TOP - DECK_T
 # --- wheels: Nexus 152 mm double aluminium omni wheel (14083 or 14085) -------
 WHEEL_D = v("wheel_diameter", 152.0, "sheet", "Nexus drawing 14085")
 WHEEL_W = v("wheel_width", 38.4, "sheet", "Nexus drawing; resellers say 29")
+WHEEL_HUB_GRIP = v("wheel_hub_grip", 28.0, "sheet", "Nexus 14085 hub face-to-face; roller envelope is wider")
 HUB_BORE = v("wheel_hub_bore", 25.0, "sheet", "Nexus drawing")
 HUB_BC = v("wheel_hub_bolt_circle", 47.5, "sheet", "6 holes of 5.2 mm")
 HUB_N = 6

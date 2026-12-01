@@ -3,8 +3,7 @@
 # dependencies = ["Markdown>=3.7,<4"]
 # ///
 """Build the offline companion to docs/lift/index.html. Run with uv run --script."""
-import csv
-from decimal import Decimal
+import make_bom
 from html import escape
 from pathlib import Path
 import re
@@ -23,21 +22,22 @@ def article(file):
                          ("../../BOM.md#stage-10-lift-instructions-not-written-yet", "parts"),
                          ("../../WIRING.md#lift", "wiring"), ("fabrication.md", "fabrication")):
         content = content.replace(f'href="{path}"', f'href="#{anchor}"')
+    for chapter in ("balance", "cameras", "motion", "mass", "fit", "arm"):
+        content = content.replace(f'href="../footprint/{chapter}.md"', f'href="../footprint/index.html#{chapter}"')
     return content
 
 
 def basket():
-    with (ROOT / "bom.csv").open(encoding="utf-8", newline="") as stream:
-        rows = [r for r in csv.DictReader(stream) if r["stage"] == "10"]
-    total = sum(Decimal(r["qty"]) * Decimal(r["unit_usd"]) for r in rows)
+    rows = [r for r in make_bom.rows() if r["stage"] == 10]
+    total = sum(make_bom.line_total(r) for r in rows)
     body = []
     for row in rows:
-        price = Decimal(row["qty"]) * Decimal(row["unit_usd"])
-        body.append(f'<tr><td>{escape(row["part"])}</td><td>{escape(row["qty"])}</td>'
-                    f'<td>${price:,.2f}</td><td><a href="{escape(row["link"], quote=True)}">'
+        price = make_bom.money(make_bom.line_total(row)) if row["usd"] is not None else "Unpriced"
+        body.append(f'<tr><td>{escape(row["part"])}</td><td>{row["qty"]}</td>'
+                    f'<td>{price}</td><td><a href="{escape(row["link"], quote=True)}">'
                     f'{escape(row["where"])}</a></td><td>{escape(row["note"])}</td></tr>')
-    return (f'<h1>The lift shopping list</h1><p><strong>${total:,.2f} in listed merchandise.</strong> '
-            'Quantity-one retail purchases, including required supplier pack sizes. USD, December 1, 2026. '
+    return (f'<h1>Stage 10 lift estimate</h1><p><strong>${total:,.2f} in listed merchandise.</strong> '
+            'Planned, deferred Stage 10 purchases for one robot, including supplier pack sizes. USD, December 1, 2026. '
             'Tax, freight, machining, common base equipment and full mobile guarding are additional.</p>'
             '<table><thead><tr><th>Part or stock</th><th>Qty</th><th>Extended</th><th>Product link</th>'
             '<th>Fit and ordering notes</th></tr></thead><tbody>' + "".join(body) + '</tbody></table>')
@@ -62,7 +62,7 @@ p,li{max-width:85ch}a{color:#135e62;text-underline-offset:.2em}a:focus-visible{o
 p:has(>img){max-width:100%}img{display:block;max-width:100%;height:auto}table{border-collapse:collapse;font-size:.88rem;width:100%}
 .scroll,pre{overflow:auto}th,td{padding:.6em .7em;vertical-align:top;text-align:left;border-bottom:1px solid #c4ceca}th{background:#e4ebe5}
 pre{background:#e8eeea;padding:1em}code{font-size:.85em}"""
-    links = [("index.html", "Gallery"), ("#design", "Design"), ("#parts", "Shopping list"), ("#fabrication", "Blanks"), ("#traction", "Balance"),
+    links = [("index.html", "Gallery"), ("#design", "Design"), ("#parts", "Parts estimate"), ("#fabrication", "Blanks"), ("../footprint/index.html#balance", "Wheel loads"), ("#traction", "Earlier square study"),
              ("#structure", "Structure"), ("#wiring", "Wiring")]
     nav = "".join(f'<a href="{url}">{label}</a>' for url, label in links)
     html = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" '

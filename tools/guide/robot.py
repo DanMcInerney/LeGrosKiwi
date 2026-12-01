@@ -1,11 +1,13 @@
-"""Pictures of the finished robot: base, battery, lift, arm and every cable.
+"""Historical square-deck, centre-mast reference illustrations: base, battery, lift, arm and every cable.
 
 Run from the repository root:
     uv run python tools/guide/robot.py            # all four pictures
     uv run python tools/guide/robot.py front under
 
-Writes docs/img/final_front.png, final_rear.png, final_wiring.png and
-final_under.png.
+Writes the historical front, rear, wiring and underside views in
+docs/img/reference-square/. For the selected side-lift robot, open
+cad/out/24x22/robot-folded.FCStd. Its overview camera sits on the fixed
+upper frame; the actual Seeed UVC32 wrist assembly follows the arm.
 
 What is exact and what is not:
   - The structure (deck, wheel modules, lift, shelf, struts, battery, dock
@@ -13,10 +15,7 @@ What is exact and what is not:
     cad/build.py.
   - The arm is Seeed's own mesh set for the B601-DM, posed with the joint
     layout in Seeed's URDF. It needs vendor/ (tools/fetch_vendor.sh).
-  - The electronics are plain boxes of about the right size, placed as
-    WIRING.md's "Where things go" table says. Stage 5 of the build manual
-    fixes the main switch, fuse block and battery monitor; the rest belong to
-    stages 6 to 12, which are not designed joint by joint yet.
+  - The electronics are approximate boxes placed on the original single tier.
   - The cables show what connects to what. Their exact routes, and the cable
     hole through the deck, are not designed yet.
 """
@@ -41,7 +40,7 @@ import scenes as S  # noqa: E402
 from manual_render import Item, Label, View, render, view_dir  # noqa: E402
 from models import C, K, P  # noqa: E402
 
-OUT = os.path.join(M.ROOT, "docs", "img")
+OUT = os.path.join(M.ROOT, "docs", "img", "reference-square")
 ARM_DIR = os.path.join(M.ROOT, "vendor", "reBotArm_control_py", "urdf", "DM")
 ZT = P.DECK_TOP
 LIFT = 240.0                                   # shelf height above its lowest position, mm
@@ -264,7 +263,7 @@ def structure(deck_holes=(), shelf=True):
             (K.box(lxy[0] - lx / 2, lxy[0] + lx / 2, lxy[1] - ly / 2, lxy[1] + ly / 2, base, base + lz * 0.55), "#23262b"),
             (Pos(lxy[0], lxy[1], base + lz * 0.55) * Cylinder(lx / 2 - 3, lz * 0.45, align=None), "#15171a")]
     out.append((Pos(rear + K.REAR_CAM[0], 0, zt + K.REAR_CAM[1]) * K.rear_cam_turn(K.camera_body()), "#2b2f35"))
-    holes = [(x, y, P.M5) for x, y in S.pod_holes()] + [(x, y, d) for x, y, d in deck_holes]
+    holes = [(x, y, P.M5) for x, y in S.pod_holes(M.square_pod_location)] + [(x, y, d) for x, y, d in deck_holes]
     out.append((Pos(0, 0, zt) * K.deck(holes), COL["wood"]))
     return out
 
@@ -407,9 +406,9 @@ def deck_cables(shelf=True):
 
 def under_cables():
     """The wheel motors' chain under the deck, the lead from the cable hole to motor 1, and the signal pair."""
-    out = up(S.chain_cables()[:21])             # the three motor-to-motor cables with their plugs
+    out = up(S.chain_cables(M.square_pod_location)[:21])             # the three motor-to-motor cables with their plugs
     zc = P.DECK_BOTTOM - 8
-    a0, a1 = S.socket_xyz(0, -1)                 # motor 1's free socket: the short cable from its box plugs in here
+    a0, a1 = S.socket_xyz(0, -1, M.square_pod_location)                 # motor 1's free socket: the short cable from its box plugs in here
     out += up([S.plug_block(a0, a1)])
     a1 = (a1[0], a1[1], a1[2] + P.AXLE_Z)
     join = (150.0, 60.0, zc)                     # lever connectors, cable-tied under the deck
@@ -424,7 +423,7 @@ def under_cables():
 
 def robot(shelf=True):
     """Every part and cable. shelf=False leaves out the shelf, the arm and what rides with them, to show the deck."""
-    parts = structure(deck_holes=[(HOLE[0], HOLE[1], 22.0)], shelf=shelf) + up(S.all_modules()) + up(S.bolts()) + battery()
+    parts = structure(deck_holes=[(HOLE[0], HOLE[1], 22.0)], shelf=shelf) + up(S.all_modules(pod_at=M.square_pod_location)) + up(S.bolts(pod_at=M.square_pod_location)) + battery()
     parts += electronics(shelf) + deck_cables(shelf) + under_cables()
     items = S.items(parts)
     if shelf:
@@ -434,9 +433,9 @@ def robot(shelf=True):
 
 def base_only():
     """The deck, the wheel modules and the cables under the deck."""
-    holes = [(x, y, P.M5) for x, y in S.pod_holes()] + [(HOLE[0], HOLE[1], 22.0)]
+    holes = [(x, y, P.M5) for x, y in S.pod_holes(M.square_pod_location)] + [(HOLE[0], HOLE[1], 22.0)]
     deck = [(Pos(0, 0, ZT) * K.deck(holes), COL["wood"])]
-    return S.items(deck + up(S.all_modules()) + up(S.bolts()) + under_cables())
+    return S.items(deck + up(S.all_modules(pod_at=M.square_pod_location)) + up(S.bolts(pod_at=M.square_pod_location)) + under_cables())
 
 
 # --- the pictures --------------------------------------------------------------------------------

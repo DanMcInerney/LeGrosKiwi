@@ -16,7 +16,7 @@ plt.rcParams.update({"figure.facecolor": PAPER, "axes.facecolor": PAPER, "text.c
                      "axes.spines.top": False, "axes.spines.right": False, "font.size": 11})
 
 
-def wheel_figure(cases):
+def wheel_figure(cases, selected):
     keys = ["24x24-serviced", "23.5x23.5", "23x23", "22.5x22.5", "22x22", "24x23", "24x22", "23x22"]
     y = np.arange(len(keys))
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 6), sharey=True, gridspec_kw=dict(wspace=.20))
@@ -29,7 +29,8 @@ def wheel_figure(cases):
         axis.set_title(title, loc="left", fontweight="bold", fontsize=15, pad=12)
         for pos, name in zip(y, keys):
             candidate = cases[name]
-            record = candidate.get("with_candidate_mounting_hardware", candidate["full_reach"])
+            record = (selected["full_reach"] if name=="24x22" else
+                      candidate.get("with_candidate_mounting_hardware", candidate["full_reach"]))
             best = record["nominal"][key]
             lower = record["roller_rows_and_preload"][key]
             axis.plot([lower, best], [pos, pos], color="#abc5bd", lw=3, zorder=1)
@@ -44,14 +45,15 @@ def wheel_figure(cases):
         axis.tick_params(axis="y", length=0, pad=10)
     ax.set_yticks(y, [f'{name.split("-")[0].replace("x", " × ")} in' for name in keys])
     ax.invert_yaxis()
-    fig.text(.075,.082,"●   Nominal contact center and equal wheel preload",color=TEAL,fontsize=11)
-    fig.text(.515,.082,"◇   Worst roller row and ±2% diagonal preload",color=RUST,fontsize=11)
+    fig.text(.075,.098,"●   Nominal contact center and equal wheel preload",color=TEAL,fontsize=11)
+    fig.text(.515,.098,"◇   Worst roller row and ±2% diagonal preload",color=RUST,fontsize=11)
+    fig.text(.075,.032,"Each layout uses the 28 mm Nexus hub datum. The selected 24 × 22 has a fixed overview camera. The other layouts carry the earlier camera post.",fontsize=9)
     fig.savefig(DOC / "wheel-loads.png", dpi=160)
     plt.close(fig)
 
 
-def mass_figure(cases):
-    with (DOC/"mass-ledger.csv").open(newline="", encoding="utf-8") as f:
+def mass_figure(case):
+    with (DOC/"mass-24x22.csv").open(newline="", encoding="utf-8") as f:
         ledger = list(csv.DictReader(f))
     # Apply signed rows at the same point, including removing blanket allowances.
     centers = {}
@@ -60,7 +62,7 @@ def mass_figure(cases):
             continue
         point = tuple(round(float(row[k]), 3) for k in ("cx_mm","cy_mm","cz_mm"))
         centers[point] = centers.get(point, 0.) + float(row["mass_kg"])
-    with (DOC/"mass-groups.csv").open(newline="",encoding="utf-8") as f:
+    with (DOC/"mass-24x22-groups.csv").open(newline="",encoding="utf-8") as f:
         groups = list(csv.DictReader(f))
     whole = next(r for r in groups if r["assembly"]=="WHOLE ROBOT")
     groups = sorted((r for r in groups if r["assembly"]!="WHOLE ROBOT" and float(r["estimated_kg"])>0),
@@ -68,10 +70,9 @@ def mass_figure(cases):
     fig, (ax, bx) = plt.subplots(1,2,figsize=(13,7.7),gridspec_kw={"width_ratios":[1.23,1]})
     fig.subplots_adjust(left=.08,right=.95,top=.80,bottom=.19,wspace=.26)
     fig.suptitle("Where the mass sits",fontweight="bold",fontsize=25,x=.065,y=.968,ha="left")
-    fig.text(.065,.882,"24 × 24 in chassis   ·   battery shifted 60 mm left   ·   each green point is a modeled mass location in the folded robot")
-    case = cases["24x24"]
+    fig.text(.065,.882,"24 × 22 in chassis   ·   fixed overview camera   ·   lowered at joint zero   ·   modeled component masses")
     half = np.array(case["dimensions_mm"][:2])/2
-    area = next(r for r in json.loads((DOC/"fit.json").read_text())["candidates"] if r["id"]=="24x24")["deck_area_mm2"]
+    area = next(r for r in json.loads((DOC/"fit.json").read_text())["candidates"] if r["id"]=="24x22")["deck_area_mm2"]
     leg = np.sqrt((4*np.prod(half)-area)/2)
     h,k=half
     corners=[(-h,k-leg),(-h+leg,k),(h-leg,k),(h,k-leg),(h,-k+leg),(h-leg,-k),(-h+leg,-k),(-h,-k+leg)]
@@ -110,6 +111,7 @@ def mass_figure(cases):
 
 
 if __name__ == "__main__":
-    cases=json.loads((DOC/"balance.json").read_text())["cases"]
-    wheel_figure(cases)
-    mass_figure(cases)
+    cases=json.loads((DOC/"balance-nexus.json").read_text())["cases"]
+    selected=json.loads((DOC/"balance-24x22.json").read_text())["cases"]["24x22"]
+    wheel_figure(cases, selected)
+    mass_figure(selected)

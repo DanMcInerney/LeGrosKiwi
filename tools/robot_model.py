@@ -81,7 +81,8 @@ def build(design, scene=None):
 
     r = d["wheel_radius"]
     for i, (x, y) in enumerate(d["wheels"]):
-        yaw = math.atan2(y, x) + math.pi / 2   # axle points at the deck centre
+        # The pod's axle stays normal to its 45-degree corner chamfer on a rectangle.
+        yaw = math.atan2(math.copysign(1, y), math.copysign(1, x)) + math.pi / 2
         quat = [math.cos(yaw / 2) * math.cos(math.pi / 4), math.cos(yaw / 2) * math.sin(math.pi / 4),
                 math.sin(yaw / 2) * math.sin(math.pi / 4), math.sin(yaw / 2) * math.cos(math.pi / 4)]
         base.add_geom(name=f"wheel{i}", type=mujoco.mjtGeom.mjGEOM_CYLINDER,

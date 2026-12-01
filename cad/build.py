@@ -1,8 +1,9 @@
-"""Build every LeGrosKiwi part, place them on the robot, and check the fit.
+"""Build the selected 24 × 22 deck and raised side-lift assembly.
 
-Run:  uv run python cad/build.py
+Run:  uv run python cad/build.py  (writes cad/out/24x22)
 
-Writes to cad/out/:
+Pass --reference-square to regenerate the earlier 24-inch square enclosed-stage model.
+That historical model writes to cad/out/:
   print/                 one STL per part to print
   step/                  one STEP per part, plus assembly.step with everything in place
   assembly_stl/          one STL per placed part, for rendering (not kept in git);
@@ -83,7 +84,7 @@ def outside_deck(items):
     return out
 
 
-def main():
+def build_square_reference():
     lines, failures = [], []
 
     def say(s=""):
@@ -397,8 +398,8 @@ def main():
     down_top = max(p.bounding_box().max.Z for p in robot if not p.label.endswith("_up"))
     say(f"ROBOT ENVELOPE: {allbb.size.X:.0f} long x {allbb.size.Y:.0f} wide ({allbb.size.Y/25.4:.1f} in); "
         f"{down_top:.0f} mm tall with the lift down, {allbb.max.Z:.0f} mm with it fully up")
-    say(f"wheel contact points: {P.WHEEL_X:.0f} mm fore and aft of centre, {P.WHEEL_Y:.0f} mm either side")
-    say(f"wheel hub: wheel centre {overhang:.1f} mm outboard of the bearing's centre; {wall:.1f} mm of plastic between the "
+    say(f"historical flat-disc wheel proxy: {P.WHEEL_X:.0f} mm fore and aft of centre, {P.WHEEL_Y:.0f} mm either side")
+    say(f"Nexus 14085 physical hub: tread midplane {overhang:.1f} mm outboard of the bearing's centre; {wall:.1f} mm of plastic between the "
         f"M3 holes and the journal; M3 grip {grip:.1f} mm (head seat to the motor's output disc), which suits M3 x 25 "
         f"into the motor's 5 mm deep holes")
     say(f"brace struts: 2 pieces of 20 x 20 extrusion, each {strut_len:.0f} mm long")
@@ -425,4 +426,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reference-square", action="store_true", help="Build the historical square enclosed-stage model")
+    if parser.parse_args().reference_square:
+        build_square_reference()
+    else:
+        from compact import main
+        main()

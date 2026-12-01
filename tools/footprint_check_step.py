@@ -107,13 +107,9 @@ def service_pack_checks(parts,row):
         foot_check.append(dict(deck_seat_mm2=round(volume(Pos(0,0,-.1)*runner,deck)/.1,2),
                                pack_seat_mm2=round(volume(Pos(0,0,.1)*runner,pack)/.1,2),
                                pod_head_gap_mm=round(min(runner.distance_to(p) for p in stack),3)))
-    groups={F.LIFT:"upright_0",F.PACK:"battery",F.BLOCKS:"battery_block_0",F.LIDAR:"lidar",F.DOCK:"dock_keel",
-            **{F.W0+i:f"wheel_{i}" for i in range(4)}}
     bores=[];pilot_skin=[];temp_lig=[];temp_edge=[]
     outline=F.deck_shape(row["length_mm"],row["width_mm"])
-    for role,x,y,d,g in F.named_holes():
-        t=row["transforms_by_label"][groups[g]]
-        x+=t["dx"];y+=t["dy"]
+    for role,x,y,d in F.placed_holes(row):
         z=118.01 if role.startswith("lidar") else 112.01
         bore=Pos(x,y,0)*K.cyl_z(d-.08,129.99-z,z)
         bores.append(volume(bore,deck))
@@ -150,12 +146,9 @@ def export_reference(source,shapes,row,path):
         obj.label=name;obj.color=source[name].color
     outline=F.deck_shape(row["length_mm"],row["width_mm"])
     deck=K.prism_xy(list(outline.exterior.coords)[:-1],112,130)
-    groups={F.LIFT:"upright_0",F.PACK:"battery",F.BLOCKS:"battery_block_0",F.LIDAR:"lidar",F.DOCK:"dock_keel",
-            **{F.W0+i:f"wheel_{i}" for i in range(4)}}
-    for role,x,y,d,g in F.named_holes():
-        t=T[groups[g]]
+    for role,x,y,d in F.placed_holes(row):
         lo=118 if role.startswith("lidar") else 111
-        deck-=Pos(x+t["dx"],y+t["dy"],0)*K.cyl_z(d,131-lo,lo)
+        deck-=Pos(x,y,0)*K.cyl_z(d,131-lo,lo)
     deck.label="concept_deck";deck.color=source["deck"].color;parts.append(deck)
     def box_part(name,bounds,color):
         p=K.box(*bounds);p.label=name;p.color=Color(color);parts.append(p)

@@ -1,7 +1,7 @@
 """The manual's words: stages, steps, parts. build.py turns this into pages.
 
 Facts and where they come from:
-- Dimensions: cad/params.py and the CAD (through the pictures).
+- Dimensions: selected 24 × 22 in footprint and cad/out/24x22/deck_holes.csv.
 - Plugs and the arm's wiring: Seeed wiki "B601-DM Quick Start" (wiring diagram), read 2026-11-25.
 - Motor sockets and what ships with the motor: Seeed's product photos of the DM-J4310-2EC, read 2026-11-25.
 - Commands: motorbridge's command-line source (cli/main.py) and Python API (core.py), read 2026-11-25.
@@ -32,7 +32,7 @@ PARTS = {
     "nut": ("M5 nut", "img/parts/nut.png"),
     "cable22": ("XT30(2+2) cable, 2 plugs", "img/parts/cable22.png"),
     "module": ("Wheel module", "img/parts/module.png"),
-    "deck": ("Plywood, 24 × 24 in, 18 mm", "img/parts/deck.png"),
+    "deck": ("Fresh plywood blank, 24 × 24 in, 18 mm", "img/parts/deck.png"),
     "block": ("2 × 4, about 800 mm", "img/parts/block.png"),
     "battery": ("Battery 24 V 50 Ah", "img/parts/battery.png"),
     "fuseholder": ("Main fuse holder", "img/parts/fuseholder.png"),
@@ -49,7 +49,7 @@ PARTS = {
 OVERVIEW = dict(
     title="LeGrosKiwi build manual",
     goal="Build the robot one small stage at a time. Every stage ends with something that works, and a test that proves it, before the next stage builds on it.",
-    hero=("img/base-done.png", "Where stages 1 to 4 take you: the plywood base on four powered omni wheels, driven from your laptop."),
+    hero=("img/base-done.png", "The 24 × 22 in plywood base on four powered omni wheels. Stage 4 uses a laptop and a tethered bench supply."),
     how=[
         "**Yellow box:** the parts and tools you pick up for that step, with how many.",
         "**Picture:** parts you add in this step are in full colour. Parts you already fitted are pale. Red arrows show which way things move.",
@@ -82,7 +82,7 @@ LATER = [
     ("08", "Lidar", "Fit the lidar and see a scan."),
     ("09", "Charging dock", "Charge by hand, then drive onto the dock."),
     ("10", "Lift", "The lift column stands on the base and moves under control."),
-    ("11", "Arm and cameras", "The arm rides the lift; every camera shows a picture."),
+    ("11", "Arm and cameras", "Fit the overview camera on the fixed upper frame and the Seeed UVC32 assembly at the wrist. Check both views through the lift and arm travel."),
     ("12", "Whole-robot checks", "Stop paths, speed limits, tip test, first pick from the floor."),
 ]
 
@@ -452,7 +452,7 @@ STAGE3 = dict(
 # --------------------------------------------------------------------------------------------------
 STAGE4 = dict(
     no="04", dir="stage-04-deck-and-first-drive", title="Deck and first drive",
-    goal="Cut the plywood deck, drill 16 holes, bolt the four modules on, and drive the wheels from the keyboard with the base upside down. Then, if you like, a slow first roll on the floor.",
+    goal="Cut a fresh 24 × 22 in deck and drill its 16 wheel holes. Install the four modules and check their directions with all wheels supported clear of the bench. The floor roll has a separate electrical acceptance check.",
     proves="The base goes forward, sideways and turns the way you tell it.",
     hero=("img/base-done.png", "The base, right way up: a wheel at each cut corner, at 45 degrees."),
     safety=[
@@ -465,22 +465,23 @@ STAGE4 = dict(
     parts=[("deck", 1), ("module", 4), ("m5x35", 16), ("washer", 32), ("lockwasher", 16), ("nut", 16), ("block", 2)],
     also="the bench wiring and the three motor-to-motor cables from stage 3, painter's tape, cable ties.",
     tools="saw, drill with a 5.5 mm bit (7/32 in), scrap board to drill into, pencil, square, tape measure, awl or nail to prick marks, sandpaper, 4 mm hex key, 8 mm spanner, the printed corner template.",
+    extras=['<p><a href="corner-template.pdf">Download the 1:1 wheel-corner template (US Letter)</a></p>'],
     groups=[
         dict(title="Cut and drill the deck", steps=[
             dict(do="Print the corner template at 100% and check its scale bars.",
                  pics=[("img/corner-template.png", "The corner template: two edge lines, a dashed cut line at 45 degrees, four hole marks and two scale bars.")],
                  how=["File: `corner-template.pdf` in this stage's folder. Print on US Letter at \"actual size\", not \"fit to page\"."],
                  check="The 100 mm bar measures 100 mm and the 4 in bar measures 4 in."),
-            dict(do="Check the sheet is 24 in square, then mark the four corner cuts.",
-                 pics=[("img/deck-cut.png", "The square sheet with each corner cut off at 45 degrees. Each cut starts 188.7 mm, 7 7/16 in, from the corner along both edges.")],
+            dict(do="Rip a fresh blank to 24 in long × 22 in wide, then mark the four corner cuts.",
+                 pics=[("img/deck-cut.png", "The 609.6 × 558.8 mm blank viewed from above. All four 45-degree cuts have equal 188.66 mm legs.")],
                  tray=[("deck", 1)],
-                 how=["From each corner measure **188.7 mm (7 7/16 in)** along both edges, mark, and join the two marks with a line.",
-                      "Write FRONT on one edge and TOP on that face."],
+                 how=["Starting with the 24 in square stock, keep 609.6 mm along the direction of travel. Trim the width to 558.8 mm (22 in). Check the thickness is 18 mm and check the diagonals match. An existing drilled square deck needs fresh wood for this pattern.",
+                      "Write FRONT on a **22-inch edge** and TOP on that face. Mark the centre lines. From each original corner measure 188.66 mm along both edges and join the marks."],
                  check="Each line is 266.8 mm (10 1/2 in) long."),
-            dict(do="Mark the 16 holes, four in each corner, while the sheet is still square.",
+            dict(do="Mark the 16 holes, four in each corner, before cutting off the corners.",
                  pics=[("img/deck-drill.png", "The deck with four holes near each cut corner, and a table of each hole's distance from the two edges.")],
                  how=["Tape the template into a corner with both of its edge lines on the sheet's edges, and prick through the four crosses.",
-                      "Do the same at all four corners. The pattern is the same at each."],
+                      "At each corner register one template edge against the original short end and the other against the original long side. Check the marks against the actual pod. Stage 4 uses only the 16 wheel-pod rows in cad/out/24x22/deck_holes.csv. Later parts use the remaining bores, including two 12 mm-deep lidar pilots."],
                  check="In every corner the four marks are in two pairs, 64 mm apart, 18 mm and 46 mm in from the cut line."),
             dict(do="Cut off the four corners, then drill the 16 holes with a 5.5 mm bit.",
                  pics=[("img/deck-cut.png", "The cutting drawing again: the hatched triangles are the waste.")],
@@ -519,7 +520,7 @@ STAGE4 = dict(
             dict(do="Power strip off. Chain the motors along the deck: short cable into 1, then 1 to 2, 2 to 3, 3 to 4.",
                  pics=[("img/cables.png", "The upside-down base with a cable from motor 1 to 2, 2 to 3 and 3 to 4, and the short cable leaving motor 1 for the lever connectors and USB-CAN board on the bench.")],
                  tray=[("cable22", 3)], tools=["cable ties"],
-                 how=["These are the same three cables as in stage 3. On the deck the motors' side sockets are about 320 mm apart, and a cable routed along the deck runs about 400 mm, which is why they are 50 cm long.",
+                 how=["Use the three 500 mm leads from Stage 3. In the guide model, the straight gaps between the socket exits are 324 mm for motors 1–2, 273 mm for 2–3 and 324 mm for 3–4. Dry-route the actual plugs with their bends and strain relief.",
                       "Lay each cable before you plug it in. Tie the slack to the deck.",
                       "No cable may be able to touch a wheel or the turning hub behind it."],
                  check="Three cables and the short cable, fully home, none tight, none near a wheel. Spin each wheel by hand: it touches nothing."),
@@ -554,6 +555,7 @@ STAGE4 = dict(
         ]),
     ],
     tests=["Each cut edge is 266.8 mm long and an M5 screw passes every hole.",
+           "With the 28 mm wheel grips seated, the nominal wheel centre planes are 467.61 mm apart fore/aft and 416.81 mm apart across the deck. Record the measured spans.",
            "Each module is at its own corner with its mount's outer face on the cut edge; 16 nuts tight.",
            "Upside down, w, a and q turn every wheel the way the chart shows.",
            "Switching the strip off stops all four wheels.",
@@ -563,11 +565,11 @@ STAGE4 = dict(
         ("Two wheels are right and two are wrong", "Two modules are at each other's corners. Run `spin_four.py` and compare with the picture in \"Fit modules 2, 3 and 4\"."),
         ("Forward makes it go sideways", "FRONT is marked on the wrong edge, or all the modules are one corner round. Check against the same picture."),
         ("A cable will not reach", "Do not stretch it. You need the 50 cm cables on stage 3's shopping list."),
-        ("A mount will not line up with the cut edge", "A hole is off. Open it to 6 mm on the side it needs to move. Check the other three in that corner first."),
+        ("A mount will not line up with the cut edge", "Recheck the two blank dimensions, 188.66 mm chamfer legs, printed scale and all four marks against the real flange. Correct the layout on fresh stock if the flange lacks full support."),
         ("It drifts when driving straight on the floor", "Expected at this speed: omni wheels slip a little. Note it for later."),
     ],
     unconfirmed=[
-        "The wheel directions come from the program's geometry, checked against the CAD and by hand, not on a real base.",
+        "The drive program starts with the 14085 drawing geometry: a 28 mm hub grip, 38.4 mm across the rollers and a nominal 312.69 mm yaw lever. Measure each centre from the mounted flange on the bench. After the restrained drive checks pass, compare commanded and measured yaw in a slow floor turn. Roller phase and slip affect the calibration.",
         "How it drives on a real floor.",
         "The supply's current with four motors pushing the base along the floor.",
         "The AC supply has no published reverse-current sink rating. Confirm the braking-energy path on this build before a loaded stop.",
@@ -591,26 +593,30 @@ STAGE5 = dict(
         "Keep all wheel drives disconnected. A LiTime pack can reach 29.2 V. Both 24 V DM-J4310 drive revisions allow 28 V maximum. Never parallel the pack and the bench supply.",
     ],
     parts=[("battery", 1), ("fuseholder", 1), ("fuse40", 1), ("mainswitch", 1), ("fuseblock", 1), ("fuse15", 1), ("shunt", 1), ("lug", 8), ("ring", 2)],
-    also="8 AWG and 14 AWG red and black wire, heat-shrink, battery strap and two loops, two 130 × 20 × 10 mm birch runners from scrap, wood for three side/front stops and a temporary rear stop, fixing screws and two separate insulated branch terminals.",
+    also="Insulating mounting surface and hardware matched to the delivered devices, 8 AWG and 14 AWG red and black wire, heat-shrink, battery strap and two loops, two 130 × 20 × 10 mm birch runners from scrap, wood for three side/front stops and a temporary rear stop, fixing screws and two separate insulated branch terminals.",
     tools="lug crimper, ratchet crimper, wire cutters and strippers, heat gun or lighter, an adjustable spanner (the studs are a mix of inch and metric sizes), screwdriver, drill, multimeter, tape, a piece of string.",
-    extras=['<figure><img src="img/cables.png" alt="The five heavy leads A to E, each with the lug it needs at each end and its rough length."></figure>'],
+    extras=['<figure><img src="img/cables.png" alt="The five heavy leads A to E, with their required terminal sizes. Cut lengths follow the actual routes."></figure>'],
     groups=[
         dict(title="Place the parts on the deck", intro="The base is the right way up, on the floor or a low table. Nothing is wired yet.", steps=[
             dict(do="Raise the battery case clear of the pod bolts on two runners.",
-                 pics=[("img/battery-support.svg", "Battery cross-section and plan of the serviced 24-inch deck. Two birch runners support the case above every wheel-pod bolt head and washer. The separate rear wood stop is temporary.")],
+                 pics=[("img/battery-support.svg", "Battery support detail on the 24 × 22 in deck. Two birch runners support the case above every wheel-pod bolt head and washer. The separate rear wood stop is temporary.")],
                  tray=[("battery", 1)], tools=["straightedge", "depth gauge", "drill", "screwdriver"],
-                 how=["Cover both terminals. Use a footprint template first. Locate the case centre 130 mm behind and 60 mm left of deck centre with its long side across the robot. Remove the pack for drilling.",
-                      "Fix both flat runners clear of pod bolts and washers. Recess their fixings below the bearing faces. Verify both runners contact a load-bearing portion of the case over their length and cannot slide. Measure actual head/washer height including tolerances.",
-                      "Fit front and side stops plus a temporary rear block before the dock is present. Strap the pack at the verified eye locations, clear of terminals and handle. Verify both fore/aft and sideways retention and lift the pack out once to check cable and service clearance.",
-                      "The final dock stand and its two rear stop inserts replace the temporary rear block. Prove containment in that configuration and leave the connector backshell, cable bend and unplug path free."],
-                 warn="A wheel-pod bolt must never carry battery-case or strap load. If either runner rocks, the base bows onto a fixing, or the strap presses on a terminal, correct the support before fitting any leads.",
-                 check="Record the smallest loaded case-to-head gap with the strap tight. All fasteners clear, both runners bear evenly, the pack stays restrained and insulated tools can reach each terminal."),
-            dict(do="Screw the main switch, the fuse block and the battery monitor to the deck, in front of the battery on the right.",
-                 tray=[("mainswitch", 1), ("fuseblock", 1), ("shunt", 1)], tools=["screwdriver", "wood screws"],
-                 how=["Lay the boards and actual cable bend radii on the deck before drilling. Reserve the right-side lift foot and backstay locations on the side-lift design. Leave access for the fuse cover and an insulated spanner.",
-                      "Turn the fuse block so its two studs face the switch.",
-                      "Turn the main switch to **OFF**."],
-                 check="Three parts fixed, switch OFF, nothing wired."),
+                 how=["Cover both terminals and use a case template for drilling. Coordinates below are millimetres from deck centre with +x forward, +y left and z above the floor. Centre the 168 × 260 mm footprint at (−130,+60), long side across the robot. Deck top is z130. Pack bottom will be z140.",
+                      "Make two 130 × 20 × 10 mm runners, long axes front to rear. Set their centres at (−135,−25) and (−125,+145). Fix both against sliding with all heads recessed. The CAD allows 3 mm between case and a 7 mm pod head/washer stack. Check the real case has load-bearing surfaces above both strips."],
+                 check="Seat the pack on both runners. It rests evenly without rocking and every fastener clears its case."),
+            dict(do="Fit the three permanent stops, temporary rear block and strap.",
+                 pics=[("img/battery.png", "The strapped case on the selected deck with the temporary rear stop. The terminal boots and actual strap hardware must be fitted on the delivered parts.")],
+                 how=["Cut four 89 × 30 × 38 mm blocks, with 38 mm vertical. Set the front centre at (−31,0) with the 89 mm axis across the deck. Set the side centres at (−119,−85) and (−119,+205) with that axis fore/aft. Fasten from below through the six Ø4.5 mm deck clearances. Check screw grip.",
+                      "Set the temporary rear block across the robot at (−229,+60). Candidate fixing centres are (−229,+35) and (−229,+85). Check the underside, future dock bores and actual screw grip before drilling.",
+                      "Mount the strap eyes on the stop tops at (−119,−80) and (−119,+200), z168, with dedicated load-rated fixings. Strap clear of handle and terminals. Reserve 40 mm above the pack for boots and tools."],
+                 warn="Under strap load and deck flex the case must stay clear of all bolt heads. Keep the pack isolated until the stops and strap restrain it in both directions.",
+                 check="Record the smallest loaded case-to-fastener gap. Check runner contact and lift the pack out once to prove the service path."),
+            dict(do="Place the switch, fuse block and shunt on a removable insulating mounting surface.",
+                 pics=[("img/layout.png", "Top view of the selected deck with the battery, future two-tier bay, lidar, lift anchors and rear connector interface located from deck centre.")],
+                 how=["Lay out the actual devices, covered lugs and cable bends at the forward accessible edge of the reserved stack centred at (+69,+109). Both footprints are 120 mm fore/aft × 230 mm across. The lower tier spans z140–200. Clearance and the 6 mm upper tray occupy z200–215. The upper tier spans z215–275.",
+                      "The STEP reserves space for equipment. Mock up both tiers and the delivered fuse, switch, shunt and cable exits. Leave space for a spanner, fuse cover, cooling, insulated mounts and removal of the upper tray. Protect the eight lift anchors and backers at right, and the lidar centre at (+180,+44). Its two Ø2.5 mm pilots are only 12 mm deep.",
+                      "Match fasteners to the real equipment and mounting surface after the fit check. If the devices or wires exceed the reserved space, complete this no-load test on a secured insulating bench panel. Defer permanent drilling until the assembly fits. Secure the main fuse holder close enough to keep the positive pack-to-fuse lead at most 150 mm. Set the switch OFF."],
+                 check="All devices and test points are secure and accessible. The pack is disconnected, the fuse holder empty and the wheel leads isolated."),
         ]),
         dict(title="Learn the joints", steps=[
             dict(do="Crimp one practice lug on a scrap of 8 AWG wire.",
@@ -641,7 +647,7 @@ STAGE5 = dict(
             dict(do="Fit a 15 A fuse in the fuse block's last slot and wire that slot with a red and a black wire.",
                  pics=[("img/w-branch.png", "A red wire from the last circuit's plus screw and a black wire from its minus screw, their far ends free.")],
                  tray=[("fuse15", 1), ("ring", 2)], tools=["ratchet crimper"],
-                 how=["Cut a red and a black 14 AWG wire, each long enough to reach motor 1's lever connectors with slack.",
+                 how=["Route red and black 14 AWG leads to two separate insulated test points at the accessible tray edge. Include strain relief and enough slack for the meter probes.",
                       "Crimp a blue ring terminal on one end of each. Red goes under the last slot's **+** screw; black under the screw opposite it on the **−** side.",
                       "Strip 11 mm from the free ends. Wrap each bare end in tape for now and keep them apart."],
                  check="Tug both ring terminals. The two free ends are taped and apart."),
@@ -699,6 +705,7 @@ STAGE5 = dict(
         ("The battery monitor shows current the wrong way round, or none", "Something is bolted to BATTERY MINUS that should be on SYSTEM MINUS, or to the battery's minus terminal directly. Only lead E goes there."),
     ],
     unconfirmed=[
+        "At Stage 9, fit the stand and two 26 × 6 × 28 mm rear inserts in place of the temporary rear block. Isolate and lift out the battery during the exchange, then recheck restraint. The CAD shows the TE reference connector. Fit-check the proposed Anderson adapter, boots, cable bend and unplug path on a jig. Preserve 30 mm for the straight tail. The 19 mm guides taper on the outer face to 8 mm over the last 45 mm.",
         "None of these parts has been wired or powered together.",
         "The main fuse holder's clamps and the size of wire they take.",
         "Which end of the battery its plus terminal is on. Leads D and E are cut to fit the real battery.",

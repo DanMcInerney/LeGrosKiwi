@@ -34,18 +34,20 @@ VIEWS = ("folded-at-dock", "raised-at-counter", "lift-cutaway")
 COUNTER_POSE = tuple(np.radians((0, -95.6, -63.8, 33.6, 0, 0)))
 
 
-def detailed_base(path):
+def detailed_base(path, pod_at=models.square_pod_location, strap=None):
     """Use the construction manual's detailed purchased parts and wheel bolts."""
     wheel_pieces = scenes.module((), new=("motor", "csk", "bearing", "inserts", "m3", "wheel", "m5"))
     pieces = [
-        (models.pod_location(i) * shape, colour)
+        (pod_at(i) * shape, colour)
         for i in range(4) for shape, colour in wheel_pieces
     ]
-    pieces += scenes.bolts()
-    pieces += sum((scenes.nut_stack(i) for i in range(4)), [])
+    pieces += scenes.bolts(pod_at=pod_at)
+    pieces += sum((scenes.nut_stack(i, pod_at=pod_at) for i in range(4)), [])
     battery = scenes.battery_box()[1:]  # Keep the actual battery CAD envelope.
     # The battery strap follows the loops' measured x coordinate in the CAD.
-    battery += [(Pos(models.P.STRAP_X - models.P.BATT_CX, 0, 0) * s, c) for s, c in scenes.strap()]
+    if strap is None:
+        strap = [(Pos(models.P.STRAP_X - models.P.BATT_CX, 0, 0) * s, c) for s, c in scenes.strap()]
+    battery += strap
     batches = defaultdict(list)
     for group, shapes in (("wheel", pieces), ("battery", battery)):
         for shape, colour in shapes:
@@ -65,11 +67,11 @@ def detailed_base(path):
     np.savez_compressed(path, **packed)
 
 
-def arm_meshes(high_pose=COUNTER_POSE):
+def arm_meshes(high_pose=COUNTER_POSE, include_wrist=False, low_pose=(0,)*6):
     """Preserve each URDF visual's origin, file, finish and joint-chain transform."""
     arm_dir = Path(ARM_DIR) / "urdf"
     materials = {}
-    root, low = arm_links(pose=(0,) * 6, grip=0)
+    root, low = arm_links(pose=low_pose, grip=0)
     _, high = arm_links(pose=high_pose, grip=0)
     for material in root.findall("material"):
         rgba = list(map(float, material.find("color").get("rgba").split()))
@@ -88,8 +90,14 @@ def arm_meshes(high_pose=COUNTER_POSE):
                 transform[:3, :3] = Rotation.from_euler("xyz", np.fromstring(origin.get("rpy", "0 0 0"), sep=" ")).as_matrix()
             transform[:3, :3] *= np.fromstring(mesh.get("scale", "1 1 1"), sep=" ")
             finish = visual.find("material").get("name")
-            parts.append(dict(name=visual.get("name") or source.stem, file=str(source), colour=materials[finish],
+            parts.append(dict(name=visual.get("name") or source.stem, link=name, file=str(source), colour=materials[finish],
                               finish=finish, low=(low[name] @ transform).tolist(), high=(high[name] @ transform).tolist()))
+    if include_wrist:
+        from wrist_camera import camera_visuals
+        for row in camera_visuals():
+            transform = row.pop("transform")
+            parts.append(dict(**row, link="end_link", low=(low["end_link"] @ transform).tolist(),
+                              high=(high["end_link"] @ transform).tolist()))
     return parts
 
 

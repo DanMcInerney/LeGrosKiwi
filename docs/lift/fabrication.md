@@ -1,6 +1,10 @@
 # Stock and fabrication references
 
+Stage 10 is a preliminary stock estimate. Fit the delivered hardware before drilling, tapping or ordering finished machining. [Current rectangular deck, hole schedule and assemblies](../../BUILD.md#layout)
+
 The ¼ in aluminum plate blank is 304.8 × 914.4 mm. The arrangement below fits the major flat plates, the moving chain anchor, twelve truck spacer layers, four heel-packer layers, both arm clamps and a blank for the nut-housing shim. Grainger specifies ±0.084 in width and ±3 in length. The layout fits the minimum 302.67 × 838.2 mm blank, using rectangular bounding stock, 3 mm between cuts and a 3 mm edge reserve. Check the actual saw kerf, workholding and edge finishing allowances. The nut-housing shim is faced to fit. Measure the arm plate and truck stack before sizing the shims. Other thin folded tabs, the structural angles, the sleeves and the steel parts need their own stock. [Supplier dimensions and tolerances](https://www.grainger.com/product/Aluminum-Plate-6061-2ARH9)
+
+The fixed overview camera mounts on the 6.35 mm motor support plate. Its two new Ø5.5 mm through-holes are at (112, −215) and (138, −215) mm in chassis x-forward, y-left coordinates. Transfer from the selected plate solid when marking the local blank. Print the ribbed bracket and check the delivered camera and cable before fastening it to the cap. The moving post and its socket are omitted. [Print the camera bracket (STL)](../../cad/out/24x22/overview_fixed_bracket.stl) · [Bracket STEP](../../cad/out/24x22/overview_fixed_bracket.step) · [Cap plate STEP](../../cad/out/24x22/motor_lower_plate.step)
 
 ## Plate layout
 
@@ -37,7 +41,7 @@ Coordinates in millimetres from the top-left of the drawing. The table gives x a
 
 ## Individual part files
 
-The three dimensions below are the installed chassis-axis extents x × y × z. These extents describe the finished solids and include any flanges or inclination. For a diagonal stay, measure the axis length in the STEP before sawing. For a bent or welded part, lay out its flat pattern or blanks from the profile and the chosen process. The deck file includes both previous holes and the new lift pattern. When starting a fresh panel, omit obsolete holes after verifying all retained wheel, battery and dock interfaces. [Materials and purchase quantities](../../BOM.md#stage-10-lift-instructions-not-written-yet) · [Load checks](structure.md)
+The three dimensions below are the installed chassis-axis extents x × y × z. These extents describe the finished solids and include any flanges or inclination. For a diagonal stay, measure the axis length in the STEP before sawing. For a bent or welded part, lay out its flat pattern or blanks from the profile and the chosen process. These local lift shapes carry over from the earlier assembly. For absolute placements and the fresh rectangular deck use the [selected mechanical STEP](../../cad/out/24x22/assembly-lowered.step). [Materials and purchase quantities](../../BOM.md#stage-10-lift-instructions-not-written-yet) · [Load checks](structure.md)
 
 | STEP file | Installed extents (mm) |
 |---|---:|
@@ -58,7 +62,7 @@ The three dimensions below are the installed chassis-axis extents x × y × z. T
 | [bearing_tie_upper](../../cad/out/consumer-lift/parts/bearing_tie_upper.step) | 6.35 × 76 × 39 |
 | [motor_cap_clip_0](../../cad/out/consumer-lift/parts/motor_cap_clip_0.step) | 19.2 × 22 × 38.1 |
 | [motor_cap_clip_1](../../cad/out/consumer-lift/parts/motor_cap_clip_1.step) | 19.2 × 22 × 38.1 |
-| [motor_lower_plate](../../cad/out/consumer-lift/parts/motor_lower_plate.step) | 149 × 146 × 6.35 |
+| [motor_lower_plate](../../cad/out/24x22/motor_lower_plate.step) | 149 × 146 × 6.35 |
 | [motor_face_plate](../../cad/out/consumer-lift/parts/motor_face_plate.step) | 90 × 86 × 6.35 |
 | [block_spacer_0_0](../../cad/out/consumer-lift/parts/block_spacer_0_0.step) | 19.05 × 41 × 60 |
 | [block_spacer_0_1](../../cad/out/consumer-lift/parts/block_spacer_0_1.step) | 19.05 × 41 × 60 |
@@ -98,4 +102,3 @@ The three dimensions below are the installed chassis-axis extents x × y × z. T
 | [screw_rear_shield](../../cad/out/consumer-lift/parts/screw_rear_shield.step) | 3 × 66 × 872 |
 | [positive_stop_0](../../cad/out/consumer-lift/parts/positive_stop_0.step) | 108 × 6.35 × 44 |
 | [positive_stop_1](../../cad/out/consumer-lift/parts/positive_stop_1.step) | 108 × 6.35 × 39 |
-| [deck](../../cad/out/consumer-lift/parts/deck.step) | 609.6 × 609.6 × 18 |

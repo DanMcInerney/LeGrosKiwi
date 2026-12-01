@@ -21,6 +21,7 @@ from build123d import Cone, Cylinder, Location, Pos, RegularPolygon, Rot, extrud
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "cad"))
+from guide import layout
 import params as P  # noqa: E402
 import parts as K  # noqa: E402
 
@@ -29,7 +30,8 @@ MOTOR_BACK = -P.POD_WALL - P.MOTOR_L          # back of the motor housing
 MOTOR_FACE = -P.POD_WALL                      # motor's mounting face, against the pod wall
 DISC_FACE = K.HUB_DISC_X                      # face of the motor's output disc
 WHEEL_IN = P.HUB_FLANGE_X                     # wheel's inner face = hub adapter's flange face
-HUB_LEN = 28.0                                # wheel hub length, from the Nexus 14085 drawing (BUILD.md)
+HUB_LEN = P.WHEEL_HUB_GRIP
+WHEEL_MIDDLE = WHEEL_IN + HUB_LEN / 2
 WHEEL_HUB_OD = 66.0                           # not published; picture only
 CSK_TOP = -0.4                                # countersunk head sits 0.4 mm below the bearing face
 M3_SEAT = K.HUB_SCREW_SEAT                    # where the M3 x 25 heads bear in the hub adapter
@@ -67,13 +69,14 @@ def bearing():
 
 def wheel_rim():
     """The roller ring of the omni wheel (152 mm, 38.4 mm wide)."""
-    return K.cyl_x(P.WHEEL_D, P.WHEEL_W, WHEEL_IN) - K.cyl_x(P.WHEEL_D - 26, P.WHEEL_W + 2, WHEEL_IN - 1)
+    inner = WHEEL_MIDDLE - P.WHEEL_W / 2
+    return K.cyl_x(P.WHEEL_D, P.WHEEL_W, inner) - K.cyl_x(P.WHEEL_D - 26, P.WHEEL_W + 2, inner - 1)
 
 
 def wheel_hub():
     """Hub (25 mm bore, six 5.2 mm holes on 47.5 mm, 28 mm long) and a web out to the rim."""
     hub = K.cyl_x(WHEEL_HUB_OD, HUB_LEN, WHEEL_IN)
-    hub += K.cyl_x(P.WHEEL_D - 24, 6, WHEEL_IN + P.WHEEL_W / 2 - 3)
+    hub += K.cyl_x(P.WHEEL_D - 24, 6, WHEEL_MIDDLE - 3)
     hub -= K.cyl_x(P.HUB_BORE, P.WHEEL_W + 2, WHEEL_IN - 1)
     for y, z in WHEEL_RING:
         hub -= Pos(0, y, z) * K.cyl_x(5.2, P.WHEEL_W + 2, WHEEL_IN - 1)
@@ -151,28 +154,18 @@ WHEEL_NAMES = ("front-left", "rear-left", "rear-right", "front-right")
 
 
 def pod_location(i: int) -> Location:
-    """Pod frame -> robot frame for wheel i, as cad/build.py places it."""
+    """Pod frame to the 24 × 22 in robot frame, at the selected CAD wheel pose."""
     ang = WHEEL_ANGLES[i]
     a = math.radians(ang)
     fx = math.copysign(P.POD_FACE_X, math.cos(a))
     fy = math.copysign(P.POD_FACE_Y, math.sin(a))
-    return Pos(fx, fy, P.AXLE_Z) * Rot(0, 0, ang)
-
-
-def wheel_pod_holes() -> list[tuple[float, float]]:
-    """The 16 wheel-mount holes in the deck, (x forward, y left) from the deck centre, mm."""
-    out = []
-    for i in range(4):
-        loc = pod_location(i)
-        for x, y in K.POD_BOLTS:
-            p = (loc * Pos(x, y, 0)).position
-            out.append((p.X, p.Y))
-    return out
+    t = layout.SHIFTS[f"wheel_pod_{i}"]
+    return Pos(fx+t["dx"], fy+t["dy"], P.AXLE_Z) * Rot(0, 0, ang)
 
 
 def deck_with_wheel_holes():
     """The deck, top face at z = DECK_TOP, with only the 16 wheel-mount holes."""
-    return Pos(0, 0, P.DECK_TOP) * K.deck([(x, y, P.M5) for x, y in wheel_pod_holes()])
+    return Pos(0, 0, P.DECK_TOP) * layout.deck_solid()
 
 
 def deck_bolt_stack(x_pod, y_pod):
