@@ -12,5 +12,8 @@ dependencies = [
     "trimesh>=5",
 ]
 
+[project.optional-dependencies]
+motion = ["python-fcl==0.7.0.11"]
+
 [tool.uv]
 package = false

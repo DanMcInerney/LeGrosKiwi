@@ -74,6 +74,8 @@ def rewrite(html: str, here: str) -> str:
             stage = re.fullmatch(r"(stage-\d\d)[^/]*/index\.html", path)
             if stage:
                 return f'href="#{stage.group(1)}"'
+            if path.endswith("/corner-template.pdf"):
+                return f'href="{path}"'
             return f'data-file="{path}"'
         return f'{attr}="{path}"'
 
@@ -125,6 +127,8 @@ def pdfs():
     pages = [(ROOT / "index.html", "00-overview"), (ROOT / "shopping-list.html", "00-shopping-list")]
     pages += [(s / "index.html", s.name[6:]) for s in stage_dirs() if ready(s)]
     pdf_names = {page.as_uri(): f"{name}.pdf" for page, name in pages}
+    corner = ROOT / "stage-04-deck-and-first-drive" / "corner-template.pdf"
+    pdf_names[corner.as_uri()] = "04-corner-template-print-at-100-percent.pdf"
     for page, name in pages:
         target = out / f"{name}.pdf"
         document = HTML(filename=str(page)).render()

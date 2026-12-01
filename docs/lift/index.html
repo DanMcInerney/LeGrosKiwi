@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LeGrosKiwi — the side lift</title>
+<style>
+  * { box-sizing: border-box }
+  html { background: #f8f8f4; color: #142c30; font: 17px/1.55 system-ui,sans-serif }
+  body { margin: 0 }
+  header, main, footer { max-width: 1240px; margin: auto; padding: 0 clamp(18px,4vw,64px) }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; padding-top: 22px; padding-bottom: 18px; border-bottom: 1px solid #cad0c8 }
+  nav { display: flex; gap: .55em 1.4em; flex-wrap: wrap }
+  header strong { font-family: Georgia,serif; font-size: 1.35rem }
+  a { color: #135e62; text-decoration-thickness: 1px; text-underline-offset: .22em }
+  a:hover { color: #7f381c }
+  a:focus-visible { outline: 3px solid #3c8989; outline-offset: 4px }
+  h1,h2 { font-family: Georgia,serif; color: #122e32; font-weight: 500; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance }
+  h1 { font-size: clamp(2.6rem,5.5vw,5rem); max-width: 16ch; margin: .48em 0 .24em }
+  h2 { font-size: clamp(2rem,3.2vw,3rem); margin: 1.2em 0 .4em }
+  p { max-width: 78ch }
+  .intro { font-size: clamp(1.05rem,1.65vw,1.38rem); max-width: 69ch; margin: 0 }
+  .files { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin: 1.1em 0 1.5em; align-items: center }
+  .download { display: inline-block; padding: .5em .85em; background: #173f40; color: white; border-radius: .25rem; text-decoration: none }
+  .download:hover { background: #25575a; color: white }
+  figure { margin: 1.1rem 0 2.3rem }
+  figure a { display: block; background: #e9ece8 }
+  figure img { display: block; width: 100%; height: auto }
+  figcaption { color: #3e5251; font-size: .93rem; max-width: 86ch; margin-top: .6em }
+  .facts { border-top: 1px solid #bbc7c2; border-bottom: 1px solid #bbc7c2; margin: 1.8rem 0; padding: 1rem 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
+  .facts div { display: grid; gap: .08rem } .facts b { font: 500 clamp(1.6rem,3.4vw,2.7rem)/1.15 Georgia,serif }
+  .facts span { color: #3c5351; font-size: .9rem }
+  section { scroll-margin-top: 20px }
+  .links { padding-left: 1.2em } .links li { margin: .35rem 0 }
+  footer { margin-top: 2.5rem; padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid #cad0c8; color: #435453; font-size: .86rem }
+  @media(max-width:680px) { header { align-items:flex-start; flex-direction:column; gap:.45em } .facts { gap:.45rem } .facts span { font-size:.8rem } figure { margin-bottom:1.5rem } }
+</style>
+<header><strong>LeGrosKiwi</strong><nav aria-label="Gallery sections"><a href="#lift">Lift travel</a><a href="#mast">Inside the lift</a><a href="#bench">CAD and tests</a></nav></header>
+<main>
+  <h1>A side lift for the 24 × 22 in chassis</h1>
+  <p class="intro">Fold the B601-DM forward and part of its shoulder sits 272.5 mm behind its mounting axis. A right-hand mast leaves the elbow room to fold. A short aluminum bridge brings the arm 25.4 mm left of the chassis centerline.</p>
+  <div class="files"><a class="download" href="../../cad/out/24x22/robot-parked.FCStd">Open the parked robot in FreeCAD</a><a href="../../cad/out/24x22/robot-raised.FCStd">Raised robot</a><a href="engineering.html#design">Engineering notes</a></div>
+  <figure><a href="../story/parked-layout.jpg"><img src="../story/parked-layout.jpg" alt="Transport pose on the rectangular deck and a plan comparing it with the zero-joint reference overhang"></a><figcaption>The transport park keeps the arm inside the wheels. The dashed outline marks the gripper’s reach in the zero-joint reference fold. The charging stand shows the TE reference face. Fitting the planned Anderson connector requires new adapter plates and pilots.</figcaption></figure>
+  <div class="facts"><div><b>558.8 mm</b><span>Chassis width</span></div><div><b>609.6 mm</b><span>Deck length</span></div><div><b>600 mm</b><span>Vertical carriage travel</span></div></div>
+  <section id="lift"><h2>From floor to countertop</h2><p>The mounting face rises from 300 to 900 mm above the floor. A 0.5 kg counter pickup brought the modeled shoulder close to its 9 N·m continuous rating. Moving the target 62 mm closer and changing the wrist angle lowered demand from 9.61 to 8.18 N·m. Park the chassis for raised work and use a supported dummy load to qualify the lift.</p>
+  <figure><video controls preload="none" playsinline style="display:block;width:100%" poster="../story/lift.jpg" aria-label="Animation of the right-side lift on the rectangular chassis" src="../story/lift.mp4"></video><figcaption><a href="../story/lift.mp4">Play the lift assembly animation</a> · <a href="../footprint/index.html#arm">Inspect the arm model and torque estimates</a></figcaption></figure></section>
+  <section id="mast"><h2>Inside the side lift</h2><p>Four bearing blocks on two steel rails resist the moment of the arm reaching off the shelf. The screw provides vertical thrust. Braces, a through-bolted foot and backing plates take the load back into the plywood deck.</p>
+  <figure><a href="images/lift-cutaway.png"><img src="images/lift-cutaway.png" alt="Cutaway of the shared rail, screw, braced mast and arm shelf"></a><figcaption>This cutaway shows the mechanism shared with the earlier square model. The rectangular assembly below locates its anchors, service bays and battery.</figcaption></figure>
+  <figure><a href="../footprint/fit-plan.png"><img src="../footprint/fit-plan.png" alt="Dimensioned plan of the folded arm, wheel contacts and tapered rear dock guides"></a><figcaption>The plan shows the zero-joint reference fold and its 934 mm turn. In the low transport park, the arm stays inside the wheel envelope and the centered turn measures 805.7 mm. Measure the guarded and fully wired robot before navigating confined spaces.</figcaption></figure></section>
+  <section id="bench"><h2>Open it on the bench</h2>
+  <p>The arm can turn when it first moves into the tested ready pose. Keep the wrist camera beside the gripper, route its lead through the full yaw path and fix the overview camera on the motor support plate. <a href="../story/park.mp4">Watch the park and yaw animation</a> · <a href="../footprint/index.html#motion">Joint sequence and clearances</a> · <a href="../footprint/index.html#cameras">Camera views and mount</a>.</p>
+  <ul class="links">
+    <li>Inspect the mechanical assemblies as <a href="../../cad/out/24x22/assembly-lowered.step">lowered STEP</a> and <a href="../../cad/out/24x22/assembly-raised.step">raised STEP</a>. Mark the fresh deck from its <a href="../../cad/out/24x22/deck_holes.csv">rectangular hole schedule</a>.</li>
+    <li>Stage 10 purchases are deferred. Inspect the <a href="engineering.html#parts">priced lift estimate</a>, <a href="engineering.html#fabrication">stock blanks</a>, <a href="engineering.html#structure">joint and beam calculations</a> and <a href="engineering.html#wiring">brake and limit-switch wiring</a>.</li>
+    <li>Read the <a href="../footprint/index.html#balance">selected wheel loads and braking results</a> before testing the supported lift or assigning drive limits.</li>
+  </ul></section>
+</main>
+<footer>LeGrosKiwi by Dan McInerney. The chassis is under construction. Lift, arm and docking performance are model predictions. Seeed Studio supplied the reBot B601-DM geometry. <a href="../../LICENSE">Licenses and source credits</a>.</footer>
+</html>

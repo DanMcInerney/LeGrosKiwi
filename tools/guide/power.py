@@ -100,7 +100,7 @@ def run(a, b, kind, hl, via=None, a_dir=0, b_dir=0):
     return Wd.cable(pts, kind, hl, plugs=(False, False))
 
 
-def board(show=(), hilite=(), sw_on=False, fuse=False, motor=False, note_text=""):
+def board(show=(), hilite=(), sw_on=False, fuse=False, note_text=""):
     """The whole power wiring. show: names of the leads present. hilite: the ones this step adds."""
     s = ""
     bat, bp = battery(60, 690)
@@ -108,8 +108,8 @@ def board(show=(), hilite=(), sw_on=False, fuse=False, motor=False, note_text=""
     swi, sp = switch(470, 250, sw_on)
     fb, bk = fuse_block(860, 150, "f15" in show)
     sh, hp = shunt(560, 700)
-    wa, wp = wago(1340, 250, "")
-    wb, wq = wago(1340, 400, "")
+    _, wp = wago(1340, 250, "")
+    _, wq = wago(1340, 400, "")
     s += bat + fh + swi + fb + sh
     def on(n): return n in show
     def hl(n): return n in hilite
@@ -129,19 +129,9 @@ def board(show=(), hilite=(), sw_on=False, fuse=False, motor=False, note_text=""
     if on("B"):
         s += run(bk["c1p"], wp["l"], "red14", hl("B"), a_dir=-70, b_dir=20)
         s += run(bk["c1n"], wq["l"], "blk14", hl("B"), a_dir=70, b_dir=-10)
-        if on("P"):
-            s += wa + wb + text(1375, 335, "lever connectors", 20, "bold")
-        else:
-            s += rect(wp["l"][0] - 6, wp["l"][1] - 10, 44, 20, "#6fa8dc", sw=2, r=4) + rect(wq["l"][0] - 6, wq["l"][1] - 10, 44, 20, "#6fa8dc", sw=2, r=4)
-            s += text(1450, 345, "free ends:\ntaped, kept apart", 20, "bold")
-    if on("P"):
-        s += run(wp["r"], (1500, 560), "red14", hl("P"), a_dir=0, b_dir=90)
-        s += run(wq["r"], (1470, 560), "blk14", hl("P"), a_dir=0, b_dir=90)
-        s += Wd.plug("xt30_22", 1485, 590, 90)
-        s += text(1485, 650, "the short cable\nalready on motor 1", 20, "bold")
-        if motor:
-            m, _ = Wd.motor(1440, 800, "Motor 1", 1, r=64)
-            s += m
+        for end in (wp["l"], wq["l"]):
+            s += rect(end[0]-6, end[1]-10, 44, 20, "#6fa8dc", sw=2, r=4)
+        s += text(1450, 345, "isolated ends;\nmotors unplugged", 19, "bold")
     for name, (bx, by), letter in (("R1", (52, 610), "D"), ("R2", (400, 510), "A"), ("R3", (745, 300), "B"), ("K1", (490, 750), "E"), ("K2", (795, 570), "C")):
         if on(name):
             s += Wd.badge(bx, by, letter, 22)
@@ -152,7 +142,7 @@ def board(show=(), hilite=(), sw_on=False, fuse=False, motor=False, note_text=""
     return svg(s, 1600, 1000)
 
 
-ALL = ("R1", "R2", "R3", "K1", "K2", "S", "B", "P", "f15")
+ALL = ("R1", "R2", "R3", "K1", "K2", "S", "B", "f15")
 
 
 def reg(name, path, **kw):
@@ -163,22 +153,21 @@ def reg(name, path, **kw):
 
 
 P5 = "stage-05-battery-power/img/"
-reg("p5_all", P5 + "w-all.svg", show=ALL, fuse=True, motor=True)
+reg("p5_all", P5 + "w-all.svg", show=ALL, fuse=True, note_text="Unloaded distribution test")
 reg("p5_r2r3", P5 + "w-red.svg", show=("R2", "R3", "f15"), hilite=("R2", "R3"))
 reg("p5_k2s", P5 + "w-neg.svg", show=("R2", "R3", "K2", "S", "f15"), hilite=("K2", "S"))
 reg("p5_branch", P5 + "w-branch.svg", show=("R2", "R3", "K2", "S", "B", "f15"), hilite=("B",))
 reg("p5_batt", P5 + "w-batt.svg", show=("R1", "R2", "R3", "K1", "K2", "S", "B", "f15"), hilite=("R1", "K1"))
 reg("p5_fuse", P5 + "w-fuse.svg", show=("R1", "R2", "R3", "K1", "K2", "S", "B", "f15"), fuse=True, sw_on=True)
-reg("p5_motor", P5 + "w-motor.svg", show=ALL, hilite=("P",), fuse=True, motor=True)
 
 
 def cables_chart():
     """The four heavy leads to make, each with its lug sizes."""
-    rows = [("A", RED, "red", "main fuse holder", "bare end", "switch, left stud", "3/8 in lug", "350 mm"),
-            ("B", RED, "red", "switch, right stud", "3/8 in lug", "fuse block +", "#10 lug", "300 mm"),
-            ("C", BLK, "black", "shunt, SYSTEM MINUS", "3/8 in lug", "fuse block −", "#10 lug", "450 mm"),
+    rows = [("A", RED, "red", "main fuse holder", "bare end", "switch, left stud", "3/8 in lug", "measure route"),
+            ("B", RED, "red", "switch, right stud", "3/8 in lug", "fuse block +", "#10 lug", "measure route"),
+            ("C", BLK, "black", "shunt, SYSTEM MINUS", "3/8 in lug", "fuse block −", "#10 lug", "measure route"),
             ("D", RED, "red", "battery +", "M8 (5/16 in) lug", "main fuse holder", "bare end", "150 mm or less"),
-            ("E", BLK, "black", "battery −", "M8 (5/16 in) lug", "shunt, BATTERY MINUS", "3/8 in lug", "400 mm")]
+            ("E", BLK, "black", "battery −", "M8 (5/16 in) lug", "shunt, BATTERY MINUS", "3/8 in lug", "measure route")]
     s = text(800, 60, "Five heavy leads, all 8 AWG. Lay each in place before you cut it.", 34, "bold")
     for i, (n, col, cname, a, la, b, lb, ln) in enumerate(rows):
         y = 150 + i * 150
@@ -188,8 +177,8 @@ def cables_chart():
             if "lug" in lab:
                 s += lug(x + (-30 if flip else 30), y, flip)
             s += text(x, y + 50, where, 22, "bold") + text(x, y + 78, lab, 20)
-        s += text(800, y - 26, f"{cname}, about {ln}", 22, "bold")
-    s += text(800, 920, "Lengths are estimates from the layout. The real route decides: measure it with a piece of string.", 24)
+        s += text(800, y - 26, f"{cname}  ·  {ln}", 22, "bold")
+    s += text(800, 920, "Mock up the two tiers with insulating boots and service loops. Measure each route before cutting.", 24)
     return svg(s, 1600, 960)
 
 

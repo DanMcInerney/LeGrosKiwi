@@ -1,0 +1,796 @@
+{
+  "poses": {
+    "full_reach": {
+      "q_deg": [
+        0.0,
+        -179.9087474,
+        -167.3595995,
+        -13.0962226,
+        -2.39e-05,
+        0.0
+      ],
+      "tip_from_mount_mm": [
+        794.254681,
+        -6.89e-05,
+        140.6186007
+      ],
+      "tip_radius_j1_mm": 794.338841,
+      "tip_radius_j2_mm": 774.9004477,
+      "arm_cg_from_mount_mm": [
+        358.7311789,
+        0.2621827,
+        131.0455322
+      ]
+    },
+    "released_reach": {
+      "q_deg": [
+        0.0,
+        -179.9087477,
+        -179.9087477,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tip_from_mount_mm": [
+        788.3055052,
+        4.38e-05,
+        192.1211473
+      ],
+      "tip_radius_j1_mm": 788.3896652,
+      "tip_radius_j2_mm": 768.9562621,
+      "arm_cg_from_mount_mm": [
+        355.0736536,
+        0.2622664,
+        155.917746
+      ]
+    },
+    "max_moment": {
+      "q_deg": [
+        0.0,
+        -179.823403,
+        -165.9959447,
+        -11.5532411,
+        -0.0300818,
+        0.4641339
+      ],
+      "tip_from_mount_mm": [
+        793.8745997,
+        0.0960772,
+        122.585252
+      ],
+      "tip_radius_j1_mm": 793.9587656,
+      "tip_radius_j2_mm": 774.5167634,
+      "arm_cg_from_mount_mm": [
+        359.0387433,
+        0.2632409,
+        126.391292
+      ]
+    },
+    "max_moment_level_stop": {
+      "q_deg": [
+        0.0,
+        -176.9055278,
+        -165.9951286,
+        -11.5533961,
+        -0.0293633,
+        0.4532134
+      ],
+      "tip_from_mount_mm": [
+        793.7680738,
+        0.0939222,
+        161.9952537
+      ],
+      "tip_radius_j1_mm": 793.8522393,
+      "tip_radius_j2_mm": 774.4104135,
+      "arm_cg_from_mount_mm": [
+        358.3330455,
+        0.2632761,
+        143.8384927
+      ]
+    },
+    "max_moment_grade_stop": {
+      "q_deg": [
+        0.0,
+        -173.9170113,
+        -165.9958854,
+        -11.5523753,
+        -0.0280577,
+        0.412167
+      ],
+      "tip_from_mount_mm": [
+        791.5792473,
+        0.089891,
+        202.3087099
+      ],
+      "tip_radius_j1_mm": 791.6634124,
+      "tip_radius_j2_mm": 772.2235718,
+      "arm_cg_from_mount_mm": [
+        356.6902615,
+        0.2636802,
+        161.650602
+      ]
+    }
+  },
+  "arm_kg": 5.1458815,
+  "wrist_correction_kg": 0.0,
+  "payload_stress_kg": 1.5,
+  "height_mm": 900,
+  "roller_row_xy_mm": 6.7175238,
+  "chain_delta_mm": [
+    23.8926288,
+    0.0,
+    150.6710658
+  ],
+  "cases": {
+    "24x22": {
+      "full_reach": {
+        "mass_kg": 57.0399958,
+        "cg_circle_centre_mm": [
+          41.6772703,
+          -52.1413217
+        ],
+        "cg_circle_radius_mm": 53.258523,
+        "cg_height_mm": 536.8510961,
+        "nominal": {
+          "static_edge_mm": 103.0066344,
+          "tip_level_m_s2": 1.8822632,
+          "tip_deg": 10.861446,
+          "first_unload_m_s2": 0.6516275,
+          "signed_first_unload_m_s2": 0.6516275,
+          "rest_lightest_N": 32.0654001,
+          "parked_3deg_lightest_N": 6.7572037,
+          "parked_3deg_edge_mm": 74.8714607,
+          "level_stop_edge_mm": 75.6441932,
+          "level_stop_lightest_N": 7.4613119,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 47.4714687,
+          "hard_stop_0_30g_edge_mm": -58.0486944,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3128274,
+          "witness_cg_mm": [
+            77.1152244,
+            -91.8983548,
+            536.8510961
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 96.2891106,
+          "rest_lightest_N": 15.5731245,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3117704,
+          "grade_stop_edge_mm": 40.753945,
+          "hard_stop_0_30g_edge_mm": -64.7662182
+        },
+        "parked_scale_witness": {
+          "j1_deg": -48.3128274,
+          "cg_xy_mm": [
+            77.1152244,
+            -91.8983548
+          ],
+          "loads_N": {
+            "FL": 124.3442306,
+            "FR": 247.7157793,
+            "RL": 32.0654001,
+            "RR": 155.4369489
+          },
+          "readings_kg": {
+            "FL": 12.6752529,
+            "FR": 25.2513536,
+            "RL": 3.2686443,
+            "RR": 15.844745
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8218756,
+            "j1_deg": -48.25,
+            "force_deg": 59.25,
+            "margin_to_0_5": 0.3218756
+          },
+          "3deg": {
+            "accel_m_s2": 0.3082392,
+            "j1_deg": -48.25,
+            "force_deg": 59.25,
+            "margin_to_0_5": -0.1917608
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -42.0673178,
+          "FR": -119.9134215,
+          "RL": 13.3963755,
+          "RR": -64.4497282
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.0399958,
+        "cg_circle_centre_mm": [
+          41.6772703,
+          -52.1413217
+        ],
+        "cg_circle_radius_mm": 53.2762762,
+        "cg_height_mm": 535.9569833,
+        "nominal": {
+          "static_edge_mm": 102.9888813,
+          "tip_level_m_s2": 1.8850784,
+          "tip_deg": 10.8773033,
+          "first_unload_m_s2": 0.6523896,
+          "signed_first_unload_m_s2": 0.6523896,
+          "rest_lightest_N": 32.0494367,
+          "parked_3deg_lightest_N": 6.7833391,
+          "parked_3deg_edge_mm": 74.900566,
+          "level_stop_edge_mm": 75.6720116,
+          "level_stop_lightest_N": 7.4863259,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 47.5462081,
+          "hard_stop_0_30g_edge_mm": -57.7982137,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3156407,
+          "witness_cg_mm": [
+            77.1270373,
+            -91.9116074,
+            535.9569833
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 96.2713575,
+          "rest_lightest_N": 15.5569201,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3119656,
+          "grade_stop_edge_mm": 40.8286843,
+          "hard_stop_0_30g_edge_mm": -64.5157375
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.0399958,
+        "cg_circle_centre_mm": [
+          41.6772703,
+          -52.1413217
+        ],
+        "cg_circle_radius_mm": 53.20981,
+        "cg_height_mm": 538.5673662,
+        "nominal": {
+          "static_edge_mm": 103.0553474,
+          "tip_level_m_s2": 1.8771523,
+          "tip_deg": 10.8326523,
+          "first_unload_m_s2": 0.6504382,
+          "signed_first_unload_m_s2": 0.6504382,
+          "rest_lightest_N": 32.1092025,
+          "parked_3deg_lightest_N": 6.7201782,
+          "parked_3deg_edge_mm": 74.8302278,
+          "level_stop_edge_mm": 75.6054307,
+          "level_stop_lightest_N": 7.4264569,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 47.3426402,
+          "hard_stop_0_30g_edge_mm": -58.5148624,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3156185,
+          "witness_cg_mm": [
+            77.0828111,
+            -91.861991,
+            538.5673662
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 96.3378236,
+          "rest_lightest_N": 15.6175877,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3116642,
+          "grade_stop_edge_mm": 40.6251165,
+          "hard_stop_0_30g_edge_mm": -65.2323862
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.0399958,
+        "cg_circle_centre_mm": [
+          41.6772703,
+          -52.1413217
+        ],
+        "cg_circle_radius_mm": 53.0040454,
+        "cg_height_mm": 541.2344279,
+        "nominal": {
+          "static_edge_mm": 103.261112,
+          "tip_level_m_s2": 1.8716317,
+          "tip_deg": 10.8015447,
+          "first_unload_m_s2": 0.6509626,
+          "signed_first_unload_m_s2": 0.6509626,
+          "rest_lightest_N": 32.2942244,
+          "parked_3deg_lightest_N": 6.7794344,
+          "parked_3deg_edge_mm": 74.8962176,
+          "level_stop_edge_mm": 75.6752594,
+          "level_stop_lightest_N": 7.4892463,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 47.2725077,
+          "hard_stop_0_30g_edge_mm": -59.1092163,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.315653,
+          "witness_cg_mm": [
+            76.9458963,
+            -91.7083895,
+            541.2344279
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 96.5435882,
+          "rest_lightest_N": 15.8054011,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3138579,
+          "grade_stop_edge_mm": 40.5549839,
+          "hard_stop_0_30g_edge_mm": -65.8267401
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.0399958,
+        "cg_circle_centre_mm": [
+          38.7465318,
+          -53.5249999
+        ],
+        "cg_circle_radius_mm": 40.0343926,
+        "cg_height_mm": 527.8616681,
+        "nominal": {
+          "static_edge_mm": 114.8470866,
+          "tip_level_m_s2": 2.1343659,
+          "tip_deg": 12.274573,
+          "first_unload_m_s2": 0.9255329,
+          "signed_first_unload_m_s2": 0.9255329,
+          "rest_lightest_N": 43.9960829,
+          "parked_3deg_lightest_N": 19.5300841,
+          "parked_3deg_edge_mm": 87.1830288,
+          "level_stop_edge_mm": 87.9428222,
+          "level_stop_lightest_N": 20.2281087,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.2418424,
+          "hard_stop_0_30g_edge_mm": -43.5114139,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3218443,
+          "witness_cg_mm": [
+            65.385216,
+            -83.4103325,
+            527.8616681
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.1295628,
+          "rest_lightest_N": 27.9739677,
+          "level_stop_lightest_N": 3.8372026,
+          "first_unload_m_s2": 0.5793351,
+          "grade_stop_edge_mm": 53.5243186,
+          "hard_stop_0_30g_edge_mm": -50.2289376
+        },
+        "parked_scale_witness": {
+          "j1_deg": -48.3218443,
+          "cg_xy_mm": [
+            65.385216,
+            -83.4103325
+          ],
+          "loads_N": {
+            "FL": 120.8666573,
+            "FR": 230.8800965,
+            "RL": 43.9960829,
+            "RR": 154.0095221
+          },
+          "readings_kg": {
+            "FL": 12.3207602,
+            "FR": 23.535178,
+            "RL": 4.4848199,
+            "RR": 15.6992377
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8986465,
+            "j1_deg": -48.25,
+            "force_deg": 59.0,
+            "margin_to_0_5": 0.3986465
+          },
+          "3deg": {
+            "accel_m_s2": 0.3849222,
+            "j1_deg": -48.25,
+            "force_deg": 59.0,
+            "margin_to_0_5": -0.1150778
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -25.8601848,
+          "FR": -105.7720965,
+          "RL": 25.7033112,
+          "RR": -54.2086005
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 32.0654001,
+          "edge_margin_mm": 103.0066344
+        },
+        "0.5": {
+          "lightest_N": 31.1532684,
+          "edge_margin_mm": 102.1184616
+        },
+        "1": {
+          "lightest_N": 30.2411366,
+          "edge_margin_mm": 101.2326634
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 19.1752545,
+        "tip_nominal": 55.388819
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 59.6399958,
+        "cg_circle_centre_mm": [
+          43.82749,
+          -56.6079982
+        ],
+        "cg_circle_radius_mm": 50.9367227,
+        "cg_height_mm": 540.9119138,
+        "nominal": {
+          "static_edge_mm": 100.8617583,
+          "tip_level_m_s2": 1.8292329,
+          "tip_deg": 10.5624207,
+          "first_unload_m_s2": 0.602424,
+          "signed_first_unload_m_s2": 0.602424,
+          "rest_lightest_N": 31.2298853,
+          "parked_3deg_lightest_N": 4.5714243,
+          "parked_3deg_edge_mm": 72.5137661,
+          "level_stop_edge_mm": 73.2923437,
+          "level_stop_lightest_N": 5.3097002,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 44.9065167,
+          "hard_stop_0_30g_edge_mm": -61.4118159,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3128274,
+          "witness_cg_mm": [
+            77.7205299,
+            -94.6318271,
+            540.9119138
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 94.1442345,
+          "rest_lightest_N": 13.9477236,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2650523,
+          "grade_stop_edge_mm": 38.188993,
+          "hard_stop_0_30g_edge_mm": -68.1293396
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.4399958,
+        "cg_circle_centre_mm": [
+          41.3873405,
+          -53.8543763
+        ],
+        "cg_circle_radius_mm": 53.8247016,
+        "cg_height_mm": 539.9536948,
+        "nominal": {
+          "static_edge_mm": 100.7274013,
+          "tip_level_m_s2": 1.8300381,
+          "tip_deg": 10.5669654,
+          "first_unload_m_s2": 0.6178685,
+          "signed_first_unload_m_s2": 0.6178685,
+          "rest_lightest_N": 30.2582298,
+          "parked_3deg_lightest_N": 5.0737904,
+          "parked_3deg_edge_mm": 72.4296273,
+          "level_stop_edge_mm": 73.2068256,
+          "level_stop_lightest_N": 5.7722528,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 44.8712838,
+          "hard_stop_0_30g_edge_mm": -61.2587071,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3128274,
+          "witness_cg_mm": [
+            77.202027,
+            -94.0340568,
+            539.9536948
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 94.0098775,
+          "rest_lightest_N": 13.9139828,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2798984,
+          "grade_stop_edge_mm": 38.15376,
+          "hard_stop_0_30g_edge_mm": -67.9762309
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.0399958,
+        "cg_circle_centre_mm": [
+          42.1471657,
+          -49.3649376
+        ],
+        "cg_circle_radius_mm": 52.3409054,
+        "cg_height_mm": 531.8226482,
+        "nominal": {
+          "static_edge_mm": 106.7006361,
+          "tip_level_m_s2": 1.9681998,
+          "tip_deg": 11.3447459,
+          "first_unload_m_s2": 0.7071778,
+          "signed_first_unload_m_s2": 0.7071778,
+          "rest_lightest_N": 35.0773506,
+          "parked_3deg_lightest_N": 9.5628925,
+          "parked_3deg_edge_mm": 78.8289922,
+          "level_stop_edge_mm": 79.5944869,
+          "level_stop_lightest_N": 10.2764103,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.6856439,
+          "hard_stop_0_30g_edge_mm": -52.8461583,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3128274,
+          "witness_cg_mm": [
+            76.9745417,
+            -88.436977,
+            531.8226482
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 99.9831124,
+          "rest_lightest_N": 18.3383605,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3642158,
+          "grade_stop_edge_mm": 44.9681201,
+          "hard_stop_0_30g_edge_mm": -59.5636821
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.0399958,
+        "cg_circle_centre_mm": [
+          42.1471657,
+          -49.3649376
+        ],
+        "cg_circle_radius_mm": 52.3409054,
+        "cg_height_mm": 531.8226482,
+        "nominal": {
+          "static_edge_mm": 106.7006361,
+          "tip_level_m_s2": 1.9681998,
+          "tip_deg": 11.3447459,
+          "first_unload_m_s2": 0.7071778,
+          "signed_first_unload_m_s2": 0.7071778,
+          "rest_lightest_N": 35.0773506,
+          "parked_3deg_lightest_N": 9.5628925,
+          "parked_3deg_edge_mm": 78.8289922,
+          "level_stop_edge_mm": 79.5944869,
+          "level_stop_lightest_N": 10.2764103,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.6856439,
+          "hard_stop_0_30g_edge_mm": -52.8461583,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.3128274,
+          "witness_cg_mm": [
+            76.9745417,
+            -88.436977,
+            531.8226482
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 99.9831124,
+          "rest_lightest_N": 18.3383605,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3642158,
+          "grade_stop_edge_mm": 44.9681201,
+          "hard_stop_0_30g_edge_mm": -59.5636821
+        }
+      },
+      "deck_kg": 3.2800236,
+      "wheel_halfspans_mm": [
+        233.8064792,
+        208.4064792
+      ],
+      "dimensions_mm": [
+        609.6,
+        558.8
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 352.7867312,
+          "first_unload_square_mm": 480.2620768,
+          "first_unload_square_rows_and_preload_mm": 528.5857207
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 407.5116135,
+          "first_unload_square_mm": 557.6547477,
+          "first_unload_square_rows_and_preload_mm": 612.7282333
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 463.8570625,
+          "first_unload_square_mm": 637.3392458,
+          "first_unload_square_rows_and_preload_mm": 699.3545103
+        }
+      }
+    }
+  },
+  "wheel_datum": {
+    "mounting": "Nexus 14085 hub clamped to the existing adapter flange",
+    "grip_mm": 28.0,
+    "roller_envelope_mm": 38.4,
+    "inward_shift_along_axle_mm": 5.2,
+    "inward_shift_per_chassis_axis_mm": 3.6769553,
+    "contact_to_deck_edge_mm": 70.9935208
+  },
+  "configuration": "Fixed upper overview, registered UVC32 wrist board and bracket. Empty gripper in reference stow; raised full-reach case carries the specified surrogate.",
+  "wrist_at_board_and_bracket_kg": [
+    0.025,
+    0.042
+  ],
+  "zero_joint_reference": {
+    "q_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "height_mm": 300.0,
+    "mass_kg": 55.5399958,
+    "cg_mm": [
+      36.8267519,
+      -54.2112067,
+      394.7964982
+    ],
+    "level_wheel_loads_N": {
+      "FL": 122.2347452,
+      "FR": 193.0982637,
+      "RL": 79.3254157,
+      "RR": 150.1889342
+    },
+    "board_and_bracket_mm": [
+      [
+        346.4008483,
+        25.8370618,
+        596.6019994
+      ],
+      [
+        352.9069146,
+        25.6156467,
+        558.5693233
+      ]
+    ],
+    "proxy_and_tcp_mm": [
+      [
+        355.9156343,
+        25.4004536,
+        547.7002815
+      ],
+      [
+        466.30584,
+        25.4000422,
+        491.7006869
+      ]
+    ],
+    "wrist_relocation_cg_change_mm": [
+      -0.0900365,
+      0.0003596,
+      0.0725788
+    ],
+    "gravity": {
+      "registered_Nm": [
+        0.0,
+        -0.9455579,
+        -8.0825441,
+        -2.3640193,
+        6.8e-06,
+        0.0004087
+      ],
+      "proxy_and_tcp_Nm": [
+        0.0,
+        -0.8965018,
+        -8.1316002,
+        -2.4130754,
+        7.2e-06,
+        0.0002128
+      ],
+      "change_Nm": [
+        0.0,
+        -0.0490561,
+        0.0490561,
+        0.0490561,
+        -4e-07,
+        0.0001959
+      ]
+    }
+  },
+  "travel_park": {
+    "q_deg": [
+      0.0,
+      -20.0,
+      -20.0,
+      -80.0,
+      30.0,
+      0.0
+    ],
+    "height_mm": 300.0,
+    "mass_kg": 55.5399958,
+    "cg_mm": [
+      33.7134436,
+      -55.0624436,
+      404.0779035
+    ],
+    "level_wheel_loads_N": {
+      "FL": 119.8646249,
+      "FR": 191.8408588,
+      "RL": 80.5828206,
+      "RR": 152.5590545
+    },
+    "board_and_bracket_mm": [
+      [
+        142.8589369,
+        -5.9673848,
+        733.7597952
+      ],
+      [
+        181.2730071,
+        -9.4120711,
+        732.5954359
+      ]
+    ],
+    "proxy_and_tcp_mm": [
+      [
+        192.4107046,
+        -11.1027622,
+        733.1681734
+      ],
+      [
+        264.1602311,
+        -66.2977607,
+        817.5925165
+      ]
+    ],
+    "wrist_relocation_cg_change_mm": [
+      -0.0849848,
+      0.0453292,
+      -0.0640095
+    ],
+    "gravity": {
+      "registered_Nm": [
+        0.0,
+        -2.6418357,
+        -5.8281774,
+        -0.1096526,
+        -0.4563673,
+        -0.0262061
+      ],
+      "proxy_and_tcp_Nm": [
+        0.0,
+        -2.5955319,
+        -5.8744811,
+        -0.1559564,
+        -0.4806893,
+        -0.0067683
+      ],
+      "change_Nm": [
+        0.0,
+        -0.0463038,
+        0.0463038,
+        0.0463038,
+        0.0243221,
+        -0.0194378
+      ]
+    }
+  },
+  "full_reach_gravity_1_5kg": {
+    "registered_Nm": [
+      0.0,
+      28.6884939,
+      -15.7755849,
+      -6.2123829,
+      3.05e-05,
+      0.0004087
+    ],
+    "proxy_and_tcp_Nm": [
+      0.0,
+      28.7379254,
+      -15.8250163,
+      -6.2618144,
+      2.9e-05,
+      0.0002128
+    ],
+    "change_Nm": [
+      0.0,
+      -0.0494315,
+      0.0494315,
+      0.0494315,
+      1.5e-06,
+      0.0001959
+    ]
+  }
+}

@@ -1,16 +1,16 @@
-# LeGrosKiwi: lift, arm placement and self-docking
+# Why the chassis is 24 in long and 22 in wide
 
-> **A decision record, not a current document.** This is the comparison of 2026-11-24 that chose the layout. The build has moved on since; for anything current use [BUILD.md](BUILD.md) (dimensions and parts), [BOM.md](BOM.md) (what to buy and prices), [WIRING.md](WIRING.md) (electrics and charging) and [SOFTWARE.md](SOFTWARE.md). Changes since this was written:
-> - The lift motor is the 1.2 N·m StepperOnline 23HS22-4004D-E1000-B280, not the 2 N·m part first named here.
-> - The arm shelf is a plywood plate on steel brackets, not a print; the dock's funnel walls are wood blocks; the tag is on the wall.
-> - The charger is set to 28.0 V; "docked" is a wire loop through the connector, not charge current; a battery monitor and a charge-stop relay were added.
-> - Design C's reach and balance figures are in BUILD.md; the A and B figures here are as they were.
->
-> Statements below that would now mislead are corrected in place and marked *(corrected)*.
+The selected robot combines the ordered B601-DM arm and four Damiao wheel drives with a right-side lift and a 609.6 × 558.8 mm chassis. Keeping the longer wheelbase preserves rear dock and front wheel clearance. Moving the four wheel modules inboard laterally keeps the folded width at 558.8 mm. A supported battery and stacked service trays make the narrower layout possible. [Builder dimensions](BUILD.md) · [Transport park](cad/out/24x22/robot-parked.FCStd) · [Zero-pose reference](cad/out/24x22/robot-folded.FCStd) · [Footprint decision and measurements](docs/footprint/README.md)
 
-Two designs were tested. Both use the same 610 mm plywood deck on four 152 mm omni wheels.
+| Design decision | Evidence | Work remaining |
+|---|---|---|
+| Right-side mast with an offset arm bridge | The folded shoulder reaches 272.5 mm behind the yaw axis. The bridge leaves room there and supports the arm through 600 mm of vertical travel. | Check the delivered guides, joint range and dressed cables, then qualify the brake and stops on a supported dummy load. [Lift design](docs/lift/README.md) |
+| 24 × 22 in deck | In the original zero-joint fold comparison, length was 771 mm and the centered turn 934 mm. A 22 in square had nearly the same folded length and a 983 mm turn. In the raised 1.5 kg surrogate study the selected fixed-camera rectangle retains 15.57 N on its lightest parked wheel across the tested preload and roller combinations. | Weigh the installed equipment, measure all four corners across roller phases, and establish grade and braking limits with the arm low. [CAD fit](docs/footprint/fit.md) · [Balance](docs/footprint/balance.md) |
+| Rear, base-driven charging | Tapered outer guide tips give the rear pods clearance. Docking uses a rear camera and can be attempted while the arm is stowed. | Prototype the floating Anderson adapter and separate pilots, measure capture and stop charge current before withdrawal. [Dock study](docs/footprint/docking.md) |
 
-**Chosen on 2026-11-24: the 24 V robot from design A with the ball-screw mast from design B.** That build is detailed in [BUILD.md](BUILD.md) and [WIRING.md](WIRING.md). Where those documents differ from this one, they are newer and use the vendors' drawings.
+## Historical lift comparison, 24 November 2026
+
+The following A and B studies used a 610 mm square deck. They led to Design C, a centered ball-screw mast on a square DM base. Its dimensions, renders and simulated reach are preserved with that revision. The later rectangular side lift has a different mast, shelf, contact rectangle and mass distribution. [Archived Design C build](https://github.com/DanMcInerney/LeGrosKiwi/blob/e553dd7fafa49ec41d143f497e5b478e08f8c62e/BUILD.md)
 
 | | Design A | Design B |
 |---|---|---|
@@ -25,9 +25,9 @@ Two designs were tested. Both use the same 610 mm plywood deck on four 152 mm om
 
 The totals are rough: several parts are estimates, and tax and shipping are not included.
 
-Status: checked in simulation on 2026-11-24. Nothing has been bought or built. The simulation covers geometry, reach, motor holding torque and balance. It does not cover how much the lift flexes, link-against-link collisions, or anything electrical.
+Status at the November 2026 comparison: these two concepts had been checked in simulation only. The simulation covers geometry, reach, motor holding torque and balance. It does not cover how much the lift flexes, link-against-link collisions, or anything electrical.
 
-## What the arm needs from the lift
+### What the arm needs from the lift
 
 Measured from Seeed's own arm models with `tools/arm_reach.py`.
 
@@ -41,7 +41,7 @@ Measured from Seeed's own arm models with `tools/arm_reach.py`.
 
 Rated payload is a close-in number. At the motors' rated (continuous) torque, the DM arm holds 1.5 kg only out to about 120 to 170 mm past the robot's front edge, and the RS arm holds 2.5 kg to about 130 to 140 mm. With 0.5 kg in hand both hold out to about 190 to 360 mm continuously, and further for short moves.
 
-## Where the lift goes
+### Where the lift goes
 
 Same layout in both designs:
 
@@ -51,7 +51,7 @@ Same layout in both designs:
 - **Dock connector on a stand at the rear edge**, with the rear-facing camera on top of the stand *(corrected)*. The robot backs onto the dock with the arm facing the room.
 - **Arm parks sideways.** The arm's folded home pose swings the upper arm backwards, where the lift now stands. Turning joint 1 by 90° first folds it across the front of the deck, inside the footprint.
 
-## Design A: 24 V, B601-DM, standing-desk column
+### Design A: 24 V, B601-DM, standing-desk column
 
 ![Design A at the counter](docs/img/design_A_counter.png)
 
@@ -60,7 +60,7 @@ Same layout in both designs:
 | Fact | Value | Source |
 |---|---|---|
 | Price | $164.98, out of stock, back about 2 December 2026 | vendor page, 2026-11-24 |
-| Supply | 24 V DC, so it runs straight off the battery | vendor page |
+| Supply | 24 V DC regulated. Qualify the supply and regenerative-energy path on the actual machine | vendor page |
 | Travel | 648 mm (25.5 in) | vendor page |
 | Height | 597 mm retracted, 1,245 mm extended | vendor page |
 | Speed | 40 mm/s unloaded, 30 mm/s at full load | vendor page |
@@ -92,13 +92,13 @@ Same layout in both designs:
 - **Wobble.** No desk-column vendor publishes a figure. Three-stage columns have visible play at full height, and the sled adds a 427 mm lever. The Nori robot's authors found that a rocking lift broke their trained policy.
 - **Wiring.** The Hall pinout is documented for the vendor's rod actuators, not this column. Probe it before wiring.
 
-## Design B: 48 V, B601-RS, ball-screw mast
+### Design B: 48 V, B601-RS, ball-screw mast
 
 ![Design B reaching the floor](docs/img/design_B_floor.png)
 
 **Lift:** VXB enclosed linear stage, 600 mm travel, 1605 ball screw (5 mm per turn), two MGN15 rails, $544.88, in stock (vendor page, 2026-11-24). The carriage runs the full height of a fixed mast, so the arm's shelf bolts straight to it and comes down to 300 mm without a sled.
 
-**Motor:** the stage ships with a plain stepper, which would let the carriage fall when power is cut. Swap it for a StepperOnline brake stepper with an encoder and a 24 V brake that clamps when unpowered. *(Corrected: this named a 2 N·m part at $68.10 whose part number could not be found; the cited page is the 1.2 N·m 23HS22-4004D-E1000-B280, which the build uses; see [BOM.md](BOM.md).)* Drive it with a CL57T-V41 closed-loop driver ($36.39), which accepts 24 to 48 V, so it runs straight off the 48 V bus. Lifting the RS arm, a 2.5 kg load and the carriage takes about 0.1 N·m at the screw. At 600 rpm the carriage moves 50 mm/s.
+**Motor:** the stage ships with a plain stepper, which would let the carriage fall when power is cut. Swap it for a StepperOnline brake stepper with an encoder and a 24 V brake that clamps when unpowered. The earlier RS proposal used the 1.2 N·m 23HS22. Its CL57T-V41 drive specifies 18–50 V DC. A nominal 48 V battery can exceed that limit at full charge or during a stop. This RS branch needs a suitably rated drive or a qualified supply before connection. Lifting the RS arm, a 2.5 kg load and the carriage takes about 0.1 N·m at the screw. At 600 rpm the carriage moves 50 mm/s.
 
 **Parts for the lift**
 
@@ -130,20 +130,20 @@ Same layout in both designs:
 - **Unpublished figures.** VXB gives no overall length, mass or moment rating for the stage. The model assumes 0.83 m and 8 kg. RobStride publishes no radial load for its output shafts, so the wheels need the same outboard bearing as design A.
 - **Cost and care.** About $950 more than A, of which roughly $300 is the dearer arm and $400 the dearer lift. Everything on the bus has to be checked against 58.4 V rather than assumed.
 
-## Either lift on either robot
+### Either lift on either robot
 
-The pairing above follows the bus voltage: the desk column is a 24 V part, and the stepper driver takes 48 V directly. They swap:
+The pairing above follows the bus voltage: the desk column is a 24 V part, and a nominal 48 V arm was under consideration. A full 48 V pack exceeds the CL57T drive’s 50 V input limit. They swap:
 
 - **Ball-screw mast on the 24 V robot:** works as is. The driver accepts 24 V and the brake is 24 V. It adds about $400 to design A and removes the duty-cycle and wobble risks.
 - **Desk column on the 48 V robot:** needs a 48-to-24 V converter of about 10 A (Mean Well DDR-240C-24, $105.74) because the Pololu driver tops out at 40 V.
 
 If the first build is A and the column wobbles too much, the mast is the fallback and bolts to the same deck.
 
-## Self-docking, both designs
+### Self-docking, both designs
 
 **Magnetic connectors are the wrong tool here.** The research found three problems:
 - The well-made ones (Rosenberger RoPD) must not be connected or disconnected under load.
-- The cheap magnetic pogo connectors are rated to about 28 to 30 V. That is too low for the 48 V robot and marginal for the 24 V one, which charges at 28.0 V *(corrected)*.
+- The cheap magnetic pogo connectors are rated to about 28 to 30 V. That is too low for the 48 V robot and marginal for the 24 V one, whose proposed pack can reach 29.2 V.
 - All of them tolerate only a few millimetres of misalignment.
 
 **What works unattended is a funnel, wide contacts, and contacts that stay dead until the robot is seated.**
@@ -153,9 +153,9 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 | Contacts | TE Connectivity blind-mating AMR charging connector: receptacle 2399991-1 on the robot, plug 2399992-1 on the dock. 40 A, rated to 100 V, tolerates ±15 mm sideways, has 8 signal pins. | about $85 + $87.35 |
 | Alignment | V-funnel on the dock, 98 mm wide at the throat and 178 mm at the mouth, made of two wood blocks *(corrected; this said a printed funnel about 60 mm wide at the mouth)*. Dock screwed to the wall or floor. | about $20, estimate |
 | Finding the dock | AprilTag about 150 mm square above the dock, seen by a rear camera | $16.31 camera |
-| Charger, 24 V | Mean Well NPB-450-24, 13.5 A, set to its 28.0 V preset *(corrected)* | $134.90 |
+| Charger, 24 V | Mean Well NPB-450-24, 13.5 A model, qualify a 28.8 V two-stage profile and pack-appropriate current | $134.90 |
 | Charger, 48 V | Mean Well NPB-450-48NFC, 6.8 A, LiFePO4 preset at 58.4 V | $147.80 |
-| Dead-until-seated | Loop the charger's remote-on input through two of the connector's signal pins. The charger only turns on when the robot closes the loop. | wire |
+| Dead-until-seated | Loop the charger's remote-on input through two of the connector's signal pins. The charger only turns on when the robot closes the loop. The December design also requires a mechanical pilot and branch-current verification before separation. | wire |
 | Robot side | Ideal-diode controller (LTC4359 class) and fuse, so the robot's own contacts carry no battery voltage | about $25, estimate |
 | **Dock subtotal** | | **about $370 (24 V), about $385 (48 V)** |
 
@@ -167,7 +167,7 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 
 **How reliable to expect.** A published camera-and-marker system docked to within 2 cm on average, which is outside the connector's ±15 mm, so the funnel is doing real work. Home-built docks of this kind work after a period of tuning, not on day one. The usual failures are the dock being pushed away, the robot stopping short, a hidden or badly lit tag, and rugs changing ride height.
 
-## Balance
+### Balance
 
 From `tools/check_designs.py`. Margin is the distance from the robot's centre of mass to the nearest line between wheels. The last two columns say how far it can tilt, or how hard it can brake, before it tips.
 
@@ -181,7 +181,7 @@ From `tools/check_designs.py`. Margin is the distance from the robot's centre of
 
 Neither design tips in any pose tested. The worst case is the arm stretched sideways at full height with its rated payload. The robot should drive slowly, or not at all, with the lift up and the arm out. Wheel positions and several masses are estimates, so treat these as within about 20%.
 
-## What to measure before trusting this
+### What to measure before trusting this
 
 1. Tip deflection of the LG-02 at full height under about 40 N·m, with the sled fitted. This decides whether A is usable.
 2. Whether the LG-02 holds its load with power off, and its Hall connector pinout.
@@ -189,17 +189,17 @@ Neither design tips in any pose tested. The worst case is the arm stretched side
 4. Real wheel contact positions once the motor mounts are drawn.
 5. Battery dimensions and mass against the listing.
 
-## Running the checks
+### Running the checks
 
 ```bash
 ./tools/fetch_vendor.sh                                   # Seeed's arm models, about 130 MB, not in git
 uv run python tools/arm_reach.py --plot docs              # reach against arm base height
-uv run python tools/check_designs.py --pictures docs/img  # reach, balance and pictures for both designs
+uv run python tools/check_designs.py --pictures docs/img  # historical reach, balance and pictures for A, B and C
 ```
 
 Design numbers live in `tools/designs.py`.
 
-## Sources
+### Sources
 
 Lifts
 - Progressive Automations LG-02: https://www.progressiveautomations.com/products/lg-02

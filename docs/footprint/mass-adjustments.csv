@@ -1,0 +1,185 @@
+label,anchor,group,mass_kg,cx_mm,cy_mm,cz_mm,bom_rows,basis,source
+remove_electronics_zone_left,electronics_zone_left,retained,-1.0,5.0,181.0,160.0,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+remove_electronics_zone_right,electronics_zone_right,retained,-1.2,173.0,-10.0,160.0,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+remove_drag_chain,drag_chain,fixed,-0.3,205.1423,-285.0,606.8759,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+remove_motor_shaft_8,motor_shaft_8,fixed,-0.008286,103.35,-180.0,1155.5,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+remove_motor_output_0,motor_output_0,retained,-0.01,206.5829,206.5829,76.0,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+bearing_delta_0,bearing_0,retained,0.041,214.0075,214.0075,76.0,13,SKF equivalent 35 x 55 x 10 mm sealed bearing 80 g vs CAD 39 g; weigh purchased brand,https://cdn.skfmediahub.skf.com/api/public/0901d19680416953/pdf_preview_medium/0901d19680416953_pdf_preview_medium.pdf#page=276
+wheel_face_screws_0,wheel_motor_0,retained,0.0036,190.3194,190.3194,76.0,14,"Six M3x10 CSK at 0.6 g each, estimated",https://www.amazon.com/dp/B0GDWC5T1D
+wheel_hub_screws_0,hub_adapter_0,retained,0.0096,218.2682,218.2682,76.0,15,"Six M3x25 cap screws at 1.6 g each, estimated",https://www.amazon.com/dp/B0DJQGF665
+wheel_rim_screws_0,wheel_0,retained,0.0396,237.4834,237.4834,76.0,16,"Six M5x35 at 6.6 g each, estimated",https://www.amazon.com/dp/B0GHN7JPL8
+wheel_insert_0,hub_adapter_0,retained,0.006,218.2682,218.2682,76.0,17,"Six short brass inserts at 1 g each, estimated",https://www.amazon.com/dp/B09MTRT9T7
+pod_hardware_0,wheel_pod_0,retained,0.03392,199.0595,199.0595,88.6952,16 19,"Four M5x35 and four each nuts, flat and lock washers; estimated",https://www.amazon.com/dp/B0GHN7JPL8
+can_daisy_share_0,wheel_motor_0,retained,0.00875,190.3194,190.3194,76.0,28,"Three 0.5 m cables, 35 g per pair, route 0-1-2-3; split each segment between end anchors",https://docs.m5stack.com/en/products/sku/A146
+remove_motor_output_1,motor_output_1,retained,-0.01,-206.5829,206.5829,76.0,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+bearing_delta_1,bearing_1,retained,0.041,-214.0075,214.0075,76.0,13,SKF equivalent 35 x 55 x 10 mm sealed bearing 80 g vs CAD 39 g; weigh purchased brand,https://cdn.skfmediahub.skf.com/api/public/0901d19680416953/pdf_preview_medium/0901d19680416953_pdf_preview_medium.pdf#page=276
+wheel_face_screws_1,wheel_motor_1,retained,0.0036,-190.3194,190.3194,76.0,14,"Six M3x10 CSK at 0.6 g each, estimated",https://www.amazon.com/dp/B0GDWC5T1D
+wheel_hub_screws_1,hub_adapter_1,retained,0.0096,-218.2682,218.2682,76.0,15,"Six M3x25 cap screws at 1.6 g each, estimated",https://www.amazon.com/dp/B0DJQGF665
+wheel_rim_screws_1,wheel_1,retained,0.0396,-237.4834,237.4834,76.0,16,"Six M5x35 at 6.6 g each, estimated",https://www.amazon.com/dp/B0GHN7JPL8
+wheel_insert_1,hub_adapter_1,retained,0.006,-218.2682,218.2682,76.0,17,"Six short brass inserts at 1 g each, estimated",https://www.amazon.com/dp/B09MTRT9T7
+pod_hardware_1,wheel_pod_1,retained,0.03392,-199.0595,199.0595,88.6952,16 19,"Four M5x35 and four each nuts, flat and lock washers; estimated",https://www.amazon.com/dp/B0GHN7JPL8
+can_daisy_share_1,wheel_motor_1,retained,0.0175,-190.3194,190.3194,76.0,28,"Three 0.5 m cables, 35 g per pair, route 0-1-2-3; split each segment between end anchors",https://docs.m5stack.com/en/products/sku/A146
+remove_motor_output_2,motor_output_2,retained,-0.01,-206.5829,-206.5829,76.0,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+bearing_delta_2,bearing_2,retained,0.041,-214.0075,-214.0075,76.0,13,SKF equivalent 35 x 55 x 10 mm sealed bearing 80 g vs CAD 39 g; weigh purchased brand,https://cdn.skfmediahub.skf.com/api/public/0901d19680416953/pdf_preview_medium/0901d19680416953_pdf_preview_medium.pdf#page=276
+wheel_face_screws_2,wheel_motor_2,retained,0.0036,-190.3194,-190.3194,76.0,14,"Six M3x10 CSK at 0.6 g each, estimated",https://www.amazon.com/dp/B0GDWC5T1D
+wheel_hub_screws_2,hub_adapter_2,retained,0.0096,-218.2682,-218.2682,76.0,15,"Six M3x25 cap screws at 1.6 g each, estimated",https://www.amazon.com/dp/B0DJQGF665
+wheel_rim_screws_2,wheel_2,retained,0.0396,-237.4834,-237.4834,76.0,16,"Six M5x35 at 6.6 g each, estimated",https://www.amazon.com/dp/B0GHN7JPL8
+wheel_insert_2,hub_adapter_2,retained,0.006,-218.2682,-218.2682,76.0,17,"Six short brass inserts at 1 g each, estimated",https://www.amazon.com/dp/B09MTRT9T7
+pod_hardware_2,wheel_pod_2,retained,0.03392,-199.0595,-199.0595,88.6952,16 19,"Four M5x35 and four each nuts, flat and lock washers; estimated",https://www.amazon.com/dp/B0GHN7JPL8
+can_daisy_share_2,wheel_motor_2,retained,0.0175,-190.3194,-190.3194,76.0,28,"Three 0.5 m cables, 35 g per pair, route 0-1-2-3; split each segment between end anchors",https://docs.m5stack.com/en/products/sku/A146
+remove_motor_output_3,motor_output_3,retained,-0.01,206.5829,-206.5829,76.0,,Remove superseded release allowance,cad/out/consumer-lift/mass.csv
+bearing_delta_3,bearing_3,retained,0.041,214.0075,-214.0075,76.0,13,SKF equivalent 35 x 55 x 10 mm sealed bearing 80 g vs CAD 39 g; weigh purchased brand,https://cdn.skfmediahub.skf.com/api/public/0901d19680416953/pdf_preview_medium/0901d19680416953_pdf_preview_medium.pdf#page=276
+wheel_face_screws_3,wheel_motor_3,retained,0.0036,190.3194,-190.3194,76.0,14,"Six M3x10 CSK at 0.6 g each, estimated",https://www.amazon.com/dp/B0GDWC5T1D
+wheel_hub_screws_3,hub_adapter_3,retained,0.0096,218.2682,-218.2682,76.0,15,"Six M3x25 cap screws at 1.6 g each, estimated",https://www.amazon.com/dp/B0DJQGF665
+wheel_rim_screws_3,wheel_3,retained,0.0396,237.4834,-237.4834,76.0,16,"Six M5x35 at 6.6 g each, estimated",https://www.amazon.com/dp/B0GHN7JPL8
+wheel_insert_3,hub_adapter_3,retained,0.006,218.2682,-218.2682,76.0,17,"Six short brass inserts at 1 g each, estimated",https://www.amazon.com/dp/B09MTRT9T7
+pod_hardware_3,wheel_pod_3,retained,0.03392,199.0595,-199.0595,88.6952,16 19,"Four M5x35 and four each nuts, flat and lock washers; estimated",https://www.amazon.com/dp/B0GHN7JPL8
+can_daisy_share_3,wheel_motor_3,retained,0.00875,190.3194,-190.3194,76.0,28,"Three 0.5 m cables, 35 g per pair, route 0-1-2-3; split each segment between end anchors",https://docs.m5stack.com/en/products/sku/A146
+battery_webbing,battery,retained,0.065,-186,60,260,43,"One cut polyester strap and buckle, assumed 65 g (35–120 g)",https://www.amazon.com/dp/B0D46WHNXS
+block_screws_0,battery_block_0,retained,0.008,-110.0,-85.0,149.0,27 45,Two wood screws at 4 g each; three side-mast stops,bom.csv
+block_screws_1,battery_block_1,retained,0.008,-57.0,-0.0,149.0,27 45,Two wood screws at 4 g each; three side-mast stops,bom.csv
+block_screws_2,battery_block_2,retained,0.008,-110.0,205.0,149.0,27 45,Two wood screws at 4 g each; three side-mast stops,bom.csv
+strap_loop_screws_0,strap_loop_0,retained,0.002,-186.0,200.0,137.0,44 45,Two small screws per loop at 1 g each,https://www.amazon.com/dp/B0GQ3PYQN6
+strap_loop_screws_1,strap_loop_1,retained,0.002,-186.0,-80.0,137.0,44 45,Two small screws per loop at 1 g each,https://www.amazon.com/dp/B0GQ3PYQN6
+main_switch,battery,retained,0.29,-145,-103,171,36,Blue Sea 6006 catalog weight; position proposed beside battery,https://www.bluesea.com/products/6006
+shunt,battery,retained,0.32,-126,-111,157,34,Approx. 0.32 kg shunt and short sense lead; verify original SHU050150050 loose,https://www.bimblesolar.com/index.php?route=catalog%2Fvictron%2Fproduct&sku=SHU050150050
+main_fuse_and_holder,battery,retained,0.07,-197,-80,152,37,"Scosche 40 A fuse and holder, estimated",https://www.amazon.com/dp/B072JHSW5J
+branch_fuses,electronics_zone_right,retained,0.01,173.0,-10.0,160.0,38,Five blade fuses assumed 2 g each; includes two separately located inline branches,https://www.amazon.com/dp/B0B18NVT5Z
+distribution_block,electronics_zone_right,retained,0.25,173.0,-10.0,160.0,35,Blue Sea 5025 including cover and negative bus,https://www.bluesea.com/products/5025
+contactor,electronics_zone_right,retained,0.18,173.0,-10.0,160.0,50,"Proposed part family HCZ02-100, 180 g; exact stage 6 choice pending",https://www.hiitio.com/wp-content/uploads/2023/10/HCZ02-100-Specification-V2.pdf
+monitored_stop_relay,electronics_zone_right,retained,0.14,173.0,-10.0,160.0,162,DOLD UF6925-22-DC8-36 manufacturer net mass 140 g,https://cdn.automationdirect.com/static/manuals/safetyrelays/uf6925.pdf#page=17
+manual_reset_start_interface,electronics_zone_right,retained,0.1,173.0,-10.0,160.0,163,"One RESET, separate physical START, contactor feedback wiring, interface and mounting hardware; provisional 100 g. Final contactors/energy sinks open",WIRING.md
+main_copper,battery,retained,0.165,-90,0,165,39,"1.65 m 8 AWG x 0.10 kg/m insulated, estimated; five stage 5 heavy leads",https://www.amazon.com/dp/B0BYJRDT19
+extra_main_copper,battery,retained,0.045,-30,-30,160,39,Additional 0.45 m switched feed at 0.10 kg/m,https://www.amazon.com/dp/B0BYJRDT19
+termination_lugs,battery,retained,0.061,-90,-30,158,41 42 54,8 main + 2 contactor lugs ~5.5 g each and branch ring ends ~6 g,bom.csv
+motor_feed,electronics_zone_right,retained,0.045,173.0,-10.0,160.0,1 4 6 8 40,"One 14 AWG wheel feed pair, short motor/signal plug, 2 lever joins if retained; excludes full sets",https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html
+logic_fuse_holder,electronics_zone_left,retained,0.023,5.0,181.0,160.0,52,"One pigtailed holder, fuse counted separately",bom.csv
+low_voltage_wire,electronics_zone_left,retained,0.053,5.0,181.0,160.0,53 64,"2.5 conductor-metres 18 AWG plus short jumpers, estimated",bom.csv
+pi5_kit_installed,electronics_zone_left,retained,0.15,5.0,181.0,160.0,56,"Pi, microSD, Turbine case, fan and heat sink; assumed 100–240 g fitted. AC PSU, reader, HDMI cables offboard",https://www.canakit.com/canakit-raspberry-pi-5-starter-kit-turbine-black.html
+pi_converter,electronics_zone_left,retained,0.08,5.0,181.0,160.0,57,"Installed 5 V converter allowance 35–150 g, variant open",https://www.amazon.com/dp/B0CRVW7N2J
+pico,electronics_zone_left,retained,0.006,5.0,181.0,160.0,58,"One Pico with headers, estimated",https://www.amazon.com/dp/B08X7HN2VG
+onboard_relays,electronics_zone_left,retained,0.03,5.0,181.0,160.0,59,Two compact modules (enable and charge-loop) at 15 g each; WIRING places charge loop on robot,https://www.amazon.com/dp/B09SZ71K4L
+usb_hub,electronics_zone_left,retained,0.095,5.0,181.0,160.0,60,"Powered hub and DC connection, exact SKU open, 40–200 g; excludes mains brick",bom.csv
+ve_direct,electronics_zone_left,retained,0.06,5.0,181.0,160.0,61,"One VE.Direct-to-USB with lead, estimated",bom.csv
+pico_usb,electronics_zone_left,retained,0.025,5.0,181.0,160.0,62,One short Pico USB data lead,bom.csv
+board_mounts,electronics_zone_left,retained,0.042,5.0,181.0,160.0,45 63,"Fitted standoffs, spacers, small screws and electrical mounting tabs, estimated",https://www.amazon.com/dp/B0CKBWQSNY
+wheel_can_board,electronics_zone_right,retained,0.02,173.0,-10.0,160.0,3,"Wheel USB-CAN board, estimated",https://www.seeedstudio.com/DM-CAN-USB-Driver-Borad-p-6706.html
+wheel_splitter,electronics_zone_right,retained,0.025,173.0,-10.0,160.0,,"One wheel separation board if final WIRING layout used; omitted from BOM, first-stage loom can replace it",WIRING.md
+wheel_can_usb,electronics_zone_right,retained,0.03,173.0,-10.0,160.0,7,One wheel USB data cable,bom.csv
+cable_ties,electronics_zone_right,retained,0.018,173.0,-10.0,160.0,29,"About 24 small ties and labels, selected stock fraction",bom.csv
+charge_diode,battery,retained,0.07,-200,-94,153,76,"One proposed ideal diode board and terminal cover, 30–150 g",https://www.amazon.com/dp/B0DDJFBF3B
+charge_fuse_holder,battery,retained,0.025,-203,-105,153,77,"One 20 A charge holder, fuse counted separately",bom.csv
+charge_cable,robot_connector_body,retained,0.08,-217,-44,158,78,About 1.2 conductor-metres 10 AWG at 60 g/m and light dock-sense leads,bom.csv
+te_contacts,robot_connector_body,retained,0.014,-269.75,-0.0,190.0,69 71 72,"Two power sockets, one signal housing and four signal sockets wired; provisional",https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2390328-1/16681003
+te_charge_current_sensor,robot_connector_body,retained,0.006,-269.75,-0.0,190.0,74,"Pololu 5230, small board, terminals and mounting provision; 6 g estimate",https://www.pololu.com/product/5230
+receiver_fixings,connector_stand,retained,0.036,-283.0852,0.0,180.6266,19 81,"Four M5x35 and mating hardware fitted to stand, estimated",https://www.amazon.com/dp/B0FK9THQ3D
+dock_keel_fixings,dock_keel,retained,0.014,-281.7455,0.0,91.9278,19 81,"Two M5x30 and brass inserts, estimated",https://www.amazon.com/dp/B0FK9THQ3D
+rear_camera_lead,rear_camera,retained,0.035,-140,20,180,79,"Fixed camera USB lead and four board screws, estimated",https://www.amazon.com/dp/B0CNCSFQC1
+lidar_usb,lidar,retained,0.044,105,165,166,65,"C1 110 g head already modeled; add adapter, USB lead and riser/head screws",https://www.amazon.com/dp/B0CMTXV5RC
+lift_driver,electronics_zone_right,retained,0.28,173.0,-10.0,160.0,84,CL57T-V41 manual 280 g; tuning lead offboard,https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf
+brake_converter,electronics_zone_right,retained,0.18,173.0,-10.0,160.0,87,SD-15B-24 datasheet lists 0.18 kg per unit under packing,https://www.meanwell.com/Upload/PDF/SD-15/SD-15-SPEC.PDF
+brake_relay,electronics_zone_right,retained,0.02,173.0,-10.0,160.0,88,One G2R-1-E DC24 PCB relay and support allowance,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1-E-DC24/154284
+lift_logic,electronics_zone_left,retained,0.023,5.0,181.0,160.0,55 89 90 91 93 113 114,"One populated prototype PCB with buffer, diodes, bias network and transistor, estimated",https://www.digikey.com/en/products/detail/mcc-micro-commercial-co/1N4007-TP/773694
+lift_chassis_power,electronics_zone_right,retained,0.053,173.0,-10.0,160.0,94,About 1.8 m of 16 AWG zip pair at 29 g/m,https://powerwerx.com/red-black-zip-cord-16-awg-25-ft
+motor_encoder_leads,upright_0,fixed,0.21,70,-203,600,85,"Two stationary 1.7 m extensions with connectors, estimated 130–320 g; includes separately dressed brake pair",https://www.omc-stepperonline.com/1-7m-67-awg20-motor-and-encoder-extension-cable-kit-for-nema-23-and-24-closed-loop-stepper-motors-ce2-m2-20
+stationary_limit_and_stop,upright_1,fixed,0.105,42,-145,510,53 112,About 2.5 m cut shielded cable plus stop wires; excludes CAD 2 g per switch joint,https://www.monoprice.com/product?p_id=6989
+lift_coupler_delta,MH2530_8_to_10,fixed,-0.004313,103.35,-180.0,1145.2559,86,Supplier 30 g vs CAD volume,https://www.omc-stepperonline.com/8mm-10mm-flexible-jaw-coupling-25x30mm-cnc-stepper-motor-shaft-coupler-mh2530-8-10
+chain_links,drag_chain,fixed,0.296,205.1423,-285.0,606.8759,105,0.955 m of 1 m 0.31 kg carrier with end fittings; proportional estimate,https://makerstore.cc/product/us-hard-dragchain-1530/
+chain_usb_portions,drag_chain,fixed,0.1,205.1423,-285.0,606.8759,160,Carrier portion of three USB leads: 3 x 0.955 m x 35 g/m,bom.csv
+chain_power_portion,drag_chain,fixed,0.055,205.1423,-285.0,606.8759,40,"0.955 m flexible 14 AWG pair, about 58 g/m",https://www.amazon.com/dp/B01AO7586O
+fixed_arm_looms,upright_0,fixed,0.172,115,-200,600,40 160,Fixed rise/run beyond carrier: 1.05 m each x (3 USB x 35 + 58) g/m,https://www.amazon.com/dp/B01AO7586O
+shelf_usb_tails,shelf_plate,moving,0.08,145,30,430,160,Shelf-side tails of three runs incl overview post lead and plug ends,bom.csv
+shelf_power_tails,shelf_plate,moving,0.034,160,-70,320,40 154,About 0.4 m power pair plus connectors,https://www.amazon.com/dp/B01AO7586O
+shelf_can_and_split,shelf_plate,moving,0.048,155,-70,323,154,"One arm kit USB-CAN and one separation board, including standoffs; at proposed shelf location",https://www.amazon.com/dp/B0H2TWVFSW
+overview_post_fixings,camera_post_2020_down,moving,0.018,115.0,108.0,534.0,19 81 159,Two M5 post cross-bolts and nuts plus camera screws,https://www.amazon.com/dp/B0FK9THQ3D
+wrist_bracket_tail,arm_end,arm,0.042,465.3058,0.0,491.7007,20 81 159 160,"Printed UVC32 bracket, board screws and distal lead; 25 g wrist camera already in arm model",https://www.amazon.com/dp/B0GS568LQ1
+arm_discharge_module,electronics_zone_right,retained,0.25,173.0,-10.0,160.0,155,"One purchased Seeed stop/discharge assembly, estimated 0.12–0.45 kg; chassis safety E-stop separate",bom.csv
+arm_dc_supply_allowance,electronics_zone_right,retained,0.6,173.0,-10.0,160.0,,Unselected mobile 24 V/15 A regulated arm branch if needed (0–1.6 kg screening); provisional. 0.6 kg mass analog only,https://www.victronenergy.com/upload/documents/Manual-Buck-Boost-DC-DC-converter-EN-ES-IT-PT-TR.pdf#page=13
+additional_electrical_mounts,deck,retained,0.15,0,0,170,,"Unplaced mounting plates, cable glands, insulating covers and small fixings, 0–0.35 kg",WIRING.md
+negative_bus_option,battery,retained,0.07,-160,-100,154,,Optional separate return bar per WIRING if 5025 integrated bus insufficient; 70 g analog,https://www.bluesea.com/products/2304/Common_100A_Mini_BusBar_-_5_Gang
+washers_limit_flag_M3_01,limit_flag_M3_01,moving,0.00024,125.9288,-93.0,304.0,148,2 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_limit_flag_M3_02,limit_flag_M3_02,moving,0.00024,125.9288,-93.0,317.0,148,2 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_screw_shield_M3_01,screw_shield_M3_01,fixed,0.00012,18.6751,-210.0,223.0,148,1 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_screw_shield_M3_02,screw_shield_M3_02,fixed,0.00012,18.6751,-210.0,525.0,148,1 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_screw_shield_M3_03,screw_shield_M3_03,fixed,0.00012,18.6751,-210.0,1030.0,148,1 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_screw_shield_M3_04,screw_shield_M3_04,fixed,0.00012,18.6751,-150.0,223.0,148,1 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_screw_shield_M3_05,screw_shield_M3_05,fixed,0.00012,18.6751,-150.0,525.0,148,1 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_screw_shield_M3_06,screw_shield_M3_06,fixed,0.00012,18.6751,-150.0,1030.0,148,1 M3 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4524
+washers_chain_clip_M4_01,chain_clip_M4_01,moving,0.0006,225.0,-228.0,300.39,143,2 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_chain_clip_M4_02,chain_clip_M4_02,moving,0.0006,232.0,-244.0,300.39,143,2 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_chain_clip_M4_03,chain_clip_M4_03,moving,0.0006,225.0,-244.0,300.39,143,2 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_limit_bracket_M4_0_01,limit_bracket_M4_0_01,fixed,0.0003,17.9248,-130.0,292.0,143,1 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_limit_bracket_M4_0_02,limit_bracket_M4_0_02,fixed,0.0003,17.9248,-130.0,316.0,143,1 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_limit_bracket_M4_1_01,limit_bracket_M4_1_01,fixed,0.0003,17.9248,-130.0,892.0,143,1 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_limit_bracket_M4_1_02,limit_bracket_M4_1_02,fixed,0.0003,17.9248,-130.0,916.0,143,1 M4 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4525
+washers_cap_clip_M5_0_01,cap_clip_M5_0_01,fixed,0.00096,10.0,-248.0,1130.4715,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_cap_clip_M5_0_02,cap_clip_M5_0_02,fixed,0.00096,10.0,-236.0,1130.4715,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_cap_clip_M5_1_01,cap_clip_M5_1_01,fixed,0.00096,10.0,-124.0,1130.4715,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_cap_clip_M5_1_02,cap_clip_M5_1_02,fixed,0.00096,10.0,-112.0,1130.4715,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_motor_face_M5_01,motor_face_M5_01,fixed,0.00096,79.78,-203.57,1165.5285,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_motor_face_M5_02,motor_face_M5_02,fixed,0.00096,79.78,-156.43,1165.5285,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_motor_face_M5_03,motor_face_M5_03,fixed,0.00096,126.92,-203.57,1165.5285,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_motor_face_M5_04,motor_face_M5_04,fixed,0.00096,126.92,-156.43,1165.5285,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_camera_socket_M5_01,camera_socket_M5_01,moving,0.00096,85.0,112.0,301.3051,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_camera_socket_M5_02,camera_socket_M5_02,moving,0.00096,85.0,90.0,301.3051,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_camera_socket_M5_03,camera_socket_M5_03,moving,0.00096,115.0,77.0,301.3051,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_service_tang_M5_01,service_tang_M5_01,moving,0.00096,124.5785,-92.0,337.0,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_service_tang_M5_02,service_tang_M5_02,moving,0.00096,124.5785,-92.0,356.0,124,2 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_housing_M5_01,housing_M5_01,moving,0.00048,129.0622,-200.0,309.0,124,1 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_housing_M5_02,housing_M5_02,moving,0.00048,129.0622,-200.0,333.0,124,1 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_housing_M5_03,housing_M5_03,moving,0.00048,129.0622,-160.0,309.0,124,1 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_housing_M5_04,housing_M5_04,moving,0.00048,129.0622,-160.0,333.0,124,1 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_chain_fixed_M5_01,chain_fixed_M5_01,fixed,0.00048,60.0,-261.2603,1093.0,124,1 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_chain_fixed_M5_02,chain_fixed_M5_02,fixed,0.00048,60.0,-261.2603,1110.0,124,1 M5 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4526
+washers_tie_CSK_M6_lower_0,tie_CSK_M6_lower_0,fixed,0.00104,42.1767,-213.0,148.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_lower_1,tie_CSK_M6_lower_1,fixed,0.00104,42.1767,-213.0,168.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_lower_2,tie_CSK_M6_lower_2,fixed,0.00104,42.1767,-147.0,148.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_lower_3,tie_CSK_M6_lower_3,fixed,0.00104,42.1767,-147.0,168.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_upper_0,tie_CSK_M6_upper_0,fixed,0.00104,45.4108,-213.0,1101.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_upper_1,tie_CSK_M6_upper_1,fixed,0.00104,45.4108,-213.0,1121.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_upper_2,tie_CSK_M6_upper_2,fixed,0.00104,45.4108,-147.0,1101.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_tie_CSK_M6_upper_3,tie_CSK_M6_upper_3,fixed,0.00104,45.4108,-147.0,1121.0,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_shelf_end_CSK_M6_0,shelf_end_CSK_M6_0,moving,0.00104,152.0,81.0,273.3795,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_shelf_end_CSK_M6_1,shelf_end_CSK_M6_1,moving,0.00104,258.0,81.0,273.3795,134,1 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_post_foot_M6_01,post_foot_M6_01,fixed,0.00208,44.1104,-247.0,162.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_post_foot_M6_02,post_foot_M6_02,fixed,0.00208,44.1104,-113.0,162.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_cap_post_M6_0_01,cap_post_M6_0_01,fixed,0.00208,19.0821,-242.0,1111.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_cap_post_M6_1_01,cap_post_M6_1_01,fixed,0.00208,19.0821,-118.0,1111.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_motor_standoff_M6_01,motor_standoff_M6_01,fixed,0.00208,98.35,-216.0,1148.6438,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_motor_standoff_M6_02,motor_standoff_M6_02,fixed,0.00208,98.35,-144.0,1148.6438,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_motor_standoff_M6_03,motor_standoff_M6_03,fixed,0.00208,139.35,-216.0,1148.6438,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_motor_standoff_M6_04,motor_standoff_M6_04,fixed,0.00208,139.35,-144.0,1148.6438,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_cross_M6_0_01,cross_M6_0_01,moving,0.00208,168.4,-230.6752,226.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_cross_M6_0_02,cross_M6_0_02,moving,0.00208,168.4,-230.6752,247.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_0_0_01,angle_M6_0_0_01,moving,0.00208,130.8488,-265.05,226.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_0_0_02,angle_M6_0_0_02,moving,0.00208,130.8488,-265.05,247.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_0_1_01,angle_M6_0_1_01,moving,0.00208,130.8488,-194.95,226.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_0_1_02,angle_M6_0_1_02,moving,0.00208,130.8488,-194.95,247.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_cross_M6_1_01,cross_M6_1_01,moving,0.00208,168.4,-130.6752,226.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_cross_M6_1_02,cross_M6_1_02,moving,0.00208,168.4,-130.6752,247.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_1_0_01,angle_M6_1_0_01,moving,0.00208,130.8488,-165.05,226.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_1_0_02,angle_M6_1_0_02,moving,0.00208,130.8488,-165.05,247.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_1_1_01,angle_M6_1_1_01,moving,0.00208,130.8488,-94.95,226.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_angle_M6_1_1_02,angle_M6_1_1_02,moving,0.00208,130.8488,-94.95,247.0,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_stop_M6_0_01,stop_M6_0_01,fixed,0.00208,34.0,-233.8604,137.5,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_stop_M6_0_02,stop_M6_0_02,fixed,0.00208,53.0,-233.8604,137.5,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_stop_M6_1_01,stop_M6_1_01,fixed,0.00208,34.0,-233.8604,1029.5,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_stop_M6_1_02,stop_M6_1_02,fixed,0.00208,53.0,-233.8604,1029.5,134,2 M6 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4527
+washers_foot_M8_01,foot_M8_01,fixed,0.00374,-38.0,-236.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_foot_M8_02,foot_M8_02,fixed,0.00374,-38.0,-125.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_foot_M8_03,foot_M8_03,fixed,0.00374,3.0,-236.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_foot_M8_04,foot_M8_04,fixed,0.00374,3.0,-125.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_upper_M8_0_01,stay_upper_M8_0_01,fixed,0.00374,38.6,-243.6139,700.0,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_deck_M8_0_01,stay_deck_M8_0_01,fixed,0.00374,-120.0,-240.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_deck_M8_0_02,stay_deck_M8_0_02,fixed,0.00374,-80.0,-240.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_lower_M8_0_01,stay_lower_M8_0_01,fixed,0.00374,-100.0,-265.7319,155.0,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_upper_M8_1_01,stay_upper_M8_1_01,fixed,0.00374,38.6,-143.6139,700.0,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_deck_M8_1_01,stay_deck_M8_1_01,fixed,0.00374,-120.0,-198.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_deck_M8_1_02,stay_deck_M8_1_02,fixed,0.00374,-80.0,-198.0,121.8028,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_stay_lower_M8_1_01,stay_lower_M8_1_01,fixed,0.00374,-100.0,-172.0819,155.0,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_crossing_M8_01,crossing_M8_01,moving,0.00374,152.0,-230.0,259.6479,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_crossing_M8_02,crossing_M8_02,moving,0.00374,152.0,-130.0,259.6479,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_crossing_M8_03,crossing_M8_03,moving,0.00374,258.0,-230.0,259.6479,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+washers_crossing_M8_04,crossing_M8_04,moving,0.00374,258.0,-130.0,259.6479,139,2 M8 washer(s) omitted from simplified fastener; nominal steel washer allowance,https://boltdepot.com/Product-Details?product=4529
+chain_end_bolts_chain_fixed_clip,chain_fixed_clip,fixed,0.0074,198,-285,1075,140 142 143,"Two M4x20, two nuts, four washers at chain end, estimated",https://boltdepot.com/Product-Details?product=6510
+chain_end_bolts_chain_travel_clip,chain_travel_clip,moving,0.0074,274,-285,300,140 142 143,"Two M4x20, two nuts, four washers at chain end, estimated",https://boltdepot.com/Product-Details?product=6510

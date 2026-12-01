@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 from build123d import Box, Pos, Rot  # noqa: E402
 
+import layout
 import models as M  # noqa: E402
 from manual_render import Arc, Arrow, Callout, Item, Label, View, render, view_dir  # noqa: E402
 from models import C, P, K  # noqa: E402
@@ -433,16 +434,16 @@ DECK_Z = P.DECK_BOTTOM - P.AXLE_Z          # deck underside, above the axle (rob
 NUMBER = {0: "1", 1: "2", 2: "3", 3: "4"}  # mount index -> motor number: front-left, rear-left, rear-right, front-right
 
 
-def placed(parts, i):
-    loc = M.pod_location(i)
+def placed(parts, i, pod_at=M.pod_location):
+    loc = pod_at(i)
     return [(loc * s, c) for s, c in parts]
 
 
-def pod_holes():
+def pod_holes(pod_at=M.pod_location):
     """The 16 deck holes, robot frame (x forward, y left)."""
     out = []
     for i in range(4):
-        loc = M.pod_location(i)
+        loc = pod_at(i)
         for x, y in K.POD_BOLTS:
             p = (loc * Pos(x, y, 0)).position
             out.append((p.X, p.Y))
@@ -450,15 +451,15 @@ def pod_holes():
 
 
 def deck_part():
-    d = K.deck([(x, y, P.M5) for x, y in pod_holes()])
+    d = layout.deck_solid()
     return [(Pos(0, 0, DECK_Z + P.DECK_T) * d, C["wood"])]
 
 
-def bolts(up=True, washers=True):
+def bolts(up=True, washers=True, pod_at=M.pod_location):
     """16 deck bolts. Heads on the deck's top face."""
     out = []
     top = DECK_Z + P.DECK_T
-    for x, y in pod_holes():
+    for x, y in pod_holes(pod_at):
         b = Pos(x, y, top + (1.0 if washers else 0)) * Rot(0, -90, 0) * M.m5x35()
         out.append((b, C["steel"]))
         if washers:
@@ -492,10 +493,10 @@ def blocks():
     return [(Pos(0, sy * 80, -19) * Box(800, 89, 38), C["wood2"]) for sy in (1, -1)]
 
 
-def nut_stack(i, lift=0.0):
+def nut_stack(i, lift=0.0, pod_at=M.pod_location):
     """Washer, lock washer and nut on each of mount i's four bolts (robot frame, under the mount's flange)."""
     out = []
-    loc = M.pod_location(i)
+    loc = pod_at(i)
     z0 = DECK_Z - 6
     for x, y in K.POD_BOLTS:
         base = loc * Pos(x, y, 0)
@@ -505,38 +506,38 @@ def nut_stack(i, lift=0.0):
     return out
 
 
-def socket_xyz(i, side):
-    loc = M.pod_location(i)
+def socket_xyz(i, side, pod_at=M.pod_location):
+    loc = pod_at(i)
     x, y, z = M.socket_points()[0 if side > 0 else 1]
     p = (loc * Pos(x, y + side * 2, z)).position
     q = (loc * Pos(x, y + side * 24, z)).position
     return (p.X, p.Y, p.Z), (q.X, q.Y, q.Z)
 
 
-def chain_cables():
+def chain_cables(pod_at=M.pod_location):
     """Cables 1->2, 2->3, 3->4 lying on the deck's underside, plus the lead off motor 1."""
     out = []
     zc = DECK_Z - 6
     for i in range(3):
-        a0, a1 = socket_xyz(i, 1)
-        b0, b1 = socket_xyz(i + 1, -1)
+        a0, a1 = socket_xyz(i, 1, pod_at)
+        b0, b1 = socket_xyz(i + 1, -1, pod_at)
         mid_a = (a1[0], a1[1], zc)
         mid_b = (b1[0], b1[1], zc)
         out += rope([a1, mid_a, mid_b, b1], 3.4)
         out += [plug_block(a0, a1), plug_block(b0, b1)]
-    a0, a1 = socket_xyz(0, -1)
+    a0, a1 = socket_xyz(0, -1, pod_at)
     out += rope([a1, (a1[0], a1[1], zc), (P.LENGTH / 2 + 10, a1[1] - 30, zc), (P.LENGTH / 2 + 90, a1[1] - 60, zc + 30)], 3.4)
     out += [plug_block(a0, a1)]
     return out
 
 
-def all_modules(which=range(4), ghost=False):
+def all_modules(which=range(4), ghost=False, pod_at=M.pod_location):
+    parts = module((), new=FULL)
+    if ghost:
+        parts = M.ghost(parts)
     out = []
     for i in which:
-        parts = module((), new=FULL)
-        if ghost:
-            parts = M.ghost(parts)
-        out += placed(parts, i)
+        out += placed(parts, i, pod_at)
     return out
 
 
@@ -661,18 +662,6 @@ def battery_box():
     return [(b, "#2f5fa8")] + caps
 
 
-def batt_blocks(rear=True):
-    out = []
-    front = P.BATT_CX + P.BATT_X / 2
-    rearx = P.BATT_CX - P.BATT_X / 2
-    places = [(front + 15, 0, 90), (P.BATT_SIDE_STOP_X, P.BATT_Y / 2 + 15, 0), (P.BATT_SIDE_STOP_X, -P.BATT_Y / 2 - 15, 0)]
-    if rear:
-        places.append((rearx - 15, 0, 90))
-    for x, y, turn in places:
-        out.append((Pos(x, y, DECK_TOP_Z + 19) * Rot(0, 0, turn) * Box(89, 30, 38), C["wood2"]))
-    return out
-
-
 def strap():
     w = 25
     x = P.BATT_CX
@@ -682,47 +671,30 @@ def strap():
     return [(band, "#222222"), (sides[0], "#222222"), (sides[1], "#222222")]
 
 
-def power_parts():
-    """Switch, fuse block and shunt on the deck, in front of the battery on the right."""
-    z = DECK_TOP_Z
-    return [(Pos(40, -110, z + 30) * Box(72, 72, 60), "#d7302a"),
-            (Pos(40, -110, z + 66) * Box(20, 52, 12), "#f4f1e6"),
-            (Pos(20, -225, z + 20) * Box(84, 125, 40), "#20242a"),
-            (Pos(-35, -150, z + 18) * Box(46, 120, 36), "#1f4e9c")]
-
-
 @scene("stage-05-battery-power/img/battery.png")
 def s5_battery():
-    base = M.ghost(deck_part()) + all_modules(ghost=True)
-    v = View(items(base, batt_blocks(), battery_box(), strap()), view_dir(-150, 32), margin=(0.03, 0.05))
-    top = DECK_TOP_Z
-    v.labels = [Label("FRONT", (P.LENGTH / 2, 0, top), (0, 70)),
-                Label("4 wood blocks", (P.BATT_CX + P.BATT_X / 2 + 15, 0, top + 38), (260, 150), leader=True),
-                Label("strap", (P.BATT_CX, 0, top + P.BATT_Z), (-60, -110), leader=True),
-                Label("65 mm from\nthe rear edge", (-P.LENGTH / 2 + 30, 60, top), (-330, 60), leader=True)]
+    # Scene z=0 at the axle; the STEP and guide z values are measured from the floor.
+    def body(x, y, floor_z, dx, dy, dz, colour):
+        shape = Pos(x, y, floor_z-P.AXLE_Z + dz/2) * Box(dx, dy, dz)
+        return (shape, colour)
+
+    supports = [body(*r["center_xy_mm"], P.DECK_TOP, *r["dimensions_mm"], C["wood2"])
+                for r in layout.SELECTED["pack_supports"]]
+    for x, y, dx, dy in ((-31,0,30,89), (-119,-85,89,30), (-119,205,89,30), (-229,60,30,89)):
+        supports.append(body(x,y,130,dx,dy,38,C["wood2"]))
+    for y in (-80, 200):
+        supports.append(body(-119,y,168,38,16,14,C["steel"]))
+    pack = body(-130,60,140,168,260,211,"#36739a")
+    # Illustrate the strap path. Terminal positions and the buckle depend on the delivered pack.
+    band = [body(-119,60,351,25,260,2,"#2a3842")]
+    for y in (-71,191):
+        band.append(body(-119,y,182,25,2,169,"#2a3842"))
+    v = View(items(M.ghost(deck_part()), bolts(), supports, [pack], band), view_dir(-148,29),
+             margin=(.10,.15))
+    v.labels = [Label("temporary rear stop",(-229,60,160-P.AXLE_Z), (-150,100), leader=True),
+                Label("strap across case",(-119,60,352-P.AXLE_Z),(30,-90), leader=True)]
     return v
 
-
-@scene("stage-05-battery-power/img/layout.png")
-def s5_layout():
-    base = M.ghost(deck_part()) + all_modules(ghost=True)
-    v = View(items(base, M.ghost(batt_blocks()), M.ghost(battery_box()), power_parts()), view_dir(-60, 50), margin=(0.03, 0.05))
-    z = DECK_TOP_Z
-    v.labels = [Label("FRONT", (P.LENGTH / 2, 0, z), (60, 60)),
-                Label("main switch", (40, -110, z + 70), (300, -200), leader=True),
-                Label("fuse block", (20, -225, z + 40), (330, -40), leader=True),
-                Label("battery monitor\n(shunt)", (-35, -150, z + 36), (120, 250), leader=True)]
-    return v
-
-
-@scene("stage-05-battery-power/img/on-stands.png")
-def s5_stands():
-    base = deck_part() + all_modules()
-    stands = [(Pos(0, sy * 60, -P.AXLE_Z + 63.5) * Box(500, 89, 127), C["wood2"]) for sy in (1, -1)]
-    floor = [(Pos(0, 0, -P.AXLE_Z - 3) * Box(820, 820, 6), "#eef0f2")]
-    v = View(items(base, batt_blocks(), battery_box(), strap(), power_parts(), stands, floor), view_dir(-122, 14), margin=(0.03, 0.06))
-    v.labels = [Label("wheels just clear of the floor", (P.WHEEL_X, -P.WHEEL_Y, -P.AXLE_Z), (-120, 110), leader=True)]
-    return v
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]

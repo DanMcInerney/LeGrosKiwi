@@ -1,0 +1,1453 @@
+{
+  "software": "MuJoCo 4.0.1",
+  "cad_mass_kg": {
+    "retained": 20.90104,
+    "fixed": 19.25628,
+    "moving": 7.05949
+  },
+  "arm_mass_kg": 5.10388,
+  "cases": [
+    {
+      "name": "folded 300 mm",
+      "height_mm": 300.0,
+      "payload_kg": 0.0,
+      "q_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.32069,
+      "com_m": [
+        0.0357933,
+        -0.0697025,
+        0.3988462
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2012064,
+        0.0002605,
+        0.4561379
+      ],
+      "tip_m": [
+        0.4653058,
+        0.0,
+        0.4917007
+      ],
+      "supported_mass_kg": 12.16337,
+      "supported_com_m": [
+        0.1729738,
+        -0.0686456,
+        0.3661841
+      ],
+      "tip_gap_mm": 167.78,
+      "ideal_tip_g": 0.42067
+    },
+    {
+      "name": "front reach 300 mm 0.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        0.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0792834,
+        -0.0690427,
+        0.3996027
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.5574883,
+        0.0002605,
+        0.45483
+      ],
+      "tip_m": [
+        0.9933055,
+        0.0,
+        0.4921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.3489607,
+        -0.0659352,
+        0.3706294
+      ],
+      "tip_gap_mm": 158.2,
+      "ideal_tip_g": 0.39589
+    },
+    {
+      "name": "front-right reach 300 mm 0.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        -45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0671375,
+        -0.0984159,
+        0.3996027
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4544103,
+        -0.2491134,
+        0.45483
+      ],
+      "tip_m": [
+        0.7623915,
+        -0.5574756,
+        0.4921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.2982984,
+        -0.188455,
+        0.3706294
+      ],
+      "tip_gap_mm": 139.07,
+      "ideal_tip_g": 0.34801
+    },
+    {
+      "name": "right reach 300 mm 0.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        -90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0377791,
+        -0.1105974,
+        0.3996027
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.205189,
+        -0.3525602,
+        0.45483
+      ],
+      "tip_m": [
+        0.2049159,
+        -0.7883897,
+        0.4921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.1758402,
+        -0.2392659,
+        0.3706294
+      ],
+      "tip_gap_mm": 126.89,
+      "ideal_tip_g": 0.31753
+    },
+    {
+      "name": "front-left reach 300 mm 0.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0671019,
+        -0.0396842,
+        0.3996027
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4540416,
+        0.2494817,
+        0.45483
+      ],
+      "tip_m": [
+        0.7623915,
+        0.5574757,
+        0.4921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.2981498,
+        0.056523,
+        0.3706294
+      ],
+      "tip_gap_mm": 170.38,
+      "ideal_tip_g": 0.42638
+    },
+    {
+      "name": "left reach 300 mm 0.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0377287,
+        -0.0275383,
+        0.3996027
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2046676,
+        0.3525598,
+        0.45483
+      ],
+      "tip_m": [
+        0.2049158,
+        0.7883897,
+        0.4921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.1756301,
+        0.1071853,
+        0.3706294
+      ],
+      "tip_gap_mm": 199.75,
+      "ideal_tip_g": 0.49988
+    },
+    {
+      "name": "front reach 300 mm 1.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        0.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0962662,
+        -0.0677599,
+        0.4013217
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.5574883,
+        0.0002605,
+        0.45483
+      ],
+      "tip_m": [
+        0.9933055,
+        0.0,
+        0.4921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.3961193,
+        -0.0611095,
+        0.3795212
+      ],
+      "tip_gap_mm": 141.22,
+      "ideal_tip_g": 0.35188
+    },
+    {
+      "name": "front-right reach 300 mm 1.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        -45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0800555,
+        -0.1069453,
+        0.4013217
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4544103,
+        -0.2491134,
+        0.45483
+      ],
+      "tip_m": [
+        0.7623915,
+        -0.5574756,
+        0.4921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.3322647,
+        -0.215463,
+        0.3795212
+      ],
+      "tip_gap_mm": 130.54,
+      "ideal_tip_g": 0.32527
+    },
+    {
+      "name": "right reach 300 mm 1.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        -90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0408845,
+        -0.123191,
+        0.4013217
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.205189,
+        -0.3525602,
+        0.45483
+      ],
+      "tip_m": [
+        0.2049159,
+        -0.7883897,
+        0.4921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.1779682,
+        -0.2794553,
+        0.3795212
+      ],
+      "tip_gap_mm": 114.29,
+      "ideal_tip_g": 0.28479
+    },
+    {
+      "name": "front-left reach 300 mm 1.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0800205,
+        -0.0285889,
+        0.4013217
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4540416,
+        0.2494817,
+        0.45483
+      ],
+      "tip_m": [
+        0.7623915,
+        0.5574757,
+        0.4921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.3321269,
+        0.0931869,
+        0.3795212
+      ],
+      "tip_gap_mm": 157.46,
+      "ideal_tip_g": 0.39236
+    },
+    {
+      "name": "left reach 300 mm 1.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0408351,
+        -0.0123782,
+        0.4013217
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2046676,
+        0.3525598,
+        0.45483
+      ],
+      "tip_m": [
+        0.2049158,
+        0.7883897,
+        0.4921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.1777735,
+        0.1570415,
+        0.3795212
+      ],
+      "tip_gap_mm": 196.65,
+      "ideal_tip_g": 0.49
+    },
+    {
+      "name": "folded 900 mm",
+      "height_mm": 900.0,
+      "payload_kg": 0.0,
+      "q_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.32069,
+      "com_m": [
+        0.0357933,
+        -0.0697025,
+        0.5383325
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2012064,
+        0.0002605,
+        1.0561379
+      ],
+      "tip_m": [
+        0.4653058,
+        0.0,
+        1.0917007
+      ],
+      "supported_mass_kg": 12.16337,
+      "supported_com_m": [
+        0.1729738,
+        -0.0686456,
+        0.9661841
+      ],
+      "tip_gap_mm": 167.78,
+      "ideal_tip_g": 0.31167
+    },
+    {
+      "name": "front reach 900 mm 0.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        0.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0792834,
+        -0.0690427,
+        0.5434483
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.5574883,
+        0.0002605,
+        1.05483
+      ],
+      "tip_m": [
+        0.9933055,
+        0.0,
+        1.0921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.3489607,
+        -0.0659352,
+        0.9706294
+      ],
+      "tip_gap_mm": 158.2,
+      "ideal_tip_g": 0.2911
+    },
+    {
+      "name": "front-right reach 900 mm 0.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        -45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0671375,
+        -0.0984159,
+        0.5434483
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4544103,
+        -0.2491134,
+        1.05483
+      ],
+      "tip_m": [
+        0.7623915,
+        -0.5574756,
+        1.0921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.2982984,
+        -0.188455,
+        0.9706294
+      ],
+      "tip_gap_mm": 139.07,
+      "ideal_tip_g": 0.2559
+    },
+    {
+      "name": "right reach 900 mm 0.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        -90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0377791,
+        -0.1105974,
+        0.5434483
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.205189,
+        -0.3525602,
+        1.05483
+      ],
+      "tip_m": [
+        0.2049159,
+        -0.7883897,
+        1.0921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.1758402,
+        -0.2392659,
+        0.9706294
+      ],
+      "tip_gap_mm": 126.89,
+      "ideal_tip_g": 0.23348
+    },
+    {
+      "name": "front-left reach 900 mm 0.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0671019,
+        -0.0396842,
+        0.5434483
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4540416,
+        0.2494817,
+        1.05483
+      ],
+      "tip_m": [
+        0.7623915,
+        0.5574757,
+        1.0921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.2981498,
+        0.056523,
+        0.9706294
+      ],
+      "tip_gap_mm": 170.38,
+      "ideal_tip_g": 0.31352
+    },
+    {
+      "name": "left reach 900 mm 0.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0377287,
+        -0.0275383,
+        0.5434483
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2046676,
+        0.3525598,
+        1.05483
+      ],
+      "tip_m": [
+        0.2049158,
+        0.7883897,
+        1.0921211
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.1756301,
+        0.1071853,
+        0.9706294
+      ],
+      "tip_gap_mm": 199.75,
+      "ideal_tip_g": 0.36757
+    },
+    {
+      "name": "front reach 900 mm 1.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        0.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0962662,
+        -0.0677599,
+        0.5536427
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.5574883,
+        0.0002605,
+        1.05483
+      ],
+      "tip_m": [
+        0.9933055,
+        0.0,
+        1.0921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.3961193,
+        -0.0611095,
+        0.9795212
+      ],
+      "tip_gap_mm": 141.22,
+      "ideal_tip_g": 0.25507
+    },
+    {
+      "name": "front-right reach 900 mm 1.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        -45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0800555,
+        -0.1069453,
+        0.5536427
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4544103,
+        -0.2491134,
+        1.05483
+      ],
+      "tip_m": [
+        0.7623915,
+        -0.5574756,
+        1.0921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.3322647,
+        -0.215463,
+        0.9795212
+      ],
+      "tip_gap_mm": 130.54,
+      "ideal_tip_g": 0.23578
+    },
+    {
+      "name": "right reach 900 mm 1.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        -90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0408845,
+        -0.123191,
+        0.5536427
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.205189,
+        -0.3525602,
+        1.05483
+      ],
+      "tip_m": [
+        0.2049159,
+        -0.7883897,
+        1.0921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.1779682,
+        -0.2794553,
+        0.9795212
+      ],
+      "tip_gap_mm": 114.29,
+      "ideal_tip_g": 0.20644
+    },
+    {
+      "name": "front-left reach 900 mm 1.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        45.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0800205,
+        -0.0285889,
+        0.5536427
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.4540416,
+        0.2494817,
+        1.05483
+      ],
+      "tip_m": [
+        0.7623915,
+        0.5574757,
+        1.0921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.3321269,
+        0.0931869,
+        0.9795212
+      ],
+      "tip_gap_mm": 157.46,
+      "ideal_tip_g": 0.28441
+    },
+    {
+      "name": "left reach 900 mm 1.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        90.0,
+        -179.909,
+        -179.909,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.0408351,
+        -0.0123782,
+        0.5536427
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2046676,
+        0.3525598,
+        1.05483
+      ],
+      "tip_m": [
+        0.2049158,
+        0.7883897,
+        1.0921211
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.1777735,
+        0.1570415,
+        0.9795212
+      ],
+      "tip_gap_mm": 196.65,
+      "ideal_tip_g": 0.35519
+    },
+    {
+      "name": "floor pickup task 0.5 kg",
+      "height_mm": 300.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        0.0,
+        -162.7,
+        -41.5,
+        -55.9,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0577072,
+        -0.0690428,
+        0.3825633
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.382063,
+        0.00026,
+        0.3223468
+      ],
+      "tip_m": [
+        0.5046606,
+        -1.6e-06,
+        0.0444158
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.2589631,
+        -0.0659355,
+        0.2995558
+      ],
+      "tip_gap_mm": 168.44,
+      "ideal_tip_g": 0.44029
+    },
+    {
+      "name": "counter pickup task 0.5 kg",
+      "height_mm": 900.0,
+      "payload_kg": 0.5,
+      "q_deg": [
+        0.0,
+        -95.6,
+        -63.8,
+        33.6,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 52.82069,
+      "com_m": [
+        0.0577282,
+        -0.0690427,
+        0.5491182
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.3737168,
+        0.0002608,
+        1.1242969
+      ],
+      "tip_m": [
+        0.5920719,
+        -4e-07,
+        0.9820019
+      ],
+      "supported_mass_kg": 12.66337,
+      "supported_com_m": [
+        0.2590506,
+        -0.0659351,
+        0.9942796
+      ],
+      "tip_gap_mm": 168.44,
+      "ideal_tip_g": 0.30675
+    },
+    {
+      "name": "sampled limiting raised pose",
+      "height_mm": 900.0,
+      "payload_kg": 1.5,
+      "q_deg": [
+        -90.0,
+        -165.0,
+        -166.0,
+        -12.0,
+        0.0,
+        48.0
+      ],
+      "mass_kg": 53.82069,
+      "com_m": [
+        0.040865,
+        -0.1219209,
+        0.5627911
+      ],
+      "arm_mass_kg": 5.10388,
+      "arm_com_m": [
+        0.2049827,
+        -0.3439045,
+        1.1127792
+      ],
+      "tip_m": [
+        0.2049164,
+        -0.7722698,
+        1.2231897
+      ],
+      "supported_mass_kg": 13.66337,
+      "supported_com_m": [
+        0.1778912,
+        -0.2744524,
+        1.0155569
+      ],
+      "tip_gap_mm": 115.56,
+      "ideal_tip_g": 0.20534
+    }
+  ],
+  "paths": {
+    "forward fold to work": {
+      "samples": 3111,
+      "intersections": 0,
+      "closest_mm": 26.38,
+      "witness": {
+        "height_mm": 530.0,
+        "fraction": 0.3,
+        "pair": [
+          "dm_link3",
+          "limit_bracket_1"
+        ]
+      },
+      "endpoint_above_floor_mm": 1151.3,
+      "endpoint_ahead_of_deck_mm": 488.2,
+      "folded_at_zero": {
+        "samples": 61,
+        "closest_mm": 26.63,
+        "height_mm": 680.0
+      }
+    },
+    "floor witness": {
+      "samples": 51,
+      "intersections": 0,
+      "closest_mm": 51.24,
+      "witness": {
+        "height_mm": 300.0,
+        "fraction": 0.44,
+        "pair": [
+          "dm_link3",
+          "camera_head_down"
+        ]
+      },
+      "endpoint_above_floor_mm": 44.4,
+      "endpoint_ahead_of_deck_mm": 199.9,
+      "min_with_task_surface_mm": 44.32
+    },
+    "counter witness": {
+      "samples": 51,
+      "intersections": 0,
+      "closest_mm": 50.37,
+      "witness": {
+        "height_mm": 900.0,
+        "fraction": 0.58,
+        "pair": [
+          "dm_link3",
+          "camera_head_down"
+        ]
+      },
+      "endpoint_above_floor_mm": 982.0,
+      "endpoint_ahead_of_deck_mm": 287.3,
+      "min_with_task_surface_mm": 50.37
+    }
+  },
+  "folded_yaw_hits_deg_part": [
+    [
+      -150,
+      "upright_1"
+    ],
+    [
+      -148,
+      "upright_1"
+    ],
+    [
+      -146,
+      "upright_1"
+    ],
+    [
+      -144,
+      "upright_1"
+    ],
+    [
+      -142,
+      "upright_1"
+    ],
+    [
+      -140,
+      "upright_1"
+    ],
+    [
+      -138,
+      "upright_1"
+    ],
+    [
+      -136,
+      "upright_1"
+    ],
+    [
+      -134,
+      "upright_1"
+    ],
+    [
+      -132,
+      "upright_1"
+    ],
+    [
+      -130,
+      "upright_1"
+    ],
+    [
+      -128,
+      "upright_1"
+    ],
+    [
+      -126,
+      "upright_1"
+    ],
+    [
+      -124,
+      "rm1605_screw"
+    ],
+    [
+      -122,
+      "rm1605_screw"
+    ],
+    [
+      -120,
+      "upright_1"
+    ],
+    [
+      -118,
+      "upright_1"
+    ],
+    [
+      -116,
+      "upright_1"
+    ],
+    [
+      -114,
+      "upright_1"
+    ],
+    [
+      -112,
+      "hgr20_rail_1"
+    ],
+    [
+      -110,
+      "hgr20_rail_1"
+    ],
+    [
+      -108,
+      "hgr20_rail_1"
+    ],
+    [
+      -106,
+      "hgr20_rail_1"
+    ],
+    [
+      -104,
+      "hgr20_rail_1"
+    ],
+    [
+      -102,
+      "hgr20_rail_1"
+    ],
+    [
+      -100,
+      "hgr20_rail_1"
+    ],
+    [
+      -98,
+      "rm1605_screw"
+    ],
+    [
+      -96,
+      "rm1605_screw"
+    ],
+    [
+      -94,
+      "rm1605_screw"
+    ],
+    [
+      -92,
+      "rm1605_screw"
+    ],
+    [
+      -70,
+      "camera_post_2020_down"
+    ],
+    [
+      -68,
+      "camera_post_2020_down"
+    ],
+    [
+      -66,
+      "camera_post_2020_down"
+    ],
+    [
+      -64,
+      "camera_post_2020_down"
+    ],
+    [
+      -62,
+      "camera_post_2020_down"
+    ],
+    [
+      -60,
+      "camera_post_2020_down"
+    ],
+    [
+      -58,
+      "camera_post_2020_down"
+    ],
+    [
+      -56,
+      "camera_post_2020_down"
+    ],
+    [
+      -54,
+      "camera_post_2020_down"
+    ],
+    [
+      -52,
+      "camera_post_2020_down"
+    ],
+    [
+      -50,
+      "camera_post_2020_down"
+    ],
+    [
+      -48,
+      "camera_post_2020_down"
+    ],
+    [
+      -46,
+      "camera_post_2020_down"
+    ],
+    [
+      -44,
+      "camera_post_2020_down"
+    ],
+    [
+      -42,
+      "camera_post_2020_down"
+    ],
+    [
+      -40,
+      "camera_post_2020_down"
+    ],
+    [
+      -38,
+      "camera_post_2020_down"
+    ],
+    [
+      -36,
+      "camera_post_2020_down"
+    ],
+    [
+      -34,
+      "camera_post_2020_down"
+    ],
+    [
+      -32,
+      "camera_post_2020_down"
+    ],
+    [
+      -30,
+      "camera_post_2020_down"
+    ],
+    [
+      20,
+      "upright_1"
+    ],
+    [
+      22,
+      "upright_1"
+    ],
+    [
+      24,
+      "upright_1"
+    ],
+    [
+      26,
+      "upright_1"
+    ],
+    [
+      28,
+      "upright_1"
+    ],
+    [
+      30,
+      "upright_1"
+    ],
+    [
+      32,
+      "upright_1"
+    ],
+    [
+      34,
+      "upright_1"
+    ],
+    [
+      36,
+      "upright_1"
+    ],
+    [
+      38,
+      "upright_1"
+    ],
+    [
+      40,
+      "upright_1"
+    ],
+    [
+      42,
+      "upright_1"
+    ],
+    [
+      44,
+      "upright_1"
+    ],
+    [
+      46,
+      "upright_1"
+    ],
+    [
+      48,
+      "hgr20_rail_1"
+    ],
+    [
+      50,
+      "hgr20_rail_1"
+    ],
+    [
+      52,
+      "hgr20_rail_1"
+    ],
+    [
+      54,
+      "hgr20_rail_1"
+    ],
+    [
+      56,
+      "rm1605_screw"
+    ],
+    [
+      58,
+      "rm1605_screw"
+    ],
+    [
+      60,
+      "rm1605_screw"
+    ],
+    [
+      62,
+      "rm1605_screw"
+    ],
+    [
+      64,
+      "rm1605_screw"
+    ],
+    [
+      66,
+      "rm1605_screw"
+    ],
+    [
+      68,
+      "rm1605_screw"
+    ],
+    [
+      70,
+      "rm1605_screw"
+    ],
+    [
+      72,
+      "rm1605_screw"
+    ],
+    [
+      74,
+      "rm1605_screw"
+    ],
+    [
+      78,
+      "drag_chain"
+    ],
+    [
+      80,
+      "drag_chain"
+    ],
+    [
+      82,
+      "drag_chain"
+    ],
+    [
+      84,
+      "drag_chain"
+    ],
+    [
+      86,
+      "drag_chain"
+    ],
+    [
+      88,
+      "drag_chain"
+    ],
+    [
+      90,
+      "drag_chain"
+    ],
+    [
+      92,
+      "drag_chain"
+    ],
+    [
+      94,
+      "drag_chain"
+    ],
+    [
+      96,
+      "drag_chain"
+    ],
+    [
+      98,
+      "drag_chain"
+    ],
+    [
+      100,
+      "drag_chain"
+    ],
+    [
+      102,
+      "drag_chain"
+    ],
+    [
+      104,
+      "drag_chain"
+    ],
+    [
+      106,
+      "drag_chain"
+    ],
+    [
+      108,
+      "drag_chain"
+    ],
+    [
+      110,
+      "drag_chain"
+    ],
+    [
+      118,
+      "camera_post_2020_down"
+    ],
+    [
+      120,
+      "camera_post_2020_down"
+    ],
+    [
+      122,
+      "camera_post_2020_down"
+    ],
+    [
+      124,
+      "camera_post_2020_down"
+    ],
+    [
+      126,
+      "camera_post_2020_down"
+    ],
+    [
+      128,
+      "camera_post_2020_down"
+    ],
+    [
+      130,
+      "camera_post_2020_down"
+    ],
+    [
+      132,
+      "camera_post_2020_down"
+    ],
+    [
+      134,
+      "camera_post_2020_down"
+    ],
+    [
+      136,
+      "camera_post_2020_down"
+    ],
+    [
+      138,
+      "camera_post_2020_down"
+    ],
+    [
+      140,
+      "camera_post_2020_down"
+    ],
+    [
+      142,
+      "camera_post_2020_down"
+    ]
+  ]
+}

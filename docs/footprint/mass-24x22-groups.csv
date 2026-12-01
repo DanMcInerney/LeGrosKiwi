@@ -1,0 +1,11 @@
+assembly,estimated_kg,cx_mm,cy_mm,cz_mm
+WHOLE ROBOT,55.539996,36.827,-54.211,394.796
+Articulated arm and wrist,5.145881,203.39,25.662,457.212
+Battery and retention,9.938918,-129.736,59.534,243.044
+"Fixed mast, drive and loom",20.033437,66.214,-162.554,665.183
+Lidar and mount,0.244,168.584,39.652,185.366
+Mobile electrical and installation,4.151608,19.234,53.993,209.885
+Plywood deck,3.280024,0.388,0.329,121.0
+Rear docking hardware,0.86,-269.876,-3.279,166.038
+"Shelf, trucks and moving accessories",6.863747,155.844,-104.666,287.825
+Wheel modules and links,5.02238,0.366,1.628,79.827

@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 vendor/
 cad/out/assembly_stl/
+cad/out/consumer-lift/private/
+cad/out/consumer-lift/*.glb

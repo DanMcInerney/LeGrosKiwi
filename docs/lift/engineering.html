@@ -1,0 +1,812 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeGrosKiwi — engineering and procurement</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#213735;font:17px/1.6 system-ui,sans-serif}
+nav,main{max-width:1180px;margin:auto;padding:16px clamp(18px,4vw,58px)}nav{display:flex;gap:.4em 1.3em;flex-wrap:wrap;border-bottom:1px solid #bdc9c2}
+h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:500;letter-spacing:-.02em}h1{font-size:clamp(32px,4.5vw,64px)}
+h2{font-size:clamp(25px,3vw,36px);margin-top:1.2em}section{border-bottom:1px solid #bdc9c2;padding:.8rem 0 2rem}
+p,li{max-width:85ch}a{color:#135e62;text-underline-offset:.2em}a:focus-visible{outline:2px solid #135e62}
+p:has(>img){max-width:100%}img{display:block;max-width:100%;height:auto}table{border-collapse:collapse;font-size:.88rem;width:100%}
+.scroll,pre{overflow:auto}th,td{padding:.6em .7em;vertical-align:top;text-align:left;border-bottom:1px solid #c4ceca}th{background:#e4ebe5}
+pre{background:#e8eeea;padding:1em}code{font-size:.85em}</style><nav aria-label="Chapters"><a href="index.html">Gallery</a><a href="#design">Design</a><a href="#parts">Parts estimate</a><a href="#fabrication">Blanks</a><a href="../footprint/index.html#balance">Wheel loads</a><a href="#traction">Earlier square study</a><a href="#structure">Structure</a><a href="#wiring">Wiring</a></nav><main><section id="design"><h1>Right-side lift for the 24 × 22 in chassis</h1>
+<p>The B601-DM extends 272.5 mm behind its yaw axis in the forward-facing zero-joint reference pose. A mast directly behind the arm would occupy that space. On LeGrosKiwi, two braced uprights sit to the robot's right and a bridge carries the arm slightly left of center. Its mounting face travels <strong>300–900 mm above the floor</strong> at x = +206.0 mm forward and y = +25.4 mm left. The chassis is under construction. The lift, arm installation and dock have reached the modeling stage. <a href="../../cad/out/24x22/robot-parked.FCStd">Transport park FreeCAD</a> · <a href="../../cad/out/24x22/robot-folded.FCStd">Zero-joint fold</a> · <a href="../../cad/out/24x22/robot-raised.FCStd">Complete raised FreeCAD</a> · <a href="../story/lift.mp4">Lift assembly animation</a></p>
+<p><img alt="Selected 24 × 22 in robot in its low transport park beside a plan showing the forward overhang of the zero-joint fold" src="../story/parked-layout.jpg" /></p>
+<h2>Floor and counter reach</h2>
+<p>The 600 mm stroke brings the arm up to a 914 mm worktop while retaining a low pickup pose. The current zero-yaw task endpoints put the raised tool reference about <strong>288 mm ahead of the deck and 982 mm above the floor</strong>. The lower forward pose puts it about <strong>201 mm ahead and 44 mm high</strong>. Turn the chassis to face floor picks. Tested off-axis floor approaches at the 300 mm mount hit chassis hardware. These are kinematic endpoints. A real grasp depends on wrist approach, joint torque, object shape and cable clearance. With a 0.5 kg test object in the original counter pose, shoulder torque was 9.61 N·m against 9 N·m rated. Bringing the base 62 mm closer and changing wrist angle reduced the calculated holding torque to 8.18 N·m. <a href="../footprint/index.html#arm">Joint poses and load calculations</a> · <a href="../../cad/out/24x22/assembly-raised.step">Raised rectangular mechanical STEP</a></p>
+<h2>Where the steel goes</h2>
+<p>Two 1,000 mm HGR20 rails sit 100 mm apart. Four trucks separated by 140 mm vertically resist the arm's cantilever moment. A 16 mm ball screw with a 5 mm lead raises the carriage. The BK12 fixed support takes axial thrust and the BF12 supports the opposite end. The rails bolt to steel strips inside 2 × 2 × ⅛ in aluminum uprights. Two diagonal stays carry fore-and-aft load back into the plywood through metal backers. The arm bridge uses 1½ in square tube and ¼ in plate. The motor, coupling and spring-applied brake sit at the top. A printed bracket on the fixed motor support plate carries the overview camera. The wrist camera stays beside the gripper. This frees the arm swing volume occupied by the earlier moving post. <a href="../footprint/index.html#cameras">Camera mount and views</a> <a href="#fabrication">Lift stock and individual components</a> · <a href="#structure">Structural calculations</a></p>
+<p><img alt="Earlier side-lift cutaway showing the shared rail, screw and carriage mechanism" src="images/lift-cutaway.png" /></p>
+<p><em>The cutaway shows the shared mechanism on the earlier square chassis. Use the selected assembly for global part positions, deck holes and service clearance.</em> <a href="../../cad/out/24x22/assembly-lowered.step">Folded rectangular mechanical STEP</a> · <a href="../../BUILD.md#layout">Current deck and coordinates</a></p>
+<p><img alt="Selected footprint showing the folded arm, chain envelope and rear docking guides" src="../footprint/fit-plan.png" /></p>
+<p>The nominal wheel-contact rectangle spans 467.6 × 416.8 mm. The recommended low transport pose folds the gripper within the wheel envelope. The all-zero reference leaves it 161.5 mm beyond the chassis nose. The modeled chain has only 0.8 mm to the right wheel envelope, so its end fittings, cables and cover can determine the finished width. The option to rotate joint 1 depends on the rest of the arm pose. Sweeping yaw with the elbow fully folded can strike the mast. Follow the tested transfer waypoints and verify both links and dressed cables through the motion. <a href="../footprint/index.html#motion">Park and transfer study</a> <a href="../footprint/index.html#fit">Rectangular fit</a> · <a href="analysis.json">Original arm clearance study</a></p>
+<p>An <strong>under-arm telescoping column</strong> is the other layout worth considering. The production Thomson LC2000N24-400341NE leaves the space above the plate open for yaw. It offers 400 mm travel, closes to 341 mm and must be partly recessed into this deck to put the arm mount near 400 mm. That extra 100 mm of starting height matters for floor work. Seeed's store lists 220° of shoulder travel in one direction, while the joint limit in the pinned simulation model is about 180°. Measure the actual arm's calibrated range and cable clearance before choosing a column or cutting a pocket in the deck. The side-mast study reached its reference floor and counter poses using the narrower model limits. <a href="https://www.thomsonlinear.com/en/product/LC2000N24-400341NE">Thomson column</a> · <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed DM specifications</a> · <a href="https://github.com/Seeed-Projects/reBotArm_control_py/blob/131dcf2c252802be54903e3f14c3222e16ce4125/urdf/DM/urdf/ReBot_Arm_DM.urdf">Pinned joint model</a></p>
+<h2>Stage 10 parts and fabrication estimates</h2>
+<p><strong>Stage 10 is deferred. Its planning basket totals $814.10 in merchandise</strong>, including one cable carrier. Of that, $397.09 is aluminum and steel stock. The balance includes $119.90 for the axis kit, $166.06 for motion and control hardware, $61.94 for fasteners, $22.49 for guard stock, $20.28 for stationary wiring, $18.73 for the chain and $7.61 for the service pin and keeper. The basket assumes access to the base's Pico, fuse block, contactor and bench tools. Tax, freight, cutting, machining, the final flex harness and a complete machine guard are additional. The clear rear screen and coupler cover still leave front carriage pinch points accessible. A guarded test fixture is required before powered prototype testing. <a href="engineering.html#parts">Stage status, quantities and suppliers</a></p>
+<p>The shopping list assumes one robot, delivery to a US address and US dollars. Prices were checked on <strong>December 1, 2026</strong>. The <strong>$119.90</strong> VEVOR box contains both rails, four blocks, the RM1605 screw and its supports. The selected screw kit, motor, encoder drive, mating extension cable and correctly sized jaw coupling total <strong>$238.85</strong>. The frame, plate, fasteners, guards and electrical parts are substantial separate purchases. <a href="https://www.vevor.com/linear-guide-rail-c_10531/2x-linear-rail-hgr20-1000mm-4x-blocks-ballscrew-rm1605-1000mm-bf12-bk12-cnc-set-p_010531549953">VEVOR kit</a> · <a href="https://www.target.com/p/-/A-1009755615">Same kit at Target</a> · <a href="#parts">Itemized Stage 10 shopping list</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Quantity-one option</th>
+<th style="text-align: right;">Merchandise price</th>
+<th>What decided it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VEVOR HGR20/RM1605 + 2.0 N·m closed-loop brake motor + CL57T-V41</td>
+<td style="text-align: right;">$224.39 for kit, motor and drive</td>
+<td>Two rail positions can be chosen independently. The encoder reports motor following error, and the spring-applied motor brake holds the intact drivetrain when stopped. <a href="https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280">Motor</a> · <a href="https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41">Drive</a></td>
+</tr>
+<tr>
+<td>Same rails + 1.2 N·m open-loop brake motor + DM556T</td>
+<td style="text-align: right;">$178.89 for kit, motor and drive</td>
+<td>Saves $45.50. Loses motor-position feedback and needs separate brake sequencing. Torque at running speed needs a new check. <a href="https://www.omc-stepperonline.com/nema-23-stepper-motor-1-2nm-169-93oz-in-with-24v-4-5w-electromagnetic-brake-23hs22-4004d-b280">Motor</a> · <a href="https://www.omc-stepperonline.com/digital-stepper-driver-1-8-5-6a-20-50vdc-for-nema-23-24-34-stepper-motor-dm556t">Drive</a></td>
+</tr>
+<tr>
+<td>VXB 600 mm packaged axis</td>
+<td style="text-align: right;">$185 with stock motor</td>
+<td>Its 20 kg vertical rating is attractive. The stock motor lacks a holding brake, and the listing gives no combined cantilever moment for the offset shelf. <a href="https://vxb.com/products/600mm-stroke-cnc-linear-stage-motion-actuator-x-y?variant=43823600500971">VXB</a></td>
+</tr>
+<tr>
+<td>Bulk-Man C-Beam, 1,000 mm</td>
+<td style="text-align: right;">$75 with 1.26 N·m motor</td>
+<td>The listed 115 N thrust is below the force of gravity on the 13.5 kg stress load, even before friction or acceleration. <a href="https://bulkman3d.com/product/c-beam-linear-actuator-kit/">Bulk-Man</a></td>
+</tr>
+<tr>
+<td>Daier 450 mm rod actuator + separate rails</td>
+<td style="text-align: right;">$133.89 before lifting line and electrics</td>
+<td>A 2:1 traveling pulley would give 600 mm in about a minute. It adds a lifting line, drop protection, a 12 V branch and a 10% actuator duty cycle. <a href="https://www.daierswitches.com/products/3000n-600lbs-450mm-18-inch-stroke-linear-actuator-w-reverse-polarity-switch">Daier</a> · <a href="https://www.vevor.com/category-c_10000/product-p_010282816632">Rail kit</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The selected motor, drive and harness were individually purchasable from the manufacturer's China warehouse. Freight on those parts and on 8 ft metal stock can change the cheapest delivered choice. A US-stocked 1.2 N·m closed-loop alternative, US drive, harness and coupler cost $63.65 more than the corresponding four items in this basket. It has a 2.0 N·m brake and would need its own loaded speed test. <a href="https://www.omc-stepperonline.com/p-series-nema-23-closed-loop-stepper-motor-1-2nm-169-97oz-in-with-electromagnetic-brake-23e1kbk20-12">Domestic-stock motor</a> · <a href="https://shop.islproducts.com/cplr-fj-8-10-30-25-al-p/">US coupling</a></p>
+<p>The basket consolidates most metal pieces at one retailer. Wicks also listed 7 ft of the specified 2 in 6061-T6 upright tube at $65.10, enough for both uprights. Its $4 handling fee leaves <strong>up to $11 savings</strong> against the $80.10 stock line before comparing freight. A homeowner with a drill press still needs accurate guide seating, cuts and counterbores. The separate fabrication list shows which work can be quoted to a local shop. <a href="https://www.wicksaircraft.com/shop/6061-t6-aluminum-square-tubing/">Wicks tubing</a> · <a href="https://www.wicksaircraft.com/shipping-info/">Handling and shipping</a> · <a href="#fabrication">Fabrication blanks</a></p>
+<p>For a prototype on a stationary bench, a perimeter enclosure can address access to the front of the carriage. For example, Uline lists a 6 × 7 ft panel at $240, a post at $105 and a door at $325. The number of panels, access interlock and stand-off depend on the entire arm sweep. A compact cover that rides on the robot still needs design and testing. <a href="https://www.uline.com/BL_1440/Wire-Machine-Guards">Perimeter system and prices</a></p>
+<p><strong>Measure the kit before drilling the metal.</strong> The seller gives a 73 × 42 × 34 mm block envelope. The family drawing gives approximately 76.7 × 44 × 30 mm. The model reserves the larger envelope per axis. The exact-kit specification also lists an M4 × 16 fixing screw, while the HGR20 family drawing uses M5 rail fasteners. Inspect the delivered rail and truck separately before tapping the steel strips. Use the delivered truck height, rail bolt pattern, nut housing, end journals and shaft shoulders to set the shims, bracket holes and coupler. Check grease fittings, end travel, tapped depth, stock straightness and rail alignment. The parts STEP files are nominal fabrication references. <a href="https://images.thdstatic.com/catalog/pdfImages/86/86d13e1276a6466fa70e0b2d7f3b50eb.pdf#page=8">Manufacturer family drawings</a> · <a href="https://www.vevor.com/linear-guide-rail-c_10531/2x-linear-rail-hgr20-1000mm-4x-blocks-ballscrew-rm1605-1000mm-bf12-bk12-cnc-set-p_010531549953">Exact kit listing</a></p>
+<p>For example, a 30 mm countersunk M5 passes through the 6.35 mm carriage plate and 19.05 mm spacer and leaves 4.6 mm in a nominally 6 mm deep truck tap. At the shelf, four M8 × 100 bolts span the 82.55 mm crossing stack before the washers and locknuts. Three 38.1 mm bridge clips and the 161 mm fixed chain bracket fit the 2 in angle blank. The fourth clip comes from the unused end of the 3 in foot angle. <a href="https://boltdepot.com/Product-Details?product=13272">Truck screws</a> · <a href="https://boltdepot.com/Product-Details?product=6234">Shelf through-bolts</a></p>
+<h2>What the engineering checks say</h2>
+<p><strong>Lift-module fit on the reference assembly.</strong> Open CASCADE checked the named solids at fixed joints and through the 600 mm stroke, rebuilding the flexible U-shaped cable carrier at 25 mm intervals. After revising the cable anchors and fasteners, <strong>1,315 solid-intersection checks</strong> found zero unexpected overlaps above the 0.5 mm³ threshold. These included the cam and articulated switch rollers. A separate gauge check confirmed contact at both end stops 5 mm beyond commanded travel, and an 8 mm pin fit the aligned high-park service bores. The pin is a single-lap joint. Actual stopping distance, pin strength and the moving cable bundle still require testing. <a href="../../cad/out/consumer-lift/mechanical-fit.json">Mechanical fit report</a> · <a href="../../cad/consumer_lift_fit.py">Audit code</a></p>
+<p><strong>Current arm park and yaw.</strong> Use the ready pose to turn joint 1 at the 300 or 900 mm endpoints. Intermediate-height sweeps can strike the fixed motor plate, so move the lift with yaw at zero in park. With the empty, closed gripper, the low park clears chassis hardware by 61.85 mm and has 4.39 mm between a jaw and the wrist-camera bracket. The all-zero joint fold closes one internal gap to 0.50 mm. At the 300 mm mount the checked park-to-ready maneuver clears the chassis by 56.14 mm. The negative-yaw sweep in ready reaches a minimum of 21.93 mm externally. Inspect the registered bracket, gripper gap and real moving lead at the bearing and clip before commissioning. <a href="../footprint/index.html#motion">Current motion and joint limits</a> · <a href="../footprint/index.html#cameras">Wrist and overview camera views</a></p>
+<p><strong>Earlier square-chassis arm check.</strong> MuJoCo checked Seeed's collision links against the chassis, mast, shelf and reserved cable-chain envelope. The forward motion cleared all <strong>3,111 sampled configurations</strong> across 61 heights at 10 mm intervals. The smallest predicted gap was <strong>26.38 mm</strong> between the upper arm and a limit bracket. Keeping the arm folded throughout the lift gave a minimum of <strong>26.63 mm</strong>. Moving the bracket 16 mm outward opened that space. Separate 51-pose floor and counter paths also cleared the modeled task surfaces. These checks omit the real arm's cable dressing, gripper-object contact, self-collision and flex. Other yaw poses can collide. Relative arm-to-mast geometry carries over. The rectangular deck, relocated lidar, trays, battery, guards and wiring require a swept clearance check on the installed robot. <a href="../../tools/check_consumer_lift.py">Simulation code</a> · <a href="analysis.json">Closest components, poses and distances</a></p>
+<p><strong>Rectangular base and braking.</strong> The fitted 24 × 22 in model with the fixed overview is 55.54 kg empty or 57.04 kg with the gripper and 1.5 kg surrogate used in the raised full-reach test. Its lightest wheel carries 32.07 N parked and 7.46 N in a nominal level stop at 0.5 m/s². Across the tested roller positions and diagonal preloads it falls to 15.57 N parked and can reach zero during that stop. With μ = 0.30 and 3 N·m per wheel, the nominal downhill braking ceiling on 3° is 0.308 m/s² in the stress case. Fold and lower for transport. Park for raised work. Weigh the finished robot and measure actual stopping distance and grip. <a href="../footprint/index.html#balance">Rectangular mass and wheel loads</a> · <a href="../footprint/index.html#mass">Installed-component audit</a></p>
+<p><strong>Strength with the earlier moving-post load.</strong> In the simulated parked floor and counter pickups with 0.5 kg, the most heavily loaded block carries about 86 N. Beam-only flex at the tool from the shelf is approximately 0.55 mm in each case. At the extreme 1.5 kg stress pose and a 0.30 g stop, one block sees 243 N, a shelf clip bolt sees about 4.44 kN estimated tension with prying, and a deck bolt sees 1.97 kN. The fixed overview removes moving camera-post mass and adds a load to the motor support. Measure bolted joints and plywood with the final hardware. At the 13.66 kg supported stress load, the drive calculation calls for a measured 0.61 N·m running torque at 360 rpm to demonstrate a twofold margin. The eight M8 anchors translate with the mast on a fresh rectangular deck. The nearest anchor rim lies 39.5 mm from the perimeter. The narrowest nominal rear pod to stay-backer gap is 2.69 mm. Measure panel twist and loaded clearance before powering motion. Arm, bearings, joints and plywood all contribute to tool deflection. The full-reach 1.5 kg case is a stress probe. Seeed specifies that payload without the gripper and recommends 70% reach. <a href="#structure">Structural model, assumptions and prototype tests</a> · <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed DM specifications</a></p>
+<p><strong>Power and holding.</strong> Use the switched, fused lift branch for the closed-loop drive and a regulated brake supply. The nominal 25.6 V LiFePO₄ pack can reach 29.2 V. The brake wants 24 V and draws 155 mA. The drive's brake output is rated for 100 mA, so it commands a 21.8 mA relay coil. Four Omron D2F-01FL2-D roller switches give separate operating feedback and final direction inhibits. The cam and the adjustable mounts place the proper roller in each travel direction. The normal switch trips at 300 or 900 mm. Each final switch trips 2.5 mm later, with another 2.5 mm to its steel stop. Set each bracket to the delivered switch and measure stopping distance with a supported dummy load. Torque must be established before releasing the brake. The high-park pin is inserted by hand on an isolated, supported carriage. A motor brake cannot arrest a carriage disconnected from its motor. <a href="#wiring">Lift wiring, including the arm supply and regeneration</a> · <a href="https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf">Drive manual</a> · <a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/SD-15B-24/7706483">Brake converter</a></p>
+<h2>Open it on the bench</h2>
+<p>Start with the complete rectangular assemblies. The STEP files expose the named mechanical components. The FreeCAD documents add articulated arm reference meshes. Source scripts, vendor revisions, the frozen source assembly and the selected layout transform are documented in the CAD guide. <a href="../../cad/README.md">Current CAD and rebuild instructions</a> · <a href="../../cad/out/24x22/robot-folded.FCStd">Folded FreeCAD</a> · <a href="../../cad/out/24x22/robot-raised.FCStd">Raised FreeCAD</a> · <a href="../../LICENSE">License and arm model credits</a></p>
+<p>The first physical lift experiment is a supported dummy load on the stationary base. Weigh each wheel, instrument the shelf and deck with indicators, verify brake sequencing and power-cut travel, and exercise each limit and stop independently before fitting the Seeed arm. The contact loads, clearances, stopping distances, bolt demands and gripper heights above are model predictions.</p></section><section id="parts"><h1>Stage 10 lift estimate</h1><p><strong>$814.10 in listed merchandise.</strong> Planned, deferred Stage 10 purchases for one robot, including supplier pack sizes. USD, December 1, 2026. Tax, freight, machining, common base equipment and full mobile guarding are additional.</p><div class="scroll"><table><thead><tr><th>Part or stock</th><th>Qty</th><th>Extended</th><th>Product link</th><th>Fit and ordering notes</th></tr></thead><tbody><tr><td>VEVOR HGR20 1000 mm twin rails and four guide blocks, RM1605 screw and BK12/BF12 bearings</td><td>1</td><td>$119.90</td><td><a href="https://www.vevor.com/linear-guide-rail-c_10531/2x-linear-rail-hgr20-1000mm-4x-blocks-ballscrew-rm1605-1000mm-bf12-bk12-cnc-set-p_010531549953">VEVOR US</a></td><td>ZXDGTZHGR20-10001V0. Confirm supplied nut housing, journal diameter, rail pattern, block threads and shim height before machining the interfaces.</td></tr><tr><td>23HS30-5004D-E1000-B280 closed-loop NEMA23 brake motor</td><td>1</td><td>$68.10</td><td><a href="https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280">StepperOnline, China stock</a></td><td>Drive. One assembly, 20 listed China. Selected motor. 5 A phase, 8 mm shaft, 136.5 mm, 2.8 Nm brake.</td></tr><tr><td>CL57T-V41 drive and tuning cable</td><td>1</td><td>$36.39</td><td><a href="https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41">StepperOnline, China stock</a></td><td>Drive. One unit, 497 listed China. Stage 10 driver, 18-50 V. US warehouse costs $13.70 more.</td></tr><tr><td>CE2-M2-20 motor and encoder cable pair</td><td>1</td><td>$10.86</td><td><a href="https://www.omc-stepperonline.com/1-7m-67-awg20-motor-and-encoder-extension-cable-kit-for-nema-23-and-24-closed-loop-stepper-motors-ce2-m2-20">StepperOnline, China stock</a></td><td>Drive. One kit, 83 listed China, 1.7 m. Mating GX16 and DB15 cable to bare end / terminals. Brake pigtail separate.</td></tr><tr><td>MH2530-8-10 8 mm x 10 mm jaw coupling</td><td>1</td><td>$3.60</td><td><a href="https://www.omc-stepperonline.com/8mm-10mm-flexible-jaw-coupling-25x30mm-cnc-stepper-motor-shaft-coupler-mh2530-8-10">StepperOnline, China stock</a></td><td>Drive. One coupling, 32 listed in China. Ø25 x L30, rated 6 Nm. Verify direct drive journal/bore. Stage 10 coupling substitute.</td></tr><tr><td>SD-15B-24, enclosed 24 V brake DC/DC regulator</td><td>1</td><td>$15.20</td><td><a href="https://www.digikey.com/en/products/detail/mean-well-usa-inc/SD-15B-24/7706483">DigiKey</a></td><td>Drive. One 15 W regulator; 201 listed. 18 to 36 V input, 24 V/625 mA output. Replaces series resistor.</td></tr><tr><td>G2R-1-E DC24 brake relay</td><td>1</td><td>$6.49</td><td><a href="https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1-E-DC24/154284">DigiKey</a></td><td>Drive. One relay; 3703 listed. Use NO contact. 21.8 mA coil, PCB mount. Replaces the unqualified shared relay board only for the brake.</td></tr><tr><td>1N4007-TP flyback rectifier</td><td>2</td><td>$0.48</td><td><a href="https://www.digikey.com/en/products/detail/mcc-micro-commercial-co/1N4007-TP/773694">DigiKey</a></td><td>Drive. Sold singly. One per coil (relay and brake); take two from planned Stage 5/6 pack if available.</td></tr><tr><td>SN74ACT244N 5 V TTL-input buffer</td><td>1</td><td>$2.19</td><td><a href="https://www.digikey.com/en/products/detail/texas-instruments/SN74ACT244N/13506972">DigiKey</a></td><td>Drive. One DIP20, 24 mA drive. Replaces planned AHCT125. Keep relay current out of this part.</td></tr><tr><td>Vishay 100 nF radial ceramic bypass capacitor K104K15X7RF5TH5</td><td>1</td><td>$0.29</td><td><a href="https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RF5TH5/286555">DigiKey</a></td><td>Drive. Sold singly. Mount directly across logic IC supply.</td></tr><tr><td>D2F-01FL2-D microload SPDT roller limit switch</td><td>4</td><td>$16.92</td><td><a href="https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2F-01FL2-D/368436">DigiKey</a></td><td>Drive. Aratas (formerly Omron), DigiKey D2F-01FL2-D-ND. Solder lugs, 100 mA max at 30 V DC. Two NC operational contacts use 5 V wetting and 3.3 V-compatible sensing, two NC directional gates. 734+ shown available.</td></tr><tr><td>Adafruit 1609 Perma-Proto board</td><td>1</td><td>$4.50</td><td><a href="https://www.adafruit.com/product/1609">Adafruit</a></td><td>Drive. 83 in stock. One solder PCB for logic. Brake relay has non-DIP pin spacing; mount separately on insulating support/adapter with soldered, strain-relieved leads.</td></tr><tr><td>16 AWG red/black wire, 25 ft, Wire-RB-16-25</td><td>1</td><td>$12.49</td><td><a href="https://powerwerx.com/red-black-zip-cord-16-awg-25-ft">Powerwerx</a></td><td>Wiring. One fixed chassis power harness stock length. Stage 10 wire substitution. Do not treat this as continuous-flex chain-rated wire.</td></tr><tr><td>2 x 2 x 1/8 in 6061-T6 square tube, 96 in</td><td>1</td><td>$80.10</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/2-x-0-125-aluminum-square-tube-6061-t6-extruded/pid/14952">Online Metals</a></td><td>Structure. SKU 14952, select 96 in, two 1000 mm uprights. Two separate 48 in blanks at $45.42 each can ship shorter.</td></tr><tr><td>1 x 1 x 1/8 in 6061-T6 square tube, 48 in</td><td>1</td><td>$26.12</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/1-x-0-125-aluminum-square-tube-6061-t6-extruded/pid/18014">Online Metals</a></td><td>Structure. SKU 18014. Two approximately 590 mm backstays plus saw kerf.</td></tr><tr><td>1 x 1/4 in A36 steel flat bar, 96 in</td><td>1</td><td>$16.58</td><td><a href="https://www.onlinemetals.com/en/buy/carbon-steel/0-25-x-1-carbon-steel-rectangle-bar-a36-hot-rolled/pid/10026">Online Metals</a></td><td>Structure. SKU 10026. Two 1000 mm rail nut strips plus four 12.7 x 25.4 x 6.35 clamp tap pads from the long offcut. Two separate 48 in blanks at $9.43 each.</td></tr><tr><td>1.5 x 1.5 x 1/8 in 6061-T6 square tube, 48 in</td><td>1</td><td>$38.84</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/1-5-x-0-125-aluminum-square-tube-6061-t6-extruded/pid/14466">Online Metals</a></td><td>Structure. SKU 14466. Two 379 mm fore-aft tubes and two ~153 mm transverse tubes. One 48 in length covers cuts and kerfs.</td></tr><tr><td>1.5 x 1.5 x 1/4 in 6061-T6 angle, 12 in</td><td>1</td><td>$12.54</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/1-5-x-1-5-x-0-25-aluminum-angle-6061-t6-extruded-structural/pid/980">Online Metals</a></td><td>Structure. SKU 980. Two 64 mm stay feet and two 22 mm motor-cap clips. Trim leg widths as drawn.</td></tr><tr><td>3 x 3 x 1/4 in 6061-T6 equal angle, 12 in</td><td>1</td><td>$26.12</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/3-x-3-x-0-25-aluminum-angle-6061-t6-extruded-structural/pid/1000">Online Metals</a></td><td>Structure. SKU 1000. Cut 156 mm primary foot and one 38.1 mm bridge angle; trim bridge legs to 50.8 and 30 mm. Fit mating faces to the stock root radius.</td></tr><tr><td>2 x 1/4 in A36 steel flat bar, 36 in</td><td>1</td><td>$15.27</td><td><a href="https://www.onlinemetals.com/en/buy/carbon-steel/0-25-x-2-carbon-steel-rectangle-bar-a36-hot-rolled/pid/9600">Online Metals</a></td><td>Structure. SKU 9600. Two 76 x 39 ties, 108 x 44 and 108 x 39 hard stops, two 69 x 28 main backing plates, two 62 x 22 stay backers and fitted or welded service tang pieces. All mm. Use 6.35 mm thickness.</td></tr><tr><td>6061-T651 plate, 1/4 x 12 x 36 in</td><td>1</td><td>$90.73</td><td><a href="https://www.grainger.com/product/Aluminum-Plate-6061-2ARH9">Grainger</a></td><td>Structure. SKU 2ARH9. Shelf 214 x 382, carriage 187 x 226, two motor plates, 12 truck spacer layers 41 x 60, two toe clamps, four heel layers, moving chain tab 73 x 85. Verified 290 x 804 mm net cut layout with 3 mm kerfs.</td></tr><tr><td>Aluminum 0.040 in full-face shim blank, 12 x 12 in</td><td>1</td><td>$10.79</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/0-04-aluminum-sheet-6061-o/pid/23083">Online Metals</a></td><td>Structure. SKU 23083. Full-face heel and housing packing. Finish two layers of thick sheet stock to net ~1.30 mm at each clamp heel and ~1.70 mm at nut housing, or machine from larger 5052/6061 offcuts. Confirm real plate and mounting plane.</td></tr><tr><td>Clear polycarbonate, nominal 1/8 x 12 x 48 in</td><td>1</td><td>$22.49</td><td><a href="https://estreetplastics.com/clear-polycarbonate-lexan-125/">eStreet Plastics</a></td><td>Guard. SKU 3001251248 nominal 3 mm. Cut rear shield 66 x 872 mm with reliefs, form coupling shell OD54/ID48 x 26.3 mm. Two 1.5 mm annular plate recesses with 0.3 mm diametral clearance locate the shell. Front nips need independent guarding.</td></tr><tr><td>HARD-DRAGCHAIN-1530 cable carrier, 1 m</td><td>1</td><td>$18.73</td><td><a href="https://makerstore.cc/product/us-hard-dragchain-1530/">Maker Store USA</a></td><td>Chain. One carrier with both ends, in stock, 20 x 39 mm outside. Counted here for the arm cable run. Listed bend radius unpublished; mock up cable pack.</td></tr><tr><td>2 x 2 x 1/4 in 6061-T6 angle, 12 in</td><td>1</td><td>$17.46</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/2-x-2-x-0-25-aluminum-angle-6061-t6-extruded-structural/pid/989">Online Metals</a></td><td>Structure. SKU 989. Cut 161 mm fixed chain bracket plus three 38.1 mm shelf angles = 275.3 mm plus kerfs. Trim angle legs. Fourth shelf angle uses the 3-inch foot offcut.</td></tr><tr><td>1/8 in 5052-H32 sheet, 12 x 12 in</td><td>1</td><td>$27.71</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/0-125-aluminum-sheet-5052-h32/pid/4786">Online Metals</a></td><td>Structure. SKU 4786. Cut two main switch backplates (81 x 65 and 81 x 61 mm), four bent independently slotted carriers (each blank &lt;=40 x 26), moving flag (formed ~63.25 x 31 x 24.5) and E-stop bracket. Sheet 3.175 mm, transfer bend allowances and adjust stop nut to actual stock.</td></tr><tr><td>1/2 OD x .120 wall A513 DOM sleeve stock, 24 in</td><td>1</td><td>$9.97</td><td><a href="https://www.onlinemetals.com/en/buy/carbon-steel/0-5-od-x-0-12-wall-x-0-26-id-carbon-steel-round-tube-a513-type-5-dom/pid/7760">Online Metals</a></td><td>Structure. SKU 7760. Four 23.3 mm motor standoffs retain 6.60 mm bore. Bore fourteen 12.7 mm OD M8 sleeves to 8.6 mm: two 44.45, four 19.05 and eight 31.75 mm. Net 512.3 mm plus 18 kerfs fits 609.6 mm.</td></tr><tr><td>10 mm diameter 6061-T6 rod for M6 crush sleeves, 48 in</td><td>1</td><td>$12.96</td><td><a href="https://orangealuminum.com/rb610394/">Orange Aluminum</a></td><td>Structure. RB610394-48M. Bore to 6.6 mm, close-fit length flush with inside faces. Fourteen 44.45 mm sleeves across uprights, six 31.75 mm across bridge tubes. Net 812.8 mm plus saw kerfs.</td></tr><tr><td>8 x 70 mm 304 stainless clevis pin, one</td><td>1</td><td>$7.49</td><td><a href="https://www.walmart.com/ip/726622447">Walmart / Uxcell</a></td><td>Service. Single-lap parked support between tang and opposite walls of square tube. CAD nominal 58.25 mm stack. Verify clear grip, keeper fit, pin bending and tang/tube bearing.</td></tr><tr><td>Cotterless hairpin clip, 1/4 to 3/8 in shaft</td><td>1</td><td>$0.12</td><td><a href="https://boltdepot.com/Product-Details?product=27196">Bolt Depot</a></td><td>Service. Retain 8 mm park pin. Confirm clip passes seller&#x27;s 3.2 mm keeper hole.</td></tr><tr><td>Monoprice 6989 shielded 24 AWG, four pairs, 15 ft</td><td>1</td><td>$7.79</td><td><a href="https://www.monoprice.com/product?p_id=6989">Monoprice</a></td><td>Wiring. Cut to length for stationary limit and logic harnesses. Separate from motor wiring. Cable-carrier arm/USB leads are shared kit items.</td></tr><tr><td>4.7k axial pullup resistors, 25-pack</td><td>1</td><td>$0.75</td><td><a href="https://www.adafruit.com/product/2783">Adafruit</a></td><td>Drive. #2783, 54 packs in stock. One 25-pack for logic bias and two parallel 4.7k wetting resistors per operational NC switch, used with existing Stage 6 10k divider resistors.</td></tr><tr><td>2N3904BU NPN logic-enable transistor</td><td>1</td><td>$0.29</td><td><a href="https://www.digikey.com/en/products/detail/onsemi/2N3904BU/1413">DigiKey</a></td><td>Drive. Hold SN74ACT244 output enables high with a 5 V pullup until the Pico arms pulses. Drive base through a resistor and fit a base-emitter pulldown.</td></tr><tr><td>M5 x 30 flush socket screws, 90 degree class 12.9</td><td>16</td><td>$4.00</td><td><a href="https://boltdepot.com/Product-Details?product=13272">Bolt Depot</a></td><td>Hardware. Four per truck. Overall 30 minus 6.35 carriage plate and 19.05 mm pad gives 4.60 mm thread in nominal 6 mm blind hole. Countersink each head to flush with its actual diameter.</td></tr><tr><td>M5 x 20 class 12.9 socket cap screws</td><td>46</td><td>$6.90</td><td><a href="https://boltdepot.com/Product-Details?product=6523">Bolt Depot</a></td><td>34 rail bolts, four motor flange, four cap clips, two service tang and two fixed overview bracket bolts. Check grip and access at motor and camera. Twelve through bolts use nuts.</td></tr><tr><td>M5 x 16 class 12.9 socket cap screws</td><td>6</td><td>$0.84</td><td><a href="https://boltdepot.com/Product-Details?product=6522">Bolt Depot</a></td><td>Hardware. Six through 10 mm ball-nut flange into six tapped holes in DSG16H. Nominal 6 mm thread bite; check available depth.</td></tr><tr><td>M5 x 14 class 12.9 socket cap screws</td><td>4</td><td>$0.56</td><td><a href="https://boltdepot.com/Product-Details?product=6521">Bolt Depot</a></td><td>Hardware. DSG16H housing. 6.35 mm plate + 1.70 mm shim + ~1 mm washer gives ~4.95 mm bite. Measure shims, tap depth and flat seating on delivery.</td></tr><tr><td>M5 x 40 class 12.9 socket cap screws</td><td>4</td><td>$0.96</td><td><a href="https://boltdepot.com/Product-Details?product=6527">Bolt Depot</a></td><td>Hardware. Toe clamps through arm base clamp-stack, shelf and tube top wall into four 6.35 mm A36 captive pads. Check protruding tip inside tube with installed clamp.</td></tr><tr><td>M5 x 12 class 12.9 socket cap screw</td><td>2</td><td>$0.26</td><td><a href="https://boltdepot.com/Product-Details?product=6520">Bolt Depot</a></td><td>Hardware. Two fixed cable-carrier bracket attachments into tapped tube wall. Confirm wall thread/pull-out and strain relief.</td></tr><tr><td>M5 x 10 class 12.9 socket cap screws</td><td>2</td><td>$0.26</td><td><a href="https://boltdepot.com/Product-Details?product=6519">Bolt Depot</a></td><td>Hardware. E-stop bracket to tapped tube wall. Account for 3.175 mm selected bracket gauge and check tip clearance.</td></tr><tr><td>M5 class 8.8 nylon insert nuts</td><td>12</td><td>$1.08</td><td><a href="https://boltdepot.com/Product-Details?product=4803">Bolt Depot</a></td><td>Four motor flange, four cap clips, two service tang and two fixed overview joints. Check full nylon engagement.</td></tr><tr><td>M5 zinc flat washers</td><td>28</td><td>$1.40</td><td><a href="https://boltdepot.com/Product-Details?product=4526">Bolt Depot</a></td><td>Four fewer washers than the shelf-post comparison: remove six at its three socket joints and fit two under the stationary motor plate for the overview bracket. Keep washers out of rail counterbores.</td></tr><tr><td>M6 x 75 flush socket screws, 90 degree class 12.9</td><td>4</td><td>$2.32</td><td><a href="https://boltdepot.com/Product-Details?product=19034">Bolt Depot</a></td><td>Hardware. Lower bearing tie through 6.35 mm tie + 50.8 mm tube + 6.35 mm foot = 63.5 mm. Nut-side washer and locknut. Recess fully and clear BK/BF housing.</td></tr><tr><td>M6 x 70 flush socket screws, 90 degree class 12.9</td><td>4</td><td>$2.12</td><td><a href="https://boltdepot.com/Product-Details?product=19033">Bolt Depot</a></td><td>Hardware. Upper bearing tie at 57.15 mm grip, with one nut-side washer and locknut.</td></tr><tr><td>M6 x 55 flush socket screws, 90 degree class 12.9</td><td>2</td><td>$0.88</td><td><a href="https://boltdepot.com/Product-Details?product=19030">Bolt Depot</a></td><td>Hardware. Outer end of shelf, 44.45 mm grip through plate and tube. Single nut-side washer and nut, head flush under arm footprint.</td></tr><tr><td>M6 x 70 class 8.8 hex bolts</td><td>6</td><td>$2.58</td><td><a href="https://boltdepot.com/Product-Details?product=6218">Bolt Depot</a></td><td>Hardware. Two primary foot-to-upright and four hard-stop through bolts, 57.15 mm grip plus two washers and locknut.</td></tr><tr><td>M6 x 65 class 8.8 hex bolts</td><td>4</td><td>$1.64</td><td><a href="https://boltdepot.com/Product-Details?product=6217">Bolt Depot</a></td><td>Hardware. Two crossbeam bolts per rail position through two angle legs and 38.1 mm tube. 50.8 mm grip plus washers and nut.</td></tr><tr><td>M6 x 50 class 8.8 hex bolts</td><td>4</td><td>$1.08</td><td><a href="https://boltdepot.com/Product-Details?product=6214">Bolt Depot</a></td><td>Hardware. Four motor stand-offs, 36 mm grip through two 6.35 mm plates and 23.3 mm spacer. Check coupler clearance and tip projection.</td></tr><tr><td>M6 x 25 class 12.9 socket cap screws</td><td>10</td><td>$1.80</td><td><a href="https://boltdepot.com/Product-Details?product=6541">Bolt Depot</a></td><td>Hardware. Eight bridge clips through carriage (12.7 mm), two cap-to-post studs through 9.525 mm (shorten if needed). Through bolts with washers and nuts.</td></tr><tr><td>M6 x 20 class 12.9 socket cap screws</td><td>4</td><td>$0.72</td><td><a href="https://boltdepot.com/Product-Details?product=6540">Bolt Depot</a></td><td>Hardware. Two per BK/BF in reference CAD. Through nominal 12 mm mounting ear into 6.35 mm tapped tie, fit underhead washer only if head still clears support recess. Transfer actual hole count/positions.</td></tr><tr><td>M6 class 8.8 nylon insert nuts</td><td>34</td><td>$3.40</td><td><a href="https://boltdepot.com/Product-Details?product=4804">Bolt Depot</a></td><td>Hardware. Eight ties, two end shelf screws, six stop/foot bolts, four bridge cross bolts, four motor spacer bolts and ten cap/angle bolts.</td></tr><tr><td>M6 zinc flat washers</td><td>64</td><td>$3.20</td><td><a href="https://boltdepot.com/Product-Details?product=4527">Bolt Depot</a></td><td>Hardware. One on nut side of countersunk fasteners, generally two per other through joint. Surplus for bearing fits.</td></tr><tr><td>M8 x 50 class 8.8 hex bolts</td><td>10</td><td>$4.90</td><td><a href="https://boltdepot.com/Product-Details?product=6226">Bolt Depot</a></td><td>Hardware. Eight deck bolts in 30.7 mm grip and two stay-foot pivots in 31.75 mm grip. Include washers and locknuts. Trim excess after checking deck/wheel clearance.</td></tr><tr><td>M8 x 100 class 8.8 hex bolts</td><td>4</td><td>$4.08</td><td><a href="https://boltdepot.com/Product-Details?product=6234">Bolt Depot</a></td><td>Hardware. Crossing of two 38.1 mm beams plus 6.35 mm shelf = 82.55 mm grip. Add washers and nut, verify installed tip clearance.</td></tr><tr><td>M8 x 90 class 8.8 hex bolts</td><td>2</td><td>$1.72</td><td><a href="https://boltdepot.com/Product-Details?product=6233">Bolt Depot</a></td><td>Hardware. Upper stay to post, 76.20 mm grip plus washers and locknut. Confirm washer + nut stack leaves full thread projection; switch to 100 mm if needed.</td></tr><tr><td>M8 class 8.8 nylon insert nuts</td><td>16</td><td>$2.40</td><td><a href="https://boltdepot.com/Product-Details?product=4806">Bolt Depot</a></td><td>Hardware. Eight deck, two stay-foot, two stay-post and four crossed bridge joints.</td></tr><tr><td>M8 zinc flat washers</td><td>32</td><td>$1.60</td><td><a href="https://boltdepot.com/Product-Details?product=4529">Bolt Depot</a></td><td>Hardware. Two per through joint; backed plywood also receives continuous 6.35 mm steel plates.</td></tr><tr><td>M4 x 20 class 12.9 socket cap screws</td><td>7</td><td>$0.98</td><td><a href="https://boltdepot.com/Product-Details?product=6510">Bolt Depot</a></td><td>Hardware. Three moving chain tab-to-shelf bolts and four chain-end screws, two per end. Confirm carrier mounting slots and actual foot thickness.</td></tr><tr><td>M4 x 8 class 12.9 socket cap screws</td><td>4</td><td>$0.48</td><td><a href="https://boltdepot.com/Product-Details?product=6505">Bolt Depot</a></td><td>Hardware. Two housing bracket screws per limit station, 3.175 mm bracket into tapped post wall.</td></tr><tr><td>M4 nylon insert nuts</td><td>7</td><td>$0.56</td><td><a href="https://boltdepot.com/Product-Details?product=4802">Bolt Depot</a></td><td>Hardware. Three moving tab and four chain-end fasteners; verify physical end fittings.</td></tr><tr><td>M4 zinc flat washers</td><td>18</td><td>$0.90</td><td><a href="https://boltdepot.com/Product-Details?product=4525">Bolt Depot</a></td><td>Hardware. Two per through-bolt and four for bracket screws.</td></tr><tr><td>M2 x 14 class 12.9 socket cap screws</td><td>8</td><td>$1.52</td><td><a href="https://boltdepot.com/Product-Details?product=15694">Bolt Depot</a></td><td>Hardware. Two per Omron switch on 6.50 mm pitch, through 5.8 mm body and 3.175 mm adjustable bracket plus plain washers and jam nuts. OEM mounting torque 0.08 to 0.10 Nm.</td></tr><tr><td>M3 x 16 zinc socket cap screws</td><td>2</td><td>$0.42</td><td><a href="https://boltdepot.com/Product-Details?product=23067">Bolt Depot</a></td><td>Hardware. Limit flag to carriage with washers and locknuts. Check real grip after bending.</td></tr><tr><td>M3 x 8 zinc socket cap screws</td><td>6</td><td>$0.78</td><td><a href="https://boltdepot.com/Product-Details?product=23064">Bolt Depot</a></td><td>Hardware. Six rear shield screws into tapped upright holes. Use a load-spreading washer on plastic, verify tip clearance. The coupling shell is retained by annular plate registers.</td></tr><tr><td>M3 zinc nylon insert nuts</td><td>10</td><td>$0.60</td><td><a href="https://boltdepot.com/Product-Details?product=4370">Bolt Depot</a></td><td>Hardware. Eight independently adjustable switch-carrier bolts plus two moving flag-to-carriage screws. Switch-body fasteners are separate M2 hardware.</td></tr><tr><td>M3 zinc flat washers</td><td>28</td><td>$1.40</td><td><a href="https://boltdepot.com/Product-Details?product=4524">Bolt Depot</a></td><td>Hardware. Sixteen for the slotted carrier bolts, four for the moving flag, six for the rear shield and two spare.</td></tr><tr><td>M2 zinc flat washers</td><td>16</td><td>$0.80</td><td><a href="https://boltdepot.com/Product-Details?product=18073">Bolt Depot</a></td><td>Hardware. Two per switch mounting screw, one against switch under head, one against metal bracket under nut. Keep molded case below OEM torque.</td></tr><tr><td>M2 zinc hex nuts</td><td>16</td><td>$1.12</td><td><a href="https://boltdepot.com/Product-Details?product=18057">Bolt Depot</a></td><td>Hardware. Two plain nuts per M2 switch screw for jam locking. Hold first nut at mounting torque while locking second.</td></tr><tr><td>1/2 x 1-1/4 in 6061-T6511 rectangular bar, 12 in</td><td>1</td><td>$11.90</td><td><a href="https://www.onlinemetals.com/en/buy/aluminum/0-5-x-1-25-aluminum-rectangle-bar-6061-t6511-extruded/pid/1166">Online Metals</a></td><td>Structure. SKU 1166. Cut at least 40 mm from the 12.7 x 31.75 mm bar. Machine the single dual-lane cam to 11.15 x 29 x 36 mm and transfer the two tapped screw holes. Use a verified same-grade solid shop offcut if available.</td></tr><tr><td>M3 x 14 zinc socket cap screws</td><td>8</td><td>$1.36</td><td><a href="https://boltdepot.com/Product-Details?product=23070">Bolt Depot</a></td><td>Hardware. Two per independently slotted switch carrier. Two 3.175 mm sheet legs, two plain washers and one nylon nut per screw. Head faces switch, projection behind plate.</td></tr><tr><td>M3 x 10 zinc socket cap screws</td><td>2</td><td>$0.32</td><td><a href="https://boltdepot.com/Product-Details?product=23066">Bolt Depot</a></td><td>Hardware. Attach one-piece dual-lane aluminum switch cam through flag to tapped back of cam. Confirm screw projection and blind thread depth.</td></tr></tbody></table></div></section><section id="fabrication"><h1>Stock and fabrication references</h1>
+<p>Stage 10 is a preliminary stock estimate. Fit the delivered hardware before drilling, tapping or ordering finished machining. <a href="../../BUILD.md#layout">Current rectangular deck, hole schedule and assemblies</a></p>
+<p>The ¼ in aluminum plate blank is 304.8 × 914.4 mm. The arrangement below fits the major flat plates, the moving chain anchor, twelve truck spacer layers, four heel-packer layers, both arm clamps and a blank for the nut-housing shim. Grainger specifies ±0.084 in width and ±3 in length. The layout fits the minimum 302.67 × 838.2 mm blank, using rectangular bounding stock, 3 mm between cuts and a 3 mm edge reserve. Check the actual saw kerf, workholding and edge finishing allowances. The nut-housing shim is faced to fit. Measure the arm plate and truck stack before sizing the shims. Other thin folded tabs, the structural angles, the sleeves and the steel parts need their own stock. <a href="https://www.grainger.com/product/Aluminum-Plate-6061-2ARH9">Supplier dimensions and tolerances</a></p>
+<p>The fixed overview camera mounts on the 6.35 mm motor support plate. Its two new Ø5.5 mm through-holes are at (112, −215) and (138, −215) mm in chassis x-forward, y-left coordinates. Transfer from the selected plate solid when marking the local blank. Print the ribbed bracket and check the delivered camera and cable before fastening it to the cap. The moving post and its socket are omitted. <a href="../../cad/out/24x22/overview_fixed_bracket.stl">Print the camera bracket (STL)</a> · <a href="../../cad/out/24x22/overview_fixed_bracket.step">Bracket STEP</a> · <a href="../../cad/out/24x22/motor_lower_plate.step">Cap plate STEP</a></p>
+<h2>Plate layout</h2>
+<p><img alt="Numbered rectangular blanks on the minimum-size ordered sheet" src="images/plate-stock.svg" /></p>
+<p>Coordinates in millimetres from the top-left of the drawing. The table gives x across the short side (down in the picture), then y along the long side (to the right).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Drawing</th>
+<th>Blank</th>
+<th style="text-align: right;">x, y</th>
+<th style="text-align: right;">Width × length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>shelf_plate</td>
+<td style="text-align: right;">3, 3</td>
+<td style="text-align: right;">214 × 382</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>carriage_plate</td>
+<td style="text-align: right;">3, 388</td>
+<td style="text-align: right;">226 × 187</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>motor_lower_plate</td>
+<td style="text-align: right;">3, 578</td>
+<td style="text-align: right;">149 × 146</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>motor_face_plate</td>
+<td style="text-align: right;">155, 578</td>
+<td style="text-align: right;">90 × 86</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>chain_travel_clip</td>
+<td style="text-align: right;">220, 3</td>
+<td style="text-align: right;">73 × 85</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>arm_toe_clamp_0</td>
+<td style="text-align: right;">220, 91</td>
+<td style="text-align: right;">33 × 140</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>arm_toe_clamp_1</td>
+<td style="text-align: right;">256, 91</td>
+<td style="text-align: right;">33 × 140</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>block_spacer_0_0 layer 1</td>
+<td style="text-align: right;">220, 234</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>block_spacer_0_0 layer 2</td>
+<td style="text-align: right;">220, 278</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>block_spacer_0_0 layer 3</td>
+<td style="text-align: right;">220, 322</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>block_spacer_0_1 layer 1</td>
+<td style="text-align: right;">232, 366</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>block_spacer_0_1 layer 2</td>
+<td style="text-align: right;">232, 410</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>block_spacer_0_1 layer 3</td>
+<td style="text-align: right;">232, 454</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>block_spacer_1_0 layer 1</td>
+<td style="text-align: right;">232, 498</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>block_spacer_1_0 layer 2</td>
+<td style="text-align: right;">248, 542</td>
+<td style="text-align: right;">41 × 60</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td>block_spacer_1_0 layer 3</td>
+<td style="text-align: right;">248, 605</td>
+<td style="text-align: right;">41 × 60</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>block_spacer_1_1 layer 1</td>
+<td style="text-align: right;">155, 667</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>block_spacer_1_1 layer 2</td>
+<td style="text-align: right;">218, 668</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>block_spacer_1_1 layer 3</td>
+<td style="text-align: right;">155, 711</td>
+<td style="text-align: right;">60 × 41</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>nut_housing_shim</td>
+<td style="text-align: right;">218, 712</td>
+<td style="text-align: right;">52 × 40</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>arm_heel_packer_0 layer 1</td>
+<td style="text-align: right;">3, 727</td>
+<td style="text-align: right;">140 × 7.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td>arm_heel_packer_0 layer 2</td>
+<td style="text-align: right;">3, 737.5</td>
+<td style="text-align: right;">140 × 7.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td>arm_heel_packer_1 layer 1</td>
+<td style="text-align: right;">3, 748</td>
+<td style="text-align: right;">140 × 7.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td>arm_heel_packer_1 layer 2</td>
+<td style="text-align: right;">146, 755</td>
+<td style="text-align: right;">140 × 7.5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Individual part files</h2>
+<p>The three dimensions below are the installed chassis-axis extents x × y × z. These extents describe the finished solids and include any flanges or inclination. For a diagonal stay, measure the axis length in the STEP before sawing. For a bent or welded part, lay out its flat pattern or blanks from the profile and the chosen process. These local lift shapes carry over from the earlier assembly. For absolute placements and the fresh rectangular deck use the <a href="../../cad/out/24x22/assembly-lowered.step">selected mechanical STEP</a>. <a href="#parts">Materials and purchase quantities</a> · <a href="#structure">Load checks</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>STEP file</th>
+<th style="text-align: right;">Installed extents (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/foot_primary_angle.step">foot_primary_angle</a></td>
+<td style="text-align: right;">76.2 × 156 × 76.2</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/foot_backer_0.step">foot_backer_0</a></td>
+<td style="text-align: right;">69 × 28 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/foot_backer_1.step">foot_backer_1</a></td>
+<td style="text-align: right;">69 × 28 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/upright_0.step">upright_0</a></td>
+<td style="text-align: right;">50.8 × 50.8 × 1000</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/rail_tap_strip_0.step">rail_tap_strip_0</a></td>
+<td style="text-align: right;">6.35 × 25.4 × 1000</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/backstay_0.step">backstay_0</a></td>
+<td style="text-align: right;">169.62 × 25.4 × 576.46</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/stay_foot_0.step">stay_foot_0</a></td>
+<td style="text-align: right;">64 × 34.93 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/stay_backer_0.step">stay_backer_0</a></td>
+<td style="text-align: right;">62 × 22 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/upright_1.step">upright_1</a></td>
+<td style="text-align: right;">50.8 × 50.8 × 1000</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/rail_tap_strip_1.step">rail_tap_strip_1</a></td>
+<td style="text-align: right;">6.35 × 25.4 × 1000</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/backstay_1.step">backstay_1</a></td>
+<td style="text-align: right;">169.62 × 25.4 × 576.46</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/stay_foot_1.step">stay_foot_1</a></td>
+<td style="text-align: right;">64 × 34.93 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/stay_backer_1.step">stay_backer_1</a></td>
+<td style="text-align: right;">62 × 22 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/bearing_tie_lower.step">bearing_tie_lower</a></td>
+<td style="text-align: right;">6.35 × 76 × 39</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/bearing_tie_upper.step">bearing_tie_upper</a></td>
+<td style="text-align: right;">6.35 × 76 × 39</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/motor_cap_clip_0.step">motor_cap_clip_0</a></td>
+<td style="text-align: right;">19.2 × 22 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/motor_cap_clip_1.step">motor_cap_clip_1</a></td>
+<td style="text-align: right;">19.2 × 22 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/24x22/motor_lower_plate.step">motor_lower_plate</a></td>
+<td style="text-align: right;">149 × 146 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/motor_face_plate.step">motor_face_plate</a></td>
+<td style="text-align: right;">90 × 86 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/block_spacer_0_0.step">block_spacer_0_0</a></td>
+<td style="text-align: right;">19.05 × 41 × 60</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/block_spacer_0_1.step">block_spacer_0_1</a></td>
+<td style="text-align: right;">19.05 × 41 × 60</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/block_spacer_1_0.step">block_spacer_1_0</a></td>
+<td style="text-align: right;">19.05 × 41 × 60</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/block_spacer_1_1.step">block_spacer_1_1</a></td>
+<td style="text-align: right;">19.05 × 41 × 60</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/nut_housing_shim.step">nut_housing_shim</a></td>
+<td style="text-align: right;">1.7 × 52 × 40</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_crossbeam_0.step">shelf_crossbeam_0</a></td>
+<td style="text-align: right;">152.6 × 38.1 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_angle_0_0.step">shelf_angle_0_0</a></td>
+<td style="text-align: right;">50.8 × 30 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_angle_0_1.step">shelf_angle_0_1</a></td>
+<td style="text-align: right;">50.8 × 30 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_crossbeam_1.step">shelf_crossbeam_1</a></td>
+<td style="text-align: right;">152.6 × 38.1 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_angle_1_0.step">shelf_angle_1_0</a></td>
+<td style="text-align: right;">50.8 × 30 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_angle_1_1.step">shelf_angle_1_1</a></td>
+<td style="text-align: right;">50.8 × 30 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_long_beam_0.step">shelf_long_beam_0</a></td>
+<td style="text-align: right;">38.1 × 379 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_long_beam_1.step">shelf_long_beam_1</a></td>
+<td style="text-align: right;">38.1 × 379 × 38.1</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/clamp_tap_plate_0.step">clamp_tap_plate_0</a></td>
+<td style="text-align: right;">12.7 × 25.4 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/clamp_tap_plate_1.step">clamp_tap_plate_1</a></td>
+<td style="text-align: right;">12.7 × 25.4 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/clamp_tap_plate_2.step">clamp_tap_plate_2</a></td>
+<td style="text-align: right;">12.7 × 25.4 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/clamp_tap_plate_3.step">clamp_tap_plate_3</a></td>
+<td style="text-align: right;">12.7 × 25.4 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/arm_toe_clamp_0.step">arm_toe_clamp_0</a></td>
+<td style="text-align: right;">140 × 33 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/arm_heel_packer_0.step">arm_heel_packer_0</a></td>
+<td style="text-align: right;">140 × 7.5 × 14</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/arm_toe_clamp_1.step">arm_toe_clamp_1</a></td>
+<td style="text-align: right;">140 × 33 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/arm_heel_packer_1.step">arm_heel_packer_1</a></td>
+<td style="text-align: right;">140 × 7.5 × 14</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/shelf_plate.step">shelf_plate</a></td>
+<td style="text-align: right;">214 × 382 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/service_lock_tang.step">service_lock_tang</a></td>
+<td style="text-align: right;">79.05 × 17.5 × 33</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/carriage_plate.step">carriage_plate</a></td>
+<td style="text-align: right;">6.35 × 187 × 226</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/chain_fixed_clip.step">chain_fixed_clip</a></td>
+<td style="text-align: right;">161 × 48.6 × 45</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/chain_travel_clip.step">chain_travel_clip</a></td>
+<td style="text-align: right;">73 × 85 × 6.35</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_adjust_angle_0_0.step">limit_adjust_angle_0_0</a></td>
+<td style="text-align: right;">25.4 × 12.67 × 26</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_adjust_angle_0_1.step">limit_adjust_angle_0_1</a></td>
+<td style="text-align: right;">25.4 × 12.67 × 26</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_bracket_0.step">limit_bracket_0</a></td>
+<td style="text-align: right;">3.2 × 81 × 65</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_adjust_angle_1_0.step">limit_adjust_angle_1_0</a></td>
+<td style="text-align: right;">25.4 × 12.67 × 26</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_adjust_angle_1_1.step">limit_adjust_angle_1_1</a></td>
+<td style="text-align: right;">25.4 × 12.67 × 26</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_bracket_1.step">limit_bracket_1</a></td>
+<td style="text-align: right;">3.2 × 81 × 61</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_cam.step">limit_cam</a></td>
+<td style="text-align: right;">11.15 × 29 × 36</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/limit_flag.step">limit_flag</a></td>
+<td style="text-align: right;">63.25 × 31 × 24.5</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/estop_folded_bracket.step">estop_folded_bracket</a></td>
+<td style="text-align: right;">71.2 × 44 × 60</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/screw_rear_shield.step">screw_rear_shield</a></td>
+<td style="text-align: right;">3 × 66 × 872</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/positive_stop_0.step">positive_stop_0</a></td>
+<td style="text-align: right;">108 × 6.35 × 44</td>
+</tr>
+<tr>
+<td><a href="../../cad/out/consumer-lift/parts/positive_stop_1.step">positive_stop_1</a></td>
+<td style="text-align: right;">108 × 6.35 × 39</td>
+</tr>
+</tbody>
+</table></div></section><section id="traction"><h1>Historical traction study on the 24 in square side-lift base</h1>
+<p>For the selected 24 × 22 in chassis, use the fitted rectangular wheel loads, grade sensitivities and mass ledger. The calculations below retain the earlier square wheel positions and original CAD mass assumptions. The force-gauge and four-scale test procedures also apply to the prototype. <a href="../footprint/index.html#balance">Current braking results and test setup</a></p>
+<p>The four wheel contact centres form a 475.0 mm square. The 609.6 mm deck extends 67.3 mm beyond each nominal contact line. The drive uses four 152 mm Nexus omni wheels with radial axles at 45°, so crossing a floor in different directions engages different combinations of motors. The free rollers can turn along the axle even when the wheel motor holds position. <a href="../../cad/params.py">Chassis dimensions</a> · <a href="../../instructions/scripts/kinematics.py">Drive kinematics</a> · <a href="https://www.nexusrobot.com/product/6-inch152mm-double-aluminium-omni-wheel-basic-14085.html">Nexus 14085 roller arrangement</a></p>
+<h2>What limits this lift</h2>
+<p>With the battery 60 mm left of centre and 0.5 kg in the gripper, the floor and counter pickup poses allow modeled downhill braking of <strong>0.56 and 0.55 m/s² on 3°</strong>, respectively, at μ = 0.30 and 3 N·m per wheel. At full reach with the arm mount raised, the worst-direction ceiling falls to <strong>0.43 m/s² on that grade</strong>, down from 0.94 m/s² on level ground. The project's proposed 0.5 m/s² raised stop therefore needs a measured grade and grip limit. With the 1.5 kg stress load, a single wheel is down to 6 N at 0.5 m/s² on level ground. Arm torque and clearances also determine which extended positions are usable. <a href="../../SOFTWARE.md">Operating limits</a> · <a href="analysis.json">Pose inputs</a></p>
+<p>The original square CAD ledger and arm model give 52.32 kg empty, including the 25 g wrist camera. The ledger uses steel density for the A513 sleeves and includes all four Omron D2F-01FL2-D switches with their levers and terminals. The 25 cases cover two folded heights, two pickup tasks, 20 full reaches and one additional raised pose from the joint-range tip search. Each full-reach set points forward, front-right, right, front-left and left. Each column gives the lowest value over that row's poses and 360 force bearings. First unload and ideal tip can occur at different arm and drive headings. The last two columns use μ = 0.30 and a 3 N·m wheel torque cap.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Arm mount and payload</th>
+<th style="text-align: right;">Lightest wheel at rest</th>
+<th style="text-align: right;">Lightest wheel during 0.5 m/s² level stop</th>
+<th style="text-align: right;">First wheel unload, level</th>
+<th style="text-align: right;">Ideal tip, level</th>
+<th style="text-align: right;">Brake ceiling, level</th>
+<th style="text-align: right;">Brake ceiling, 3° downhill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Folded low, empty</td>
+<td style="text-align: right;">71 N</td>
+<td style="text-align: right;">56 N</td>
+<td style="text-align: right;">2.30 m/s²</td>
+<td style="text-align: right;">4.13 m/s²</td>
+<td style="text-align: right;">1.15 m/s²</td>
+<td style="text-align: right;">0.63 m/s²</td>
+</tr>
+<tr>
+<td>Folded high, empty</td>
+<td style="text-align: right;">71 N</td>
+<td style="text-align: right;">50 N</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">3.06</td>
+<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">0.62</td>
+</tr>
+<tr>
+<td>Floor pickup, 300 mm, 0.5 kg</td>
+<td style="text-align: right;">60 N</td>
+<td style="text-align: right;">45 N</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">4.32</td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr>
+<td>Counter pickup, 900 mm, 0.5 kg</td>
+<td style="text-align: right;">60 N</td>
+<td style="text-align: right;">39 N</td>
+<td style="text-align: right;">1.40</td>
+<td style="text-align: right;">3.01</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td>Full reach, 300 mm, 0.5 kg</td>
+<td style="text-align: right;">39 N</td>
+<td style="text-align: right;">24 N</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.44</td>
+</tr>
+<tr>
+<td>Full reach, 900 mm, 0.5 kg</td>
+<td style="text-align: right;">39 N</td>
+<td style="text-align: right;">18 N</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.43</td>
+</tr>
+<tr>
+<td>Full reach, 300 mm, 1.5 kg stress</td>
+<td style="text-align: right;">28 N</td>
+<td style="text-align: right;">12 N</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">2.79</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td>Full reach and sampled tip pose, 900 mm, 1.5 kg</td>
+<td style="text-align: right;">28 N</td>
+<td style="text-align: right;">6 N</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Grip sensitivity.</strong> With the lift raised, the following maxima include wheel torque, force allocation, normal load transfer and support loss in each heading. Each value is the minimum ceiling across that payload's sampled poses and headings. At μ = 0.30, raising the level target from 0.5 to 1.0 m/s² exceeds the calculated ceiling for both payloads.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assumed along-wheel μ</th>
+<th style="text-align: right;">0.5 kg level</th>
+<th style="text-align: right;">0.5 kg on 3°</th>
+<th style="text-align: right;">1.5 kg level</th>
+<th style="text-align: right;">1.5 kg on 3°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.15</td>
+<td style="text-align: right;">0.67 m/s²</td>
+<td style="text-align: right;">0.15 m/s²</td>
+<td style="text-align: right;">0.62 m/s²</td>
+<td style="text-align: right;">0.10 m/s²</td>
+</tr>
+<tr>
+<td>0.30</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.35</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+</tbody>
+</table></div>
+<p>For 0.5 kg raised, a 0.5 / 1.0 m/s² demand requires at least μ = 0.109 / 0.243 on level ground if wheel torque is unlimited. On 3° this rises to 0.248 / 0.461. With the 1.5 kg stress load, the corresponding pairs are 0.119 / 0.274 and 0.280 / 0.581. The 3 N·m cap can prevent a commanded stop even when friction alone would suffice. At μ = 0.15 the operational floor and counter poses each allow only 0.22 m/s² on 3°.</p>
+<p>For example, from 0.30 m/s a constant 0.5 m/s² brake takes 90 mm after braking begins. On a 3° downhill at μ = 0.15, the 0.5 kg raised case has only about 0.15 m/s² available in its weakest direction, giving about 290 mm even with immediate optimal braking. Add distance travelled during control delay and measure the actual stop.</p>
+<p><strong>Which wheel lifts.</strong> In the raised, front-right 1.5 kg case the 53.82 kg robot's CG is 80 mm forward, 107 mm right and 554 mm high. From front-left clockwise through front-right, rear-right and rear-left, the level static loads are 117.0, 235.9, 146.9 and 28.1 N. A stop while moving front-right transfers weight toward front-right. Rear-left reaches zero at 0.63 m/s². With a 1.0 m/s² commanded stop the model can demand up to 297 N on one corner and leave another completely clear. A ±0.02 diagonal preload changes first unload to 0.39–0.87 m/s².</p>
+<p>If a floor joint holds rear-left completely clear in that same pose, the 3-contact triangle still gives a 131 mm static margin. At μ = 0.30 the level brake ceiling drops to 0.73 m/s². Losing front-left instead leaves only 19 mm and a 0.15 m/s² ceiling. If front-right or rear-right is forced clear, the parked CG lies outside the remaining triangle. The chassis would rock until another contact, support or restraint carries load.</p>
+<h3>Battery placement</h3>
+<p>Shifting the 9.60 kg battery, its two side stops and both strap rings moves 9.721 kg without adding ballast. The forward stop stays on the centreline. For each candidate the calculated CG shift is the component mass divided by total robot mass, times the lateral shift. Table entries use the physical pack centre measured left of the original centreline. The comparison keeps the other components fixed. Mechanical fit, hold-down and service clearance determine the placement the CAD can use.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Battery centre, y</th>
+<th style="text-align: right;">First unload, raised 0.5 kg</th>
+<th style="text-align: right;">First unload, raised 1.5 kg</th>
+<th style="text-align: right;">Lightest wheel at 0.5 m/s², stress</th>
+<th style="text-align: right;">3° braking at μ = 0.30, working / stress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 mm</td>
+<td style="text-align: right;">0.78 m/s²</td>
+<td style="text-align: right;">0.50 m/s²</td>
+<td style="text-align: right;">0 N</td>
+<td style="text-align: right;">0.396 / 0.318 m/s²</td>
+</tr>
+<tr>
+<td>+30 mm</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">2.9 N</td>
+<td style="text-align: right;">0.412 / 0.334</td>
+</tr>
+<tr>
+<td>+45 mm</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">4.4 N</td>
+<td style="text-align: right;">0.421 / 0.342</td>
+</tr>
+<tr>
+<td><strong>+60 mm, selected</strong></td>
+<td style="text-align: right;"><strong>0.92</strong></td>
+<td style="text-align: right;"><strong>0.63</strong></td>
+<td style="text-align: right;"><strong>5.9 N</strong></td>
+<td style="text-align: right;"><strong>0.429 / 0.350</strong></td>
+</tr>
+<tr>
+<td>+80 mm</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">7.9 N</td>
+<td style="text-align: right;">0.440 / 0.361</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the pack centred, the rear-left wheel first unloads at 0.497 m/s² in the raised front-right stress pose. At a 0.5 m/s² stop it therefore carries zero load. Moving the pack 60 mm left raises that wheel to 5.88 N in the stress pose and from 11.85 to 17.87 N at the 0.5 kg full-reach load.</p>
+<h2>Assumptions and calculation</h2>
+<p>Each case holds the arm fixed relative to the deck. Positive x points forward, positive y left, and height is measured normal to the local floor. All four wheel centres lie at x, y = ±237.48 mm. Force headings sweep through 360° in 1° increments. A forward-moving chassis that brakes applies ground force toward its rear. The inertial load shift is toward its front. In the slope tests the commanded acceleration is uphill, which also represents braking a downhill-moving chassis. Rotating that uphill direction covers the adverse alignment for an unknown floor bearing.</p>
+<p>On a grade θ with commanded uphill acceleration a, total normal load is M g cos θ. Ground traction must provide M(a + g sin θ). Divide these forces to get the dimensionless demand q. For CG height h and uphill unit vector u, the required centre of pressure is CGxy − h q u. This must remain inside the active contact polygon. The level ideal tip limit is g times the nearest support-edge distance divided by h.</p>
+<p>Four vertical reactions have three equilibrium equations. The nominal readings assume equal corner stiffness and a flat floor, giving an affine distribution of wheel loads. The first zero reading changes the system to three contacts. The solver redistributes the load onto that triangle and tests its edges. A wheel with zero normal load provides zero drive or brake force. Unequal stiffness, deck warp, roller phase and a floor joint can change which wheel unloads first. Use the diagonal preload or missing-wheel options below to check specific departures.</p>
+<p>At each wheel the solver can assign thrust in either direction in the wheel plane, bounded by μ times its own normal load and by wheel torque divided by the 76 mm radius. It balances both force components and the moment about the actual CG for a straight translation. The computed ceiling assumes the best feasible torque split and gives zero credit to passive roller drag. With a centred CG and negligible load transfer, the friction ceiling is μg/√2 along a chassis axis and μg/2 diagonally. The diagonal thrust comes from one opposing wheel pair. With the arm extended, the limiting heading can move away from both axes and diagonals.</p>
+<p>The assumed μ values 0.15, 0.30 and 0.50 bracket low, intermediate and higher grip. These are inputs for comparing slippery and smooth indoor floors. Assign a coefficient to a particular tile, wood or coating only after testing the actual roller, floor, load and surface condition. Nexus identifies rubber rollers on its 14085 listing. The 3 N·m examples use the published rated torque of the 24 V DM-J4310-2EC V1.1, equivalent to about 39 N per wheel before mechanical losses. The drive script sends wheel speeds. Its achievable split, braking torque and behaviour after power removal require measurement. <a href="https://wiki.seeedstudio.com/damiao_series/">Motor ratings</a> · <a href="../../instructions/scripts/drive_base.py">Base drive</a> · <a href="../../instructions/scripts/kiwi_motors.py">Motor interface</a></p>
+<h2>Measure the running chassis</h2>
+<ol>
+<li>Put all four wheels on matched scales at the same height and level the setup. Use shallow locating pads that let each wheel settle. Measure the assembled robot with its cables and battery, first folded low, then with a secured 0.5 kg dummy in each intended reach direction and at each lift height. Restrain the chassis against a fall with a slack restraint that carries no weight during a reading. Log FL, FR, RL and RR together, repeating at different roller positions. The wheel names here are in geometry order. Their motor CAN IDs are 1, 4, 2 and 3 respectively.</li>
+<li>Add the four scale readings to obtain total mass. Multiply each wheel coordinate by its share of total mass and add to recover CG x and y. With all four corners loaded, compute the diagonal bias as (FL + RR − FR − RL)/(4 × total), using all readings in the same units. Pass that fraction to the solver. CG height requires a separate measurement or the mass model. A level weigh-in determines only the horizontal projection.</li>
+<li>Measure the along-wheel coefficient on a loose wheel in a weighted fixture. Lock the powered wheel axis, retain free roller motion, apply known normal load, and pull horizontally in the wheel plane with a force gauge close to floor level. Record the peak before slip and the steady sliding force. Divide each by normal load. Repeat at several normal loads and roller phases on each actual floor surface and condition. Use the lower repeatable applicable value and report the observed spread.</li>
+<li>Cross-check the assembled base with the arm folded and a slack catch. Pull with a force gauge from a low chassis attachment along a line through the measured CG in plan. Repeat along the axes and diagonals while the wheel motors hold. Record attachment height, controller mode and current, the first wheel that slides or turns, overall yaw and force. The whole-base force-to-weight ratio includes the X-drive geometry and controller response. Compare it with the modeled base thrust in that direction. A low pull produces less load transfer than a moving brake test at the same force.</li>
+<li>Increase speed in small steps on a clear level run, keeping the operator outside the moving envelope. Use video or an independent floor-position reference alongside commanded velocity and wheel encoders. Record actual deceleration, stop distance, yaw and wheel lift for forward, lateral and both diagonal runs. Repeat with a secured dummy and then the raised working pose once the low checks succeed. Test the configured stop and power-loss coast separately. Compare the weakest repeatable stop with the intended demand. Allow measured control delay in the stop distance.</li>
+</ol>
+<p>The calculation covers a continuous floor, fixed arm and straight translation. A roller switching rows can move the support point. As a sensitivity example, a support line 10 mm farther inward consumes 10 mm of static margin and reduces the ideal tip acceleration by 0.20 m/s² for a 0.50 m CG height. A threshold can snag a small roller and pivot the deck about the obstacle. Soft carpet, a lifting or slewing arm, yaw acceleration, a power cut and impact stops need separate observations. A low assumed friction can indicate sliding on smooth ground while an obstruction can still produce a tip on the same route.</p>
+<h2>Reproduce the checks</h2>
+<p>Run these commands from the repository root with the project Python environment. The JSON uses a total mass in kg and a whole-robot CG in metres for each case. Omitting the input selects the earlier Design C MuJoCo poses for a baseline.</p>
+<pre><code class="language-console">python tools/traction_check.py --input docs/lift/analysis.json --wheel-torque 3
+python tools/traction_check.py --input docs/lift/analysis.json --missing RL --wheel-torque 3
+python tools/traction_check.py --input docs/lift/analysis.json --diagonal-bias 0.02 --wheel-torque 3
+python tools/traction_check.py --input docs/lift/analysis.json --shift-mass-y 9.721314 -0.060 --wheel-torque 3
+python tools/traction_check.py --grade 0 --case &quot;1.5kg yaw0&quot;
+</code></pre>
+<p>Use the minimum over sampled headings to compare acceleration ceilings. A negative uphill value means the model cannot hold that grade in every heading. The reported required μ is the friction-only minimum. The reported acceleration ceiling also applies any supplied torque cap. <a href="../../tools/traction_check.py">Calculation</a> · <a href="analysis.json">Mass and pose inputs</a></p></section><section id="structure"><h1>Structural checks for the B601-DM side lift</h1>
+<p>The 24 × 22 in chassis carries the same rails, uprights and carriage bridge translated 1 mm forward and 25.4 mm left. The calculations below use the original moving camera post and assume a restrained deck. The selected overview camera bolts to the fixed motor support plate. Removing the post and relocating the camera changes moving mass and its moment, so repeat the indicator and brake tests with the final hardware. The rectangular panel, wheel support spacing, fastener seating and plywood compliance require physical tests. <a href="../../BUILD.md#layout">Selected anchor pattern and deck</a> · <a href="../footprint/index.html#balance">Wheel reactions</a></p>
+<p>The arm sits to the left of a pair of vertical rails. Swinging out to the left therefore increases roll on the carriage. Swinging forward increases pitch, and a sideways base stop with the arm forward adds yaw. The limiting build details are the short moment arms at the shelf clips and the backstay shoes on the plywood deck. A centered hanging-weight test misses both.</p>
+<h2>Loads and predictions</h2>
+<p>The <a href="analysis.json">pose records</a> give the DM arm's link-weighted centre of mass, gripper/load point and full supported mass. The <a href="../../cad/out/consumer-lift/mass.csv">CAD mass ledger</a> separates the moving carriage from the fixed mast and retained chassis. The <a href="../../tools/lift_structure.py">calculation</a> produces <a href="structure.csv">one row per pose and load case</a>. Run <code>.venv/Scripts/python tools/lift_structure.py</code> from the repository root after the CAD and reach exports. All mechanics use metres, kilograms and newtons internally.</p>
+<p>The parked case applies gravity. A 0.50 m/s² level base stop with the lift locked gives peak block loads of 143 N with 0.5 kg and 180 N with 1.5 kg. For component sizing, the operating envelope superposes 0.10 g horizontal base acceleration and 0.20 m/s² upward lift acceleration. The hard-stop envelope uses 0.30 g and 0.50 m/s² respectively. The horizontal resultant rotates through 72 headings. These prescribed accelerations include fixture loads beyond available wheel grip or tip stability in some poses. Keep the base parked while working at height. Each reported peak has its own pose and heading. Wheel impact, joint acceleration, gripper contact and resonance require separate characterization. <a href="../footprint/index.html#balance">Rectangular wheel and floor limits</a></p>
+<p>In the two <strong>parked 0.5 kg pickup poses</strong>, the largest block load is about 86 N for both floor and counter. For floor pickup, mast flex contributes 0.03 mm of tool displacement and shelf beam flex 0.54 mm. For counter pickup those contributions are 0.22 and 0.55 mm. Actual positioning also includes the flexible deck, joints, guide play, and the robot arm itself. The broader pose envelope below includes fully stretched arms to stress the hardware.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Peak by load case</th>
+<th style="text-align: right;">Parked, 0.5 kg</th>
+<th style="text-align: right;">Parked, 1.5 kg</th>
+<th style="text-align: right;">Operating, 1.5 kg</th>
+<th style="text-align: right;">Hard stop, 1.5 kg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resultant at one block, N</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr>
+<td>Guide roll / pitch / yaw, N·m</td>
+<td style="text-align: right;">36 / 31 / 0</td>
+<td style="text-align: right;">45 / 39 / 0</td>
+<td style="text-align: right;">47 / 41 / 5</td>
+<td style="text-align: right;">51 / 45 / 15</td>
+</tr>
+<tr>
+<td>Mast-only tool shift, mm</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">3.32</td>
+<td style="text-align: right;">9.43</td>
+</tr>
+<tr>
+<td>Shelf-tubes-only tool shift, mm</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">2.68</td>
+<td style="text-align: right;">2.83</td>
+<td style="text-align: right;">3.10</td>
+</tr>
+<tr>
+<td>Axial force in one diagonal, N</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">471</td>
+<td style="text-align: right;">987</td>
+</tr>
+<tr>
+<td>Clip M6 tension incl. prying, kN</td>
+<td style="text-align: right;">2.94</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">4.44</td>
+</tr>
+<tr>
+<td>Deck M8 tension incl. prying, kN</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">1.97</td>
+</tr>
+</tbody>
+</table></div>
+<p>At full extension with 0.5 kg, front-left produces the largest per-block resultant. An arm extended due left produces the largest mast-only static displacement. The bridge flexes most with the arm forward. With 1.5 kg and a hard stop, the peak nominal post and bridge stresses are about 13 and 20 MPa. At the upper position, the maximum yaw in that case is about 8.5 mrad with ideal backstays and 30 mrad if their restraint is lost. A mere 0.25 mm differential movement across a 100 mm joint adds 2.5 mrad, or 2 mm at an 800 mm reach. No total positioning accuracy follows from the tube stresses.</p>
+<p>The 13.66 kg raised stress load comprises about 7.06 kg of moving hardware, 5.10 kg of arm including its wrist camera and 1.5 kg at the gripper. The operating screw demand is roughly 0.25 N·m. In the harder upward acceleration case it is 0.30 N·m, with about 161 N thrust including drag. Verify <strong>at least 0.61 N·m running torque at 360 rpm</strong> on the intended 24 V supply and current setting, or reduce speed and repeat the test. Zero-friction static backdrive torque is 0.107 N·m, yielding a nominal 26.3× static holding ratio at an intact coupling. This ratio excludes the power-cut transient.</p>
+<h2>From rail load to tool deflection</h2>
+<ul>
+<li><strong>Guide bearings.</strong> Each block transfers radial load in x and y. The nut carries vertical thrust. Use the moving-group centre of mass to take moments about the block group's centre, then remove the screw thrust's moment about that same point. For rail spacing s = 100 mm, row spacing h = 140 mm, side sign u and row sign v, the signed block demands are Fx/4 + v My/(2h) − u Mz/(2s) and Fy/4 − v Mx/(2h). The code checks that all four forces and their moments sum back to the input wrench. The rule assumes four equally stiff, aligned blocks. A single high block or a flexible plate concentrates load. For local attachment screening, allow twice the nominal maximum at one block. Check the delivered fastener engagement, pull-off, side loading, seal drag and alignment under reversed load. VEVOR's exact-SKU Q&amp;A gives 52 kg dynamic and 112 kg static in response to a vertical-load question. Its answer leaves the test geometry, load sharing and combined-moment capacity unspecified. <a href="https://www.vevor.com/goods/faq/inquiry?goodSn=ZXDGTZHGR20-10001V0">VEVOR Q&amp;A</a></li>
+<li><strong>Mast.</strong> The two 50.8 × 50.8 × 3.175 mm 6061-T6 posts each carry their own upper and lower guide loads. A 25.4 × 25.4 × 3.175 mm diagonal to the deck resists fore-aft bending at a 700 mm pin height. The model treats each upright as an Euler–Bernoulli cantilever on a fixed deck and uses EA/L times the squared fore-aft direction cosine for its brace stiffness. Virtual work at the eccentric top pin includes biaxial bending, axial shortening and closed-tube torsion. It includes the eccentric screw thrust at the BK housing, the fixed hardware's weight/inertia at its aggregate centre and differential column displacement that rotates the carriage in yaw. The rail steel and cross ties receive no credit for composite bending. Drilled sections, single-shear pin bending, uneven post load sharing, rail clearances, elastic joints, plywood movement and bracket slip need bench measurement. The calculator also removes the backstays to expose sensitivity to loose pins or feet. The reported stresses are gross-section normal stresses, before hole concentrations and fatigue. <a href="https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1071/Kaiser_Aluminum_6061_Pipe_Tube.pdf">Kaiser 6061 tube data</a></li>
+<li><strong>Shelf.</strong> Two 38.1 × 38.1 × 3.175 mm tubes project in +y over the inner support row to the arm axis. Two tubes of the same section project from the carriage in +x and carry the four crossings. The plate distributes the vertical force and pitch between the two shelf tubes. Equal-stiffness tubes share the applied roll couple. Each crossing may carry tension or compression. One M8 and a fitted sleeve at each crossing must carry load through reversals. Each x-tube returns its root moment into a pair of angle clips with two M6 rows just 21 mm apart. The bolt tension screen doubles ideal elastic force for prying. The shelf calculation includes the effect of crossbeam bending on both support elevations, and maps shelf pitch/roll to the tool via its actual offset. Mast-only and bridge-only tool shifts omit the arm's own elastic deflection and gearing backlash. They describe separate parts of the load path.</li>
+<li><strong>Deck.</strong> Four M8s on the main 76.2 mm angle and two M8s on each rear shoe clamp the 18 mm plywood to 6.35 mm A36 steel backers. The calculation first distributes vertical force and overturning moments over all eight coordinates at equal axial stiffness. A second calculation lands each diagonal's force at its own eccentric rear pin and takes the residual at the four main shoe anchors. Rear pins are about 28–30 mm from their bolt lines. The effective compressive toe lever is assumed to be 12 mm within the 18–20 mm geometric overhang. The rear-foot estimate uses the absolute vertical brace component, allows for prying and includes longitudinal overturning from the pin's 25 mm height. The main-shoe estimate doubles net tension for prying. The larger demand governs the prototype. Use flat, continuous metal backers and inspect the plywood faces and edge distances at existing wheel and battery holes. A twofold loss of effective bearing area doubles compression. Panel-grade declarations for 18 mm birch list substantial directional differences in elastic modulus and separate panel/rolling shear properties. The retail deck's species mix, moisture, veneer defects, glue and washer embedment need measurement. <a href="https://koskisen.fi/wp-content/uploads/materials/DoP-Koskisen-Plywood.pdf">Koskisen birch-plywood properties</a></li>
+</ul>
+<p><strong>Where to put the indicators.</strong> The hard-stop clip moment reaches 93 N·m on one crossbeam. A 19 mm wide strip of the 6.35 mm aluminum clip flange bending from the tube cheek to a plate bolt gives about 167 MPa before hole/heel stress concentration. This calculation uses a 9.65 mm effective lever and the ideal bolt-row force. A twofold gross-yield target would require 334 MPa here. If the procured 6061-T6 stock has a 240 MPa minimum, restrict the loaded envelope or add a gusset/increase bolt-row spacing and rerun before claiming that margin. Verify the purchased angle's temper, heel radius and hole ligaments, including the adjacent 6.35 mm carrier plate. The M6 tension estimate is about 38% of the 11.6 kN proof load of a class 8.8 M6. Too much assembly preload, inadequate sleeve length or an unsupported flange can damage the connection well below that bolt proof load. <a href="https://www.hydro.com/gb/global/aluminium/products/extruded-profiles/aluminium-extrusions-in-use/components-for-bicycles-and-cargobikes/">Hydro 6061-T6 strength context</a> · <a href="https://www.bossard.com/global-en/-/media/bossard-group/website/documents/technical-resources/en/f-004-en.pdf#page=3">Bossard proof-load table</a></p>
+<p>The lateral offset of each backstay puts its upper M8 in single shear. At roughly 1 kN brace load, an 8 mm smooth shank spanning the 14.3 mm from the brace mid-plane to the first post wall sees about 280 MPa nominal bending if local clamp friction carries none of the load. Bending grows with the inverse cube of effective diameter. Keep a fitted sleeve and smooth shank across the loaded joint and inspect the bolt, sleeve and tube wall for fretting or ovalisation. A double-shear clevis would shorten that lever if the repeated stop test shows movement.</p>
+<p>The hard-stop calculation gives about 122 N shear at one deck bolt and 0.84 MPa projected bearing on an 8 mm shank through 18 mm wood. At 1.97 kN uplift, the smaller 62 × 22 mm backer's net half-area per bolt averages 3.2 MPa on the plywood before installation preload. Half contact raises this to 6.3 MPa. The heel-to-toe action can concentrate face pressure further. For the robot as built, measure deck rotation relative to the wheel/pod support plane. Gross bending, local rolling shear, delamination and creep can change the load distribution between the main foot and backstays.</p>
+<p><strong>Rectangular deck anchors.</strong> Use the eight M8 positions on a fresh 609.6 × 558.8 mm panel. The closest M8 hole rim lies 39.5 mm from an edge. The narrowest ligament between active drill rims is 22.5 mm. Combining the new pattern with a previously drilled square panel can leave only 1.42 mm beside an old hole. Gauge the 2.69 mm rear pod to stay-backer clearance with all fasteners fitted and under load. <a href="../../cad/out/24x22/deck_holes.csv">Rectangular drill CSV</a> · <a href="../footprint/index.html#fit">Model checks</a></p>
+<p>The arm toe clamps need adequate clamp force as well as correctly shimmed heels. With a provisional static friction coefficient of 0.20, four contact patches and a 1.5 load factor, the grip calculation calls for about 0.29 kN initial tension per M5 in the worst parked 0.5 kg pose and 0.70 kN in the 1.5 kg hard-stop study. The 22.25 mm heel-to-toe and 12.75 mm heel-to-bolt levers multiply the required bolt force. Actual contact position, friction, edge material strength and bolt preload change this result. Verify toe contact with a feeler and use witness marks for yaw and slip during a restrained dummy-arm test before mounting the arm.</p>
+<h2>Screw, motor and holding</h2>
+<p>The top BK12 locates the screw axially. The bottom BF12 guides it radially and allows axial expansion. Gravity therefore hangs the working screw segment in tension. Route all thrust through the BK support and rail bridge. StepperOnline specifies a 15 N dynamic axial limit at the motor shaft. Seat the locknut, fit the flexible 8-to-measured-journal coupling with axial clearance and verify free rotation through full travel. The VEVOR kit identifies a 5 mm lead, BF12/BK12 supports and an RM1605 screw with machined ends. Measure the actual root diameter, shoulder lengths, bearing spacing and coupling bore. <a href="https://www.vevor.es/category-c_10000/product-p_010531549953">VEVOR product description</a> · <a href="https://files.omc-stepperonline.com/23HS30-5004D-E1000-B280_Full_Datasheet.pdf">StepperOnline dimensional drawing</a></p>
+<p>Command 20–30 mm/s (240–360 rpm) after bring-up at 5 mm/s. At 30 mm/s the 600 mm move takes about 20 s before acceleration ramps. The drive calculation uses 80% raising efficiency, 20 N additional axial drag, 0.06 N·m unloaded rotational friction and screw, rotor and coupling inertia. These are engineering allowances. At the highest vertical acceleration the design asks for twice calculated running torque at the shaft. The motor's published 2.0 N·m holding torque applies at zero speed. Confirm torque margin with the actual CL57T-V41 settings at minimum enabled battery voltage and warm windings. An alarm-free rise at nominal voltage alone establishes no overload margin. <a href="https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280">StepperOnline product specifications</a> · <a href="https://www.thomsonlinear.com/downloads/screws/Ball_Screws_Splines_cten.pdf#page=153">Thomson screw sizing equations</a></p>
+<p>Using a conservatively assumed 12 mm root and 1,000 mm unsupported span, 80% of the critical shaft speed is about 1,706 rpm fixed/supported, 1,161 rpm simply supported at both ends and 418 rpm fixed/free. The intended configuration has a radial support at both ends. Reseat a loose BF, check straightness and gauge bearing temperature before using the axis. For a reversed compressive load, the ideal pinned/pinned Euler value is 2.01 kN, or 0.50 kN with a free far end. A driven hard stop or jam can exceed these values. Stop motion on the limits before reaching mechanical end stops. The nut speed/lubrication limits and max thrust of the delivered kit still need supplier verification. <a href="https://www.thomsonlinear.com/en/training/ball_screws/screw_critical_speed">Thomson shaft-speed method</a> · <a href="https://www.thk.com/us/en/products/ball_screw/selection/0007/">THK on shaft and nut speed limits</a></p>
+<p>The ball screw can backdrive. The selected 23HS30-5004D-E1000-B280 has a 24 V power-off holding brake rated 2.8 N·m. Build motor torque before releasing the brake. For a commanded stop, hold motor torque through brake application and verify zero motion before disabling the drive. Loss of bus power gives a distinct transient. The published brake response is 50 ms, and coil suppression and relay delay change the installed response. At 30 mm/s the carriage is already moving 1.5 mm per 50 ms before allowing for gravitational acceleration or braking distance. The CAD places mechanical stops 5 mm beyond the nominal travel endpoints. Measure both the command-to-brake delay and travel from a downward limit trip at maximum commissioned speed; the 50 ms catalog value covers only the brake. An intact motor brake holds through a continuous mechanical drivetrain. A slipped coupling, loose nut mount or failed ball nut bypasses it. Use a load-bearing independent prop/pin for service, internal stops and a restrained test fixture during power-loss trials. An unattended occupied-space installation needs an independently rated anti-fall provision and validation of its load path. <a href="https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280">StepperOnline brake specifications</a> · <a href="https://www.thomsonlinear.com/downloads/screws/KGT_TGT_Assembly_maintenance_instructions_mnuk.pdf">Thomson vertical-axis instructions</a></p>
+<h2>Prototype measurements before fitting the arm</h2>
+<ol>
+<li>Support the deck at the actual wheel/pod coordinates. Restrain the chassis against tip and slide with a slack secondary catch so restraints cannot artificially stiffen the mast. Record zero-load readings from floor to deck, deck to mast, mast to the carriage, and carriage to shelf. Measure actual fastener fits, plywood thickness, hole-edge distances, backer contact, rail spacing and pin clearances. Mark the foot edges and critical fasteners.</li>
+<li>At low, middle and high positions, use a rigid dummy arm bolted with the real mounting interface. Reproduce both the arm's weight and its moment with known masses and measured lever arms. Apply a scale force for yaw. Step through 25%, 50%, 75% and 100% of each intended parked working load. Measure the shelf inclination and displacement of the dummy tool relative to the floor after settling. Reverse each direction and unload. Keep the working envelope to poses with measured total shift within the task's positioning budget (initial target 3 mm), return-to-zero within 0.5 mm and no growing joint movement. Repeat after 100 low-speed loaded cycles and inspect the rear toes and clip holes.</li>
+<li>For the 1.5 kg structural stress cases use the dummy fixture. The arm's own continuous torque and reach limits still govern carrying objects. Stop on any visible dent/crush, new plywood cracks, growing backlash, loose locknut, slip at witness marks, binding or encoder following error. Increase section depth, clip row spacing or under-deck reinforcement if the observed response exceeds the budget, then rerun the same case.</li>
+<li>Test unloaded motion, both travel limits, encoder, alarm and brake sequencing first. With dummy mass close to a catch, measure warm static hold for 10 min at low/mid/high height, both commanded stops and power cuts from rest and from the greatest approved descending speed. Record fall distance under video/indicator, stopping clearance and any subsequent creep. Target &lt;0.5 mm settled creep over the hold; dynamic travel must stay within the measured clearance to the catch, chassis and end stops, including sensor and wire delay. Raise dummy load or acceleration in measured increments for running torque margin only within fixture and hardware limits. Keep a person out of the load path throughout.</li>
+</ol></section><section id="wiring"><h1>Lift wiring</h1><p><img alt="Electrical block diagram for the side-lift driver, regulated brake release, direction inhibits and operating feedback" src="images/lift-power.svg" /></p>
+<p>The side lift uses the StepperOnline <strong>23HS30-5004D-E1000-B280</strong>, CL57T-V41 closed-loop driver and a 5 mm lead screw. The motor’s 8 mm shaft drives the screw through a clamping jaw coupling. The motor brake holds when its coil loses power. The screw’s BK12 fixed-end bearing takes axial thrust. The main motor bus and the brake coil have different allowable voltages. <a href="#design">Retail lift design and BOM</a> · <a href="https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf">CL57T-V41 manual</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>Proposed implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor bus to driver</td>
+<td>Feed the CL57T through the switched, fused lift branch. The drive specifies 18–50 V DC with 24–48 V recommended. Size the branch for the cable and connector, then measure DC input current and voltage at full pack, at minimum pack voltage and on a loaded stop. Motor phase current and battery current are different quantities.</td>
+</tr>
+<tr>
+<td>Motor and encoder</td>
+<td>Use the matching CE2-M2-20 harness. Identify A+/A− and B+/B−, encoder supply/return and differential A/B pairs against the purchased motor drawing and driver terminal labels. Keep motor leads separate from the encoder cable and never unplug a powered drive.</td>
+</tr>
+<tr>
+<td>Direction and end limits</td>
+<td>In double-pulse CW/CCW mode, each direction has its own pulse input. Set the driver signal selector to 5 V and buffer Pico 3.3 V outputs with a 5 V SN74ACT244. Route one normally closed directional travel switch in series with each buffered pulse circuit. Confirm which circuit drives up on the supported carriage. An open switch blocks further pulses into that end. Provide readable home/limit feedback for software and a mechanical overrun allowance.</td>
+</tr>
+<tr>
+<td>Brake and alarm</td>
+<td>Supply the brake circuit from a switched Mean Well SD-15B-24 regulated to 24 V. The manufacturer lists 0.155 A nominal for the brake and a <strong>100 mA</strong> ceiling on the driver’s BRK output. Use BRK to operate a compatible low-current 24 V relay coil. Feed the motor brake through its normally open contact. Provide inductive suppression on coil and brake matched to the relay/driver ratings and measured apply time. Use the isolated ALM output with a 3.3 V interface.</td>
+</tr>
+<tr>
+<td>Stop and restart</td>
+<td>On normal stop, hold supporting motor torque until the brake engages. On start, establish torque before release. A hardware stop must remove brake-release power even with an externally powered Pico. After power or reference loss, latch motion off, inspect the load, and re-home slowly before enabling height commands. The motor-side brake cannot support the shelf after a coupling or nut failure. Install a rated mechanical support for service.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the proposed common-anode pulse circuit, set S3 to 5 V, SW6 OFF for closed loop and SW7 ON for CW/CCW input. Feed each optocoupler '+' via its respective normally closed final switch. Sink the '−' inputs with the buffer. Hold the buffer disabled during reset, bias the Pico pulse inputs to idle at 3.3 V, and decouple the 5 V buffer. Buffer output-enable needs a pull-up on the 5 V side and the specified open-collector transistor interface. Keep 5 V and 24 V away from Pico pins. Identify the physical up direction on the supported slide. Place the normal switches before the final switches and the stops. The operating range has only 5 mm of modeled overtravel per end. Measure switch repeatability, latency and stopping travel before setting them. <a href="https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf">Driver manual</a> · <a href="https://www.ti.com/product/SN74ACT244">Buffer data</a></p>
+<p>The 24 V relay's normally open contact feeds the brake. Wire the isolated converter return to the drive's COMO per its brake diagram. Suppress the relay and brake coils with the specified flyback components and check apply time under load. At minimum pack voltage and at full charge, record brake voltage, drive bus voltage and vertical travel when the contactor opens. A drive or regulator input capacitor and flyback current can delay application. <a href="https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G2R-1-E-DC24/154284">Omron relay</a> · <a href="https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf#page=11">Brake output, Figure 9</a></p>
+<p>Use four <strong>Omron D2F-01FL2-D</strong> low-force roller switches with solder terminals. The contact's minimum applicable load reference is 1 mA at 5 V DC. For each of the two operating-feedback switches, feed +5 V into COM. Connect NC to a sense node with two 4.7 kΩ pulldowns in parallel, drawing about 2.13 mA through that branch when closed. Pass the node through a 10 kΩ / 10 kΩ divider to the Pico. The powered input then sees approximately 2.5 V closed and 0 V when tripped or disconnected. Keep the sense supply off while the Pico is unpowered. Verify thresholds and noise margins on the actual controller. The other two switches interrupt the separate 5 V optocoupler circuits for the two drive directions. Use the drawing for the COM/NC/NO terminal positions and check continuity before fitting the leads. <a href="https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2F-01FL2-D/368436">Orderable switch</a> · <a href="https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf">Manufacturer dimensions and contact ratings</a></p>
+<p>Nominal trigger heights, measured from the floor at the arm mounting face, are 300 and 900 mm for normal operation and 297.5 and 902.5 mm for the independent final limits. The physical stops lie at 295 and 905 mm. Each bracket adjusts across the roller and along the direction of travel. The catalog operating-position tolerance is ±2 mm, larger than the cam's intended 0.35 mm dwell past operation. With an independent carriage support, gauge each switch, traverse by hand in both directions and record trip and release heights. Two neighboring M2 fastener envelopes have 0.50 mm clearance. The straight wire-sleeve allowance comes within 0.125 mm of an M3 adjuster head. Dress and strain-relieve insulated leads away from this screw, then recheck across the adjustment slots. The final contact has only 2.5 mm of commanded-direction travel left before its stop. The machine needs a shorter stopping distance than the measured remaining reserve. Check the unpowered hold and this sequence again with a warm brake and a dummy load. <a href="../../cad/out/consumer-lift/mechanical-fit.json">Cam and stop checks</a></p>
+<p>At 3,200 command pulses per revolution and 5 mm of travel per revolution, <strong>25 mm/s takes 16,000 pulses/s</strong>. Choose current and speed from a supported, loaded test at the lowest operating pack voltage; neither holding torque nor the microstep size establishes achievable torque, accuracy or allowable pinch force. Guard the screw and moving shelf, confirm both direction limits independently, and measure power-off travel before operating the arm above the base. <a href="#structure">Structural and drive calculations</a></p>
+<p>The LiTime 25.6 V nominal pack can reach 29.2 V at the upper end of its charge specification. Keep charging upstream of the motor contactor. For the complete arm and its discharge board, Seeed specifies a 24 V follower supply. Verify the complete assembly’s allowable input before any direct-pack wiring, or provide a regulated 24 V arm branch sized for the 15 A supply recommendation, inrush and regeneration. Keep the Seeed brake resistor on the arm side. The driver’s 50 V rating does not protect other equipment on the shared bus. Check regenerated bus peaks at a full pack with the contactor open and with charging inhibited. <a href="https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/">Seeed follower quick start</a> · <a href="https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery">LiTime battery</a></p></section></main></html>

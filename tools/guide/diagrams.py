@@ -240,7 +240,9 @@ def s3_cable_check():
 
 @picture("stage-04-deck-and-first-drive/img/wheel-directions.svg")
 def s4_wheel_dirs():
-    import math
+    import layout
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import kinematics as kin
     s = text(800, 60, "Which way each wheel turns", 40, "bold")
     s += text(800, 108, "Stand beside each wheel and look at it from OUTSIDE the robot.", 28)
     cases = [("w  forward", {1: "ccw", 2: "ccw", 3: "cw", 4: "cw"}, "up"),
@@ -249,15 +251,16 @@ def s4_wheel_dirs():
     col = {"ccw": "#1565c0", "cw": "#c62828"}
     sym = {"ccw": "↺", "cw": "↻"}
     for k, (title, dirs, kind) in enumerate(cases):
-        cx, cy, R, d = 270 + k * 530, 500, 132, 114
-        pts = " ".join(f"{cx + R * math.cos(math.radians(22.5 + 45 * i)):.0f},{cy + R * math.sin(math.radians(22.5 + 45 * i)):.0f}" for i in range(8))
+        cx, cy, scale = 270 + k * 530, 500, .44
+        pts = " ".join(f"{cx-y*scale:.1f},{cy-x*scale:.1f}" for x,y in layout.outline())
         s += f'<polygon points="{pts}" fill="#d9b77e" stroke="{INK}" stroke-width="4"/>'
         s += text(cx, 190, title, 34, "bold")
-        s += text(cx, cy - R - 16, "FRONT", 22, "bold", "#555")
+        s += text(cx, cy-layout.LENGTH/2*scale-16, "FRONT", 22, "bold", "#555")
         corners = {1: (-1, -1, -45), 2: (-1, 1, 45), 3: (1, 1, -45), 4: (1, -1, 45)}
         for n, (sx, sy, rot) in corners.items():
-            wx, wy = cx + sx * d, cy + sy * d
-            s += f'<g transform="translate({wx},{wy}) rotate({rot})">' + rect(-46, -15, 92, 30, "#4a5058", r=6) + "</g>"
+            wx = cx + sx * kin.HALF_WIDTH_M * 1000 * scale
+            wy = cy + sy * kin.HALF_LENGTH_M * 1000 * scale
+            s += f'<g transform="translate({wx},{wy}) rotate({rot})">' + rect(-33.4, -8.45, 66.8, 16.9, "#4a5058", r=4) + "</g>"
             lx, ly = cx + sx * 178, cy + sy * 190
             s += circle(lx - sx * 0 , ly - 34, 22, "#fff", INK, 3) + text(lx, ly - 24, str(n), 28, "bold")
             s += text(lx, ly + 22, f"{sym[dirs[n]]} {dirs[n]}", 34, "bold", col[dirs[n]])
@@ -280,7 +283,8 @@ def write(name):
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     data = fn()
-    open(out, "w").write(data)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(data)
     try:
         import cairosvg
         cairosvg.svg2png(bytestring=data.encode(), write_to=out[:-4] + ".png", output_width=1600)

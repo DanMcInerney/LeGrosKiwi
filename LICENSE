@@ -27,7 +27,7 @@ https://opensource.org/license/mit
 Documentation and illustrations — Creative Commons Attribution 4.0 International
 
 CC BY 4.0 covers the project's guides, bill of materials, explanatory drawings,
-wiring diagrams, and original contributions to rendered images. A credit for
+wiring diagrams, and original contributions to rendered images and films. A credit for
 reuse is “LeGrosKiwi by Dan McInerney, CC BY 4.0” with links to the project
 and license. Indicate changes when sharing an adaptation.
 
@@ -48,7 +48,22 @@ https://github.com/Seeed-Projects/reBotArm_control_py/tree/main/urdf
 https://github.com/Seeed-Projects/reBot-DevArm/tree/main/Rebot_Arm_description/DM/meshes/visual
 https://github.com/Seeed-Projects/reBot-DevArm/blob/main/LICENSE
 
+The full-robot FreeCAD documents and their renders place Seeed's 34 B601-DM
+visual meshes at the joint transforms in its URDF. These meshes belong to
+Seeed Studio under CERN-OHL-W-2.0. The LeGrosKiwi export poses and colors
+them on the shelf. Four finger components come from the shared mesh folder.
+Complete hardware source for these components and the joint definitions:
+https://github.com/Seeed-Projects/reBot-DevArm/tree/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/DM
+
+The side-lift assembly also carries Seeed Studio's unmodified B601-DM base
+plate, positioned on the arm shelf. Seeed's original hardware license and
+source apply to this component in the STEP, FreeCAD and mesh exports.
+Full vendor license: LICENSES/CERN-OHL-W-2.0-Seeed.txt
+https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/hardware/reBot_B601_DM/3D_Printed_Parts/01_BASE_Plate.step
+
 Seeed identifies the UVC32 wrist-camera bracket CAD and its derived bracket
-geometry as CERN-OHL-W-2.0. Its camera documentation lists the source and
-license for each asset.
-https://github.com/Seeed-Projects/reBot-DevArm/blob/main/Rebot_Arm_description/Camera/README.md
+geometry as CERN-OHL-W-2.0. The current wrist camera depicts that bracket
+and Seeed's schematic board, lens and glass, transformed from the camera
+assembly URDF onto the DM gripper. The board and optics are visualization
+models. Their source, provenance and licensing details accompany the bracket.
+https://github.com/Seeed-Projects/reBot-DevArm/tree/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera

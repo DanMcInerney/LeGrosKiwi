@@ -1,0 +1,81 @@
+{
+  "minimum_new_foot_hole_to_existing_hole_ligament_mm": 10.754,
+  "units": "mm",
+  "rail_centers_y": [
+    -230,
+    -130
+  ],
+  "block_low_centers_z": [
+    222,
+    362
+  ],
+  "arm_mount_heights": [
+    300,
+    900
+  ],
+  "stroke": 600,
+  "service_lock": {
+    "parked_mount_z": 900,
+    "pin_diameter": 8,
+    "axis": "y",
+    "point_mm": [
+      57.5,
+      -130,
+      946
+    ],
+    "action": "insert removable pin only with electrical isolation; pin stored separately"
+  },
+  "deck_through_bolts": [
+    [
+      -38,
+      -236,
+      8.6
+    ],
+    [
+      -38,
+      -125,
+      8.6
+    ],
+    [
+      3,
+      -236,
+      8.6
+    ],
+    [
+      3,
+      -125,
+      8.6
+    ],
+    [
+      -120,
+      -240,
+      8.6
+    ],
+    [
+      -80,
+      -240,
+      8.6
+    ],
+    [
+      -120,
+      -198,
+      8.6
+    ],
+    [
+      -80,
+      -198,
+      8.6
+    ]
+  ],
+  "battery_shift_mm": 60,
+  "physical_stops_mount_heights_mm": [
+    295,
+    905
+  ],
+  "limits": "Separate direction-inhibit and feedback switches at each end. Adjust rollers to trip before normal endpoints; steel stops contact the carrier after 5 mm overtravel.",
+  "vendor_status": "Purchased kit represented by family reference geometry. Check as-supplied stack, bores, end machining and switch fit before fabricating mating holes.",
+  "arm_visual_meshes_including_wrist_camera": 35,
+  "base_step_git_blob": "60966c1a2e4ba93f58318d7ba2a20fef69fd1438",
+  "step_solid_nodes": 342,
+  "fabrication_step_files": 58
+}

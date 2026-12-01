@@ -1,0 +1,392 @@
+{
+  "length_mm": 609.6,
+  "width_mm": 558.8,
+  "thickness_mm": 18.0,
+  "chamfer_leg_mm": 188.65609,
+  "source_components": 347,
+  "source_sha256": "68e0e11bd9083fc30426b4ec41b9123268636174f09b6f86a31743c8e172dfe9",
+  "lowered_assembly_components": 348,
+  "wheel_datums": {
+    "wheel_0": {
+      "bearing_center_xyz_mm": [
+        214.007489,
+        188.607489,
+        76.0
+      ],
+      "outward_axis": [
+        0.707106781,
+        0.707106781,
+        0.0
+      ],
+      "adapter_seat_from_bearing_center_mm": 14.0,
+      "hub_faces_from_bearing_center_mm": [
+        14.0,
+        42.0
+      ],
+      "roller_faces_from_bearing_center_mm": [
+        8.8,
+        47.2
+      ],
+      "wheel_midplane_from_bearing_center_mm": 28.0,
+      "nominal_contact_xy_mm": [
+        233.806479,
+        208.406479
+      ],
+      "wheel_envelope_bounds_xyz_mm": [
+        [
+          166.489914,
+          141.089914,
+          -0.0
+        ],
+        [
+          301.123045,
+          275.723045,
+          152.0
+        ]
+      ],
+      "registered_clearance_bores": 6,
+      "max_bore_to_insert_axis_error_mm": 0.0,
+      "unexpected_component_intersections": 0
+    },
+    "wheel_1": {
+      "bearing_center_xyz_mm": [
+        -214.007489,
+        188.607489,
+        76.0
+      ],
+      "outward_axis": [
+        -0.707106781,
+        0.707106781,
+        0.0
+      ],
+      "adapter_seat_from_bearing_center_mm": 14.0,
+      "hub_faces_from_bearing_center_mm": [
+        14.0,
+        42.0
+      ],
+      "roller_faces_from_bearing_center_mm": [
+        8.8,
+        47.2
+      ],
+      "wheel_midplane_from_bearing_center_mm": 28.0,
+      "nominal_contact_xy_mm": [
+        -233.806479,
+        208.406479
+      ],
+      "wheel_envelope_bounds_xyz_mm": [
+        [
+          -301.123045,
+          141.089914,
+          -0.0
+        ],
+        [
+          -166.489914,
+          275.723045,
+          152.0
+        ]
+      ],
+      "registered_clearance_bores": 6,
+      "max_bore_to_insert_axis_error_mm": 0.0,
+      "unexpected_component_intersections": 0
+    },
+    "wheel_2": {
+      "bearing_center_xyz_mm": [
+        -214.007489,
+        -188.607489,
+        76.0
+      ],
+      "outward_axis": [
+        -0.707106781,
+        -0.707106781,
+        0.0
+      ],
+      "adapter_seat_from_bearing_center_mm": 14.0,
+      "hub_faces_from_bearing_center_mm": [
+        14.0,
+        42.0
+      ],
+      "roller_faces_from_bearing_center_mm": [
+        8.8,
+        47.2
+      ],
+      "wheel_midplane_from_bearing_center_mm": 28.0,
+      "nominal_contact_xy_mm": [
+        -233.806479,
+        -208.406479
+      ],
+      "wheel_envelope_bounds_xyz_mm": [
+        [
+          -301.123045,
+          -275.723045,
+          -0.0
+        ],
+        [
+          -166.489914,
+          -141.089914,
+          152.0
+        ]
+      ],
+      "registered_clearance_bores": 6,
+      "max_bore_to_insert_axis_error_mm": 0.0,
+      "unexpected_component_intersections": 0
+    },
+    "wheel_3": {
+      "bearing_center_xyz_mm": [
+        214.007489,
+        -188.607489,
+        76.0
+      ],
+      "outward_axis": [
+        0.707106781,
+        -0.707106781,
+        0.0
+      ],
+      "adapter_seat_from_bearing_center_mm": 14.0,
+      "hub_faces_from_bearing_center_mm": [
+        14.0,
+        42.0
+      ],
+      "roller_faces_from_bearing_center_mm": [
+        8.8,
+        47.2
+      ],
+      "wheel_midplane_from_bearing_center_mm": 28.0,
+      "nominal_contact_xy_mm": [
+        233.806479,
+        -208.406479
+      ],
+      "wheel_envelope_bounds_xyz_mm": [
+        [
+          166.489914,
+          -275.723045,
+          -0.0
+        ],
+        [
+          301.123045,
+          -141.089914,
+          152.0
+        ]
+      ],
+      "registered_clearance_bores": 6,
+      "max_bore_to_insert_axis_error_mm": 0.0,
+      "unexpected_component_intersections": 0
+    }
+  },
+  "overview": {
+    "fixed_lens_xyz_mm": [
+      186.0,
+      -205.0,
+      1180.0
+    ],
+    "yaw_deg": 22.0,
+    "downward_pitch_deg": 49.0,
+    "cap_bore_xy_mm": [
+      [
+        112.0,
+        -215.0
+      ],
+      [
+        138.0,
+        -215.0
+      ]
+    ],
+    "bracket_volume_mm3": 19912.855,
+    "bracket_to_camera_gap_mm": 0.3
+  },
+  "deck": {
+    "active_bores": 38,
+    "through_bores": 36,
+    "blind_bores": 2,
+    "outline_vertices": 8,
+    "maximum_mating_bore_axis_offset_mm": {
+      "wheel pod": 0.033,
+      "lift anchor": 0,
+      "dock keel": 0,
+      "connector stand": 0,
+      "lidar riser": 0
+    },
+    "wood_stop_screws_seated": 6
+  },
+  "raised": {
+    "components": 348,
+    "raised_mount_xyz_mm": [
+      206.0,
+      25.4,
+      900.0
+    ],
+    "stroke_mm": 600,
+    "reshaped_components": [
+      "drag_chain",
+      "limit_actuator_0_0",
+      "limit_actuator_0_1",
+      "limit_actuator_1_0",
+      "limit_actuator_1_1"
+    ],
+    "wheel_datums": {
+      "wheel_0": {
+        "bearing_center_xyz_mm": [
+          214.007489,
+          188.607489,
+          76.0
+        ],
+        "outward_axis": [
+          0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "adapter_seat_from_bearing_center_mm": 14.0,
+        "hub_faces_from_bearing_center_mm": [
+          14.0,
+          42.0
+        ],
+        "roller_faces_from_bearing_center_mm": [
+          8.8,
+          47.2
+        ],
+        "wheel_midplane_from_bearing_center_mm": 28.0,
+        "nominal_contact_xy_mm": [
+          233.806479,
+          208.406479
+        ],
+        "wheel_envelope_bounds_xyz_mm": [
+          [
+            166.489914,
+            141.089914,
+            -0.0
+          ],
+          [
+            301.123045,
+            275.723045,
+            152.0
+          ]
+        ],
+        "registered_clearance_bores": 6,
+        "max_bore_to_insert_axis_error_mm": 0.0,
+        "unexpected_component_intersections": 0
+      },
+      "wheel_1": {
+        "bearing_center_xyz_mm": [
+          -214.007489,
+          188.607489,
+          76.0
+        ],
+        "outward_axis": [
+          -0.707106781,
+          0.707106781,
+          0.0
+        ],
+        "adapter_seat_from_bearing_center_mm": 14.0,
+        "hub_faces_from_bearing_center_mm": [
+          14.0,
+          42.0
+        ],
+        "roller_faces_from_bearing_center_mm": [
+          8.8,
+          47.2
+        ],
+        "wheel_midplane_from_bearing_center_mm": 28.0,
+        "nominal_contact_xy_mm": [
+          -233.806479,
+          208.406479
+        ],
+        "wheel_envelope_bounds_xyz_mm": [
+          [
+            -301.123045,
+            141.089914,
+            -0.0
+          ],
+          [
+            -166.489914,
+            275.723045,
+            152.0
+          ]
+        ],
+        "registered_clearance_bores": 6,
+        "max_bore_to_insert_axis_error_mm": 0.0,
+        "unexpected_component_intersections": 0
+      },
+      "wheel_2": {
+        "bearing_center_xyz_mm": [
+          -214.007489,
+          -188.607489,
+          76.0
+        ],
+        "outward_axis": [
+          -0.707106781,
+          -0.707106781,
+          0.0
+        ],
+        "adapter_seat_from_bearing_center_mm": 14.0,
+        "hub_faces_from_bearing_center_mm": [
+          14.0,
+          42.0
+        ],
+        "roller_faces_from_bearing_center_mm": [
+          8.8,
+          47.2
+        ],
+        "wheel_midplane_from_bearing_center_mm": 28.0,
+        "nominal_contact_xy_mm": [
+          -233.806479,
+          -208.406479
+        ],
+        "wheel_envelope_bounds_xyz_mm": [
+          [
+            -301.123045,
+            -275.723045,
+            -0.0
+          ],
+          [
+            -166.489914,
+            -141.089914,
+            152.0
+          ]
+        ],
+        "registered_clearance_bores": 6,
+        "max_bore_to_insert_axis_error_mm": 0.0,
+        "unexpected_component_intersections": 0
+      },
+      "wheel_3": {
+        "bearing_center_xyz_mm": [
+          214.007489,
+          -188.607489,
+          76.0
+        ],
+        "outward_axis": [
+          0.707106781,
+          -0.707106781,
+          0.0
+        ],
+        "adapter_seat_from_bearing_center_mm": 14.0,
+        "hub_faces_from_bearing_center_mm": [
+          14.0,
+          42.0
+        ],
+        "roller_faces_from_bearing_center_mm": [
+          8.8,
+          47.2
+        ],
+        "wheel_midplane_from_bearing_center_mm": 28.0,
+        "nominal_contact_xy_mm": [
+          233.806479,
+          -208.406479
+        ],
+        "wheel_envelope_bounds_xyz_mm": [
+          [
+            166.489914,
+            -275.723045,
+            -0.0
+          ],
+          [
+            301.123045,
+            -141.089914,
+            152.0
+          ]
+        ],
+        "registered_clearance_bores": 6,
+        "max_bore_to_insert_axis_error_mm": 0.0,
+        "unexpected_component_intersections": 0
+      }
+    }
+  }
+}

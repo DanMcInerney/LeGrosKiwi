@@ -1,0 +1,6 @@
+# The CAD validation manifest and native metadata record hashes of exact export bytes.
+cad/out/consumer-lift/** -text whitespace=cr-at-eol
+cad/out/consumer-lift/*.step -diff
+cad/out/consumer-lift/parts/*.step -diff
+docs/footprint/*.step -text -diff whitespace=cr-at-eol
+cad/out/24x22/*.step -text -diff whitespace=cr-at-eol

@@ -1,0 +1,78 @@
+{
+  "method": "OpenCascade B-rep intersection volumes in mm3. Rigid overlapping XY pairs checked at ends and midpoint of possible Z overlap and at up to 30 mm spacing. Flexible chain rebuilt at 25 mm lift increments; four roller mechanisms articulated across their ramps and both steel stops. Pre-existing chassis-to-chassis pairs omitted.",
+  "tolerance_mm3": 0.5,
+  "mesh_arm_excluded": "native vendor base plate included; articulated links use separate URDF collision checks",
+  "counts": {
+    "relative_static_pairs": 592,
+    "relative_static_booleans": 592,
+    "nominal_tapped_joints": 84,
+    "sampled_moving_fixed_pairs": 78,
+    "sampled_moving_fixed_booleans": 600,
+    "chain_booleans": 25,
+    "switch_actuator_booleans": 98
+  },
+  "positive_stop_checks": [
+    {
+      "label": "positive_stop_0",
+      "command_gap_mm": 5.0,
+      "at_stop_gap_mm": 0.0,
+      "penetration_0p5_mm_volume_mm3": 20.1613
+    },
+    {
+      "label": "positive_stop_1",
+      "command_gap_mm": 5.0,
+      "at_stop_gap_mm": 0.0,
+      "penetration_0p5_mm_volume_mm3": 20.1613
+    }
+  ],
+  "parked_service_pin_overlap_mm3": 0.0,
+  "roller_switches": {
+    "part": "Omron D2F-01FL2-D",
+    "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf",
+    "nominal_OP_mm": 13,
+    "OP_tolerance_mm": 2,
+    "free_position_max_mm": 16.5,
+    "minimum_overtravel_mm": 0.55,
+    "maximum_differential_mm": 0.5,
+    "transverse_slot_adjustment_mm": [
+      -3,
+      3
+    ],
+    "independent_vertical_adjustment_mm": [
+      -4,
+      4
+    ],
+    "channels": [
+      {
+        "label": "limit_actuator_0_0",
+        "channel": "normal_feedback",
+        "arm_height_at_nominal_operation_mm": 300.0,
+        "arm_height_at_maximum_differential_release_mm": 300.765,
+        "roller_depression_beyond_operation_at_steel_stop_mm": 0.35
+      },
+      {
+        "label": "limit_actuator_0_1",
+        "channel": "directional_final",
+        "arm_height_at_nominal_operation_mm": 297.5,
+        "arm_height_at_maximum_differential_release_mm": 298.265,
+        "roller_depression_beyond_operation_at_steel_stop_mm": 0.35
+      },
+      {
+        "label": "limit_actuator_1_0",
+        "channel": "normal_feedback",
+        "arm_height_at_nominal_operation_mm": 900.0,
+        "arm_height_at_maximum_differential_release_mm": 899.235,
+        "roller_depression_beyond_operation_at_steel_stop_mm": 0.35
+      },
+      {
+        "label": "limit_actuator_1_1",
+        "channel": "directional_final",
+        "arm_height_at_nominal_operation_mm": 902.5,
+        "arm_height_at_maximum_differential_release_mm": 901.735,
+        "roller_depression_beyond_operation_at_steel_stop_mm": 0.35
+      }
+    ],
+    "calibration": "The catalog operating height tolerance exceeds the nominal 0.35 mm dwell. Gauge and adjust each switch transversely, then set its trip with the independent vertical slots and verify the order and release by hand before power. Roller axle motion uses an inferred hinge pivot and the catalog operating and maximum free positions."
+  },
+  "unexpected": []
+}

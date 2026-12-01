@@ -98,8 +98,15 @@ class Geometry(unittest.TestCase):
     def test_matches_the_cad(self):
         sys.path.insert(0, os.path.join(ROOT, "cad"))
         import params as P
-        self.assertAlmostEqual(kin.WHEEL_CONTACT_M * 1000, P.WHEEL_X, places=3)
-        self.assertAlmostEqual(kin.WHEEL_CONTACT_M * 1000, P.WHEEL_Y, places=3)
+        with open(os.path.join(ROOT, "docs", "footprint", "fit.json"), encoding="utf-8") as f:
+            selected = next(r for r in json.load(f)["candidates"] if r["id"] == "24x22")
+        wheel = selected["transforms_by_label"]["wheel_0"]
+        # Nexus 14085: centre plane is 14 mm outboard of the mounting face.
+        # Derive its coordinates from the fixed pod, independently of the drive constants.
+        along_axle = P.HUB_FLANGE_X + 28.0 / 2
+        projection = along_axle / math.sqrt(2)
+        self.assertAlmostEqual(kin.HALF_LENGTH_M * 1000, P.POD_FACE_X + wheel["dx"] + projection, places=3)
+        self.assertAlmostEqual(kin.HALF_WIDTH_M * 1000, P.POD_FACE_Y + wheel["dy"] + projection, places=3)
         self.assertAlmostEqual(kin.WHEEL_RADIUS_M * 1000, P.WHEEL_D / 2)
 
     def test_each_wheel_rolls_without_slipping(self):
@@ -110,7 +117,8 @@ class Geometry(unittest.TestCase):
             vx, vy, wz = rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-2, 2)
             for th, spin in zip(kin.THETA_DEG, kin.wheel_spins(vx, vy, wz)):
                 t = math.radians(th)
-                px, py = kin.WHEEL_DIST_M * math.cos(t), kin.WHEEL_DIST_M * math.sin(t)
+                px = math.copysign(kin.HALF_LENGTH_M, math.cos(t))
+                py = math.copysign(kin.HALF_WIDTH_M, math.sin(t))
                 hub = (vx - wz * py, vy + wz * px)                       # rigid body: v + w x p
                 along = hub[0] * -math.sin(t) + hub[1] * math.cos(t)    # rolling direction: axle turned +90 deg
                 self.assertAlmostEqual(spin * kin.WHEEL_RADIUS_M, -along, places=9)
@@ -138,6 +146,25 @@ class Geometry(unittest.TestCase):
 
 
 class SpinOne(unittest.TestCase):
+    def test_startup_fault_and_failed_timeout_readback_block_enable(self):
+        for cfg in ({"startup_fault": 4}, {"timeout_readback": 0}):
+            with self.subTest(cfg=cfg):
+                r, code = run_to_end("spin_one.py", ["--port", "COM5", "--id", "1"], cfg)
+                self.assertNotEqual(code, 0, r.out)
+                self.assertNotIn("enable", ops(r.calls()))
+                self.assertNotIn("clear_error", ops(r.calls()))
+
+    def test_required_enabled_feedback_and_unexpected_disable(self):
+        for cfg, error in (({"reject_enable": [1]}, "No enabled-state acknowledgement"),
+                           ({"disable_after": 4}, "unexpectedly disabled")):
+            with self.subTest(cfg=cfg):
+                r, code = run_to_end("spin_one.py", ["--port", "COM5", "--id", "1"], cfg)
+                self.assertNotEqual(code, 0, r.out)
+                self.assertIn(error, r.out)
+                self.assertIn("disable_all", ops(r.calls()))
+                if "reject_enable" in cfg:
+                    self.assertFalse(any(c["op"] == "send_vel" and c["value"] for c in r.calls()))
+
     def test_normal_run(self):
         r, code = run_to_end("spin_one.py", ["--port", "/dev/ttyACM0", "--id", "1", "--seconds", "0.3"])
         self.assertEqual(code, 0, r.out)

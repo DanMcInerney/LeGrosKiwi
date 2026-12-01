@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 364" width="770" height="364" role="img" aria-labelledby="ttl desc">
+  <title id="ttl">Battery supports on the 24 × 22 in deck</title>
+  <desc id="desc">Plan locates two hardwood runners beneath the battery. A section shows an air gap between the battery and the pod fastener. Coordinates refer to the deck centre, x forward and y left.</desc>
+  <rect width="770" height="364" fill="#fafcfc"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#17272e">
+    <text x="18" y="28" font-size="21" font-weight="bold">Battery support on the 24 × 22 in deck</text>
+    <text x="18" y="50" font-size="14">Dimensions in mm. Use the actual strapped case to verify the gap.</text>
+    <path d="M371 68v274" stroke="#ccd7d9" stroke-width="2"/>
+    <text x="18" y="83" font-size="16" font-weight="bold">Plan Â· front of robot up</text>
+    <rect x="57" y="106" width="260" height="168" rx="5" fill="#e3edf0" stroke="#345867" stroke-width="2.5"/>
+    <rect x="92" y="120" width="20" height="130" fill="#deac6f" stroke="#795021" stroke-width="2"/>
+    <rect x="262" y="130" width="20" height="130" fill="#deac6f" stroke="#795021" stroke-width="2"/>
+    <text x="187" y="169" font-size="15" font-weight="bold" text-anchor="middle">Case 260 Ã— 168</text>
+    <path d="M180 190h14m-7 -7v14" stroke="#345867" stroke-width="1.8"/>
+    <text x="187" y="213" font-size="13" text-anchor="middle">centre (âˆ’130, +60)</text>
+    <rect x="142.5" y="274" width="89" height="30" fill="#fff4dc" stroke="#9a650e" stroke-width="2" stroke-dasharray="7 3"/>
+    <text x="187" y="295" font-size="13" text-anchor="middle">rear stop</text>
+    <text x="18" y="327" font-size="13">Dashed block for Stage 5. Replace it with the</text>
+    <text x="18" y="347" font-size="13">dock stand and its two stop inserts at Stage 9.</text>
+    <text x="391" y="83" font-size="16" font-weight="bold">Section Â· vertical gaps enlarged</text>
+    <rect x="404" y="117" width="332" height="68" rx="5" fill="#e3edf0" stroke="#345867" stroke-width="2.5"/>
+    <text x="570" y="156" font-size="16" text-anchor="middle">Load-bearing case bottom</text>
+    <rect x="422" y="186" width="38" height="39" fill="#deac6f" stroke="#795021" stroke-width="2"/>
+    <rect x="682" y="186" width="38" height="39" fill="#deac6f" stroke="#795021" stroke-width="2"/>
+    <rect x="392" y="225" width="358" height="22" fill="#e7cc9f" stroke="#795021" stroke-width="2"/>
+    <rect x="544" y="216" width="49" height="9" rx="2" fill="#82959a"/><rect x="553" y="199" width="31" height="17" rx="3" fill="#526b76"/>
+    <path d="M586 193h16l18 -17" fill="none" stroke="#305d68" stroke-width="1.5"/>
+    <text x="616" y="171" font-size="13" font-weight="bold">3 mm gap*</text>
+    <text x="393" y="272" font-size="14" font-weight="bold">Two birch runners Â· 130 Ã— 20 Ã— 10 each</text>
+    <text x="393" y="294" font-size="13">Centres (x, y) at (âˆ’135, âˆ’25) and (âˆ’125, +145).</text>
+    <text x="393" y="316" font-size="13">*Nominal 10 mm lift above 7 mm pod hardware.</text>
+    <text x="393" y="338" font-size="13">Verify positive clearance under strap load.</text>
+  </g>
+</svg>

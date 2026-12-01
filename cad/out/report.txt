@@ -38,8 +38,8 @@ TRAVEL
   drag chain: 725 mm long on its centreline (20 x 38 mm outside, R38); fixed end 834 mm above the floor beside the stage, moving end under the shelf plate; its loop is 80 mm above the deck with the lift down
 
 ROBOT ENVELOPE: 610 long x 610 wide (24.0 in); 1082 mm tall with the lift down, 1416 mm with it fully up
-wheel contact points: 237 mm fore and aft of centre, 237 mm either side
-wheel hub: wheel centre 33.2 mm outboard of the bearing's centre; 2.3 mm of plastic between the M3 holes and the journal; M3 grip 20.7 mm (head seat to the motor's output disc), which suits M3 x 25 into the motor's 5 mm deep holes
+historical flat-disc wheel proxy: 237 mm fore and aft of centre, 237 mm either side
+Nexus 14085 physical hub: tread midplane 28.0 mm outboard of the bearing's centre; 2.3 mm of plastic between the M3 holes and the journal; M3 grip 20.7 mm (head seat to the motor's output disc), which suits M3 x 25 into the motor's 5 mm deep holes
 brace struts: 2 pieces of 20 x 20 extrusion, each 490 mm long
 lidar scan plane: 220 mm above the floor; top of the lidar 231 mm
 overview camera: rides the lift, 800 to 1400 mm above the floor, 130 mm left of centre, tilted 40 deg down, turned 17 deg inward; camera post 436 mm

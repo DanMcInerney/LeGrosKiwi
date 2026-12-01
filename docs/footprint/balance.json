@@ -1,0 +1,5081 @@
+{
+  "poses": {
+    "full_reach": {
+      "q_deg": [
+        0.0,
+        -179.9087474,
+        -167.3595995,
+        -13.0962226,
+        -2.39e-05,
+        0.0
+      ],
+      "tip_from_mount_mm": [
+        794.254681,
+        -6.89e-05,
+        140.6186007
+      ],
+      "tip_radius_j1_mm": 794.338841,
+      "tip_radius_j2_mm": 774.9004477,
+      "arm_cg_from_mount_mm": [
+        356.1345078,
+        0.2604284,
+        130.18635
+      ]
+    },
+    "released_reach": {
+      "q_deg": [
+        0.0,
+        -179.9087477,
+        -179.9087477,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tip_from_mount_mm": [
+        788.3055052,
+        4.38e-05,
+        192.1211473
+      ],
+      "tip_radius_j1_mm": 788.3896652,
+      "tip_radius_j2_mm": 768.9562621,
+      "arm_cg_from_mount_mm": [
+        352.4883441,
+        0.2605114,
+        154.830031
+      ]
+    },
+    "max_moment": {
+      "q_deg": [
+        0.0,
+        -179.8238962,
+        -165.9964203,
+        -11.9325678,
+        -0.0294399,
+        0.9487509
+      ],
+      "tip_from_mount_mm": [
+        793.9541621,
+        0.0940289,
+        124.3136962
+      ],
+      "tip_radius_j1_mm": 794.0383276,
+      "tip_radius_j2_mm": 774.5963431,
+      "arm_cg_from_mount_mm": [
+        356.3868205,
+        0.2650805,
+        125.8987702
+      ]
+    },
+    "max_moment_level_stop": {
+      "q_deg": [
+        0.0,
+        -176.9054109,
+        -165.9956363,
+        -11.9327287,
+        -0.0286681,
+        1.1080097
+      ],
+      "tip_from_mount_mm": [
+        793.7593114,
+        0.0917031,
+        163.7340585
+      ],
+      "tip_radius_j1_mm": 793.8434767,
+      "tip_radius_j2_mm": 774.4017487,
+      "arm_cg_from_mount_mm": [
+        355.7014086,
+        0.2641343,
+        143.2167716
+      ]
+    },
+    "max_moment_grade_stop": {
+      "q_deg": [
+        0.0,
+        -173.9167788,
+        -165.9958702,
+        -11.9329765,
+        -0.0265935,
+        0.9748005
+      ],
+      "tip_from_mount_mm": [
+        791.4797002,
+        0.0852108,
+        204.0473897
+      ],
+      "tip_radius_j1_mm": 791.5638648,
+      "tip_radius_j2_mm": 772.124299,
+      "arm_cg_from_mount_mm": [
+        354.0863844,
+        0.2641895,
+        160.8941914
+      ]
+    }
+  },
+  "arm_kg": 5.1038815,
+  "wrist_correction_kg": 0.042,
+  "payload_stress_kg": 1.5,
+  "height_mm": 900,
+  "roller_row_xy_mm": 6.7175238,
+  "chain_delta_mm": [
+    23.8926288,
+    0.0,
+    150.6710658
+  ],
+  "cases": {
+    "24x24": {
+      "full_reach": {
+        "mass_kg": 57.5459885,
+        "cg_circle_centre_mm": [
+          39.8483765,
+          -69.1206859
+        ],
+        "cg_circle_radius_mm": 52.8777919,
+        "cg_height_mm": 534.3621907,
+        "nominal": {
+          "static_edge_mm": 115.4849566,
+          "tip_level_m_s2": 2.1201115,
+          "tip_deg": 12.1950586,
+          "first_unload_m_s2": 0.6975358,
+          "signed_first_unload_m_s2": 0.6975358,
+          "rest_lightest_N": 31.9329443,
+          "parked_3deg_lightest_N": 8.3851892,
+          "parked_3deg_edge_mm": 87.4802208,
+          "level_stop_edge_mm": 88.2493709,
+          "level_stop_lightest_N": 9.0431196,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.2072585,
+          "hard_stop_0_30g_edge_mm": -44.8237006,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            77.2386217,
+            -106.5109312,
+            534.3621907
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.7674328,
+          "rest_lightest_N": 15.5289566,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3345852,
+          "grade_stop_edge_mm": 53.4897347,
+          "hard_stop_0_30g_edge_mm": -51.5412244
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            77.2386217,
+            -106.5109312
+          ],
+          "loads_N": {
+            "FL": 123.7356033,
+            "FR": 250.3301293,
+            "RL": 31.9329443,
+            "RR": 158.5274702
+          },
+          "readings_kg": {
+            "FL": 12.6132113,
+            "FR": 25.5178521,
+            "RL": 3.2551421,
+            "RR": 16.1597829
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8291384,
+            "j1_deg": -45.0,
+            "force_deg": -148.5,
+            "margin_to_0_5": 0.3291384
+          },
+          "3deg": {
+            "accel_m_s2": 0.3155007,
+            "j1_deg": -45.0,
+            "force_deg": 58.5,
+            "margin_to_0_5": -0.1844993
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -32.1791434,
+          "FR": -129.9305549,
+          "RL": 24.174971,
+          "RR": -73.5764404
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.5459885,
+        "cg_circle_centre_mm": [
+          39.8483765,
+          -69.1206859
+        ],
+        "cg_circle_radius_mm": 52.8921188,
+        "cg_height_mm": 533.5450101,
+        "nominal": {
+          "static_edge_mm": 115.4706297,
+          "tip_level_m_s2": 2.1230953,
+          "tip_deg": 12.2117067,
+          "first_unload_m_s2": 0.6983407,
+          "signed_first_unload_m_s2": 0.6983407,
+          "rest_lightest_N": 31.9209035,
+          "parked_3deg_lightest_N": 8.4091086,
+          "parked_3deg_edge_mm": 87.5087206,
+          "level_stop_edge_mm": 88.2766945,
+          "level_stop_lightest_N": 9.0660834,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.2774658,
+          "hard_stop_0_30g_edge_mm": -44.5928733,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0282155,
+          "witness_cg_mm": [
+            77.2487523,
+            -106.5210618,
+            533.5450101
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.753106,
+          "rest_lightest_N": 15.5167493,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3348343,
+          "grade_stop_edge_mm": 53.5599421,
+          "hard_stop_0_30g_edge_mm": -51.3103971
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.5459885,
+        "cg_circle_centre_mm": [
+          39.8483765,
+          -69.1206859
+        ],
+        "cg_circle_radius_mm": 52.8261068,
+        "cg_height_mm": 536.1372886,
+        "nominal": {
+          "static_edge_mm": 115.5366417,
+          "tip_level_m_s2": 2.1140377,
+          "tip_deg": 12.1611631,
+          "first_unload_m_s2": 0.696172,
+          "signed_first_unload_m_s2": 0.696172,
+          "rest_lightest_N": 31.9763824,
+          "parked_3deg_lightest_N": 8.3504899,
+          "parked_3deg_edge_mm": 87.438877,
+          "level_stop_edge_mm": 88.2105822,
+          "level_stop_lightest_N": 9.0105201,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.0753167,
+          "hard_stop_0_30g_edge_mm": -45.3045449,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280922,
+          "witness_cg_mm": [
+            77.2020748,
+            -106.4743843,
+            536.1372886
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.8191179,
+          "rest_lightest_N": 15.5729953,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3344232,
+          "grade_stop_edge_mm": 53.3577929,
+          "hard_stop_0_30g_edge_mm": -52.0220686
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.5459885,
+        "cg_circle_centre_mm": [
+          39.8483765,
+          -69.1206859
+        ],
+        "cg_circle_radius_mm": 52.6217823,
+        "cg_height_mm": 538.7853726,
+        "nominal": {
+          "static_edge_mm": 115.7409662,
+          "tip_level_m_s2": 2.1073677,
+          "tip_deg": 12.12393,
+          "first_unload_m_s2": 0.6964707,
+          "signed_first_unload_m_s2": 0.6964707,
+          "rest_lightest_N": 32.1481045,
+          "parked_3deg_lightest_N": 8.4055003,
+          "parked_3deg_edge_mm": 87.5044213,
+          "level_stop_edge_mm": 88.2799381,
+          "level_stop_lightest_N": 9.0688094,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.0057071,
+          "hard_stop_0_30g_edge_mm": -45.8946456,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280172,
+          "witness_cg_mm": [
+            77.0575956,
+            -106.329905,
+            538.7853726
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 109.0234424,
+          "rest_lightest_N": 15.7470915,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3364998,
+          "grade_stop_edge_mm": 53.2881834,
+          "hard_stop_0_30g_edge_mm": -52.6121693
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.5459885,
+        "cg_circle_centre_mm": [
+          36.9292045,
+          -70.3430659
+        ],
+        "cg_circle_radius_mm": 39.7652624,
+        "cg_height_mm": 525.4091876,
+        "nominal": {
+          "static_edge_mm": 127.3751061,
+          "tip_level_m_s2": 2.3782412,
+          "tip_deg": 13.6273226,
+          "first_unload_m_s2": 0.9766499,
+          "signed_first_unload_m_s2": 0.9766499,
+          "rest_lightest_N": 43.1976445,
+          "parked_3deg_lightest_N": 20.4298458,
+          "parked_3deg_edge_mm": 99.8395774,
+          "level_stop_edge_mm": 100.5958407,
+          "level_stop_lightest_N": 21.0824302,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 73.0235616,
+          "hard_stop_0_30g_edge_mm": -30.2476501,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0338929,
+          "witness_cg_mm": [
+            65.0474912,
+            -98.4613526,
+            525.4091876
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 120.6575824,
+          "rest_lightest_N": 27.2088201,
+          "level_stop_lightest_N": 4.7878607,
+          "first_unload_m_s2": 0.606772,
+          "grade_stop_edge_mm": 66.3060378,
+          "hard_stop_0_30g_edge_mm": -36.9651739
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.0338929,
+          "cg_xy_mm": [
+            65.0474912,
+            -98.4613526
+          ],
+          "loads_N": {
+            "FL": 119.1669301,
+            "FR": 234.160429,
+            "RL": 43.1976445,
+            "RR": 158.1911435
+          },
+          "readings_kg": {
+            "FL": 12.1474954,
+            "FR": 23.8695646,
+            "RL": 4.4034296,
+            "RR": 16.1254988
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.9027409,
+            "j1_deg": -45.0,
+            "force_deg": -148.25,
+            "margin_to_0_5": 0.4027409
+          },
+          "3deg": {
+            "accel_m_s2": 0.3890194,
+            "j1_deg": -45.0,
+            "force_deg": -148.25,
+            "margin_to_0_5": -0.1109806
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -16.1380944,
+          "FR": -115.6182122,
+          "RL": 36.0876875,
+          "RR": -63.3924304
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 31.9329443,
+          "edge_margin_mm": 115.4849566
+        },
+        "0.5": {
+          "lightest_N": 31.0717286,
+          "edge_margin_mm": 114.5929055
+        },
+        "1": {
+          "lightest_N": 30.210513,
+          "edge_margin_mm": 113.7032183
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 20.6122639,
+        "tip_nominal": 62.6495409
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 60.1459885,
+        "cg_circle_centre_mm": [
+          42.0163385,
+          -73.9137939
+        ],
+        "cg_circle_radius_mm": 50.5919827,
+        "cg_height_mm": 538.4964365,
+        "nominal": {
+          "static_edge_mm": 112.9776579,
+          "tip_level_m_s2": 2.0581581,
+          "tip_deg": 11.8489162,
+          "first_unload_m_s2": 0.644152,
+          "signed_first_unload_m_s2": 0.644152,
+          "rest_lightest_N": 31.0598649,
+          "parked_3deg_lightest_N": 6.2613051,
+          "parked_3deg_edge_mm": 84.7562555,
+          "level_stop_edge_mm": 85.5313563,
+          "level_stop_lightest_N": 6.9507543,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 57.2722881,
+          "hard_stop_0_30g_edge_mm": -48.5712731,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            77.7902725,
+            -109.6877279,
+            538.4964365
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 106.2601341,
+          "rest_lightest_N": 13.8607188,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2835382,
+          "grade_stop_edge_mm": 50.5547643,
+          "hard_stop_0_30g_edge_mm": -55.2887968
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.9459885,
+        "cg_circle_centre_mm": [
+          38.4454511,
+          -69.7435992
+        ],
+        "cg_circle_radius_mm": 53.4349282,
+        "cg_height_mm": 538.3065829,
+        "nominal": {
+          "static_edge_mm": 114.3049071,
+          "tip_level_m_s2": 2.0830716,
+          "tip_deg": 11.9882181,
+          "first_unload_m_s2": 0.6923229,
+          "signed_first_unload_m_s2": 0.6923229,
+          "rest_lightest_N": 31.5953528,
+          "parked_3deg_lightest_N": 8.1214378,
+          "parked_3deg_edge_mm": 86.0934545,
+          "level_stop_edge_mm": 86.868282,
+          "level_stop_lightest_N": 8.7769882,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 58.6191769,
+          "hard_stop_0_30g_edge_mm": -47.1870678,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            76.2296511,
+            -107.5277993,
+            538.3065829
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 107.5873833,
+          "rest_lightest_N": 15.3459336,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3316773,
+          "grade_stop_edge_mm": 51.9016531,
+          "hard_stop_0_30g_edge_mm": -53.9045916
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.5459885,
+        "cg_circle_centre_mm": [
+          42.1226847,
+          -68.1108697
+        ],
+        "cg_circle_radius_mm": 51.9746081,
+        "cg_height_mm": 527.9678637,
+        "nominal": {
+          "static_edge_mm": 117.3979566,
+          "tip_level_m_s2": 2.1813334,
+          "tip_deg": 12.536229,
+          "first_unload_m_s2": 0.706152,
+          "signed_first_unload_m_s2": 0.706152,
+          "rest_lightest_N": 32.4955967,
+          "parked_3deg_lightest_N": 8.8247749,
+          "parked_3deg_edge_mm": 89.7283333,
+          "level_stop_edge_mm": 90.4882796,
+          "level_stop_lightest_N": 9.486672,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 62.7817269,
+          "hard_stop_0_30g_edge_mm": -40.9924025,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            78.8742825,
+            -104.8624676,
+            527.9678637
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 110.6804328,
+          "rest_lightest_N": 15.8339949,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3393916,
+          "grade_stop_edge_mm": 56.0642031,
+          "hard_stop_0_30g_edge_mm": -47.7099263
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.5459885,
+        "cg_circle_centre_mm": [
+          42.1226847,
+          -68.1108697
+        ],
+        "cg_circle_radius_mm": 51.9746081,
+        "cg_height_mm": 527.9678637,
+        "nominal": {
+          "static_edge_mm": 117.3979566,
+          "tip_level_m_s2": 2.1813334,
+          "tip_deg": 12.536229,
+          "first_unload_m_s2": 0.706152,
+          "signed_first_unload_m_s2": 0.706152,
+          "rest_lightest_N": 32.4955967,
+          "parked_3deg_lightest_N": 8.8247749,
+          "parked_3deg_edge_mm": 89.7283333,
+          "level_stop_edge_mm": 90.4882796,
+          "level_stop_lightest_N": 9.486672,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 62.7817269,
+          "hard_stop_0_30g_edge_mm": -40.9924025,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            78.8742825,
+            -104.8624676,
+            527.9678637
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 110.6804328,
+          "rest_lightest_N": 15.8339949,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3393916,
+          "grade_stop_edge_mm": 56.0642031,
+          "hard_stop_0_30g_edge_mm": -47.7099263
+        }
+      },
+      "deck_kg": 3.659068,
+      "wheel_halfspans_mm": [
+        237.4834344,
+        237.4834344
+      ],
+      "dimensions_mm": [
+        609.6,
+        609.6
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 378.6300868,
+          "first_unload_square_mm": 502.1322369,
+          "first_unload_square_rows_and_preload_mm": 553.6263657
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 433.1012582,
+          "first_unload_square_mm": 579.1661061,
+          "first_unload_square_rows_and_preload_mm": 637.2768429
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 489.1854829,
+          "first_unload_square_mm": 658.4811775,
+          "first_unload_square_rows_and_preload_mm": 723.426317
+        }
+      }
+    },
+    "23.5x23.5": {
+      "full_reach": {
+        "mass_kg": 57.3584405,
+        "cg_circle_centre_mm": [
+          51.5317277,
+          -65.8846143
+        ],
+        "cg_circle_radius_mm": 53.0506893,
+        "cg_height_mm": 538.1019586,
+        "nominal": {
+          "static_edge_mm": 112.1981308,
+          "tip_level_m_s2": 2.0454556,
+          "tip_deg": 11.7778358,
+          "first_unload_m_s2": 0.498783,
+          "signed_first_unload_m_s2": 0.498783,
+          "rest_lightest_N": 23.5486354,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.9974021,
+          "level_stop_edge_mm": 84.7719351,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.5335682,
+          "hard_stop_0_30g_edge_mm": -49.2324568,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            89.0442299,
+            -103.3971165,
+            538.1019586
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.480607,
+          "rest_lightest_N": 7.0634274,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1475162,
+          "grade_stop_edge_mm": 49.8160444,
+          "hard_stop_0_30g_edge_mm": -55.9499806
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            89.0442299,
+            -103.3971165
+          ],
+          "loads_N": {
+            "FL": 131.9361746,
+            "FR": 257.7945151,
+            "RL": 23.5486354,
+            "RR": 149.406976
+          },
+          "readings_kg": {
+            "FL": 13.4491513,
+            "FR": 26.2787477,
+            "RL": 2.4004725,
+            "RR": 15.2300689
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7877007,
+            "j1_deg": -45.0,
+            "force_deg": -148.75,
+            "margin_to_0_5": 0.2877007
+          },
+          "3deg": {
+            "accel_m_s2": 0.2741211,
+            "j1_deg": -45.0,
+            "force_deg": -148.75,
+            "margin_to_0_5": -0.2258789
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -42.9016659,
+          "FR": -136.076581,
+          "RL": 29.9752024,
+          "RR": -63.1997128
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.0789472,
+        "added_cg_mm": [
+          -152.6308682,
+          42.0736898,
+          143.2100036
+        ],
+        "with_heavier_guides_min_parked_N": 5.5184032,
+        "mass_kg": 57.4373877,
+        "cg_circle_centre_mm": [
+          51.251108,
+          -65.7362266
+        ],
+        "cg_circle_radius_mm": 52.9777716,
+        "cg_height_mm": 537.559183,
+        "nominal": {
+          "static_edge_mm": 112.4194363,
+          "tip_level_m_s2": 2.0515595,
+          "tip_deg": 11.8119966,
+          "first_unload_m_s2": 0.5061532,
+          "signed_first_unload_m_s2": 0.5061532,
+          "rest_lightest_N": 23.9053553,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 84.2471532,
+          "level_stop_edge_mm": 85.020905,
+          "level_stop_lightest_N": 0.2906134,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.8110217,
+          "hard_stop_0_30g_edge_mm": -48.8483186,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            88.7120495,
+            -103.1971681,
+            537.559183
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.7019125,
+          "rest_lightest_N": 7.4008993,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1545075,
+          "grade_stop_edge_mm": 50.093498,
+          "hard_stop_0_30g_edge_mm": -55.5658424
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            88.7120495,
+            -103.1971681
+          ],
+          "loads_N": {
+            "FL": 132.03718,
+            "FR": 257.8250312,
+            "RL": 23.9053553,
+            "RR": 149.6932066
+          },
+          "readings_kg": {
+            "FL": 13.4594475,
+            "FR": 26.2818584,
+            "RL": 2.4368354,
+            "RR": 15.2592463
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7884722,
+            "j1_deg": -45.0,
+            "force_deg": -148.75,
+            "margin_to_0_5": 0.2884722
+          },
+          "3deg": {
+            "accel_m_s2": 0.2748903,
+            "j1_deg": -45.0,
+            "force_deg": -148.75,
+            "margin_to_0_5": -0.2251097
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -42.735246,
+          "FR": -135.7003092,
+          "RL": 29.744766,
+          "RR": -63.2202972
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.4373877,
+        "cg_circle_centre_mm": [
+          51.251108,
+          -65.7362266
+        ],
+        "cg_circle_radius_mm": 52.9921255,
+        "cg_height_mm": 536.7404574,
+        "nominal": {
+          "static_edge_mm": 112.4050823,
+          "tip_level_m_s2": 2.0544266,
+          "tip_deg": 11.8280391,
+          "first_unload_m_s2": 0.5066629,
+          "signed_first_unload_m_s2": 0.5066629,
+          "rest_lightest_N": 23.8929837,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 84.2757069,
+          "level_stop_edge_mm": 85.0482802,
+          "level_stop_lightest_N": 0.3142081,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.8813618,
+          "hard_stop_0_30g_edge_mm": -48.6170549,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0282155,
+          "witness_cg_mm": [
+            88.7221993,
+            -103.2073179,
+            536.7404574
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.6875585,
+          "rest_lightest_N": 7.388352,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1544809,
+          "grade_stop_edge_mm": 50.163838,
+          "hard_stop_0_30g_edge_mm": -55.3345787
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.4373877,
+        "cg_circle_centre_mm": [
+          51.251108,
+          -65.7362266
+        ],
+        "cg_circle_radius_mm": 52.9259888,
+        "cg_height_mm": 539.3376372,
+        "nominal": {
+          "static_edge_mm": 112.4712191,
+          "tip_level_m_s2": 2.0457364,
+          "tip_deg": 11.7794078,
+          "first_unload_m_s2": 0.5054261,
+          "signed_first_unload_m_s2": 0.5054261,
+          "rest_lightest_N": 23.9499869,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 84.2057313,
+          "level_stop_edge_mm": 84.9820429,
+          "level_stop_lightest_N": 0.2571183,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.6788304,
+          "hard_stop_0_30g_edge_mm": -49.330072,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280922,
+          "witness_cg_mm": [
+            88.6754335,
+            -103.1605521,
+            539.3376372
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.7536953,
+          "rest_lightest_N": 7.4461644,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1549399,
+          "grade_stop_edge_mm": 49.9613066,
+          "hard_stop_0_30g_edge_mm": -56.0475958
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.4373877,
+        "cg_circle_centre_mm": [
+          51.251108,
+          -65.7362266
+        ],
+        "cg_circle_radius_mm": 52.7212779,
+        "cg_height_mm": 541.9907281,
+        "nominal": {
+          "static_edge_mm": 112.67593,
+          "tip_level_m_s2": 2.0394276,
+          "tip_deg": 11.744092,
+          "first_unload_m_s2": 0.5066572,
+          "signed_first_unload_m_s2": 0.5066572,
+          "rest_lightest_N": 24.1264268,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 84.2713995,
+          "level_stop_edge_mm": 85.0515299,
+          "level_stop_lightest_N": 0.317009,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.6090893,
+          "hard_stop_0_30g_edge_mm": -49.9212885,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280172,
+          "witness_cg_mm": [
+            88.5306811,
+            -103.0157997,
+            541.9907281
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.9584062,
+          "rest_lightest_N": 7.6251089,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1578867,
+          "grade_stop_edge_mm": 49.8915655,
+          "hard_stop_0_30g_edge_mm": -56.6388123
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.4373877,
+        "cg_circle_centre_mm": [
+          48.4103578,
+          -67.0135044
+        ],
+        "cg_circle_radius_mm": 39.8417815,
+        "cg_height_mm": 528.6455986,
+        "nominal": {
+          "static_edge_mm": 124.2781485,
+          "tip_level_m_s2": 2.3062116,
+          "tip_deg": 13.2293202,
+          "first_unload_m_s2": 0.7789656,
+          "signed_first_unload_m_s2": 0.7789656,
+          "rest_lightest_N": 35.5501995,
+          "parked_3deg_lightest_N": 12.0703656,
+          "parked_3deg_edge_mm": 96.5730066,
+          "level_stop_edge_mm": 97.3339284,
+          "level_stop_lightest_N": 12.731349,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 69.5918097,
+          "hard_stop_0_30g_edge_mm": -34.3155311,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0338929,
+          "witness_cg_mm": [
+            76.5827517,
+            -95.1858983,
+            528.6455986
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 117.5606247,
+          "rest_lightest_N": 19.4694453,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.4206377,
+          "grade_stop_edge_mm": 62.874286,
+          "hard_stop_0_30g_edge_mm": -41.0330549
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.0338929,
+          "cg_xy_mm": [
+            76.5827517,
+            -95.1858983
+          ],
+          "loads_N": {
+            "FL": 127.2723248,
+            "FR": 241.2751871,
+            "RL": 35.5501995,
+            "RR": 149.5530617
+          },
+          "readings_kg": {
+            "FL": 12.9737334,
+            "FR": 24.5948203,
+            "RL": 3.6238735,
+            "RR": 15.2449604
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.863356,
+            "j1_deg": -45.0,
+            "force_deg": -148.75,
+            "margin_to_0_5": 0.363356
+          },
+          "3deg": {
+            "accel_m_s2": 0.3496886,
+            "j1_deg": -45.0,
+            "force_deg": 58.75,
+            "margin_to_0_5": -0.1503114
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -26.6873704,
+          "FR": -121.4587772,
+          "RL": 41.7752142,
+          "RR": -52.9961926
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 23.9053553,
+          "edge_margin_mm": 112.4194363
+        },
+        "0.5": {
+          "lightest_N": 23.0150767,
+          "edge_margin_mm": 111.5297757
+        },
+        "1": {
+          "lightest_N": 22.1247981,
+          "edge_margin_mm": 110.6424772
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 15.0179753,
+        "tip_nominal": 60.8714302
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 60.0373877,
+        "cg_circle_centre_mm": [
+          53.2175919,
+          -70.409578
+        ],
+        "cg_circle_radius_mm": 50.6834978,
+        "cg_height_mm": 541.5624572,
+        "nominal": {
+          "static_edge_mm": 110.0403586,
+          "tip_level_m_s2": 1.993299,
+          "tip_deg": 11.4855967,
+          "first_unload_m_s2": 0.458923,
+          "signed_first_unload_m_s2": 0.458923,
+          "rest_lightest_N": 22.8245598,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 81.6582729,
+          "level_stop_edge_mm": 82.4377869,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.0178209,
+          "hard_stop_0_30g_edge_mm": -52.4283785,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            89.0562369,
+            -106.248223,
+            541.5624572
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.3228349,
+          "rest_lightest_N": 5.5184032,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.109403,
+          "grade_stop_edge_mm": 47.3002971,
+          "hard_stop_0_30g_edge_mm": -59.1459023
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.8373877,
+        "cg_circle_centre_mm": [
+          49.6485501,
+          -66.3246022
+        ],
+        "cg_circle_radius_mm": 53.5370278,
+        "cg_height_mm": 541.4392964,
+        "nominal": {
+          "static_edge_mm": 111.2718044,
+          "tip_level_m_s2": 2.0160642,
+          "tip_deg": 11.6132282,
+          "first_unload_m_s2": 0.5053865,
+          "signed_first_unload_m_s2": 0.5053865,
+          "rest_lightest_N": 23.7902903,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 82.8961732,
+          "level_stop_edge_mm": 83.67551,
+          "level_stop_lightest_N": 0.2535606,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 55.2620071,
+          "hard_stop_0_30g_edge_mm": -51.1599846,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            87.5049455,
+            -104.1809977,
+            541.4392964
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 104.5542806,
+          "rest_lightest_N": 7.4414666,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1558694,
+          "grade_stop_edge_mm": 48.5444834,
+          "hard_stop_0_30g_edge_mm": -57.8775083
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.4373877,
+        "cg_circle_centre_mm": [
+          53.8489084,
+          -64.7824497
+        ],
+        "cg_circle_radius_mm": 52.0711984,
+        "cg_height_mm": 531.2693881,
+        "nominal": {
+          "static_edge_mm": 114.2797863,
+          "tip_level_m_s2": 2.1102001,
+          "tip_deg": 12.1397421,
+          "first_unload_m_s2": 0.5074199,
+          "signed_first_unload_m_s2": 0.5074199,
+          "rest_lightest_N": 24.0971304,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 86.4371375,
+          "level_stop_edge_mm": 87.2018359,
+          "level_stop_lightest_N": 0.3523683,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 59.3220267,
+          "hard_stop_0_30g_edge_mm": -45.1010301,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            90.6688059,
+            -101.6023472,
+            531.2693881
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 107.5622625,
+          "rest_lightest_N": 7.3332871,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1522577,
+          "grade_stop_edge_mm": 52.6045029,
+          "hard_stop_0_30g_edge_mm": -51.8185539
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.4373877,
+        "cg_circle_centre_mm": [
+          53.8489084,
+          -64.7824497
+        ],
+        "cg_circle_radius_mm": 52.0711984,
+        "cg_height_mm": 531.2693881,
+        "nominal": {
+          "static_edge_mm": 114.2797863,
+          "tip_level_m_s2": 2.1102001,
+          "tip_deg": 12.1397421,
+          "first_unload_m_s2": 0.5074199,
+          "signed_first_unload_m_s2": 0.5074199,
+          "rest_lightest_N": 24.0971304,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 86.4371375,
+          "level_stop_edge_mm": 87.2018359,
+          "level_stop_lightest_N": 0.3523683,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 59.3220267,
+          "hard_stop_0_30g_edge_mm": -45.1010301,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            90.6688059,
+            -101.6023472,
+            531.2693881
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 107.5622625,
+          "rest_lightest_N": 7.3332871,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1522577,
+          "grade_stop_edge_mm": 52.6045029,
+          "hard_stop_0_30g_edge_mm": -51.8185539
+        }
+      },
+      "deck_kg": 3.47152,
+      "wheel_halfspans_mm": [
+        231.1334344,
+        231.1334344
+      ],
+      "dimensions_mm": [
+        596.9,
+        596.9
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 372.0611275,
+          "first_unload_square_mm": 518.4515664,
+          "first_unload_square_rows_and_preload_mm": 570.8715423
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 426.85819,
+          "first_unload_square_mm": 595.9463154,
+          "first_unload_square_rows_and_preload_mm": 655.1015278
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 483.2779565,
+          "first_unload_square_mm": 675.7359144,
+          "first_unload_square_rows_and_preload_mm": 741.8253243
+        }
+      }
+    },
+    "23x23": {
+      "full_reach": {
+        "mass_kg": 57.1748408,
+        "cg_circle_centre_mm": [
+          58.424228,
+          -59.7054194
+        ],
+        "cg_circle_radius_mm": 53.2210455,
+        "cg_height_mm": 539.4413549,
+        "nominal": {
+          "static_edge_mm": 111.8569695,
+          "tip_level_m_s2": 2.0341727,
+          "tip_deg": 11.7146686,
+          "first_unload_m_s2": 0.4036189,
+          "signed_first_unload_m_s2": 0.4036189,
+          "rest_lightest_N": 19.579943,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.5860461,
+          "level_stop_edge_mm": 84.362507,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.0538516,
+          "hard_stop_0_30g_edge_mm": -49.9754369,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            96.0571902,
+            -97.3383816,
+            539.4413549
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.1394457,
+          "rest_lightest_N": 3.0141072,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0612451,
+          "grade_stop_edge_mm": 49.3363278,
+          "hard_stop_0_30g_edge_mm": -56.6929607
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            96.0571902,
+            -97.3383816
+          ],
+          "loads_N": {
+            "FL": 139.422082,
+            "FR": 260.8626514,
+            "RL": 19.579943,
+            "RR": 141.0205123
+          },
+          "readings_kg": {
+            "FL": 14.2122408,
+            "FR": 26.5915037,
+            "RL": 1.9959167,
+            "RR": 14.3751796
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7686311,
+            "j1_deg": -45.0,
+            "force_deg": 59.25,
+            "margin_to_0_5": 0.2686311
+          },
+          "3deg": {
+            "accel_m_s2": 0.2550789,
+            "j1_deg": -45.0,
+            "force_deg": 59.25,
+            "margin_to_0_5": -0.2449211
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -52.3151064,
+          "FR": -136.7513202,
+          "RL": 30.3092292,
+          "RR": -54.1269846
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.0789472,
+        "added_cg_mm": [
+          -146.2808682,
+          42.0736898,
+          143.2100036
+        ],
+        "with_heavier_guides_min_parked_N": 1.3330129,
+        "mass_kg": 57.253788,
+        "cg_circle_centre_mm": [
+          58.1419603,
+          -59.5650763
+        ],
+        "cg_circle_radius_mm": 53.147659,
+        "cg_height_mm": 538.8949918,
+        "nominal": {
+          "static_edge_mm": 112.0706991,
+          "tip_level_m_s2": 2.0401258,
+          "tip_deg": 11.7480004,
+          "first_unload_m_s2": 0.4108039,
+          "signed_first_unload_m_s2": 0.4108039,
+          "rest_lightest_N": 19.9358008,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.8284093,
+          "level_stop_edge_mm": 84.6040838,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.3241003,
+          "hard_stop_0_30g_edge_mm": -49.5977984,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            95.7230304,
+            -97.1461464,
+            538.8949918
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.3531753,
+          "rest_lightest_N": 3.3518553,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.068083,
+          "grade_stop_edge_mm": 49.6065766,
+          "hard_stop_0_30g_edge_mm": -56.3153222
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            95.7230304,
+            -97.1461464
+          ],
+          "loads_N": {
+            "FL": 139.5259408,
+            "FR": 260.8940295,
+            "RL": 19.9358008,
+            "RR": 141.3038895
+          },
+          "readings_kg": {
+            "FL": 14.2228278,
+            "FR": 26.5947023,
+            "RL": 2.0321917,
+            "RR": 14.4040662
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7694256,
+            "j1_deg": -45.0,
+            "force_deg": -149.25,
+            "margin_to_0_5": 0.2694256
+          },
+          "3deg": {
+            "accel_m_s2": 0.2558711,
+            "j1_deg": -45.0,
+            "force_deg": 59.25,
+            "margin_to_0_5": -0.2441289
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -52.1413641,
+          "FR": -136.3791028,
+          "RL": 30.0837847,
+          "RR": -54.153954
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.253788,
+        "cg_circle_centre_mm": [
+          58.1419603,
+          -59.5650763
+        ],
+        "cg_circle_radius_mm": 53.162059,
+        "cg_height_mm": 538.0736407,
+        "nominal": {
+          "static_edge_mm": 112.0562991,
+          "tip_level_m_s2": 2.0429774,
+          "tip_deg": 11.7639642,
+          "first_unload_m_s2": 0.4111685,
+          "signed_first_unload_m_s2": 0.4111685,
+          "rest_lightest_N": 19.9230797,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.8570545,
+          "level_stop_edge_mm": 84.6315468,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.394666,
+          "hard_stop_0_30g_edge_mm": -49.3657931,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0282155,
+          "witness_cg_mm": [
+            95.7332127,
+            -97.1563287,
+            538.0736407
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.3387754,
+          "rest_lightest_N": 3.3389499,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0679244,
+          "grade_stop_edge_mm": 49.6771422,
+          "hard_stop_0_30g_edge_mm": -56.0833168
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.253788,
+        "cg_circle_centre_mm": [
+          58.1419603,
+          -59.5650763
+        ],
+        "cg_circle_radius_mm": 53.0957101,
+        "cg_height_mm": 540.6791491,
+        "nominal": {
+          "static_edge_mm": 112.122648,
+          "tip_level_m_s2": 2.0343362,
+          "tip_deg": 11.7155843,
+          "first_unload_m_s2": 0.4103909,
+          "signed_first_unload_m_s2": 0.4103909,
+          "rest_lightest_N": 19.9816932,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.7868545,
+          "level_stop_edge_mm": 84.5650971,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.1914851,
+          "hard_stop_0_30g_edge_mm": -50.0810967,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280922,
+          "witness_cg_mm": [
+            95.686297,
+            -97.109413,
+            540.6791491
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.4051242,
+          "rest_lightest_N": 3.3984126,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0688009,
+          "grade_stop_edge_mm": 49.4739613,
+          "hard_stop_0_30g_edge_mm": -56.7986205
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.253788,
+        "cg_circle_centre_mm": [
+          58.1419603,
+          -59.5650763
+        ],
+        "cg_circle_radius_mm": 52.8903428,
+        "cg_height_mm": 543.3407479,
+        "nominal": {
+          "static_edge_mm": 112.3280153,
+          "tip_level_m_s2": 2.0280788,
+          "tip_deg": 11.6805397,
+          "first_unload_m_s2": 0.4120885,
+          "signed_first_unload_m_s2": 0.4120885,
+          "rest_lightest_N": 20.1631174,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.8527333,
+          "level_stop_edge_mm": 84.634807,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.1215203,
+          "hard_stop_0_30g_edge_mm": -50.674209,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280172,
+          "witness_cg_mm": [
+            95.5410804,
+            -96.9641964,
+            543.3407479
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.6104915,
+          "rest_lightest_N": 3.5824655,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0721718,
+          "grade_stop_edge_mm": 49.4039965,
+          "hard_stop_0_30g_edge_mm": -57.3917328
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.253788,
+        "cg_circle_centre_mm": [
+          55.2621991,
+          -60.9246081
+        ],
+        "cg_circle_radius_mm": 39.9718161,
+        "cg_height_mm": 529.9760616,
+        "nominal": {
+          "static_edge_mm": 123.8870103,
+          "tip_level_m_s2": 2.293182,
+          "tip_deg": 13.1571842,
+          "first_unload_m_s2": 0.6815036,
+          "signed_first_unload_m_s2": 0.6815036,
+          "rest_lightest_N": 31.9570665,
+          "parked_3deg_lightest_N": 7.8381814,
+          "parked_3deg_edge_mm": 96.1121419,
+          "level_stop_edge_mm": 96.8749786,
+          "level_stop_lightest_N": 8.5110679,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 69.0630403,
+          "hard_stop_0_30g_edge_mm": -35.1058082,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0338929,
+          "witness_cg_mm": [
+            83.5265413,
+            -89.1889503,
+            529.9760616
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 117.1694865,
+          "rest_lightest_N": 15.8420014,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3330151,
+          "grade_stop_edge_mm": 62.3455165,
+          "hard_stop_0_30g_edge_mm": -41.8233319
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.0338929,
+          "cg_xy_mm": [
+            83.5265413,
+            -89.1889503
+          ],
+          "loads_N": {
+            "FL": 134.4870718,
+            "FR": 243.9677639,
+            "RL": 31.9570665,
+            "RR": 141.4377585
+          },
+          "readings_kg": {
+            "FL": 13.7091816,
+            "FR": 24.869293,
+            "RL": 3.2576011,
+            "RR": 14.4177124
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8460792,
+            "j1_deg": -45.0,
+            "force_deg": -149.0,
+            "margin_to_0_5": 0.3460792
+          },
+          "3deg": {
+            "accel_m_s2": 0.3324368,
+            "j1_deg": -45.0,
+            "force_deg": 59.0,
+            "margin_to_0_5": -0.1675632
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -35.9678883,
+          "FR": -122.1282953,
+          "RL": 42.1846632,
+          "RR": -43.9757438
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 19.9358008,
+          "edge_margin_mm": 112.0706991
+        },
+        "0.5": {
+          "lightest_N": 19.0167438,
+          "edge_margin_mm": 111.1842737
+        },
+        "1": {
+          "lightest_N": 18.0976867,
+          "edge_margin_mm": 110.3002093
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 12.1801152,
+        "tip_nominal": 60.4886274
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 59.853788,
+        "cg_circle_centre_mm": [
+          60.1871483,
+          -64.0619526
+        ],
+        "cg_circle_radius_mm": 50.8389679,
+        "cg_height_mm": 542.8525194,
+        "nominal": {
+          "static_edge_mm": 109.8825139,
+          "tip_level_m_s2": 1.9857096,
+          "tip_deg": 11.4430214,
+          "first_unload_m_s2": 0.3659336,
+          "signed_first_unload_m_s2": 0.3659336,
+          "rest_lightest_N": 18.7010735,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 81.4328189,
+          "level_stop_edge_mm": 82.2141898,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 53.7265243,
+          "hard_stop_0_30g_edge_mm": -52.9732419,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            96.1357272,
+            -100.0105316,
+            542.8525194
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.1649901,
+          "rest_lightest_N": 1.3330129,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0257112,
+          "grade_stop_edge_mm": 47.0090005,
+          "hard_stop_0_30g_edge_mm": -59.6907657
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.653788,
+        "cg_circle_centre_mm": [
+          56.5164913,
+          -60.1313916
+        ],
+        "cg_circle_radius_mm": 53.7105269,
+        "cg_height_mm": 542.8018267,
+        "nominal": {
+          "static_edge_mm": 110.9415159,
+          "tip_level_m_s2": 2.0050343,
+          "tip_deg": 11.5514041,
+          "first_unload_m_s2": 0.4112099,
+          "signed_first_unload_m_s2": 0.4112099,
+          "rest_lightest_N": 19.8895319,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 82.4944776,
+          "level_stop_edge_mm": 83.2757755,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.7907702,
+          "hard_stop_0_30g_edge_mm": -51.8990321,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            94.4955691,
+            -98.1104694,
+            542.8018267
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 104.2239922,
+          "rest_lightest_N": 3.4817371,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0709557,
+          "grade_stop_edge_mm": 48.0732465,
+          "hard_stop_0_30g_edge_mm": -58.6165558
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.253788,
+        "cg_circle_centre_mm": [
+          60.7766667,
+          -58.6471414
+        ],
+        "cg_circle_radius_mm": 52.2353122,
+        "cg_height_mm": 532.5624424,
+        "nominal": {
+          "static_edge_mm": 111.7714555,
+          "tip_level_m_s2": 2.0588721,
+          "tip_deg": 11.8529105,
+          "first_unload_m_s2": 0.4101332,
+          "signed_first_unload_m_s2": 0.4101332,
+          "rest_lightest_N": 20.0129157,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.8610406,
+          "level_stop_edge_mm": 84.6276001,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.6799345,
+          "hard_stop_0_30g_edge_mm": -47.9972772,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            97.7126102,
+            -95.5830849,
+            532.5624424
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.0539317,
+          "rest_lightest_N": 3.1353856,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0633371,
+          "grade_stop_edge_mm": 49.9624107,
+          "hard_stop_0_30g_edge_mm": -54.714801
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.253788,
+        "cg_circle_centre_mm": [
+          60.7766667,
+          -58.6471414
+        ],
+        "cg_circle_radius_mm": 52.2353122,
+        "cg_height_mm": 532.5624424,
+        "nominal": {
+          "static_edge_mm": 111.7714555,
+          "tip_level_m_s2": 2.0588721,
+          "tip_deg": 11.8529105,
+          "first_unload_m_s2": 0.4101332,
+          "signed_first_unload_m_s2": 0.4101332,
+          "rest_lightest_N": 20.0129157,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 83.8610406,
+          "level_stop_edge_mm": 84.6276001,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.6799345,
+          "hard_stop_0_30g_edge_mm": -47.9972772,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            97.7126102,
+            -95.5830849,
+            532.5624424
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.0539317,
+          "rest_lightest_N": 3.1353856,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0633371,
+          "grade_stop_edge_mm": 49.9624107,
+          "hard_stop_0_30g_edge_mm": -54.714801
+        }
+      },
+      "deck_kg": 3.2879204,
+      "wheel_halfspans_mm": [
+        224.7834344,
+        224.7834344
+      ],
+      "dimensions_mm": [
+        584.2,
+        584.2
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 360.0586018,
+          "first_unload_square_mm": 520.3714847,
+          "first_unload_square_rows_and_preload_mm": 572.6966081
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 414.9918323,
+          "first_unload_square_mm": 598.0588044,
+          "first_unload_square_rows_and_preload_mm": 657.1719495
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 471.5517993,
+          "first_unload_square_mm": 678.0466768,
+          "first_unload_square_rows_and_preload_mm": 744.1394139
+        }
+      }
+    },
+    "22.5x22.5": {
+      "full_reach": {
+        "mass_kg": 56.9951896,
+        "cg_circle_centre_mm": [
+          57.9968166,
+          -54.9137032
+        ],
+        "cg_circle_radius_mm": 53.3888005,
+        "cg_height_mm": 543.6565968,
+        "nominal": {
+          "static_edge_mm": 107.0478173,
+          "tip_level_m_s2": 1.9316221,
+          "tip_deg": 11.1392316,
+          "first_unload_m_s2": 0.3830332,
+          "signed_first_unload_m_s2": 0.3830332,
+          "rest_lightest_N": 19.2103448,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 78.5559824,
+          "level_stop_edge_mm": 79.3385106,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 50.8086489,
+          "hard_stop_0_30g_edge_mm": -56.0491617,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            95.7483995,
+            -92.665286,
+            543.6565968
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.3302935,
+          "rest_lightest_N": 2.5363253,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0498293,
+          "grade_stop_edge_mm": 44.0911252,
+          "hard_stop_0_30g_edge_mm": -62.7666855
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            95.7483995,
+            -92.665286
+          ],
+          "loads_N": {
+            "FL": 141.7536594,
+            "FR": 260.3510602,
+            "RL": 19.2103448,
+            "RR": 137.8077455
+          },
+          "readings_kg": {
+            "FL": 14.4499143,
+            "FR": 26.5393537,
+            "RL": 1.9582411,
+            "RR": 14.0476805
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7674055,
+            "j1_deg": -45.0,
+            "force_deg": -149.75,
+            "margin_to_0_5": 0.2674055
+          },
+          "3deg": {
+            "accel_m_s2": 0.2538558,
+            "j1_deg": -45.0,
+            "force_deg": -149.75,
+            "margin_to_0_5": -0.2461442
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -55.5688909,
+          "FR": -133.2285947,
+          "RL": 26.4509937,
+          "RR": -51.2087101
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.2515552,
+        "added_cg_mm": [
+          6.1745246,
+          88.323776,
+          180.8705397
+        ],
+        "with_heavier_guides_min_parked_N": 0.9920077,
+        "mass_kg": 57.2467448,
+        "cg_circle_centre_mm": [
+          57.7690977,
+          -54.2842852
+        ],
+        "cg_circle_radius_mm": 53.154198,
+        "cg_height_mm": 542.0624325,
+        "nominal": {
+          "static_edge_mm": 107.5101387,
+          "tip_level_m_s2": 1.9456697,
+          "tip_deg": 11.2181938,
+          "first_unload_m_s2": 0.3993741,
+          "signed_first_unload_m_s2": 0.3993741,
+          "rest_lightest_N": 20.0593046,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.1018504,
+          "level_stop_edge_mm": 79.8820841,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.4358805,
+          "hard_stop_0_30g_edge_mm": -55.108591,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            95.3547916,
+            -91.869979,
+            542.0624325
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.7926149,
+          "rest_lightest_N": 3.323076,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0651902,
+          "grade_stop_edge_mm": 44.7183567,
+          "hard_stop_0_30g_edge_mm": -61.8261148
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            95.3547916,
+            -91.869979
+          ],
+          "loads_N": {
+            "FL": 142.6374977,
+            "FR": 260.7359786,
+            "RL": 20.0593046,
+            "RR": 138.1577855
+          },
+          "readings_kg": {
+            "FL": 14.54001,
+            "FR": 26.5785911,
+            "RL": 2.0447813,
+            "RR": 14.0833624
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7684814,
+            "j1_deg": -45.0,
+            "force_deg": 59.75,
+            "margin_to_0_5": 0.2684814
+          },
+          "3deg": {
+            "accel_m_s2": 0.2549263,
+            "j1_deg": -45.0,
+            "force_deg": 59.75,
+            "margin_to_0_5": -0.2450737
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -55.6183326,
+          "FR": -132.3879049,
+          "RL": 26.0795089,
+          "RR": -50.6900634
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.2467448,
+        "cg_circle_centre_mm": [
+          57.7690977,
+          -54.2842852
+        ],
+        "cg_circle_radius_mm": 53.1685997,
+        "cg_height_mm": 541.2409803,
+        "nominal": {
+          "static_edge_mm": 107.495737,
+          "tip_level_m_s2": 1.9483617,
+          "tip_deg": 11.2333204,
+          "first_unload_m_s2": 0.3997192,
+          "signed_first_unload_m_s2": 0.3997192,
+          "rest_lightest_N": 20.0462137,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.1304992,
+          "level_stop_edge_mm": 79.9095504,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.5064548,
+          "hard_stop_0_30g_edge_mm": -54.8765571,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0282155,
+          "witness_cg_mm": [
+            95.3649751,
+            -91.8801626,
+            541.2409803
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.7782132,
+          "rest_lightest_N": 3.3097901,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0650281,
+          "grade_stop_edge_mm": 44.788931,
+          "hard_stop_0_30g_edge_mm": -61.5940809
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.2467448,
+        "cg_circle_centre_mm": [
+          57.7690977,
+          -54.2842852
+        ],
+        "cg_circle_radius_mm": 53.1022427,
+        "cg_height_mm": 543.8468093,
+        "nominal": {
+          "static_edge_mm": 107.562094,
+          "tip_level_m_s2": 1.9402231,
+          "tip_deg": 11.1875833,
+          "first_unload_m_s2": 0.3990009,
+          "signed_first_unload_m_s2": 0.3990009,
+          "rest_lightest_N": 20.1065311,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.0602905,
+          "level_stop_edge_mm": 79.8430925,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.3032489,
+          "hard_stop_0_30g_edge_mm": -55.5919487,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280922,
+          "witness_cg_mm": [
+            95.3180536,
+            -91.833241,
+            543.8468093
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.8445703,
+          "rest_lightest_N": 3.371006,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0659135,
+          "grade_stop_edge_mm": 44.5857252,
+          "hard_stop_0_30g_edge_mm": -62.3094725
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.2467448,
+        "cg_circle_centre_mm": [
+          57.7690977,
+          -54.2842852
+        ],
+        "cg_circle_radius_mm": 52.8968501,
+        "cg_height_mm": 546.5087355,
+        "nominal": {
+          "static_edge_mm": 107.7674866,
+          "tip_level_m_s2": 1.9344596,
+          "tip_deg": 11.1551846,
+          "first_unload_m_s2": 0.4007443,
+          "signed_first_unload_m_s2": 0.4007443,
+          "rest_lightest_N": 20.2932294,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.1261774,
+          "level_stop_edge_mm": 79.912811,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.2332756,
+          "hard_stop_0_30g_edge_mm": -56.185134,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280172,
+          "witness_cg_mm": [
+            95.1728191,
+            -91.6880066,
+            546.5087355
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.0499628,
+          "rest_lightest_N": 3.5604855,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0692793,
+          "grade_stop_edge_mm": 44.5157518,
+          "hard_stop_0_30g_edge_mm": -62.9026578
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.2467448,
+        "cg_circle_centre_mm": [
+          54.7965392,
+          -55.5880812
+        ],
+        "cg_circle_radius_mm": 39.9768213,
+        "cg_height_mm": 533.1986987,
+        "nominal": {
+          "static_edge_mm": 122.8685318,
+          "tip_level_m_s2": 2.2605837,
+          "tip_deg": 12.9765245,
+          "first_unload_m_s2": 0.6701657,
+          "signed_first_unload_m_s2": 0.6701657,
+          "rest_lightest_N": 32.531536,
+          "parked_3deg_lightest_N": 7.5644565,
+          "parked_3deg_edge_mm": 94.9247721,
+          "level_stop_edge_mm": 95.6922475,
+          "level_stop_lightest_N": 8.2602733,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 67.7111925,
+          "hard_stop_0_30g_edge_mm": -37.0910778,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0338929,
+          "witness_cg_mm": [
+            83.0644206,
+            -83.8559627,
+            533.1986987
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 116.1510081,
+          "rest_lightest_N": 16.2786743,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3304265,
+          "grade_stop_edge_mm": 60.9936687,
+          "hard_stop_0_30g_edge_mm": -43.8086016
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.0338929,
+          "cg_xy_mm": [
+            83.0644206,
+            -83.8559627
+          ],
+          "loads_N": {
+            "FL": 137.4452667,
+            "FR": 243.3587472,
+            "RL": 32.531536,
+            "RR": 138.4450165
+          },
+          "readings_kg": {
+            "FL": 14.0107306,
+            "FR": 24.8072117,
+            "RL": 3.3161606,
+            "RR": 14.1126418
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8473663,
+            "j1_deg": -45.0,
+            "force_deg": 59.5,
+            "margin_to_0_5": 0.3473663
+          },
+          "3deg": {
+            "accel_m_s2": 0.3337203,
+            "j1_deg": -45.0,
+            "force_deg": -149.5,
+            "margin_to_0_5": -0.1662797
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -39.4171166,
+          "FR": -118.030535,
+          "RL": 38.0768923,
+          "RR": -40.5365261
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 20.0593046,
+          "edge_margin_mm": 107.5101387
+        },
+        "0.5": {
+          "lightest_N": 19.1057701,
+          "edge_margin_mm": 106.2986203
+        },
+        "1": {
+          "lightest_N": 18.1522356,
+          "edge_margin_mm": 105.0903291
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 11.9093593,
+        "tip_nominal": 58.0199889
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 59.8467448,
+        "cg_circle_centre_mm": [
+          60.040405,
+          -58.9183026
+        ],
+        "cg_circle_radius_mm": 50.844951,
+        "cg_height_mm": 545.8828186,
+        "nominal": {
+          "static_edge_mm": 107.5480785,
+          "tip_level_m_s2": 1.9327347,
+          "tip_deg": 11.1454871,
+          "first_unload_m_s2": 0.35033,
+          "signed_first_unload_m_s2": 0.35033,
+          "rest_lightest_N": 18.5247836,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 78.9395722,
+          "level_stop_edge_mm": 79.7253048,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.0786161,
+          "hard_stop_0_30g_edge_mm": -56.2167671,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            95.9932146,
+            -94.8711122,
+            545.8828186
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.8305547,
+          "rest_lightest_N": 0.9920077,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0184849,
+          "grade_stop_edge_mm": 44.3610923,
+          "hard_stop_0_30g_edge_mm": -62.9342909
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.6467448,
+        "cg_circle_centre_mm": [
+          57.6077726,
+          -56.0137856
+        ],
+        "cg_circle_radius_mm": 53.7172051,
+        "cg_height_mm": 545.2089056,
+        "nominal": {
+          "static_edge_mm": 107.1084567,
+          "tip_level_m_s2": 1.9272135,
+          "tip_deg": 11.114442,
+          "first_unload_m_s2": 0.366987,
+          "signed_first_unload_m_s2": 0.366987,
+          "rest_lightest_N": 18.3452868,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 78.5352688,
+          "level_stop_edge_mm": 79.3200314,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 50.7087081,
+          "hard_stop_0_30g_edge_mm": -56.4542149,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            95.5915726,
+            -93.9975856,
+            545.2089056
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.390933,
+          "rest_lightest_N": 1.7620684,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0347318,
+          "grade_stop_edge_mm": 43.9911843,
+          "hard_stop_0_30g_edge_mm": -63.1717387
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.2467448,
+        "cg_circle_centre_mm": [
+          58.030587,
+          -51.4809648
+        ],
+        "cg_circle_radius_mm": 52.2416286,
+        "cg_height_mm": 536.9623632,
+        "nominal": {
+          "static_edge_mm": 108.1612188,
+          "tip_level_m_s2": 1.9760446,
+          "tip_deg": 11.3887837,
+          "first_unload_m_s2": 0.452676,
+          "signed_first_unload_m_s2": 0.452676,
+          "rest_lightest_N": 22.916001,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 80.0202138,
+          "level_stop_edge_mm": 80.7931065,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.614543,
+          "hard_stop_0_30g_edge_mm": -52.9274901,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            94.9709969,
+            -88.4213746,
+            536.9623632
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.443695,
+          "rest_lightest_N": 5.9219882,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1152526,
+          "grade_stop_edge_mm": 45.8970192,
+          "hard_stop_0_30g_edge_mm": -59.6450139
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.2467448,
+        "cg_circle_centre_mm": [
+          58.030587,
+          -51.4809648
+        ],
+        "cg_circle_radius_mm": 52.2416286,
+        "cg_height_mm": 536.9623632,
+        "nominal": {
+          "static_edge_mm": 108.1612188,
+          "tip_level_m_s2": 1.9760446,
+          "tip_deg": 11.3887837,
+          "first_unload_m_s2": 0.452676,
+          "signed_first_unload_m_s2": 0.452676,
+          "rest_lightest_N": 22.916001,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 80.0202138,
+          "level_stop_edge_mm": 80.7931065,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.614543,
+          "hard_stop_0_30g_edge_mm": -52.9274901,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            94.9709969,
+            -88.4213746,
+            536.9623632
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.443695,
+          "rest_lightest_N": 5.9219882,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1152526,
+          "grade_stop_edge_mm": 45.8970192,
+          "hard_stop_0_30g_edge_mm": -59.6450139
+        }
+      },
+      "deck_kg": 3.1082691,
+      "wheel_halfspans_mm": [
+        218.4334344,
+        218.4334344
+      ],
+      "dimensions_mm": [
+        571.5,
+        571.5
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 356.4797225,
+          "first_unload_square_mm": 509.0826722,
+          "first_unload_square_rows_and_preload_mm": 560.4203456
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 411.7358319,
+          "first_unload_square_mm": 587.2266115,
+          "first_unload_square_rows_and_preload_mm": 645.3939279
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 468.628239,
+          "first_unload_square_mm": 667.6846252,
+          "first_unload_square_rows_and_preload_mm": 732.8735846
+        }
+      }
+    },
+    "22x22": {
+      "full_reach": {
+        "mass_kg": 56.8194867,
+        "cg_circle_centre_mm": [
+          62.9646348,
+          -51.5801796
+        ],
+        "cg_circle_radius_mm": 53.5538947,
+        "cg_height_mm": 544.9635776,
+        "nominal": {
+          "static_edge_mm": 95.564905,
+          "tip_level_m_s2": 1.7202833,
+          "tip_deg": 9.9462672,
+          "first_unload_m_s2": 0.2775124,
+          "signed_first_unload_m_s2": 0.2775124,
+          "rest_lightest_N": 14.3250264,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 67.0045741,
+          "level_stop_edge_mm": 67.7889836,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.1905346,
+          "hard_stop_0_30g_edge_mm": -67.9241683,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            100.8329568,
+            -89.4485017,
+            544.9635776
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 88.8473812,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 32.4730108,
+          "hard_stop_0_30g_edge_mm": -74.6416921
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            100.8329568,
+            -89.4485017
+          ],
+          "loads_N": {
+            "FL": 146.8299673,
+            "FR": 264.374556,
+            "RL": 14.3250264,
+            "RR": 131.869615
+          },
+          "readings_kg": {
+            "FL": 14.9673769,
+            "FR": 26.949496,
+            "RL": 1.4602473,
+            "RR": 13.4423665
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7432455,
+            "j1_deg": -45.0,
+            "force_deg": -150.25,
+            "margin_to_0_5": 0.2432455
+          },
+          "3deg": {
+            "accel_m_s2": 0.2297297,
+            "j1_deg": -45.0,
+            "force_deg": 60.25,
+            "margin_to_0_5": -0.2702703
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -61.6039201,
+          "FR": -134.5493097,
+          "RL": 27.4415203,
+          "RR": -45.5038692
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.2515552,
+        "added_cg_mm": [
+          9.1280152,
+          87.996082,
+          180.8705397
+        ],
+        "with_heavier_guides_min_parked_N": 0.0,
+        "mass_kg": 57.0710419,
+        "cg_circle_centre_mm": [
+          62.7273361,
+          -50.9649616
+        ],
+        "cg_circle_radius_mm": 53.3178422,
+        "cg_height_mm": 543.3587445,
+        "nominal": {
+          "static_edge_mm": 96.0382561,
+          "tip_level_m_s2": 1.7339102,
+          "tip_deg": 10.0234636,
+          "first_unload_m_s2": 0.2934774,
+          "signed_first_unload_m_s2": 0.2934774,
+          "rest_lightest_N": 15.1713884,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 67.562031,
+          "level_stop_edge_mm": 68.3441305,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.8298994,
+          "hard_stop_0_30g_edge_mm": -66.9693672,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            100.4287439,
+            -88.6663693,
+            543.3587445
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 89.3207324,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 33.1123757,
+          "hard_stop_0_30g_edge_mm": -73.686891
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            100.4287439,
+            -88.6663693
+          ],
+          "loads_N": {
+            "FL": 147.7294351,
+            "FR": 264.7620722,
+            "RL": 15.1713884,
+            "RR": 132.2040255
+          },
+          "readings_kg": {
+            "FL": 15.0590658,
+            "FR": 26.9889982,
+            "RL": 1.5465228,
+            "RR": 13.4764552
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7444135,
+            "j1_deg": -45.0,
+            "force_deg": 60.25,
+            "margin_to_0_5": 0.2444135
+          },
+          "3deg": {
+            "accel_m_s2": 0.2308923,
+            "j1_deg": -45.0,
+            "force_deg": -150.25,
+            "margin_to_0_5": -0.2691077
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -61.635097,
+          "FR": -133.7104369,
+          "RL": 27.0747525,
+          "RR": -45.0005874
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.0710419,
+        "cg_circle_centre_mm": [
+          62.7273361,
+          -50.9649616
+        ],
+        "cg_circle_radius_mm": 53.3322883,
+        "cg_height_mm": 542.5347634,
+        "nominal": {
+          "static_edge_mm": 96.0238101,
+          "tip_level_m_s2": 1.7362824,
+          "tip_deg": 10.0368982,
+          "first_unload_m_s2": 0.2936619,
+          "signed_first_unload_m_s2": 0.2936619,
+          "rest_lightest_N": 15.1579055,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 67.5907679,
+          "level_stop_edge_mm": 68.3716815,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.900691,
+          "hard_stop_0_30g_edge_mm": -66.736619,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0282155,
+          "witness_cg_mm": [
+            100.4389588,
+            -88.6765843,
+            542.5347634
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 89.3062863,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 33.1831672,
+          "hard_stop_0_30g_edge_mm": -73.4541427
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.0710419,
+        "cg_circle_centre_mm": [
+          62.7273361,
+          -50.9649616
+        ],
+        "cg_circle_radius_mm": 53.2657269,
+        "cg_height_mm": 545.1486148,
+        "nominal": {
+          "static_edge_mm": 96.0903714,
+          "tip_level_m_s2": 1.7291552,
+          "tip_deg": 9.9965304,
+          "first_unload_m_s2": 0.2934516,
+          "signed_first_unload_m_s2": 0.2934516,
+          "rest_lightest_N": 15.2200289,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 67.5203431,
+          "level_stop_edge_mm": 68.305019,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.6968596,
+          "hard_stop_0_30g_edge_mm": -67.4542131,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280922,
+          "witness_cg_mm": [
+            100.3918928,
+            -88.6295183,
+            545.1486148
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 89.3728476,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 32.9793358,
+          "hard_stop_0_30g_edge_mm": -74.1717368
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.0710419,
+        "cg_circle_centre_mm": [
+          62.7273361,
+          -50.9649616
+        ],
+        "cg_circle_radius_mm": 53.059702,
+        "cg_height_mm": 547.8187363,
+        "nominal": {
+          "static_edge_mm": 96.2963963,
+          "tip_level_m_s2": 1.7244165,
+          "tip_deg": 9.9696856,
+          "first_unload_m_s2": 0.2957107,
+          "signed_first_unload_m_s2": 0.2957107,
+          "rest_lightest_N": 15.4123171,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 67.5864329,
+          "level_stop_edge_mm": 68.374952,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.6266707,
+          "hard_stop_0_30g_edge_mm": -68.0492246,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280172,
+          "witness_cg_mm": [
+            100.2462112,
+            -88.4838367,
+            547.8187363
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 89.5788725,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 32.909147,
+          "hard_stop_0_30g_edge_mm": -74.7667484
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.0710419,
+        "cg_circle_centre_mm": [
+          59.7324689,
+          -52.3268939
+        ],
+        "cg_circle_radius_mm": 40.1020918,
+        "cg_height_mm": 534.4903547,
+        "nominal": {
+          "static_edge_mm": 112.2488738,
+          "tip_level_m_s2": 2.0602083,
+          "tip_deg": 11.8603848,
+          "first_unload_m_s2": 0.5621003,
+          "signed_first_unload_m_s2": 0.5621003,
+          "rest_lightest_N": 28.0828129,
+          "parked_3deg_lightest_N": 2.3938209,
+          "parked_3deg_edge_mm": 84.2374213,
+          "level_stop_edge_mm": 85.0067558,
+          "level_stop_lightest_N": 3.102564,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.9579177,
+          "hard_stop_0_30g_edge_mm": -48.0982326,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0338929,
+          "witness_cg_mm": [
+            88.0889299,
+            -80.6833549,
+            534.4903547
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.53135,
+          "rest_lightest_N": 11.6472554,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2295855,
+          "grade_stop_edge_mm": 50.2403939,
+          "hard_stop_0_30g_edge_mm": -54.8157564
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.0338929,
+          "cg_xy_mm": [
+            88.0889299,
+            -80.6833549
+          ],
+          "loads_N": {
+            "FL": 142.3159818,
+            "FR": 246.9456477,
+            "RL": 28.0828129,
+            "RR": 132.7124788
+          },
+          "readings_kg": {
+            "FL": 14.5072357,
+            "FR": 25.1728489,
+            "RL": 2.8626721,
+            "RR": 13.5282853
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.825272,
+            "j1_deg": -45.0,
+            "force_deg": -150.0,
+            "margin_to_0_5": 0.325272
+          },
+          "3deg": {
+            "accel_m_s2": 0.3116574,
+            "j1_deg": -45.0,
+            "force_deg": -150.0,
+            "margin_to_0_5": -0.1883426
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -45.3386241,
+          "FR": -119.340027,
+          "RL": 39.1358435,
+          "RR": -34.8655594
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 15.1713884,
+          "edge_margin_mm": 96.0382561
+        },
+        "0.5": {
+          "lightest_N": 14.1842764,
+          "edge_margin_mm": 94.822257
+        },
+        "1": {
+          "lightest_N": 13.1971644,
+          "edge_margin_mm": 93.6095071
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 8.7455169,
+        "tip_nominal": 51.6698844
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 59.6710419,
+        "cg_circle_centre_mm": [
+          65.0370773,
+          -55.4805707
+        ],
+        "cg_circle_radius_mm": 50.9946652,
+        "cg_height_mm": 547.1338967,
+        "nominal": {
+          "static_edge_mm": 96.0516919,
+          "tip_level_m_s2": 1.7221874,
+          "tip_deg": 9.9570563,
+          "first_unload_m_s2": 0.2465728,
+          "signed_first_unload_m_s2": 0.2465728,
+          "rest_lightest_N": 13.4199422,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 67.3776194,
+          "level_stop_edge_mm": 68.1651528,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.4528104,
+          "hard_stop_0_30g_edge_mm": -68.0884771,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            101.0957509,
+            -91.5392443,
+            547.1338967
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 89.3341681,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 32.7352866,
+          "hard_stop_0_30g_edge_mm": -74.8060009
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.4710419,
+        "cg_circle_centre_mm": [
+          62.6033151,
+          -52.6645756
+        ],
+        "cg_circle_radius_mm": 53.8843397,
+        "cg_height_mm": 546.5287807,
+        "nominal": {
+          "static_edge_mm": 95.5957797,
+          "tip_level_m_s2": 1.7159107,
+          "tip_deg": 9.9214893,
+          "first_unload_m_s2": 0.2616087,
+          "signed_first_unload_m_s2": 0.2616087,
+          "rest_lightest_N": 13.459823,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 66.95342,
+          "level_stop_edge_mm": 67.7400824,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 39.059495,
+          "hard_stop_0_30g_edge_mm": -68.3628545,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            100.7052971,
+            -90.7665577,
+            546.5287807
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 88.8782559,
+          "rest_lightest_N": 0.0,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0,
+          "grade_stop_edge_mm": 32.3419712,
+          "hard_stop_0_30g_edge_mm": -75.0803783
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.0710419,
+        "cg_circle_centre_mm": [
+          62.9283427,
+          -48.2103191
+        ],
+        "cg_circle_radius_mm": 52.3996936,
+        "cg_height_mm": 538.2209214,
+        "nominal": {
+          "static_edge_mm": 96.7553981,
+          "tip_level_m_s2": 1.7635332,
+          "tip_deg": 10.1911493,
+          "first_unload_m_s2": 0.3459256,
+          "signed_first_unload_m_s2": 0.3459256,
+          "rest_lightest_N": 18.0239974,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 68.5484348,
+          "level_stop_edge_mm": 69.3231391,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 41.0785293,
+          "hard_stop_0_30g_edge_mm": -64.7108784,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            99.9805214,
+            -85.2624978,
+            538.2209214
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 90.0378743,
+          "rest_lightest_N": 0.7561742,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0142923,
+          "grade_stop_edge_mm": 34.3610055,
+          "hard_stop_0_30g_edge_mm": -71.4284021
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.0710419,
+        "cg_circle_centre_mm": [
+          62.9283427,
+          -48.2103191
+        ],
+        "cg_circle_radius_mm": 52.3996936,
+        "cg_height_mm": 538.2209214,
+        "nominal": {
+          "static_edge_mm": 96.7553981,
+          "tip_level_m_s2": 1.7635332,
+          "tip_deg": 10.1911493,
+          "first_unload_m_s2": 0.3459256,
+          "signed_first_unload_m_s2": 0.3459256,
+          "rest_lightest_N": 18.0239974,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 68.5484348,
+          "level_stop_edge_mm": 69.3231391,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 41.0785293,
+          "hard_stop_0_30g_edge_mm": -64.7108784,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            99.9805214,
+            -85.2624978,
+            538.2209214
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 90.0378743,
+          "rest_lightest_N": 0.7561742,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.0142923,
+          "grade_stop_edge_mm": 34.3610055,
+          "hard_stop_0_30g_edge_mm": -71.4284021
+        }
+      },
+      "deck_kg": 2.9325662,
+      "wheel_halfspans_mm": [
+        212.0834344,
+        212.0834344
+      ],
+      "dimensions_mm": [
+        558.8,
+        558.8
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 366.7234877,
+          "first_unload_square_mm": 512.8233576,
+          "first_unload_square_rows_and_preload_mm": 564.666773
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 422.1117389,
+          "first_unload_square_mm": 591.1541737,
+          "first_unload_square_rows_and_preload_mm": 649.8193133
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 479.1402011,
+          "first_unload_square_mm": 671.8045983,
+          "first_unload_square_rows_and_preload_mm": 737.4890159
+        }
+      }
+    },
+    "24x23": {
+      "full_reach": {
+        "mass_kg": 57.3564663,
+        "cg_circle_centre_mm": [
+          50.0775455,
+          -61.977644
+        ],
+        "cg_circle_radius_mm": 53.0525153,
+        "cg_height_mm": 538.1163151,
+        "nominal": {
+          "static_edge_mm": 109.7532752,
+          "tip_level_m_s2": 2.0008307,
+          "tip_deg": 11.5278352,
+          "first_unload_m_s2": 0.5608058,
+          "signed_first_unload_m_s2": 0.5608058,
+          "rest_lightest_N": 26.5066596,
+          "parked_3deg_lightest_N": 2.2035779,
+          "parked_3deg_edge_mm": 81.5517941,
+          "level_stop_edge_mm": 82.3263478,
+          "level_stop_lightest_N": 2.8740031,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.0872275,
+          "hard_stop_0_30g_edge_mm": -51.6816194,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.5987527,
+          "witness_cg_mm": [
+            86.5469502,
+            -100.5075272,
+            538.1163151
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.0357514,
+          "rest_lightest_N": 10.1009325,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2104699,
+          "grade_stop_edge_mm": 47.3697037,
+          "hard_stop_0_30g_edge_mm": -58.3991432
+        },
+        "parked_scale_witness": {
+          "j1_deg": -46.5987527,
+          "cg_xy_mm": [
+            86.5469502,
+            -100.5075272
+          ],
+          "loads_N": {
+            "FL": 129.0340365,
+            "FR": 254.8268075,
+            "RL": 26.5066596,
+            "RR": 152.2994306
+          },
+          "readings_kg": {
+            "FL": 13.1533167,
+            "FR": 25.9762291,
+            "RL": 2.702004,
+            "RR": 15.5249165
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7976066,
+            "j1_deg": -46.5,
+            "force_deg": 58.75,
+            "margin_to_0_5": 0.2976066
+          },
+          "3deg": {
+            "accel_m_s2": 0.2840075,
+            "j1_deg": -46.5,
+            "force_deg": 58.75,
+            "margin_to_0_5": -0.2159925
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -42.4650228,
+          "FR": -132.4887048,
+          "RL": 26.3836742,
+          "RR": -63.6400079
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.0789472,
+        "added_cg_mm": [
+          -158.9808682,
+          42.0736898,
+          143.2100036
+        ],
+        "with_heavier_guides_min_parked_N": 8.6933918,
+        "mass_kg": 57.4354135,
+        "cg_circle_centre_mm": [
+          49.7901866,
+          -61.8346214
+        ],
+        "cg_circle_radius_mm": 52.9795926,
+        "cg_height_mm": 537.5735011,
+        "nominal": {
+          "static_edge_mm": 109.9692205,
+          "tip_level_m_s2": 2.0067917,
+          "tip_deg": 11.5612566,
+          "first_unload_m_s2": 0.5682031,
+          "signed_first_unload_m_s2": 0.5682031,
+          "rest_lightest_N": 26.8661336,
+          "parked_3deg_lightest_N": 2.55367,
+          "parked_3deg_edge_mm": 81.7961871,
+          "level_stop_edge_mm": 82.5699595,
+          "level_stop_lightest_N": 3.2248201,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.3593248,
+          "hard_stop_0_30g_edge_mm": -51.3028298,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.5987527,
+          "witness_cg_mm": [
+            86.2094627,
+            -100.3115438,
+            537.5735011
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.2516967,
+          "rest_lightest_N": 10.4413889,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2174842,
+          "grade_stop_edge_mm": 47.641801,
+          "hard_stop_0_30g_edge_mm": -58.0203536
+        },
+        "parked_scale_witness": {
+          "j1_deg": -46.5987527,
+          "cg_xy_mm": [
+            86.2094627,
+            -100.3115438
+          ],
+          "loads_N": {
+            "FL": 129.1342792,
+            "FR": 254.8545696,
+            "RL": 26.8661336,
+            "RR": 152.5864239
+          },
+          "readings_kg": {
+            "FL": 13.1635351,
+            "FR": 25.9790591,
+            "RL": 2.7386477,
+            "RR": 15.5541717
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7983722,
+            "j1_deg": -46.5,
+            "force_deg": 58.75,
+            "margin_to_0_5": 0.2983722
+          },
+          "3deg": {
+            "accel_m_s2": 0.2847709,
+            "j1_deg": -46.5,
+            "force_deg": 58.75,
+            "margin_to_0_5": -0.2152291
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -42.298435,
+          "FR": -132.1143741,
+          "RL": 26.1551889,
+          "RR": -63.6607501
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.4354135,
+        "cg_circle_centre_mm": [
+          49.7901866,
+          -61.8346214
+        ],
+        "cg_circle_radius_mm": 52.993947,
+        "cg_height_mm": 536.7547473,
+        "nominal": {
+          "static_edge_mm": 109.9548661,
+          "tip_level_m_s2": 2.0095905,
+          "tip_deg": 11.5769454,
+          "first_unload_m_s2": 0.5688074,
+          "signed_first_unload_m_s2": 0.5688074,
+          "rest_lightest_N": 26.8537479,
+          "parked_3deg_lightest_N": 2.5782744,
+          "parked_3deg_edge_mm": 81.8247417,
+          "level_stop_edge_mm": 82.5973356,
+          "level_stop_lightest_N": 3.2484414,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.4296673,
+          "hard_stop_0_30g_edge_mm": -51.0715581,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6019243,
+          "witness_cg_mm": [
+            86.2193303,
+            -100.3219688,
+            536.7547473
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.2373423,
+          "rest_lightest_N": 10.4288128,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2175536,
+          "grade_stop_edge_mm": 47.7121435,
+          "hard_stop_0_30g_edge_mm": -57.7890819
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.4354135,
+        "cg_circle_centre_mm": [
+          49.7901866,
+          -61.8346214
+        ],
+        "cg_circle_radius_mm": 52.9278079,
+        "cg_height_mm": 539.3520164,
+        "nominal": {
+          "static_edge_mm": 110.0210051,
+          "tip_level_m_s2": 2.0011162,
+          "tip_deg": 11.5294362,
+          "first_unload_m_s2": 0.5672713,
+          "signed_first_unload_m_s2": 0.5672713,
+          "rest_lightest_N": 26.9108157,
+          "parked_3deg_lightest_N": 2.517977,
+          "parked_3deg_edge_mm": 81.7547637,
+          "level_stop_edge_mm": 82.531096,
+          "level_stop_lightest_N": 3.191287,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.2271289,
+          "hard_stop_0_30g_edge_mm": -51.7845998,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6018009,
+          "witness_cg_mm": [
+            86.1738649,
+            -100.2739347,
+            539.3520164
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.3034813,
+          "rest_lightest_N": 10.4867583,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2177089,
+          "grade_stop_edge_mm": 47.5096051,
+          "hard_stop_0_30g_edge_mm": -58.5021236
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.4354135,
+        "cg_circle_centre_mm": [
+          49.7901866,
+          -61.8346214
+        ],
+        "cg_circle_radius_mm": 52.7230901,
+        "cg_height_mm": 542.0051986,
+        "nominal": {
+          "static_edge_mm": 110.225723,
+          "tip_level_m_s2": 1.9950258,
+          "tip_deg": 11.4952817,
+          "first_unload_m_s2": 0.5681997,
+          "signed_first_unload_m_s2": 0.5681997,
+          "rest_lightest_N": 27.0874555,
+          "parked_3deg_lightest_N": 2.5745628,
+          "parked_3deg_edge_mm": 81.8204342,
+          "level_stop_edge_mm": 82.6005855,
+          "level_stop_lightest_N": 3.2512456,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 54.1573854,
+          "hard_stop_0_30g_edge_mm": -52.3758366,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6017259,
+          "witness_cg_mm": [
+            86.0331376,
+            -100.1252564,
+            542.0051986
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 103.5081992,
+          "rest_lightest_N": 10.666115,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2203485,
+          "grade_stop_edge_mm": 47.4398616,
+          "hard_stop_0_30g_edge_mm": -59.0933604
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.4354135,
+        "cg_circle_centre_mm": [
+          46.927492,
+          -63.1607435
+        ],
+        "cg_circle_radius_mm": 39.8431752,
+        "cg_height_mm": 528.6598586,
+        "nominal": {
+          "static_edge_mm": 121.7795157,
+          "tip_level_m_s2": 2.2597839,
+          "tip_deg": 12.9720887,
+          "first_unload_m_s2": 0.8401923,
+          "signed_first_unload_m_s2": 0.8401923,
+          "rest_lightest_N": 38.3875794,
+          "parked_3deg_lightest_N": 14.8774983,
+          "parked_3deg_edge_mm": 94.0736265,
+          "level_stop_edge_mm": 94.8345687,
+          "level_stop_lightest_N": 15.543059,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 67.0917018,
+          "hard_stop_0_30g_edge_mm": -36.8184419,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6076016,
+          "witness_cg_mm": [
+            74.3165211,
+            -92.0972205,
+            528.6598586
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 115.0619919,
+          "rest_lightest_N": 22.3964544,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.4827677,
+          "grade_stop_edge_mm": 60.374178,
+          "hard_stop_0_30g_edge_mm": -43.5359657
+        },
+        "parked_scale_witness": {
+          "j1_deg": -46.6076016,
+          "cg_xy_mm": [
+            74.3165211,
+            -92.0972205
+          ],
+          "loads_N": {
+            "FL": 125.0124847,
+            "FR": 238.4281238,
+            "RL": 38.3875794,
+            "RR": 151.8032184
+          },
+          "readings_kg": {
+            "FL": 12.7433726,
+            "FR": 24.3045998,
+            "RL": 3.913107,
+            "RR": 15.4743342
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8725082,
+            "j1_deg": -46.5,
+            "force_deg": 58.5,
+            "margin_to_0_5": 0.3725082
+          },
+          "3deg": {
+            "accel_m_s2": 0.3588224,
+            "j1_deg": -46.5,
+            "force_deg": 58.5,
+            "margin_to_0_5": -0.1411776
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -26.2310332,
+          "FR": -117.9731894,
+          "RL": 38.2868389,
+          "RR": -53.4553173
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 26.8661336,
+          "edge_margin_mm": 109.9692205
+        },
+        "0.5": {
+          "lightest_N": 25.985289,
+          "edge_margin_mm": 109.0831928
+        },
+        "1": {
+          "lightest_N": 25.1044445,
+          "edge_margin_mm": 108.1995177
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 16.8589139,
+        "tip_nominal": 59.5426722
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 60.0354135,
+        "cg_circle_centre_mm": [
+          51.8101267,
+          -66.3888557
+        ],
+        "cg_circle_radius_mm": 50.6851645,
+        "cg_height_mm": 541.5762869,
+        "nominal": {
+          "static_edge_mm": 107.7094143,
+          "tip_level_m_s2": 1.9510259,
+          "tip_deg": 11.2482896,
+          "first_unload_m_s2": 0.5205,
+          "signed_first_unload_m_s2": 0.5205,
+          "rest_lightest_N": 25.9162341,
+          "parked_3deg_lightest_N": 0.317217,
+          "parked_3deg_edge_mm": 79.3266038,
+          "level_stop_edge_mm": 80.1061377,
+          "level_stop_lightest_N": 1.0207174,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.6854459,
+          "hard_stop_0_30g_edge_mm": -54.7634718,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.5987527,
+          "witness_cg_mm": [
+            86.6521651,
+            -103.1994283,
+            541.5762869
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.9918905,
+          "rest_lightest_N": 8.6933918,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1719528,
+          "grade_stop_edge_mm": 44.9679221,
+          "hard_stop_0_30g_edge_mm": -61.4809956
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.8354135,
+        "cg_circle_centre_mm": [
+          48.1745583,
+          -62.381829
+        ],
+        "cg_circle_radius_mm": 53.5388875,
+        "cg_height_mm": 541.4539004,
+        "nominal": {
+          "static_edge_mm": 108.862718,
+          "tip_level_m_s2": 1.9723623,
+          "tip_deg": 11.3681144,
+          "first_unload_m_s2": 0.5669194,
+          "signed_first_unload_m_s2": 0.5669194,
+          "rest_lightest_N": 26.7168867,
+          "parked_3deg_lightest_N": 2.4848238,
+          "parked_3deg_edge_mm": 80.4863215,
+          "level_stop_edge_mm": 81.2656792,
+          "level_stop_lightest_N": 3.1536738,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.85141,
+          "hard_stop_0_30g_edge_mm": -53.5734522,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.5987527,
+          "witness_cg_mm": [
+            84.9783054,
+            -101.2649445,
+            541.4539004
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 102.1451942,
+          "rest_lightest_N": 10.4465497,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2183129,
+          "grade_stop_edge_mm": 46.1338862,
+          "hard_stop_0_30g_edge_mm": -60.290976
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.4354135,
+        "cg_circle_centre_mm": [
+          52.4091723,
+          -60.9475801
+        ],
+        "cg_circle_radius_mm": 52.0729576,
+        "cg_height_mm": 531.2832487,
+        "nominal": {
+          "static_edge_mm": 111.7628967,
+          "tip_level_m_s2": 2.0636713,
+          "tip_deg": 11.8797553,
+          "first_unload_m_s2": 0.5703237,
+          "signed_first_unload_m_s2": 0.5703237,
+          "rest_lightest_N": 27.1148783,
+          "parked_3deg_lightest_N": 2.6684136,
+          "parked_3deg_edge_mm": 83.9195215,
+          "level_stop_edge_mm": 84.6842398,
+          "level_stop_lightest_N": 3.3433972,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.8037033,
+          "hard_stop_0_30g_edge_mm": -47.6220779,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.5987527,
+          "witness_cg_mm": [
+            88.2052086,
+            -98.7660504,
+            531.2832487
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.045373,
+          "rest_lightest_N": 10.4184711,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2160734,
+          "grade_stop_edge_mm": 50.0861795,
+          "hard_stop_0_30g_edge_mm": -54.3396016
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.4354135,
+        "cg_circle_centre_mm": [
+          52.4091723,
+          -60.9475801
+        ],
+        "cg_circle_radius_mm": 52.0729576,
+        "cg_height_mm": 531.2832487,
+        "nominal": {
+          "static_edge_mm": 111.7628967,
+          "tip_level_m_s2": 2.0636713,
+          "tip_deg": 11.8797553,
+          "first_unload_m_s2": 0.5703237,
+          "signed_first_unload_m_s2": 0.5703237,
+          "rest_lightest_N": 27.1148783,
+          "parked_3deg_lightest_N": 2.6684136,
+          "parked_3deg_edge_mm": 83.9195215,
+          "level_stop_edge_mm": 84.6842398,
+          "level_stop_lightest_N": 3.3433972,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.8037033,
+          "hard_stop_0_30g_edge_mm": -47.6220779,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.5987527,
+          "witness_cg_mm": [
+            88.2052086,
+            -98.7660504,
+            531.2832487
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.045373,
+          "rest_lightest_N": 10.4184711,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2160734,
+          "grade_stop_edge_mm": 50.0861795,
+          "hard_stop_0_30g_edge_mm": -54.3396016
+        }
+      },
+      "deck_kg": 3.4695458,
+      "wheel_halfspans_mm": [
+        237.4834344,
+        224.7834344
+      ],
+      "dimensions_mm": [
+        609.6,
+        584.2
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 364.261559,
+          "first_unload_square_mm": 507.7316639,
+          "first_unload_square_rows_and_preload_mm": 559.1411717
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 419.0600811,
+          "first_unload_square_mm": 585.2284769,
+          "first_unload_square_rows_and_preload_mm": 643.3858808
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 475.4813504,
+          "first_unload_square_mm": 665.0202012,
+          "first_unload_square_rows_and_preload_mm": 730.1212121
+        }
+      }
+    },
+    "24x22": {
+      "full_reach": {
+        "mass_kg": 57.1669441,
+        "cg_circle_centre_mm": [
+          42.3712281,
+          -51.2666783
+        ],
+        "cg_circle_radius_mm": 53.2283972,
+        "cg_height_mm": 542.3867516,
+        "nominal": {
+          "static_edge_mm": 107.588359,
+          "tip_level_m_s2": 1.9459211,
+          "tip_deg": 11.2196062,
+          "first_unload_m_s2": 0.6962749,
+          "signed_first_unload_m_s2": 0.6962749,
+          "rest_lightest_N": 34.1197684,
+          "parked_3deg_lightest_N": 8.9139423,
+          "parked_3deg_edge_mm": 79.1630738,
+          "level_stop_edge_mm": 79.9437743,
+          "level_stop_lightest_N": 9.6181174,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.4805512,
+          "hard_stop_0_30g_edge_mm": -55.1276665,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2587504,
+          "witness_cg_mm": [
+            77.8263336,
+            -90.9680355,
+            542.3867516
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.8708352,
+          "rest_lightest_N": 17.7119885,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3561605,
+          "grade_stop_edge_mm": 44.7630274,
+          "hard_stop_0_30g_edge_mm": -61.8451903
+        },
+        "parked_scale_witness": {
+          "j1_deg": -48.2587504,
+          "cg_xy_mm": [
+            77.8263336,
+            -90.9680355
+          ],
+          "loads_N": {
+            "FL": 126.0116701,
+            "FR": 246.2840923,
+            "RL": 34.1197684,
+            "RR": 154.3921907
+          },
+          "readings_kg": {
+            "FL": 12.8452263,
+            "FR": 25.1054121,
+            "RL": 3.47806,
+            "RR": 15.7382457
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8309219,
+            "j1_deg": -48.25,
+            "force_deg": 59.25,
+            "margin_to_0_5": 0.3309219
+          },
+          "3deg": {
+            "accel_m_s2": 0.3172717,
+            "j1_deg": -48.25,
+            "force_deg": 59.25,
+            "margin_to_0_5": -0.1827283
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -43.2134357,
+          "FR": -119.6897835,
+          "RL": 13.2329891,
+          "RR": -63.2433587
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.2515552,
+        "added_cg_mm": [
+          -2.5830248,
+          87.996082,
+          180.8705397
+        ],
+        "with_heavier_guides_min_parked_N": 17.0324561,
+        "mass_kg": 57.4184993,
+        "cg_circle_centre_mm": [
+          42.1742798,
+          -50.6565566
+        ],
+        "cg_circle_radius_mm": 52.9951992,
+        "cg_height_mm": 540.8029191,
+        "nominal": {
+          "static_edge_mm": 108.4316787,
+          "tip_level_m_s2": 1.9669176,
+          "tip_deg": 11.3375465,
+          "first_unload_m_s2": 0.7131787,
+          "signed_first_unload_m_s2": 0.7131787,
+          "rest_lightest_N": 34.9993936,
+          "parked_3deg_lightest_N": 9.7554437,
+          "parked_3deg_edge_mm": 80.0893986,
+          "level_stop_edge_mm": 80.8678194,
+          "level_stop_lightest_N": 10.461789,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.4877122,
+          "hard_stop_0_30g_edge_mm": -53.8091971,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2587504,
+          "witness_cg_mm": [
+            77.4740535,
+            -90.1839789,
+            540.8029191
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.7141549,
+          "rest_lightest_N": 18.5308419,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3720804,
+          "grade_stop_edge_mm": 45.7701884,
+          "hard_stop_0_30g_edge_mm": -60.5267209
+        },
+        "parked_scale_witness": {
+          "j1_deg": -48.2587504,
+          "cg_xy_mm": [
+            77.4740535,
+            -90.1839789
+          ],
+          "loads_N": {
+            "FL": 126.8778748,
+            "FR": 246.6383454,
+            "RL": 34.9993936,
+            "RR": 154.7598642
+          },
+          "readings_kg": {
+            "FL": 12.9335244,
+            "FR": 25.1415235,
+            "RL": 3.5677262,
+            "RR": 15.7757252
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8318526,
+            "j1_deg": -48.25,
+            "force_deg": 59.25,
+            "margin_to_0_5": 0.3318526
+          },
+          "3deg": {
+            "accel_m_s2": 0.3181973,
+            "j1_deg": -48.25,
+            "force_deg": 59.25,
+            "margin_to_0_5": -0.1818027
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -43.3041218,
+          "FR": -118.8703292,
+          "RL": 12.8799309,
+          "RR": -62.6862765
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.4184993,
+        "cg_circle_centre_mm": [
+          42.1742798,
+          -50.6565566
+        ],
+        "cg_circle_radius_mm": 53.0095578,
+        "cg_height_mm": 539.9839242,
+        "nominal": {
+          "static_edge_mm": 108.41732,
+          "tip_level_m_s2": 1.9696399,
+          "tip_deg": 11.3528313,
+          "first_unload_m_s2": 0.7139995,
+          "signed_first_unload_m_s2": 0.7139995,
+          "rest_lightest_N": 34.9866114,
+          "parked_3deg_lightest_N": 9.780836,
+          "parked_3deg_edge_mm": 80.1179617,
+          "level_stop_edge_mm": 80.8952036,
+          "level_stop_lightest_N": 10.4861666,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.5580754,
+          "hard_stop_0_30g_edge_mm": -53.5778573,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2619219,
+          "witness_cg_mm": [
+            77.4836177,
+            -90.1946886,
+            539.9839242
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.6997962,
+          "rest_lightest_N": 18.51787,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3723839,
+          "grade_stop_edge_mm": 45.8405516,
+          "hard_stop_0_30g_edge_mm": -60.295381
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.4184993,
+        "cg_circle_centre_mm": [
+          42.1742798,
+          -50.6565566
+        ],
+        "cg_circle_radius_mm": 52.9433993,
+        "cg_height_mm": 542.5819584,
+        "nominal": {
+          "static_edge_mm": 108.4834785,
+          "tip_level_m_s2": 1.9614049,
+          "tip_deg": 11.3065905,
+          "first_unload_m_s2": 0.7117768,
+          "signed_first_unload_m_s2": 0.7117768,
+          "rest_lightest_N": 35.0455064,
+          "parked_3deg_lightest_N": 9.7186079,
+          "parked_3deg_edge_mm": 80.047963,
+          "level_stop_edge_mm": 80.8289445,
+          "level_stop_lightest_N": 10.4271822,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.3554774,
+          "hard_stop_0_30g_edge_mm": -54.291109,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2617986,
+          "witness_cg_mm": [
+            77.4395499,
+            -90.145343,
+            542.5819584
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.7659548,
+          "rest_lightest_N": 18.5776388,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.371797,
+          "grade_stop_edge_mm": 45.6379536,
+          "hard_stop_0_30g_edge_mm": -61.0086328
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.4184993,
+        "cg_circle_centre_mm": [
+          42.1742798,
+          -50.6565566
+        ],
+        "cg_circle_radius_mm": 52.7386211,
+        "cg_height_mm": 545.2359221,
+        "nominal": {
+          "static_edge_mm": 108.6882567,
+          "tip_level_m_s2": 1.9555421,
+          "tip_deg": 11.2736609,
+          "first_unload_m_s2": 0.7119966,
+          "signed_first_unload_m_s2": 0.7119966,
+          "rest_lightest_N": 35.2278018,
+          "parked_3deg_lightest_N": 9.7770055,
+          "parked_3deg_edge_mm": 80.1136529,
+          "level_stop_edge_mm": 80.8984544,
+          "level_stop_lightest_N": 10.4890605,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.2857133,
+          "hard_stop_0_30g_edge_mm": -54.8825199,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2617235,
+          "witness_cg_mm": [
+            77.3031484,
+            -89.9926056,
+            545.2359221
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.9707329,
+          "rest_lightest_N": 18.7626389,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3736716,
+          "grade_stop_edge_mm": 45.5681895,
+          "hard_stop_0_30g_edge_mm": -61.6000437
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.4184993,
+        "cg_circle_centre_mm": [
+          39.2720126,
+          -52.0046349
+        ],
+        "cg_circle_radius_mm": 39.8551202,
+        "cg_height_mm": 531.9438447,
+        "nominal": {
+          "static_edge_mm": 120.2236793,
+          "tip_level_m_s2": 2.2171406,
+          "tip_deg": 12.7353546,
+          "first_unload_m_s2": 0.9844911,
+          "signed_first_unload_m_s2": 0.9844911,
+          "rest_lightest_N": 46.695002,
+          "parked_3deg_lightest_N": 22.2793923,
+          "parked_3deg_edge_mm": 92.3456837,
+          "level_stop_edge_mm": 93.1113529,
+          "level_stop_lightest_N": 22.9797023,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 65.1961498,
+          "hard_stop_0_30g_edge_mm": -39.3594741,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2675993,
+          "witness_cg_mm": [
+            65.8192611,
+            -81.731293,
+            531.9438447
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 113.5061556,
+          "rest_lightest_N": 30.6887934,
+          "level_stop_lightest_N": 6.6216359,
+          "first_unload_m_s2": 0.6374559,
+          "grade_stop_edge_mm": 58.478626,
+          "hard_stop_0_30g_edge_mm": -46.0769979
+        },
+        "parked_scale_witness": {
+          "j1_deg": -48.2675993,
+          "cg_xy_mm": [
+            65.8192611,
+            -81.731293
+          ],
+          "loads_N": {
+            "FL": 123.3923281,
+            "FR": 230.037737,
+            "RL": 46.695002,
+            "RR": 153.3404109
+          },
+          "readings_kg": {
+            "FL": 12.578219,
+            "FR": 23.4493106,
+            "RL": 4.759939,
+            "RR": 15.6310307
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.9071187,
+            "j1_deg": -48.25,
+            "force_deg": 59.0,
+            "margin_to_0_5": 0.4071187
+          },
+          "3deg": {
+            "accel_m_s2": 0.3933774,
+            "j1_deg": -48.25,
+            "force_deg": 59.0,
+            "margin_to_0_5": -0.1066226
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -27.2253722,
+          "FR": -104.8025565,
+          "RL": 25.0923162,
+          "RR": -52.4848682
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 34.9993936,
+          "edge_margin_mm": 108.4316787
+        },
+        "0.5": {
+          "lightest_N": 34.1052339,
+          "edge_margin_mm": 107.5470284
+        },
+        "1": {
+          "lightest_N": 33.2110742,
+          "edge_margin_mm": 106.6647278
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 21.2812748,
+        "tip_nominal": 58.6928829
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 60.0184993,
+        "cg_circle_centre_mm": [
+          44.2894089,
+          -55.1593842
+        ],
+        "cg_circle_radius_mm": 50.6994484,
+        "cg_height_mm": 544.6669346,
+        "nominal": {
+          "static_edge_mm": 106.2246019,
+          "tip_level_m_s2": 1.9132121,
+          "tip_deg": 11.0356835,
+          "first_unload_m_s2": 0.6636025,
+          "signed_first_unload_m_s2": 0.6636025,
+          "rest_lightest_N": 34.2843137,
+          "parked_3deg_lightest_N": 7.7122538,
+          "parked_3deg_edge_mm": 77.6798174,
+          "level_stop_edge_mm": 78.4637999,
+          "level_stop_lightest_N": 8.4523487,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 49.880918,
+          "hard_stop_0_30g_edge_mm": -57.1754785,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2587504,
+          "witness_cg_mm": [
+            78.0599972,
+            -92.9744795,
+            544.6669346
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 99.5070781,
+          "rest_lightest_N": 17.0324561,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3248581,
+          "grade_stop_edge_mm": 43.1633942,
+          "hard_stop_0_30g_edge_mm": -63.8930023
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.8184993,
+        "cg_circle_centre_mm": [
+          41.8915299,
+          -52.3425204
+        ],
+        "cg_circle_radius_mm": 53.5548254,
+        "cg_height_mm": 543.9265805,
+        "nominal": {
+          "static_edge_mm": 106.1860887,
+          "tip_level_m_s2": 1.9151216,
+          "tip_deg": 11.0464271,
+          "first_unload_m_s2": 0.6797069,
+          "signed_first_unload_m_s2": 0.6797069,
+          "rest_lightest_N": 33.1988476,
+          "parked_3deg_lightest_N": 8.0766426,
+          "parked_3deg_edge_mm": 77.6801045,
+          "level_stop_edge_mm": 78.4630214,
+          "level_stop_lightest_N": 8.7774035,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 49.9189915,
+          "hard_stop_0_30g_edge_mm": -56.9918855,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2587504,
+          "witness_cg_mm": [
+            77.564067,
+            -92.28735,
+            543.9265805
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 99.4685649,
+          "rest_lightest_N": 16.8780134,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.3405052,
+          "grade_stop_edge_mm": 43.2014678,
+          "hard_stop_0_30g_edge_mm": -63.7094093
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.4184993,
+        "cg_circle_centre_mm": [
+          42.632623,
+          -47.9235772
+        ],
+        "cg_circle_radius_mm": 52.0880345,
+        "cg_height_mm": 535.7394046,
+        "nominal": {
+          "static_edge_mm": 112.0718228,
+          "tip_level_m_s2": 2.052163,
+          "tip_deg": 11.8153734,
+          "first_unload_m_s2": 0.7682663,
+          "signed_first_unload_m_s2": 0.7682663,
+          "rest_lightest_N": 38.0003036,
+          "parked_3deg_lightest_N": 12.5534456,
+          "parked_3deg_edge_mm": 83.9949103,
+          "level_stop_edge_mm": 84.7660427,
+          "level_stop_lightest_N": 13.2690981,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.6516573,
+          "hard_stop_0_30g_edge_mm": -48.6499986,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2587504,
+          "witness_cg_mm": [
+            77.3281398,
+            -86.7743744,
+            535.7394046
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.354299,
+          "rest_lightest_N": 21.2855561,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.4240466,
+          "grade_stop_edge_mm": 49.9341335,
+          "hard_stop_0_30g_edge_mm": -55.3675224
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.4184993,
+        "cg_circle_centre_mm": [
+          42.632623,
+          -47.9235772
+        ],
+        "cg_circle_radius_mm": 52.0880345,
+        "cg_height_mm": 535.7394046,
+        "nominal": {
+          "static_edge_mm": 112.0718228,
+          "tip_level_m_s2": 2.052163,
+          "tip_deg": 11.8153734,
+          "first_unload_m_s2": 0.7682663,
+          "signed_first_unload_m_s2": 0.7682663,
+          "rest_lightest_N": 38.0003036,
+          "parked_3deg_lightest_N": 12.5534456,
+          "parked_3deg_edge_mm": 83.9949103,
+          "level_stop_edge_mm": 84.7660427,
+          "level_stop_lightest_N": 13.2690981,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.6516573,
+          "hard_stop_0_30g_edge_mm": -48.6499986,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -48.2587504,
+          "witness_cg_mm": [
+            77.3281398,
+            -86.7743744,
+            535.7394046
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.354299,
+          "rest_lightest_N": 21.2855561,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.4240466,
+          "grade_stop_edge_mm": 49.9341335,
+          "hard_stop_0_30g_edge_mm": -55.3675224
+        }
+      },
+      "deck_kg": 3.2800236,
+      "wheel_halfspans_mm": [
+        237.4834344,
+        212.0834344
+      ],
+      "dimensions_mm": [
+        609.6,
+        558.8
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 341.9366427,
+          "first_unload_square_mm": 470.1878629,
+          "first_unload_square_rows_and_preload_mm": 518.2028079
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 397.0643613,
+          "first_unload_square_mm": 548.1502301,
+          "first_unload_square_rows_and_preload_mm": 602.9773252
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 453.8245756,
+          "first_unload_square_mm": 628.421295,
+          "first_unload_square_rows_and_preload_mm": 690.2502937
+        }
+      }
+    },
+    "23x22": {
+      "full_reach": {
+        "mass_kg": 56.9932154,
+        "cg_circle_centre_mm": [
+          52.8987184,
+          -51.4229511
+        ],
+        "cg_circle_radius_mm": 53.3906498,
+        "cg_height_mm": 543.6712372,
+        "nominal": {
+          "static_edge_mm": 107.2698335,
+          "tip_level_m_s2": 1.9355761,
+          "tip_deg": 11.1614617,
+          "first_unload_m_s2": 0.4901529,
+          "signed_first_unload_m_s2": 0.4901529,
+          "rest_lightest_N": 24.6137403,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 78.7772313,
+          "level_stop_edge_mm": 79.5597806,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.0291506,
+          "hard_stop_0_30g_edge_mm": -55.8315377,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6902001,
+          "witness_cg_mm": [
+            89.5386293,
+            -90.2569365,
+            543.6712372
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 100.5523097,
+          "rest_lightest_N": 8.010629,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1571659,
+          "grade_stop_edge_mm": 44.3116268,
+          "hard_stop_0_30g_edge_mm": -62.5490615
+        },
+        "parked_scale_witness": {
+          "j1_deg": -46.6902001,
+          "cg_xy_mm": [
+            89.5386293,
+            -90.2569365
+          ],
+          "loads_N": {
+            "FL": 135.9683783,
+            "FR": 254.9379812,
+            "RL": 24.6137403,
+            "RR": 143.5833433
+          },
+          "readings_kg": {
+            "FL": 13.8601813,
+            "FR": 25.9875618,
+            "RL": 2.5090459,
+            "RR": 14.6364264
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7892196,
+            "j1_deg": -46.75,
+            "force_deg": 59.75,
+            "margin_to_0_5": 0.2892196
+          },
+          "3deg": {
+            "accel_m_s2": 0.2756335,
+            "j1_deg": -46.75,
+            "force_deg": 59.75,
+            "margin_to_0_5": -0.2243665
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -52.2901986,
+          "FR": -127.0957363,
+          "RL": 20.3144366,
+          "RR": -54.4911011
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.2515552,
+        "added_cg_mm": [
+          4.1816629,
+          87.996082,
+          180.8705397
+        ],
+        "with_heavier_guides_min_parked_N": 6.8026151,
+        "mass_kg": 57.2447706,
+        "cg_circle_centre_mm": [
+          52.6846372,
+          -50.8102911
+        ],
+        "cg_circle_radius_mm": 53.1560311,
+        "cg_height_mm": 542.0769536,
+        "nominal": {
+          "static_edge_mm": 108.1171122,
+          "tip_level_m_s2": 1.956602,
+          "tip_deg": 11.2796148,
+          "first_unload_m_s2": 0.5065636,
+          "signed_first_unload_m_s2": 0.5065636,
+          "rest_lightest_N": 25.4751783,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.7080629,
+          "level_stop_edge_mm": 80.4883174,
+          "level_stop_lightest_N": 0.3300838,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.0413518,
+          "hard_stop_0_30g_edge_mm": -54.5059738,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6902001,
+          "witness_cg_mm": [
+            89.1635384,
+            -89.4736253,
+            542.0769536
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.3995884,
+          "rest_lightest_N": 8.8104059,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1726038,
+          "grade_stop_edge_mm": 45.3238281,
+          "hard_stop_0_30g_edge_mm": -61.2234976
+        },
+        "parked_scale_witness": {
+          "j1_deg": -46.6902001,
+          "cg_xy_mm": [
+            89.1635384,
+            -89.4736253
+          ],
+          "loads_N": {
+            "FL": 136.8527701,
+            "FR": 255.3104215,
+            "RL": 25.4751783,
+            "RR": 143.9328297
+          },
+          "readings_kg": {
+            "FL": 13.9503333,
+            "FR": 26.0255272,
+            "RL": 2.5968581,
+            "RR": 14.672052
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.7902513,
+            "j1_deg": -46.75,
+            "force_deg": 59.75,
+            "margin_to_0_5": 0.2902513
+          },
+          "3deg": {
+            "accel_m_s2": 0.2766599,
+            "j1_deg": -46.75,
+            "force_deg": 59.75,
+            "margin_to_0_5": -0.2233401
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -52.354286,
+          "FR": -126.2685803,
+          "RL": 19.9565181,
+          "RR": -53.9577762
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.2447706,
+        "cg_circle_centre_mm": [
+          52.6846372,
+          -50.8102911
+        ],
+        "cg_circle_radius_mm": 53.1704333,
+        "cg_height_mm": 541.2554731,
+        "nominal": {
+          "static_edge_mm": 108.10271,
+          "tip_level_m_s2": 1.9593106,
+          "tip_deg": 11.2948282,
+          "first_unload_m_s2": 0.5070714,
+          "signed_first_unload_m_s2": 0.5070714,
+          "rest_lightest_N": 25.4620707,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.7367126,
+          "level_stop_edge_mm": 80.5157848,
+          "level_stop_lightest_N": 0.3550819,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 52.1119286,
+          "hard_stop_0_30g_edge_mm": -54.2739319,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6933716,
+          "witness_cg_mm": [
+            89.1734221,
+            -89.4841008,
+            541.2554731
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.3851862,
+          "rest_lightest_N": 8.7971018,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1726047,
+          "grade_stop_edge_mm": 45.3944048,
+          "hard_stop_0_30g_edge_mm": -60.9914557
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.2447706,
+        "cg_circle_centre_mm": [
+          52.6846372,
+          -50.8102911
+        ],
+        "cg_circle_radius_mm": 53.104074,
+        "cg_height_mm": 543.8613919,
+        "nominal": {
+          "static_edge_mm": 108.1690693,
+          "tip_level_m_s2": 1.9511195,
+          "tip_deg": 11.2488156,
+          "first_unload_m_s2": 0.5058387,
+          "signed_first_unload_m_s2": 0.5058387,
+          "rest_lightest_N": 25.5224647,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.6665015,
+          "level_stop_edge_mm": 80.4493246,
+          "level_stop_lightest_N": 0.2945962,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.9087157,
+          "hard_stop_0_30g_edge_mm": -54.9893483,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6932483,
+          "witness_cg_mm": [
+            89.1278823,
+            -89.435834,
+            543.8613919
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.4515455,
+          "rest_lightest_N": 8.8584012,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1729746,
+          "grade_stop_edge_mm": 45.1911919,
+          "hard_stop_0_30g_edge_mm": -61.706872
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.2447706,
+        "cg_circle_centre_mm": [
+          52.6846372,
+          -50.8102911
+        ],
+        "cg_circle_radius_mm": 52.8986744,
+        "cg_height_mm": 546.52341,
+        "nominal": {
+          "static_edge_mm": 108.374469,
+          "tip_level_m_s2": 1.9453028,
+          "tip_deg": 11.2161321,
+          "first_unload_m_s2": 0.5070617,
+          "signed_first_unload_m_s2": 0.5070617,
+          "rest_lightest_N": 25.7093998,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 79.7323907,
+          "level_stop_edge_mm": 80.5190454,
+          "level_stop_lightest_N": 0.3580495,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 51.8387399,
+          "hard_stop_0_30g_edge_mm": -55.582554,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6931733,
+          "witness_cg_mm": [
+            88.9869246,
+            -89.2864354,
+            546.52341
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 101.6569452,
+          "rest_lightest_N": 9.0481388,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.175819,
+          "grade_stop_edge_mm": 45.1212161,
+          "hard_stop_0_30g_edge_mm": -62.3000778
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.2447706,
+        "cg_circle_centre_mm": [
+          49.7344749,
+          -52.1652667
+        ],
+        "cg_circle_radius_mm": 39.9782245,
+        "cg_height_mm": 533.2131669,
+        "nominal": {
+          "static_edge_mm": 119.9399432,
+          "tip_level_m_s2": 2.2066425,
+          "tip_deg": 12.6770064,
+          "first_unload_m_s2": 0.7765443,
+          "signed_first_unload_m_s2": 0.7765443,
+          "rest_lightest_N": 37.7429409,
+          "parked_3deg_lightest_N": 12.7373006,
+          "parked_3deg_edge_mm": 91.9954252,
+          "level_stop_edge_mm": 92.7629214,
+          "level_stop_lightest_N": 13.4410804,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 64.7811072,
+          "hard_stop_0_30g_edge_mm": -40.0240069,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.699049,
+          "witness_cg_mm": [
+            77.1699638,
+            -81.2436501,
+            533.2131669
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 113.2224194,
+          "rest_lightest_N": 21.5560254,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.4369551,
+          "grade_stop_edge_mm": 58.0635834,
+          "hard_stop_0_30g_edge_mm": -46.7415307
+        },
+        "parked_scale_witness": {
+          "j1_deg": -46.699049,
+          "cg_xy_mm": [
+            77.1699638,
+            -81.2436501
+          ],
+          "loads_N": {
+            "FL": 132.4549732,
+            "FR": 238.1376589,
+            "RL": 37.7429409,
+            "RR": 143.4256265
+          },
+          "readings_kg": {
+            "FL": 13.502036,
+            "FR": 24.2749907,
+            "RL": 3.8473946,
+            "RR": 14.6203493
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8681286,
+            "j1_deg": -46.75,
+            "force_deg": 59.5,
+            "margin_to_0_5": 0.3681286
+          },
+          "3deg": {
+            "accel_m_s2": 0.3544476,
+            "j1_deg": -46.75,
+            "force_deg": 59.5,
+            "margin_to_0_5": -0.1455524
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -36.1663496,
+          "FR": -112.051742,
+          "RL": 32.0952929,
+          "RR": -43.7900995
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 25.4751783,
+          "edge_margin_mm": 108.1171122
+        },
+        "0.5": {
+          "lightest_N": 24.5372759,
+          "edge_margin_mm": 107.2302004
+        },
+        "1": {
+          "lightest_N": 23.5993735,
+          "edge_margin_mm": 106.3456512
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 15.1056404,
+        "tip_nominal": 58.3455421
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 59.8447706,
+        "cg_circle_centre_mm": [
+          54.9010371,
+          -55.3195112
+        ],
+        "cg_circle_radius_mm": 50.8466283,
+        "cg_height_mm": 545.8968349,
+        "nominal": {
+          "static_edge_mm": 105.9172949,
+          "tip_level_m_s2": 1.9033792,
+          "tip_deg": 10.9803479,
+          "first_unload_m_s2": 0.4582468,
+          "signed_first_unload_m_s2": 0.4582468,
+          "rest_lightest_N": 24.2617857,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 77.3080541,
+          "level_stop_edge_mm": 78.0938069,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 49.4463826,
+          "hard_stop_0_30g_edge_mm": -57.8517555,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6902001,
+          "witness_cg_mm": [
+            89.7950857,
+            -92.3030884,
+            545.8968349
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 99.1997711,
+          "rest_lightest_N": 6.8026151,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1265873,
+          "grade_stop_edge_mm": 42.7288588,
+          "hard_stop_0_30g_edge_mm": -64.5692793
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 56.6447706,
+        "cg_circle_centre_mm": [
+          52.4694502,
+          -52.5030542
+        ],
+        "cg_circle_radius_mm": 53.7190772,
+        "cg_height_mm": 545.2236902,
+        "nominal": {
+          "static_edge_mm": 105.861303,
+          "tip_level_m_s2": 1.9047217,
+          "tip_deg": 10.9879043,
+          "first_unload_m_s2": 0.4740131,
+          "signed_first_unload_m_s2": 0.4740131,
+          "rest_lightest_N": 23.7252828,
+          "parked_3deg_lightest_N": 0.0,
+          "parked_3deg_edge_mm": 77.2873402,
+          "level_stop_edge_mm": 78.0721241,
+          "level_stop_lightest_N": 0.0,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 49.460025,
+          "hard_stop_0_30g_edge_mm": -57.705804,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6902001,
+          "witness_cg_mm": [
+            89.3347479,
+            -91.5759231,
+            545.2236902
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 99.1437793,
+          "rest_lightest_N": 7.2112922,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.1419481,
+          "grade_stop_edge_mm": 42.7425012,
+          "hard_stop_0_30g_edge_mm": -64.4233278
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.2447706,
+        "cg_circle_centre_mm": [
+          53.0334301,
+          -48.0665205
+        ],
+        "cg_circle_radius_mm": 52.2433993,
+        "cg_height_mm": 536.9764621,
+        "nominal": {
+          "static_edge_mm": 111.7735147,
+          "tip_level_m_s2": 2.0419856,
+          "tip_deg": 11.7584119,
+          "first_unload_m_s2": 0.5601344,
+          "signed_first_unload_m_s2": 0.5601344,
+          "rest_lightest_N": 28.3916708,
+          "parked_3deg_lightest_N": 2.3291317,
+          "parked_3deg_edge_mm": 83.6317708,
+          "level_stop_edge_mm": 84.4046838,
+          "level_stop_lightest_N": 3.0480479,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.2253804,
+          "hard_stop_0_30g_edge_mm": -49.319424,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6902001,
+          "witness_cg_mm": [
+            88.8860279,
+            -86.0660468,
+            536.9764621
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.0559909,
+          "rest_lightest_N": 11.4616553,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2230561,
+          "grade_stop_edge_mm": 49.5078566,
+          "hard_stop_0_30g_edge_mm": -56.0369477
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.2447706,
+        "cg_circle_centre_mm": [
+          53.0334301,
+          -48.0665205
+        ],
+        "cg_circle_radius_mm": 52.2433993,
+        "cg_height_mm": 536.9764621,
+        "nominal": {
+          "static_edge_mm": 111.7735147,
+          "tip_level_m_s2": 2.0419856,
+          "tip_deg": 11.7584119,
+          "first_unload_m_s2": 0.5601344,
+          "signed_first_unload_m_s2": 0.5601344,
+          "rest_lightest_N": 28.3916708,
+          "parked_3deg_lightest_N": 2.3291317,
+          "parked_3deg_edge_mm": 83.6317708,
+          "level_stop_edge_mm": 84.4046838,
+          "level_stop_lightest_N": 3.0480479,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 56.2253804,
+          "hard_stop_0_30g_edge_mm": -49.319424,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -46.6902001,
+          "witness_cg_mm": [
+            88.8860279,
+            -86.0660468,
+            536.9764621
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 105.0559909,
+          "rest_lightest_N": 11.4616553,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2230561,
+          "grade_stop_edge_mm": 49.5078566,
+          "hard_stop_0_30g_edge_mm": -56.0369477
+        }
+      },
+      "deck_kg": 3.1062949,
+      "wheel_halfspans_mm": [
+        224.7834344,
+        212.0834344
+      ],
+      "dimensions_mm": [
+        584.2,
+        558.8
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 346.3144678,
+          "first_unload_square_mm": 491.970948,
+          "first_unload_square_rows_and_preload_mm": 541.8111636
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 401.5720573,
+          "first_unload_square_mm": 570.1169806,
+          "first_unload_square_rows_and_preload_mm": 626.7899646
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 458.4659885,
+          "first_unload_square_mm": 650.5771497,
+          "first_unload_square_rows_and_preload_mm": 714.2737636
+        }
+      }
+    },
+    "24x24-serviced": {
+      "full_reach": {
+        "mass_kg": 57.5459885,
+        "cg_circle_centre_mm": [
+          44.9473612,
+          -69.2177839
+        ],
+        "cg_circle_radius_mm": 52.8777919,
+        "cg_height_mm": 536.7425825,
+        "nominal": {
+          "static_edge_mm": 115.3878586,
+          "tip_level_m_s2": 2.1089344,
+          "tip_deg": 12.1326765,
+          "first_unload_m_s2": 0.6272895,
+          "signed_first_unload_m_s2": 0.6272895,
+          "rest_lightest_N": 28.8450188,
+          "parked_3deg_lightest_N": 5.1967938,
+          "parked_3deg_edge_mm": 87.2583718,
+          "level_stop_edge_mm": 88.0309482,
+          "level_stop_lightest_N": 5.8532282,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 59.8639182,
+          "hard_stop_0_30g_edge_mm": -45.6349162,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            82.3376065,
+            -106.6080292,
+            536.7425825
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.6703348,
+          "rest_lightest_N": 12.4394463,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2668303,
+          "grade_stop_edge_mm": 53.1463944,
+          "hard_stop_0_30g_edge_mm": -52.3524399
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            82.3376065,
+            -106.6080292
+          ],
+          "loads_N": {
+            "FL": 126.7081221,
+            "FR": 253.4180547,
+            "RL": 28.8450188,
+            "RR": 155.5549514
+          },
+          "readings_kg": {
+            "FL": 12.9162204,
+            "FR": 25.8326254,
+            "RL": 2.9403689,
+            "RR": 15.8567738
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8132837,
+            "j1_deg": -45.0,
+            "force_deg": -148.5,
+            "margin_to_0_5": 0.3132837
+          },
+          "3deg": {
+            "accel_m_s2": 0.2996676,
+            "j1_deg": -45.0,
+            "force_deg": -148.5,
+            "margin_to_0_5": -0.2003324
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -35.7160115,
+          "FR": -133.6047402,
+          "RL": 27.8491564,
+          "RR": -70.0395724
+        }
+      },
+      "with_candidate_mounting_hardware": {
+        "added_mass_kg": 0.0789472,
+        "added_cg_mm": [
+          -158.9808682,
+          42.0736898,
+          143.2100036
+        ],
+        "with_heavier_guides_min_parked_N": 11.1095725,
+        "mass_kg": 57.6249357,
+        "cg_circle_centre_mm": [
+          44.6679759,
+          -69.0653126
+        ],
+        "cg_circle_radius_mm": 52.8053484,
+        "cg_height_mm": 536.2034358,
+        "nominal": {
+          "static_edge_mm": 115.6127734,
+          "tip_level_m_s2": 2.1151698,
+          "tip_deg": 12.1674814,
+          "first_unload_m_s2": 0.6348324,
+          "signed_first_unload_m_s2": 0.6348324,
+          "rest_lightest_N": 29.2025547,
+          "parked_3deg_lightest_N": 5.5451979,
+          "parked_3deg_edge_mm": 87.5115421,
+          "level_stop_edge_mm": 88.2833425,
+          "level_stop_lightest_N": 6.2023482,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.1446057,
+          "hard_stop_0_30g_edge_mm": -45.2482573,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            82.0069958,
+            -106.4043325,
+            536.2034358
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.8952497,
+          "rest_lightest_N": 12.7778103,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2739881,
+          "grade_stop_edge_mm": 53.4270819,
+          "hard_stop_0_30g_edge_mm": -51.9657811
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.025044,
+          "cg_xy_mm": [
+            82.0069958,
+            -106.4043325
+          ],
+          "loads_N": {
+            "FL": 126.8064268,
+            "FR": 253.4477548,
+            "RL": 29.2025547,
+            "RR": 155.8438828
+          },
+          "readings_kg": {
+            "FL": 12.9262413,
+            "FR": 25.8356529,
+            "RL": 2.976815,
+            "RR": 15.8862266
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8140241,
+            "j1_deg": -45.0,
+            "force_deg": -148.5,
+            "margin_to_0_5": 0.3140241
+          },
+          "3deg": {
+            "accel_m_s2": 0.3004057,
+            "j1_deg": -45.0,
+            "force_deg": 58.5,
+            "margin_to_0_5": -0.1995943
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -35.5538262,
+          "FR": -133.2269279,
+          "RL": 27.6162311,
+          "RR": -70.0568706
+        }
+      },
+      "max_moment": {
+        "mass_kg": 57.6249357,
+        "cg_circle_centre_mm": [
+          44.6679759,
+          -69.0653126
+        ],
+        "cg_circle_radius_mm": 52.8196556,
+        "cg_height_mm": 535.3873748,
+        "nominal": {
+          "static_edge_mm": 115.5984662,
+          "tip_level_m_s2": 2.1181317,
+          "tip_deg": 12.1840109,
+          "first_unload_m_s2": 0.6355379,
+          "signed_first_unload_m_s2": 0.6355379,
+          "rest_lightest_N": 29.1905139,
+          "parked_3deg_lightest_N": 5.5691174,
+          "parked_3deg_edge_mm": 87.5400029,
+          "level_stop_edge_mm": 88.3106286,
+          "level_stop_lightest_N": 6.2253119,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.2147168,
+          "hard_stop_0_30g_edge_mm": -45.0177462,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0282155,
+          "witness_cg_mm": [
+            82.0171126,
+            -106.4144493,
+            535.3873748
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.8809424,
+          "rest_lightest_N": 12.765603,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2741435,
+          "grade_stop_edge_mm": 53.4971931,
+          "hard_stop_0_30g_edge_mm": -51.73527
+        }
+      },
+      "max_moment_level_stop": {
+        "mass_kg": 57.6249357,
+        "cg_circle_centre_mm": [
+          44.6679759,
+          -69.0653126
+        ],
+        "cg_circle_radius_mm": 52.7537341,
+        "cg_height_mm": 537.9761018,
+        "nominal": {
+          "static_edge_mm": 115.6643878,
+          "tip_level_m_s2": 2.1091414,
+          "tip_deg": 12.1338319,
+          "first_unload_m_s2": 0.6336818,
+          "signed_first_unload_m_s2": 0.6336818,
+          "rest_lightest_N": 29.2459929,
+          "parked_3deg_lightest_N": 5.5104986,
+          "parked_3deg_edge_mm": 87.470255,
+          "level_stop_edge_mm": 88.2446068,
+          "level_stop_lightest_N": 6.1697486,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 60.0128446,
+          "hard_stop_0_30g_edge_mm": -45.7284428,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280922,
+          "witness_cg_mm": [
+            81.970499,
+            -106.3678357,
+            537.9761018
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 108.946864,
+          "rest_lightest_N": 12.821849,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2740265,
+          "grade_stop_edge_mm": 53.2953208,
+          "hard_stop_0_30g_edge_mm": -52.4459666
+        }
+      },
+      "max_moment_grade_stop": {
+        "mass_kg": 57.6249357,
+        "cg_circle_centre_mm": [
+          44.6679759,
+          -69.0653126
+        ],
+        "cg_circle_radius_mm": 52.5496895,
+        "cg_height_mm": 540.6205579,
+        "nominal": {
+          "static_edge_mm": 115.8684323,
+          "tip_level_m_s2": 2.102527,
+          "tip_deg": 12.0969022,
+          "first_unload_m_s2": 0.6342847,
+          "signed_first_unload_m_s2": 0.6342847,
+          "rest_lightest_N": 29.417715,
+          "parked_3deg_lightest_N": 5.5655091,
+          "parked_3deg_edge_mm": 87.5357095,
+          "level_stop_edge_mm": 88.3138677,
+          "level_stop_lightest_N": 6.228038,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 59.9433305,
+          "hard_stop_0_30g_edge_mm": -46.317735,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0280172,
+          "witness_cg_mm": [
+            81.8262177,
+            -106.2235544,
+            540.6205579
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 109.1509086,
+          "rest_lightest_N": 12.9959452,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2763886,
+          "grade_stop_edge_mm": 53.2258067,
+          "hard_stop_0_30g_edge_mm": -53.0352588
+        }
+      },
+      "working_0_5kg": {
+        "mass_kg": 56.6249357,
+        "cg_circle_centre_mm": [
+          41.8379883,
+          -70.2850104
+        ],
+        "cg_circle_radius_mm": 39.7098211,
+        "cg_height_mm": 527.2954316,
+        "nominal": {
+          "static_edge_mm": 127.4886029,
+          "tip_level_m_s2": 2.3718453,
+          "tip_deg": 13.5920352,
+          "first_unload_m_s2": 0.910375,
+          "signed_first_unload_m_s2": 0.910375,
+          "rest_lightest_N": 40.4672549,
+          "parked_3deg_lightest_N": 17.5898545,
+          "parked_3deg_edge_mm": 99.8542203,
+          "level_stop_edge_mm": 100.6131986,
+          "level_stop_lightest_N": 18.2416587,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 72.9419337,
+          "hard_stop_0_30g_edge_mm": -30.7000266,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.0338929,
+          "witness_cg_mm": [
+            69.9170721,
+            -98.3640942,
+            527.2954316
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 120.7710791,
+          "rest_lightest_N": 24.4576738,
+          "level_stop_lightest_N": 1.9248065,
+          "first_unload_m_s2": 0.5427111,
+          "grade_stop_edge_mm": 66.2244099,
+          "hard_stop_0_30g_edge_mm": -37.4175504
+        },
+        "parked_scale_witness": {
+          "j1_deg": -45.0338929,
+          "cg_xy_mm": [
+            69.9170721,
+            -98.3640942
+          ],
+          "loads_N": {
+            "FL": 122.2377535,
+            "FR": 237.2780546,
+            "RL": 40.4672549,
+            "RR": 155.507556
+          },
+          "readings_kg": {
+            "FL": 12.4605253,
+            "FR": 24.1873654,
+            "RL": 4.1251024,
+            "RR": 15.8519425
+          }
+        },
+        "grip": {
+          "0deg": {
+            "accel_m_s2": 0.8872324,
+            "j1_deg": -45.0,
+            "force_deg": 58.25,
+            "margin_to_0_5": 0.3872324
+          },
+          "3deg": {
+            "accel_m_s2": 0.3735306,
+            "j1_deg": -45.0,
+            "force_deg": 58.25,
+            "margin_to_0_5": -0.1264694
+          }
+        },
+        "parked_edge_with_one_missing_mm": {
+          "FL": -19.5947389,
+          "FR": -118.9927539,
+          "RL": 39.5731116,
+          "RR": -59.8249034
+        }
+      },
+      "payload_only_upward_accel_m_s2": {
+        "0": {
+          "lightest_N": 29.2025547,
+          "edge_margin_mm": 115.6127734
+        },
+        "0.5": {
+          "lightest_N": 28.3413391,
+          "edge_margin_mm": 114.7217735
+        },
+        "1": {
+          "lightest_N": 27.4801234,
+          "edge_margin_mm": 113.8331315
+        }
+      },
+      "horizontal_force_at_TCP_N": {
+        "first_unload_nominal": 18.849836,
+        "tip_nominal": 62.8049243
+      },
+      "extra_2_6kg_guide_kit": {
+        "mass_kg": 60.2249357,
+        "cg_circle_centre_mm": [
+          46.6250268,
+          -73.8545279
+        ],
+        "cg_circle_radius_mm": 50.525663,
+        "cg_height_mm": 540.2527729,
+        "nominal": {
+          "static_edge_mm": 113.1032435,
+          "tip_level_m_s2": 2.0537476,
+          "tip_deg": 11.8242399,
+          "first_unload_m_s2": 0.5848487,
+          "signed_first_unload_m_s2": 0.5848487,
+          "rest_lightest_N": 28.3294754,
+          "parked_3deg_lightest_N": 3.4213139,
+          "parked_3deg_edge_mm": 84.7897954,
+          "level_stop_edge_mm": 85.5674243,
+          "level_stop_lightest_N": 4.1099828,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 57.2161875,
+          "hard_stop_0_30g_edge_mm": -48.9725884,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            82.3520657,
+            -109.5815669,
+            540.2527729
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 106.3857197,
+          "rest_lightest_N": 11.1095725,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2262243,
+          "grade_stop_edge_mm": 50.4986637,
+          "hard_stop_0_30g_edge_mm": -55.6901122
+        }
+      },
+      "arm_supply_0kg": {
+        "mass_kg": 57.0249357,
+        "cg_circle_centre_mm": [
+          43.3177032,
+          -69.6867808
+        ],
+        "cg_circle_radius_mm": 53.3609511,
+        "cg_height_mm": 540.0565232,
+        "nominal": {
+          "static_edge_mm": 114.4357025,
+          "tip_level_m_s2": 2.0786977,
+          "tip_deg": 11.9637722,
+          "first_unload_m_s2": 0.6295719,
+          "signed_first_unload_m_s2": 0.6295719,
+          "rest_lightest_N": 28.8649633,
+          "parked_3deg_lightest_N": 5.2860326,
+          "parked_3deg_edge_mm": 86.1325394,
+          "level_stop_edge_mm": 86.9098858,
+          "level_stop_lightest_N": 5.940683,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 58.5689478,
+          "hard_stop_0_30g_edge_mm": -47.5812545,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            81.0495936,
+            -107.4186712,
+            540.0565232
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 107.7181787,
+          "rest_lightest_N": 12.5947874,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2709581,
+          "grade_stop_edge_mm": 51.851424,
+          "hard_stop_0_30g_edge_mm": -54.2987783
+        }
+      },
+      "arm_supply_1.6kg": {
+        "mass_kg": 58.6249357,
+        "cg_circle_centre_mm": [
+          46.8570107,
+          -68.0578008
+        ],
+        "cg_circle_radius_mm": 51.9046165,
+        "cg_height_mm": 529.9568884,
+        "nominal": {
+          "static_edge_mm": 117.5210171,
+          "tip_level_m_s2": 2.1754245,
+          "tip_deg": 12.5033391,
+          "first_unload_m_s2": 0.6435233,
+          "signed_first_unload_m_s2": 0.6435233,
+          "rest_lightest_N": 29.7652071,
+          "parked_3deg_lightest_N": 5.9771401,
+          "parked_3deg_edge_mm": 89.7471534,
+          "level_stop_edge_mm": 90.5099626,
+          "level_stop_lightest_N": 6.6384568,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 62.6990305,
+          "hard_stop_0_30g_edge_mm": -41.4660494,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            83.559117,
+            -104.7599071,
+            529.9568884
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 110.8034933,
+          "rest_lightest_N": 13.0828486,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2789939,
+          "grade_stop_edge_mm": 55.9815067,
+          "hard_stop_0_30g_edge_mm": -48.1835732
+        }
+      },
+      "extra_1kg_wheel_supply": {
+        "mass_kg": 58.6249357,
+        "cg_circle_centre_mm": [
+          46.8570107,
+          -68.0578008
+        ],
+        "cg_circle_radius_mm": 51.9046165,
+        "cg_height_mm": 529.9568884,
+        "nominal": {
+          "static_edge_mm": 117.5210171,
+          "tip_level_m_s2": 2.1754245,
+          "tip_deg": 12.5033391,
+          "first_unload_m_s2": 0.6435233,
+          "signed_first_unload_m_s2": 0.6435233,
+          "rest_lightest_N": 29.7652071,
+          "parked_3deg_lightest_N": 5.9771401,
+          "parked_3deg_edge_mm": 89.7471534,
+          "level_stop_edge_mm": 90.5099626,
+          "level_stop_lightest_N": 6.6384568,
+          "grade_stop_lightest_N": 0.0,
+          "grade_stop_edge_mm": 62.6990305,
+          "hard_stop_0_30g_edge_mm": -41.4660494,
+          "witness_level_wheel": "RL",
+          "witness_j1_deg": -45.025044,
+          "witness_cg_mm": [
+            83.559117,
+            -104.7599071,
+            529.9568884
+          ]
+        },
+        "roller_rows_and_preload": {
+          "static_edge_mm": 110.8034933,
+          "rest_lightest_N": 13.0828486,
+          "level_stop_lightest_N": 0.0,
+          "first_unload_m_s2": 0.2789939,
+          "grade_stop_edge_mm": 55.9815067,
+          "hard_stop_0_30g_edge_mm": -48.1835732
+        }
+      },
+      "deck_kg": 3.659068,
+      "wheel_halfspans_mm": [
+        237.4834344,
+        237.4834344
+      ],
+      "dimensions_mm": [
+        609.6,
+        609.6
+      ],
+      "fixed_mass_square_thresholds": {
+        "parked": {
+          "ideal_tip_square_mm": 378.3744531,
+          "first_unload_square_mm": 511.4557879,
+          "first_unload_square_rows_and_preload_mm": 563.5901019
+        },
+        "level_stop": {
+          "ideal_tip_square_mm": 433.0333151,
+          "first_unload_square_mm": 588.7550917,
+          "first_unload_square_rows_and_preload_mm": 647.557033
+        },
+        "grade_stop": {
+          "ideal_tip_square_mm": 489.3107886,
+          "first_unload_square_mm": 668.343458,
+          "first_unload_square_rows_and_preload_mm": 734.0242175
+        }
+      }
+    }
+  }
+}
