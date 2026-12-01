@@ -8,7 +8,7 @@ What runs the robot, what already exists, what still has to be written, and the 
 
 - **On the robot:** a Raspberry Pi 5 runs the LeRobot *host*: it talks to the arm, the wheels, the lift controller, the cameras and the battery monitor, enforces the limits below, and streams observations to the client.
 - **Off the robot:** a separate GPU machine runs the LeRobot *client*: teleoperation with the leader arm, recording, training and running policies.
-- **Microcontroller:** a Raspberry Pi Pico on USB generates the lift's step pulses and handles its switches, alarm and brake. It also reads the stop button's second contact, the dock's "seated" loop and the motor-bus voltage, and drives the contactor's enable relay and the charge-loop relay ([WIRING.md](WIRING.md)).
+- **Microcontroller.** A Raspberry Pi Pico on USB generates the lift pulses and handles its switches, alarm and brake. It reads an isolated safety-monitor indication, dock seated loop, charge-branch current and motor-bus voltage. It can withhold or drop run permission and operate the charge-loop relay. Both mushroom contacts belong to the hardwired monitor. [Wiring](WIRING.md)
 
 This is the pattern LeKiwi and HEI ReBot Lift use.
 
@@ -31,7 +31,7 @@ HEI ReBot Lift's LeRobot fork (https://github.com/lipengdong/hei-rebot-lift, LeR
 2. **Integrate the wheel maths into the host.** The [base scripts](instructions/scripts/kinematics.py) implement the four-wheel geometry. Each wheel sits 336 mm from the robot's centre and has a 76 mm radius. Use this mapping in the host and check each motor's sign on the bench. [Chassis geometry](BUILD.md#footprint-24-inches-square)
 3. **The host limits** listed below.
 4. **Battery monitor reading:** the Victron SmartShunt's VE.Direct text output on the Pi's UART ([WIRING.md](WIRING.md#computer)). State of charge decides when to go and charge.
-5. **Docking, teleoperated first,** then **tag-guided**: drive to a staging point about 0.7 m in front of the dock, detect the tag with the rear camera at 1080p (OpenCV or pupil-apriltags), and close three proportional loops: sideways speed from lateral offset, turn rate from yaw, reverse speed from distance. Creep the last 100 to 150 mm. Docked means the "seated" loop reads closed, not that charge current flows. Before leaving, open the charge loop and wait for the charge current to fall ([WIRING.md](WIRING.md#charging-dock)). After three failed attempts, stop and raise an alert.
+5. **Docking, teleoperated first,** then **tag-guided**: drive to a staging point about 0.7 m in front of the dock, detect the tag with the rear camera at 1080p (OpenCV or pupil-apriltags), and close three proportional loops: sideways speed from lateral offset, turn rate from yaw, reverse speed from distance. Creep the last 100 to 150 mm. Docked means the "seated" loop reads closed, not that charge current flows. Before leaving, open the charge loop and confirm a fresh near-zero **charge-branch** current for the measured shutdown interval. The battery shunt measures net current from charging and onboard loads. Hold position on stale sensor data, reset, pilot bounce or timeout. [Charge inhibit and current sensing](WIRING.md#charging-dock) After three failed attempts, stop and raise an alert.
 6. **A second project: localisation and navigation.** Getting to the staging point from elsewhere in the house needs the robot to know where it is. LeRobot has none of this. That is what the phase 2 lidar is for. The approach (a ROS 2 navigation stack or something lighter) is not chosen.
 
 **First docking test.** A geometry check found clearance for up to 40 mm of sideways error over the last 150 mm of a straight approach. Teleoperated trials still need to establish how much yaw the funnel can tolerate and whether the connector seats reliably. Returning to the dock from elsewhere also needs the localisation in item 6.
@@ -46,9 +46,9 @@ What the firmware must do. Numbers here are starting values to tune on the bench
 - **Lower-end approach.** Home on the operating switch at creep speed. Keep normal travel inside final switch operation and reserve the physical overrun for faults. Set the slowdown distance from measured worst-case stopping travel. [Side-lift checks](docs/lift/README.md)
 - **Alarm:** stop at once and report when the driver raises its following-error alarm. Do not retry automatically.
 - **Brake:** release only while the motor is enabled and holding; engage before disabling.
-- **Serial protocol** to the host: move to height, stop, report height, switches, alarm and brake state. Also report the stop button's contact, the seated loop and the motor-bus voltage, and accept commands for the enable relay and the charge-loop relay.
-- **Start-up check of the stop circuit,** as set out in [WIRING.md](WIRING.md#emergency-stop): bus voltage absent with the enable relay off, then present with it on.
-- **Watchdog:** if the host stops talking, stop the lift and drop the enable relay.
+- **Serial protocol.** Report height, switches, alarm, brake state, safety monitor indication, seated loop, charge current and motor-bus voltage. Expose lift and charge commands and motor-power veto. RESET and START are physical operator controls.
+- **Restart.** On stop, power loss, fault, host reboot or communications loss, discard pending motion and withdraw run permission. Confirm the bus discharges and final switching devices prove open. Releasing the mushroom and manually resetting the monitor leave the motor bus off. Only after a separate fresh physical START, verified bus rise and healthy feedback may the host accept fresh motion commands. Stage 6 requires the hardware to enforce this even if a Pico output sticks high. [Stop circuit and test sequence](WIRING.md#emergency-stop)
+- **Watchdog.** If the host stops talking, stop the lift and drop run permission. Restoring the heartbeat cannot re-latch the hardwired start circuit.
 
 ## Limits the host enforces
 
@@ -64,7 +64,7 @@ The planned host on the Pi will apply these limits to both policy and teleoperat
 | Motor temperatures | Stop and alert above a threshold for each motor | Needed before any unattended running. Damiao's feedback includes temperature (**check** the manual); thresholds are not chosen |
 | Lift | Speed and the slow zone as in [Lift firmware](#lift-firmware-on-the-pico) | Pinch point under the shelf |
 
-**Voltage headroom** depends on these caps: braking energy grows with the square of speed. With 28.0 V charging and the caps above, measure the motor bus while braking on the bench, as described in [WIRING.md](WIRING.md#voltage-headroom).
+**Voltage headroom** depends on the wheel supply, regeneration path and speed limits. A full pack can exceed the wheel drives’ 28 V maximum even after the charger stops. Qualify the motor rail and measure braking transients before enabling mobile drive. [Wheel-bus qualification](WIRING.md#voltage-headroom)
 
 **Known limits the software cannot fix:** one wheel can lift on an uneven floor; the wheels roll freely with power cut; nothing senses stairs or bumps ([BUILD.md](BUILD.md#known-limits-of-the-chassis)). Do not run unattended in a house with stairs until downward range sensors are fitted and read by the host.
 

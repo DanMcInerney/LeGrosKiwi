@@ -1,6 +1,6 @@
 # Phase 1: the mobile base
 
-> **Superseded for buying (2026-11-25).** This page is kept as a record of the research. The only parts list is [BOM.md](BOM.md), written from `bom.csv`; the build steps are in [instructions/](instructions/index.html). Where this page disagrees with them, they are right.
+> **Historical estimate, 2026-11-24.** For purchases use the [current BOM](BOM.md). For wheel assembly use the [staged instructions](instructions/index.html). For electrical work use the [chassis review](docs/footprint/chassis.md) and [current wiring plan](WIRING.md). The original direct-pack wheel circuit and centered battery layout below have been superseded. The 24 V wheel drives allow 28 V maximum and the proposed pack can reach 29.2 V.
 
 
 The first thing to build: a base that drives, stops safely and charges itself on a dock, with everything in place for the lift and arm to bolt on later. Amazon listings were checked on 2026-11-24.
@@ -110,7 +110,7 @@ Three things I checked and decided against:
 | | Mean Well NPB-450-24, DigiKey, $134.90 | LiTime 24 V 20 A, Amazon, $135.99 |
 |---|---|---|
 | Listing | | [B0BLRR73GD](https://www.amazon.com/dp/B0BLRR73GD), 4.7 from 123 |
-| Charge voltage | Set to 28.0 V, leaving 4 V under the motors' 32 V limit | Fixed 29.2 V, leaving 2.8 V |
+| Charge voltage | Earlier proposal superseded. Bench-qualify the pack profile and isolate the wheel bus | Fixed 29.2 V exceeds the 24 V wheel-drive maximum |
 | "Dead until seated" | Two signal wires to its remote input | Needs a 30 A relay and a small 12 V supply in the dock, switched through the connector's signal pins |
 | Output | Terminals | Anderson plug on a lead |
 
@@ -151,9 +151,9 @@ flowchart LR
   BAT["Battery 24 V 50 Ah"] --> F0["Main fuse 40 A"] --> NB(("battery node"))
   NB --> SW["Main switch"] --> NA(("switched node"))
   NA --> FL["Fuse 5 A"] --> REG["5 V supply"] --> PI["Pi, Pico, cameras"]
-  FL --> ES["E-stop contact 1"] --> EN["Enable relay"] --> KC["Contactor coil"]
-  NA --> K["Contactor, 100 A"] --> FB["Fuse block"]
-  FB -->|15 A| WH["4 wheel motors"]
+  FL --> ES["Two-channel stop monitor<br/>monitored RESET"] --> EN["Independent hardwired START latch<br/>Pico veto only"] --> KC["Monitored coil paths"]
+  NA --> K["Redundant monitored DC load contacts"] --> FB["Fuse block"]
+  FB -->|protected| WR["Qualified 24 V rail + braking-energy sink"] --> WH["4 wheel motors"]
   FB -.->|15 A, capped| ARM["Arm, later"]
   FB -.->|10 A, capped| LIFT["Lift, later"]
   DOCK["Dock charger"] -. connector .-> CF["Fuse 20 A"] --> ID["Ideal diode"] --> NB
@@ -166,25 +166,25 @@ Battery negative goes through the battery monitor's shunt to the bus bar, and ev
 | Provision | Sized for the whole robot? |
 |---|---|
 | Battery, 50 Ah with a 50 A limit | Yes. The branch fuses add up to 45 A, and the main fuse is 40 A |
-| Main fuse, switch, contactor, 8 AWG leads | Yes. Nothing here changes when the lift and arm go on |
+| Main protection and switchgear | Stage 6 still needs a validated stop and restart schematic, DC-rated final load contacts and external-device feedback for the combined loads. See [WIRING.md](WIRING.md#emergency-stop). |
 | Fuse block | Six circuits: one for the wheels, one each reserved for the arm (15 A) and the lift (10 A), three spare |
 | Arm and lift branches | Fit the XT60 plugs now and cap them, so adding the arm and lift needs no rewiring |
 | 5 V supply | 5 A. The Pi with four cameras and the Pico stays inside that |
 | USB ports | Phase 1 already has five devices: wheel CAN adapter, Pico, two cameras and the battery monitor. That is one more than the Pi's four ports, so the powered hub is needed now. Put the cameras on the Pi's own ports and the slow devices on the hub. The arm later adds three more |
 | Pico pins | The base uses about seven: e-stop state, contactor state, enable relay, seated loop, charge-loop relay, bus voltage, and one spare. The lift later needs about seven more; the Pico has 26 |
 | Charger and dock | Unchanged by the lift and arm |
-| Deck holes | Drill all of them now from `cad/out/deck_holes.csv`. The lift's foot and struts then bolt on without taking the base apart |
+| Deck holes | The old deck file locates the centered mast. Keep the wheel module pattern for the stock deck. Reserve the actual mast and battery geometry before drilling other holes. |
 
-**A use for the prototype's Seeed module.** It absorbs energy that motors push back onto the bus when they brake. Until the arm goes on, put it in the wheel branch. That covers the review's worry about wheel braking raising the bus voltage, at no cost, and lets you measure whether the wheels need one of their own before the arm claims it.
+The documented Seeed module is a candidate for a wheel bench test if the prototype has it. Qualify its threshold and resistor energy rating before relying on it for a loaded stop. [Voltage limits and test sequence](docs/footprint/chassis.md)
 
 **Wiring points to get right on the base:**
 
 - **Contactor polarity.** The Amazon contactor's main contacts are polarised. Battery side to the terminal marked positive.
-- **Contactor state.** Wire its auxiliary contact to a Pico input. At start-up, with the enable relay off, the contact must read open. That replaces the voltage-divider check in WIRING.md with a direct one.
+- **Contactor state.** Check the switched bus directly before enable. An auxiliary contact on a confirmed variant can provide a second indication.
 - **E-stop.** Contact 1 in the contactor's coil circuit, contact 2 to a Pico input.
 - **Charge lead in 8 AWG.** The TE connector's power contacts take 10 or 8 AWG only.
 - **Motor cables.** Use the XT30(2+2) cables that come with the motors, and never plug or unplug them with power on.
-- **Speed.** The host caps the base at 0.6 m/s from the first drive ([SOFTWARE.md](SOFTWARE.md)).
+- **Speed.** The first-drive program defaults to 0.1 m/s, caps translation at 0.3 m/s and ramps the command. Record stopping distance on the intended floor. [Bench software](instructions/scripts/README.md)
 
 ## Where to start
 

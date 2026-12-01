@@ -10,7 +10,7 @@ stage,kind,part,qty,unit_usd,where,link,status,sure,note
 1,tool,Power strip with its own on/off switch,1,,,,have,exact,The builder has a TESSAN tower power strip. Check that the strip has its own on/off switch.
 1,tool,Painter's tape,1,,,,have,exact,Flags and labels.
 1,tool,Laptop (Windows or Linux) or the Raspberry Pi 5,1,,,,have,exact,Linux is the motor software's main platform. The Raspberry Pi 5 is in stage 7's list.
-2,part,"Omni wheel, Nexus 152 mm double aluminium, 14085",4,83.47,RobotShop,https://www.robotshop.com/products/152mm-omnidirectional-wheel,ordered,exact,"The builder reports buying RobotShop part RB-Nex-10. RobotShop's listing looks like the Nexus 14085 but does not say so, which is why stage 2 starts by measuring one wheel before anything is printed."
+2,part,"Omni wheel, Nexus 152 mm double aluminium, 14085",4,83.47,RobotShop,https://www.robotshop.com/products/152mm-omnidirectional-wheel,ordered,exact,"RobotShop explicitly identifies the ordered RB-Nex-10 as Nexus 14085. Its prose disagrees with Nexus on width. Use the maker's drawing and measure one wheel before printing."
 2,part,"Bearings 6907-2RS, pack of 10",1,21.99,Amazon,https://www.amazon.com/dp/B09D2DRQ88,ordered,exact,Four used.
 2,part,"M3 x 10 countersunk screws, 160",1,8.99,Amazon,https://www.amazon.com/dp/B0GDWC5T1D,ordered,exact,24 used: motor to wheel mount.
 2,part,"M3 x 25 socket head screws, 60",1,7.19,Amazon,https://www.amazon.com/dp/B0DJQGF665,ordered,exact,24 used: hub adapter to motor.
@@ -25,7 +25,7 @@ stage,kind,part,qty,unit_usd,where,link,status,sure,note
 2,tool,"C-clamp, 6 in",1,14.28,Amazon,https://www.amazon.com/dp/B0000CCXVU,ordered,exact,Holds a wheel module to the bench for its powered test.
 2,tool,Craft knife and flush cutters,1,10.00,hardware store,,buy,spec,Removing print supports. Skip if you have them.
 4,part,"Plywood, 18 mm (3/4 in), 24 x 24 in",1,15.89,hardware store,,buy,spec,"Hardware-store plywood for the deck. Measure the thickness before fitting the wheel mounts, which assume 18 mm."
-4,part,"2 x 4 stud, 8 ft",2,5.00,hardware store,,buy,spec,"Stage 4's two long blocks, stage 5's stands and four battery blocks, stage 9's dock blocks. One 8 ft stud is not quite enough."
+4,part,"2 x 4 stud, 8 ft",2,5.00,hardware store,,buy,spec,"Stage 4 blocks, Stage 5 front/side battery stops and temporary rear stop, and Stage 9 dock blocks. Make two 130 × 20 × 10 mm flat birch runners from suitable deck/project scrap. The final dock stand and its two rear stop inserts replace the temporary rear block."
 3,part,"Motor-to-motor cables, 50 cm, an XT30(2+2) plug on both ends: M5Stack PwrCAN Cable A146-B, pack of 2",2,12.50,M5Stack store,https://shop.m5stack.com/products/pwrcan-cable-for-module,ordered,exact,"The builder reports buying two packs. Two packs give four cables: three for the chain and one spare. 18 AWG power wires and a twisted 26 AWG signal pair. Made for M5Stack's own module, so the fit on these motors is not confirmed until one is in hand; stage 3 checks each cable with the multimeter before use. On the deck the sockets are about 320 mm apart and the routed run is about 400 mm."
 4,part,"Cable ties, small",1,5.00,hardware store,,buy,spec,
 4,tool,Drill and a 5.5 mm bit (7/32 in is the nearest inch size),1,,,,buy,spec,Skip if you have them.
@@ -35,25 +35,25 @@ stage,kind,part,qty,unit_usd,where,link,status,sure,note
 5,part,"Battery monitor, Victron SmartShunt 500 A (thin red lead with fuse is in its box)",1,100.30,Amazon,https://www.amazon.com/dp/B0856PHNLX,buy,exact,
 5,part,"Fuse block, Blue Sea 5025, 6 circuits with negative bus",1,37.40,Amazon,https://www.amazon.com/dp/B000THQ0CQ,buy,exact,
 5,part,"Main switch, Blue Sea m-Series on/off",1,27.56,Amazon,https://www.amazon.com/dp/B00445KFZ2,buy,exact,
-5,part,"Main fuse holder with 40 A fuse, Scosche",1,12.99,Amazon,https://www.amazon.com/dp/B072JHSW5J,buy,exact,Its wire clamps are not confirmed on the real part.
-5,part,"Blade fuse assortment, 1 to 40 A",1,7.19,Amazon,https://www.amazon.com/dp/B0B18NVT5Z,buy,exact,"The 15 A fuse for the wheels; 5, 10 and 20 A for later stages."
+5,part,"Main fuse holder with 40 A fuse, Scosche",1,12.99,Amazon,https://www.amazon.com/dp/B072JHSW5J,buy,exact,"Candidate only. Verify DC voltage rating of holder and fuse, fuse interrupt rating at the pack fault current, and clamp suitability before purchase or connection."
+5,part,"Blade fuse assortment, 1 to 40 A",1,7.19,Amazon,https://www.amazon.com/dp/B0B18NVT5Z,buy,exact,"15 A shown for the unloaded distribution branch. Size the mobile wheel protection to the qualified supply and weakest conductor or contact. Keep raw pack leads isolated from motors."
 5,part,"8 AWG silicone wire, 10 ft red and 10 ft black",1,23.99,Amazon,https://www.amazon.com/dp/B0BYJRDT19,buy,exact,The five heavy leads use about 1.7 m; the rest is for stages 6 and 9.
 5,part,"14 AWG silicone wire, 20 ft red and 20 ft black",1,19.98,Amazon,https://www.amazon.com/dp/B01AO7586O,buy,exact,Branches from the fuse block.
 5,part,"8 AWG lugs: 2 with 5/16 in (M8) holes, 4 with 3/8 in (M10) holes, 2 with #10 holes",1,12.00,not picked,,buy,spec,The crimper kit below has 78 lugs but its listing does not give hole sizes. Buy these only if the kit lacks them.
 5,part,"Insulated ring terminals, blue (16 to 14 AWG), #8 hole",1,8.00,not picked,,buy,spec,Two used at the fuse block.
 5,part,"Battery strap, 1 in x 48 in",1,8.99,Amazon,https://www.amazon.com/dp/B0D46WHNXS,buy,exact,
 5,part,"Strap loops, 1 in, stainless",1,5.82,Amazon,https://www.amazon.com/dp/B0GQ3PYQN6,buy,exact,Two used.
-5,part,"Wood screws, 4 x 50 mm",1,6.00,hardware store,,buy,spec,"Eight for the battery blocks, plus the strap loops and the three power parts."
+5,part,"Wood screws, 4 x 50 mm",1,6.00,hardware store,,buy,spec,"Candidate for wood stops. Fit the strap eyes, runners and electrical equipment with fixings matched to actual grip. Recess runner heads below the case, keep tips and washers clear of wheel cables and service envelope."
 5,tool,"Lug crimper with 78 lugs and heat-shrink, for 10 to 1/0 AWG",1,23.79,Amazon,https://www.amazon.com/dp/B0BCDSNWKS,buy,exact,
 5,tool,Ratchet crimper for insulated terminals,1,20.00,not picked,,buy,spec,
 5,tool,Multimeter,1,,,,have,exact,
 5,tool,Wire cutters and strippers; heat gun or lighter; adjustable spanner; screwdriver,1,,,,buy,spec,The prototype already has a Wera screwdriver set and an electric screwdriver. Check which other tools you need.
-6,part,"Contactor, 24 V coil, 100 A, sealed (HCZ02-100F-24P)",1,27.99,Amazon,https://www.amazon.com/dp/B0F6C17P91,wait,open,"One rating only, and its terminal sizes are not confirmed. The alternative is TE's LEV100A5ANG at $108.03 from DigiKey. The choice is made when stage 6 is written."
-6,part,"Emergency-stop button, 22 mm, two normally closed contacts, pack of 2",1,11.99,Amazon,https://www.amazon.com/dp/B07R8PTTDX,wait,exact,
+6,part,"Contactor, 24 V coil, 100 A, sealed (HCZ02-100F-24P)",1,27.99,Amazon,https://www.amazon.com/dp/B0F6C17P91,wait,open,"Historical candidate. DC breaking and linked feedback remain unverified. The TE LEV100A5ANG alternative has no auxiliary contact. Qualify redundant final DC switching and external-device monitoring before selecting either."
+6,part,"Emergency-stop button, 22 mm, two normally closed contacts, pack of 2",1,11.99,Amazon,https://www.amazon.com/dp/B07R8PTTDX,wait,exact,"Verify direct-opening contacts and mechanical latch on the actual device. Both NC channels feed the hardwired safety monitor."
 6,part,"Inline blade fuse holder, for the 5 A logic fuse",1,6.00,not picked,,wait,spec,
 6,part,"18 AWG wire, red and black",1,12.00,not picked,,wait,spec,Coil and logic wiring here and in stage 7.
 6,part,8 AWG lugs to fit the contactor's studs,2,,not picked,,wait,open,Size known only when the contactor is in hand.
-6,part,"Diodes 1N4007 and resistors 100 k and 10 k, small pack",1,10.00,not picked,,wait,spec,One diode across the contactor coil.
+6,part,"Diodes 1N4007 and resistors 100 k and 10 k, small pack",1,10.00,not picked,,wait,spec,"Resistors are candidate diagnostic bus-divider values. Use each selected coil manufacturer's suppression arrangement and measure turn-off time. A plain diode can delay contact opening."
 7,part,"Raspberry Pi 5, CanaKit Starter Kit PRO (8 GB, 128 GB card, case, power supply)",1,259.99,Amazon,https://www.amazon.com/dp/B0CRSNCJ6Y,ordered,exact,
 7,part,"5 V supply for the Pi from the battery, 8 to 32 V in, 5 A, USB-C",1,8.99,Amazon,https://www.amazon.com/dp/B0CRVW7N2J,wait,open,A generic part that needs a load test. The alternative is Pololu's D36V50F5 at $44.95.
 7,part,Raspberry Pi Pico with headers,1,12.19,Amazon,https://www.amazon.com/dp/B08X7HN2VG,wait,exact,"Reads the stop button and, later, runs the lift."
@@ -64,11 +64,16 @@ stage,kind,part,qty,unit_usd,where,link,status,sure,note
 7,part,"Nylon standoffs, M2.5, 350 pieces",1,9.99,Amazon,https://www.amazon.com/dp/B0CKBWQSNY,wait,exact,Boards to the deck.
 7,part,Jumper wires for the Pico's pins,1,7.00,not picked,,wait,spec,
 8,part,"Lidar, RPLIDAR C1, with its USB adapter and cable",1,74.99,Amazon,https://www.amazon.com/dp/B0CMTXV5RC,wait,exact,Nothing uses it until navigation software is written.
-9,part,"Charger, Mean Well NPB-450-24",1,134.90,DigiKey,,wait,exact,Set to 28.0 V.
-9,part,"Charging connector, robot side, TE 2399991-1",1,77.18,DigiKey,,wait,exact,Buy only after the charger has been tested on the bench.
-9,part,"Charging connector, dock side, TE 2399992-1",1,74.57,DigiKey,,wait,exact,
-9,part,"Contacts for the TE connector, power and signal",1,20.00,DigiKey,,wait,spec,Sold separately. Exact part numbers and counts are settled when stage 9 is written.
-9,part,Crimp tool for the TE connector's contacts,1,,not picked,,wait,open,TE's contacts may need TE's own tool. Not checked.
+9,part,"Charger, Mean Well NPB-450-24",1,134.90,DigiKey,https://www.digikey.com/en/products/detail/mean-well-usa-inc/NPB-450-24/22119249,wait,exact,"Bench-test pack-only at 28.8 V two-stage fixed CC/CV. Verify actual pack, output, inhibit and reverse block before integration. Drives need qualified supplies."
+9,part,"Charging connector, robot side, TE 2399991-1",1,98.65,DigiKey,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2399991-1/16718087,wait,exact,Reference CAD. Defer until charger and lower-cost rear docking fixture trials.
+9,part,"Charging connector, dock side, TE 2399992-1",1,101.02,DigiKey,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2399992-1/16718105,wait,exact,Floating plug. Stage 9 TE prices reviewed 2026-12-01.
+9,part,"TE 2390328-1 robot power socket",2,11.59,DigiKey,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2390328-1/16681003,wait,exact,10 AWG crimp for the reference design.
+9,part,"TE 2390329-1 station power pin",2,16.89,DigiKey,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2390329-1/17878782,wait,exact,10 AWG crimp for the reference design.
+9,part,"TE 794192-1 rear signal plug housing",2,2.36,DigiKey,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/794192-1/332860,wait,exact,One on each side of the TE assembly.
+9,part,"TE 1-794219-0 signal crimp socket",8,0.68,DigiKey,https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-794219-0/1860732,wait,exact,"Four populated signal positions per side, 22–26 AWG."
+9,tool,Qualified crimps or borrowed tooling for the TE reference harness,1,,DMC,https://dmctools.com/m305,wait,open,"Get a quote for four terminated power leads and eight signal crimps. Specified power tool M305 plus TP1846 positioner lists at $1900 new. Labor and tooling excluded from total."
+9,part,"Pololu 5230 isolated 3.3 V charge-branch current sensor",1,8.95,Pololu,https://www.pololu.com/product/5230,wait,exact,Reads actual connector current before undocking. Cross-check with a calibrated meter.
+9,part,"D2F-01FL2-D microload SPDT roller switch for station full-seat pilot",1,4.23,DigiKey,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2F-01FL2-D/368436,wait,exact,Separate normally open cam switch in the remote-enable circuit. Verify switching current and release timing.
 9,part,"Ideal diode module, 50 A, 9 to 80 V",1,13.99,Amazon,https://www.amazon.com/dp/B0DDJFBF3B,wait,open,Thinly reviewed. Needs a bench test at 15 A.
 9,part,Inline fuse holder for the 20 A charge fuse,1,6.00,not picked,,wait,spec,
 9,part,"10 AWG wire, red and black, 1 m each",1,12.00,not picked,,wait,spec,The connector's power contacts take 10 or 8 AWG only.
@@ -155,3 +160,5 @@ stage,kind,part,qty,unit_usd,where,link,status,sure,note
 11,part,"Cameras, innoMaker 1080p USB, 32 x 32 mm board",2,18.99,Amazon,https://www.amazon.com/dp/B0CNCSFQC1,wait,exact,Overview and wrist.
 11,part,"Flexible USB cables, length and cable-carrier bend radius to verify",3,8.00,not picked,,wait,spec,Per-run placeholder allowance for arm USB-CAN and two cameras. The carrier plus rise alone takes about 1.9 m. Check full routed length, plugs, continuous-flex bend radius and fill before buying.
 11,part,"Table clamps for the arm, Seeed",1,14.70,Seeed,,wait,exact,Holds the arm on a bench for its first tests.
+6,part,"Two-channel emergency-stop monitoring relay, DOLD UF6925-22-DC8-36",1,167.00,AutomationDirect,https://www.automationdirect.com/adc/shopping/catalog/safety/safety_relay_modules/2-channel_e-stop_-z-_safety_gate_relays/uf6925-22-dc8-36,wait,exact,"Reference candidate only. 8–36 V DC, 140 g. Configure monitored manual RESET and cross-fault detection. A separate hardwired START and monitored final contactors are required. Stage 6 requires a validated circuit."
+6,part,"Monitored RESET and separate physical START, contactor feedback and mounting parts",1,,not picked,,wait,open,"Allow for pushbuttons, anti-repeat/zero-voltage START circuit, monitored final switching devices and feedback, DIN mounting, terminals and leads. Additional hardware and price depend on the validated Stage 6 design. The mass budget carries a provisional 100 g controls allowance and must be reweighed."

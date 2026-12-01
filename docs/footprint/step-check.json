@@ -1,0 +1,770 @@
+{
+  "input_nodes": 342,
+  "method": "Open CASCADE cross-group booleans for changed relative transforms of STEP components, low pose and up to 25 mm lift steps through feasible overlapping Z bands. New deck interfaces, service allowances, articulated arm links and flexible loom are separately screened in plan. Compact rows use the 8 mm tapered guide tips.",
+  "stock_dock_centered": [
+    {
+      "width_mm": 609.6,
+      "gap_mm": 14.422,
+      "overlap_mm3": 0.0
+    },
+    {
+      "width_mm": 596.9,
+      "gap_mm": 9.909,
+      "overlap_mm3": 0.0
+    },
+    {
+      "width_mm": 584.2,
+      "gap_mm": 5.419,
+      "overlap_mm3": 0.0
+    },
+    {
+      "width_mm": 571.5,
+      "gap_mm": 0.929,
+      "overlap_mm3": 0.0
+    },
+    {
+      "width_mm": 558.8,
+      "gap_mm": 0.0,
+      "overlap_mm3": 294.549
+    }
+  ],
+  "candidates": {
+    "23.5x23.5": {
+      "changed_pair_intersection_calls": 4,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 8.654,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 2.899,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 7.081,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 9.909,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 7.081,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 2.899,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 8.654,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 35.894,
+      "backer_to_rear_pod_mm": 2.0
+    },
+    "23x23": {
+      "changed_pair_intersection_calls": 6,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 4.243,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 0.0,
+          "maximum_overlap_mm3": 37.538,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 2.59,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 5.419,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 2.59,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 0.0,
+          "maximum_overlap_mm3": 37.538,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 4.243,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 23.529,
+      "backer_to_rear_pod_mm": 4.214
+    },
+    "22.5x22.5": {
+      "changed_pair_intersection_calls": 3,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 17.566,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 11.081,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 14.203,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 17.964,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 14.203,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 11.081,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 17.566,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 12.264,
+      "backer_to_rear_pod_mm": 2.69
+    },
+    "22x22": {
+      "changed_pair_intersection_calls": 4,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 11.72,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 5.73,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 8.51,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 12.066,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 8.51,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 5.73,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 11.72,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 1.686,
+      "backer_to_rear_pod_mm": 2.027
+    },
+    "24x23": {
+      "changed_pair_intersection_calls": 5,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 4.084,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 0.0,
+          "maximum_overlap_mm3": 46.106,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 2.59,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 5.419,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 2.59,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 0.0,
+          "maximum_overlap_mm3": 46.106,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 4.084,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 42.027,
+      "backer_to_rear_pod_mm": 8.122
+    },
+    "24x22": {
+      "changed_pair_intersection_calls": 2,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 12.113,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 5.359,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 8.51,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 12.066,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 8.51,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 5.359,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 12.113,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 47.016,
+      "backer_to_rear_pod_mm": 2.69
+    },
+    "23x22": {
+      "changed_pair_intersection_calls": 2,
+      "unexpected_intersections": [],
+      "dock_spot_checks": [
+        {
+          "yaw_deg": -1.0,
+          "side_mm": -4.0,
+          "gap_mm": 11.917,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": -1.0,
+          "side_mm": 4.0,
+          "gap_mm": 5.544,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": -4.0,
+          "gap_mm": 8.51,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 0.0,
+          "gap_mm": 12.066,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 0.0,
+          "side_mm": 4.0,
+          "gap_mm": 8.51,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": -4.0,
+          "gap_mm": 5.544,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_1",
+            "funnel_block_left",
+            0.0
+          ]
+        },
+        {
+          "yaw_deg": 1.0,
+          "side_mm": 4.0,
+          "gap_mm": 11.917,
+          "maximum_overlap_mm3": 0.0,
+          "pair": [
+            "wheel_pod_2",
+            "funnel_block_right",
+            0.0
+          ]
+        }
+      ],
+      "tread_to_positive_stop_mm": 23.663,
+      "backer_to_rear_pod_mm": 2.69
+    }
+  },
+  "serviced_reference": {
+    "changed_pair_intersection_calls": 2,
+    "unexpected_intersections": [],
+    "dock_spot_checks": [
+      {
+        "yaw_deg": -1.0,
+        "side_mm": -4.0,
+        "gap_mm": 13.235,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_2",
+          "funnel_block_right",
+          0.0
+        ]
+      },
+      {
+        "yaw_deg": -1.0,
+        "side_mm": 4.0,
+        "gap_mm": 7.31,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_2",
+          "funnel_block_right",
+          0.0
+        ]
+      },
+      {
+        "yaw_deg": 0.0,
+        "side_mm": -4.0,
+        "gap_mm": 11.571,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_1",
+          "funnel_block_left",
+          0.0
+        ]
+      },
+      {
+        "yaw_deg": 0.0,
+        "side_mm": 0.0,
+        "gap_mm": 14.422,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_2",
+          "funnel_block_right",
+          0.0
+        ]
+      },
+      {
+        "yaw_deg": 0.0,
+        "side_mm": 4.0,
+        "gap_mm": 11.571,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_2",
+          "funnel_block_right",
+          0.0
+        ]
+      },
+      {
+        "yaw_deg": 1.0,
+        "side_mm": -4.0,
+        "gap_mm": 7.31,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_1",
+          "funnel_block_left",
+          0.0
+        ]
+      },
+      {
+        "yaw_deg": 1.0,
+        "side_mm": 4.0,
+        "gap_mm": 13.235,
+        "maximum_overlap_mm3": 0.0,
+        "pair": [
+          "wheel_pod_1",
+          "funnel_block_left",
+          0.0
+        ]
+      }
+    ],
+    "tread_to_positive_stop_mm": 47.947,
+    "backer_to_rear_pod_mm": 1.69,
+    "assembly_nodes_including_16_head_gauges": 362,
+    "pack_and_deck": {
+      "active_holes_checked": 38,
+      "maximum_drill_gauge_intersection_mm3": 0.0,
+      "lidar_pilots_minimum_underside_witness_ratio": 1.0,
+      "runners": [
+        {
+          "deck_seat_mm2": 2600.0,
+          "pack_seat_mm2": 2600.0,
+          "pod_head_gap_mm": 114.801
+        },
+        {
+          "deck_seat_mm2": 2600.0,
+          "pack_seat_mm2": 2600.0,
+          "pod_head_gap_mm": 5.104
+        }
+      ],
+      "case_to_top_pod_head_allowance_mm": 3.0,
+      "connector_body_to_case_mm": 30.7,
+      "remaining_clearance_after_30mm_tail_mm": 0.7,
+      "rear_stop_to_pack_mm": [
+        0.0,
+        0.0
+      ],
+      "rear_stop_to_stand_mm": [
+        0.0,
+        0.0
+      ],
+      "temporary_rear_block": {
+        "bounds_mm": [
+          [
+            -244,
+            15.5,
+            130
+          ],
+          [
+            -214,
+            104.5,
+            168
+          ]
+        ],
+        "pilot_xy_mm": [
+          [
+            -229.0,
+            35.0
+          ],
+          [
+            -229.0,
+            85.0
+          ]
+        ],
+        "pack_contact_mm": 0.0,
+        "pod_head_gap_mm": 47.038,
+        "minimum_pilot_to_active_hole_rim_mm": 21.53,
+        "minimum_pilot_rim_to_edge_mm": 73.621
+      }
+    }
+  }
+}

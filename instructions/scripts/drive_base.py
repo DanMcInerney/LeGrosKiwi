@@ -7,9 +7,9 @@
 output disc turned, as you looked at the disc, when spin_one.py said
 POSITIVE. There is no default, on purpose.
 
-Keys (hold a key down; the base stops HOLD_S after you let go):
+Keys (holding a key repeats it; the speed ramp begins HOLD_S after the last movement key):
     w / s   forward / back          a / d   sideways left / right
-    q / e   turn left / right       space   stop now
+    q / e   turn left / right       space   begin the stop ramp
     + / -   faster / slower         x       quit (Ctrl-C also quits)
 
 Settings and safety limits are here and in kiwi_motors.py. Untested on real motors.
@@ -135,7 +135,7 @@ def main() -> None:
                                  "q": "turn left", "e": "turn right"}[ch]
                         last_key = t
                     elif ch == " ":
-                        target, label = (0.0, 0.0, 0.0), "stopped"
+                        target, label = (0.0, 0.0, 0.0), "zero speed requested"
                     elif ch in "+=":
                         speed = min(MAX_SPEED_M_S, round(speed + 0.05, 2))
                         turn = min(MAX_TURN_RAD_S, round(turn + 0.1, 2))
@@ -146,8 +146,11 @@ def main() -> None:
                         print(f"\nspeed {speed} m/s, turn {turn} rad/s")
                     elif ch == "x":
                         quit_ = True
+                        break
+                if quit_:
+                    break
                 if t - last_key > HOLD_S and target != (0.0, 0.0, 0.0):
-                    target, label = (0.0, 0.0, 0.0), "stopped (key released)"
+                    target, label = (0.0, 0.0, 0.0), "zero target (key released)"
                 dv, dw = ACCEL_M_S2 * km.LOOP_S, TURN_ACCEL_RAD_S2 * km.LOOP_S
                 now_cmd = [ramp(now_cmd[0], target[0], dv), ramp(now_cmd[1], target[1], dv),
                            ramp(now_cmd[2], target[2], dw)]

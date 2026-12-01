@@ -1,5 +1,7 @@
 # A lift that leaves room for the elbow
 
+The later footprint study updates the mass estimate with wiring and hardware, checks eight deck sizes and identifies the first wheel to lose contact. Its revised purchase and power notes apply to the mobile chassis. [Full parts audit, footprints and docking](../footprint/README.md)
+
 The Seeed B601-DM does something easy to miss in a catalog photo. Aim the gripper forward and fold the arm to its published zero pose. Part of the shoulder assembly now reaches **272.5 mm behind the mounting axis**. A mast bolted directly behind that axis puts steel where the arm wants to park.
 
 LeGrosKiwi carries its lift on the **right side of the chassis**. A short aluminum bridge brings the arm back to the centerline. The robot can keep its gripper pointed at the work while the mount travels from **300 to 900 mm above the floor**. The pictured robot is the design target. The chassis is being built. The lift, dock and arm integration have reached CAD and simulation.

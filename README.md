@@ -14,6 +14,12 @@ LeGrosKiwi is my next build after LeKiwi. LeKiwi is a lovely first robot because
 
 Open the [local render gallery](docs/lift/index.html) after downloading the project, or open the complete robot directly in FreeCAD. [Folded robot](cad/out/consumer-lift/robot-folded.FCStd) · [Raised robot](cad/out/consumer-lift/robot-raised.FCStd)
 
+## What two inches of plywood buy you
+
+I wanted to know how much smaller I could make the base. I tried eight layouts, down to a 22-inch square, and put a 1.5 kg test weight at the end of the fully extended arm in the model. The little square still had about 96 mm to its tipping edge. Then I looked at the *individual wheels*. One of them could already be off the floor. A four-wheel robot can lose traction well before it falls over.
+
+The version I’d prototype for a narrow doorway is 24 inches long by 22 inches wide. It gives up two inches of width, carries more weight on its lightest wheel in the modeled stop than the square with its battery on runners, and turns in almost the same circle as the original. A 22-inch square takes more room to turn because its folded gripper sticks farther out from the center. I’d keep the first deck at 24 inches square until I’ve weighed the real hardware. [Eight layouts, wheel loads and the full parts ledger](docs/footprint/README.md) · [Offline engineering reader](docs/footprint/index.html)
+
 ## Start with one wheel
 
 The chassis is a 24-inch square of birch plywood with the corners cut off. A 152 mm omni wheel sits in each cutout at 45 degrees. The four wheels let the base slide along the face of a workbench while keeping the gripper pointed at the work. The battery sits low and behind the lift. Moving the arm out over the front wheels makes that placement matter.
@@ -44,7 +50,9 @@ The first design has the robot reverse toward a marker it can see with its rear 
 
 <p align="center"><img src="docs/img/design_C_docked.png" width="570" alt="Docking simulation showing the robot backed up to a wall station, with its rear wheels straddling the dock"></p>
 
-There's another version I'd like to try. Leave a **low-voltage charging plug** in a cradle at the station, put a socket where the robot can reach it on its own chassis, and give the plug a handle the gripper can hold. The base would only have to park within arm's reach. Could the arm pick up the plug, seat it, and return it to the cradle before driving away? That idea is still a sketch. It would give the arm useful work to do even on a day when nobody drops a screwdriver.
+There's another version I'd like to try. Leave a **low-voltage charging plug** in a cradle at the station, put a socket where the robot can reach it on its own chassis, and give the plug a handle the gripper can hold. The base would only have to park within arm's reach. Could the arm pick up the plug, seat it, and return it to the cradle before driving away? The cradle and plug handle still need a physical prototype. It would give the arm useful work to do even on a day when nobody drops a screwdriver.
+
+I tried that reach in the model. The arm can make the trip. Pulling a snug plug back out could take more torque than the elbow is rated to hold. For the first prototype, I’d have the base back into a floating connector with the arm folded. The parts for the Anderson power interface and its four pilot contacts total about $81 before the charger and controls. [Dock layouts, hardware prices and the arm experiment](docs/footprint/docking.md)
 
 ## On the bench
 

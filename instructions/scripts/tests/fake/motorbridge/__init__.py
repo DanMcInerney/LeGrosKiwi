@@ -71,7 +71,9 @@ class Motor:
     def __init__(self, motor_id, feedback_id, model):
         self.id, self.fid, self.model = motor_id, feedback_id, model
         self.present = motor_id in _CFG.get("present", [1, 2, 3, 4])
-        self.enabled, self.mode, self.vel, self.fault = False, None, 0.0, 0
+        self.enabled, self.mode, self.vel = False, None, 0.0
+        self.fault = _CFG.get("startup_fault", 0)
+        self.timeout_ticks = 0
         self.last_reply, self.seq = None, 0
 
     def _reply(self):
@@ -81,7 +83,7 @@ class Motor:
 
     def enable(self):
         _log("enable", id=self.id)
-        self.enabled = True
+        self.enabled = self.id not in _CFG.get("reject_enable", [])
         self._reply()
 
     def disable(self):
@@ -95,6 +97,11 @@ class Motor:
 
     def set_can_timeout_ms(self, ms):
         _log("set_can_timeout_ms", id=self.id, value=ms)
+        self.timeout_ticks = ms * 20
+
+    def get_register_u32(self, rid, timeout_ms):
+        assert rid == 9
+        return _CFG.get("timeout_readback", self.timeout_ticks)
 
     def ensure_mode(self, mode, timeout_ms=1000):
         _log("ensure_mode", id=self.id, value=int(mode))
@@ -116,6 +123,8 @@ class Motor:
             raise CallError("send_vel failed: serial write error")
         if _CFG.get("fault_after") and n >= _CFG["fault_after"]:
             self.fault = _CFG.get("fault_code", 0xA)
+        if n == _CFG.get("disable_after"):
+            self.enabled = False
         self.vel = vel
         self._reply()
 

@@ -16,6 +16,8 @@ stage 1, with one motor on the table.
 Every program takes `--read` (where it makes sense) to read the motors without
 moving them, and `--help` for its options.
 
+Use the nominal 24 V bench source for stages 1–4. The proposed battery reaches 29.2 V. The 24 V wheel drives allow 28 V maximum. Stage 5 is a no-load distribution check with the wheel feed isolated. Wheel bench wiring, stop tests and mobile-rail design are covered in the [chassis review](../../docs/footprint/chassis.md).
+
 ## Install
 
 The programs use **motorbridge**, the motor library Seeed's reBot arm software
@@ -61,7 +63,7 @@ file. Nothing is read from anywhere else.
 | `--speed` default (spin programs) | 1.0 rad/s | About 10 rpm |
 | `MAX_SPEED_M_S` | 0.3 m/s | Cap for `drive_base.py` (BASE.md's first limit). Default 0.1 m/s |
 | `MAX_TURN_RAD_S` | 0.8 rad/s | Turning cap for `drive_base.py`. Default 0.3 rad/s |
-| `HOLD_S` | 0.7 s | `drive_base.py` stops this long after the last key press |
+| `HOLD_S` | 0.7 s | After the last movement key, the commanded speed starts ramping down at 0.3 m/s². Space starts that ramp immediately. Measure coast and actual stopping distance. |
 | `CAN_TIMEOUT_MS` | 200 ms | The motor's own communication-loss protection (below) |
 | `WATCHDOG_S` | 0.5 s | The program's own watchdog (below) |
 | `FEEDBACK_STALE_S` | 0.5 s | A motor that has not answered for this long stops the program |
@@ -71,16 +73,15 @@ speeds. They never send positions or torques.
 
 ## How the programs stop the motors
 
-- **On exit, Ctrl-C or any error:** the `with Motors(...)` block always sends
-  zero speed, disables every motor, and closes the adapter. If that fails it
-  says so and tells you to press the stop button.
+- At startup the motion programs require fresh disabled feedback from every drive. They leave recorded faults for diagnosis and read back the 200 ms timeout before enabling. Check the timeout and USB loss on an unloaded restrained module. A fault-free software run alone cannot verify physical stop time.
+- On exit, Ctrl-C or an error, the program attempts zero speed, disable and adapter closure. Its normal completion message confirms the disable request was sent. Verify the physical stop before approaching. Use the physical power cut if communication or shutdown fails. The wheels can coast after disable or power loss.
 - **Program watchdog:** if the program sends no command for 0.5 s (it has
-  hung), a separate thread disables the motors and ends the program with
+  hung), a separate thread attempts to disable the motors and ends the program with
   exit code 3.
 - **Motor's communication-loss protection:** at start-up each motor's
   timeout register is set to 200 ms. If commands stop arriving for that long,
   for any reason (crashed laptop, pulled USB cable, stop button), the motor
-  stops itself and reports fault D, "communication lost". motorbridge writes
+  is expected to exit enabled mode and report fault D, "communication lost", while still powered. motorbridge writes
   this as Damiao register 9 (`TIMEOUT`) in units of 50 µs (Seeed's wiki gives
   the same unit), through `set_can_timeout_ms()`. It is **not** saved in the
   motor's memory, so it is set again every time a program starts.

@@ -2,7 +2,7 @@
 
 The [source CSV](bom.csv) lists the parts and tools for the LeGrosKiwi prototype. Each stage of the [build manual](instructions/index.html) uses the same list. Edit the CSV to update the generated lists.
 
-The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the 24–25 November 2026 prices. Totals include priced rows, before shipping, taxes and fabrication. [Side-lift CAD, alternatives and checks](docs/lift/README.md)
+The stage 6 stop-control allowances, stage 9 dock basket, stage 10 side-lift basket and mobile-power notes were reviewed on 1 December 2026. Other prices are from 24–25 November 2026. Totals include priced rows, before shipping, taxes and fabrication. [Side-lift CAD and checks](docs/lift/README.md) · [Wheel and battery compatibility](docs/footprint/chassis.md)
 
 ## How to read it
 
@@ -17,10 +17,10 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 |---|---|
 | Bought or ordered | $4,062.13 |
 | Buy for this stage | $637.64 |
-| Do not buy yet | $1,775.72 |
-| **Everything with a price** | **$6,475.49** |
+| Do not buy yet | $2,050.94 |
+| **Everything with a price** | **$6,750.71** |
 
-6 rows have no price yet and are not in these sums.
+7 rows have no price yet and are not in these sums.
 
 | Stage | Total with a price | Still to buy now |
 |---|---|---|
@@ -29,10 +29,10 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 | 3. Four wheel modules | $25.00 | $0.00 |
 | 4. Deck and first drive | $30.89 | $30.89 |
 | 5. Battery power | $581.75 | $581.75 |
-| 6. Stop button | $67.98 | $0.00 |
+| 6. Stop button | $234.98 | $0.00 |
 | 7. Raspberry Pi on board | $371.15 | $0.00 |
 | 8. Lidar | $74.99 | $0.00 |
-| 9. Charging dock | $393.62 | $0.00 |
+| 9. Charging dock | $501.84 | $0.00 |
 | 10. Lift | $814.60 | $0.00 |
 | 11. Arm and cameras | $2,284.35 | $0.00 |
 
@@ -56,7 +56,7 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Omni wheel, Nexus 152 mm double aluminium, 14085 | 4 | $83.47 | [RobotShop](https://www.robotshop.com/products/152mm-omnidirectional-wheel) | Bought or ordered | checked listing | The builder reports buying RobotShop part RB-Nex-10. RobotShop's listing looks like the Nexus 14085 but does not say so, which is why stage 2 starts by measuring one wheel before anything is printed. |
+| Omni wheel, Nexus 152 mm double aluminium, 14085 | 4 | $83.47 | [RobotShop](https://www.robotshop.com/products/152mm-omnidirectional-wheel) | Bought or ordered | checked listing | RobotShop explicitly identifies the ordered RB-Nex-10 as Nexus 14085. Its prose disagrees with Nexus on width. Use the maker's drawing and measure one wheel before printing. |
 | Bearings 6907-2RS, pack of 10 | 1 | $21.99 | [Amazon](https://www.amazon.com/dp/B09D2DRQ88) | Bought or ordered | checked listing | Four used. |
 | M3 x 10 countersunk screws, 160 | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B0GDWC5T1D) | Bought or ordered | checked listing | 24 used: motor to wheel mount. |
 | M3 x 25 socket head screws, 60 | 1 | $7.19 | [Amazon](https://www.amazon.com/dp/B0DJQGF665) | Bought or ordered | checked listing | 24 used: hub adapter to motor. |
@@ -82,7 +82,7 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
 | Plywood, 18 mm (3/4 in), 24 x 24 in | 1 | $15.89 | hardware store | Buy for this stage | no listing picked | Hardware-store plywood for the deck. Measure the thickness before fitting the wheel mounts, which assume 18 mm. |
-| 2 x 4 stud, 8 ft | 2 | $5.00 | hardware store | Buy for this stage | no listing picked | Stage 4's two long blocks, stage 5's stands and four battery blocks, stage 9's dock blocks. One 8 ft stud is not quite enough. |
+| 2 x 4 stud, 8 ft | 2 | $5.00 | hardware store | Buy for this stage | no listing picked | Stage 4 blocks, Stage 5 front/side battery stops and temporary rear stop, and Stage 9 dock blocks. Make two 130 × 20 × 10 mm flat birch runners from suitable deck/project scrap. The final dock stand and its two rear stop inserts replace the temporary rear block. |
 | Cable ties, small | 1 | $5.00 | hardware store | Buy for this stage | no listing picked |  |
 | Drill and a 5.5 mm bit (7/32 in is the nearest inch size) *(tool)* | 1 |  |  | Buy for this stage | no listing picked | Skip if you have them. |
 | Saw for plywood, square, tape measure, pencil, awl, sandpaper, string, a scrap board to drill into *(tool)* | 1 |  |  | Buy for this stage | no listing picked | Skip what you have. |
@@ -96,15 +96,15 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 | Battery monitor, Victron SmartShunt 500 A (thin red lead with fuse is in its box) | 1 | $100.30 | [Amazon](https://www.amazon.com/dp/B0856PHNLX) | Buy for this stage | checked listing |  |
 | Fuse block, Blue Sea 5025, 6 circuits with negative bus | 1 | $37.40 | [Amazon](https://www.amazon.com/dp/B000THQ0CQ) | Buy for this stage | checked listing |  |
 | Main switch, Blue Sea m-Series on/off | 1 | $27.56 | [Amazon](https://www.amazon.com/dp/B00445KFZ2) | Buy for this stage | checked listing |  |
-| Main fuse holder with 40 A fuse, Scosche | 1 | $12.99 | [Amazon](https://www.amazon.com/dp/B072JHSW5J) | Buy for this stage | checked listing | Its wire clamps are not confirmed on the real part. |
-| Blade fuse assortment, 1 to 40 A | 1 | $7.19 | [Amazon](https://www.amazon.com/dp/B0B18NVT5Z) | Buy for this stage | checked listing | The 15 A fuse for the wheels; 5, 10 and 20 A for later stages. |
+| Main fuse holder with 40 A fuse, Scosche | 1 | $12.99 | [Amazon](https://www.amazon.com/dp/B072JHSW5J) | Buy for this stage | checked listing | Candidate only. Verify DC voltage rating of holder and fuse, fuse interrupt rating at the pack fault current, and clamp suitability before purchase or connection. |
+| Blade fuse assortment, 1 to 40 A | 1 | $7.19 | [Amazon](https://www.amazon.com/dp/B0B18NVT5Z) | Buy for this stage | checked listing | 15 A shown for the unloaded distribution branch. Size the mobile wheel protection to the qualified supply and weakest conductor or contact. Keep raw pack leads isolated from motors. |
 | 8 AWG silicone wire, 10 ft red and 10 ft black | 1 | $23.99 | [Amazon](https://www.amazon.com/dp/B0BYJRDT19) | Buy for this stage | checked listing | The five heavy leads use about 1.7 m; the rest is for stages 6 and 9. |
 | 14 AWG silicone wire, 20 ft red and 20 ft black | 1 | $19.98 | [Amazon](https://www.amazon.com/dp/B01AO7586O) | Buy for this stage | checked listing | Branches from the fuse block. |
 | 8 AWG lugs: 2 with 5/16 in (M8) holes, 4 with 3/8 in (M10) holes, 2 with #10 holes | 1 | $12.00 | not picked | Buy for this stage | no listing picked | The crimper kit below has 78 lugs but its listing does not give hole sizes. Buy these only if the kit lacks them. |
 | Insulated ring terminals, blue (16 to 14 AWG), #8 hole | 1 | $8.00 | not picked | Buy for this stage | no listing picked | Two used at the fuse block. |
 | Battery strap, 1 in x 48 in | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B0D46WHNXS) | Buy for this stage | checked listing |  |
 | Strap loops, 1 in, stainless | 1 | $5.82 | [Amazon](https://www.amazon.com/dp/B0GQ3PYQN6) | Buy for this stage | checked listing | Two used. |
-| Wood screws, 4 x 50 mm | 1 | $6.00 | hardware store | Buy for this stage | no listing picked | Eight for the battery blocks, plus the strap loops and the three power parts. |
+| Wood screws, 4 x 50 mm | 1 | $6.00 | hardware store | Buy for this stage | no listing picked | Candidate for wood stops. Fit the strap eyes, runners and electrical equipment with fixings matched to actual grip. Recess runner heads below the case, keep tips and washers clear of wheel cables and service envelope. |
 | Lug crimper with 78 lugs and heat-shrink, for 10 to 1/0 AWG *(tool)* | 1 | $23.79 | [Amazon](https://www.amazon.com/dp/B0BCDSNWKS) | Buy for this stage | checked listing |  |
 | Ratchet crimper for insulated terminals *(tool)* | 1 | $20.00 | not picked | Buy for this stage | no listing picked |  |
 | Multimeter *(tool)* | 1 |  |  | On hand | checked listing |  |
@@ -114,12 +114,14 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Contactor, 24 V coil, 100 A, sealed (HCZ02-100F-24P) | 1 | $27.99 | [Amazon](https://www.amazon.com/dp/B0F6C17P91) | Do not buy yet | not settled | One rating only, and its terminal sizes are not confirmed. The alternative is TE's LEV100A5ANG at $108.03 from DigiKey. The choice is made when stage 6 is written. |
-| Emergency-stop button, 22 mm, two normally closed contacts, pack of 2 | 1 | $11.99 | [Amazon](https://www.amazon.com/dp/B07R8PTTDX) | Do not buy yet | checked listing |  |
+| Contactor, 24 V coil, 100 A, sealed (HCZ02-100F-24P) | 1 | $27.99 | [Amazon](https://www.amazon.com/dp/B0F6C17P91) | Do not buy yet | not settled | Historical candidate. DC breaking and linked feedback remain unverified. The TE LEV100A5ANG alternative has no auxiliary contact. Qualify redundant final DC switching and external-device monitoring before selecting either. |
+| Emergency-stop button, 22 mm, two normally closed contacts, pack of 2 | 1 | $11.99 | [Amazon](https://www.amazon.com/dp/B07R8PTTDX) | Do not buy yet | checked listing | Verify direct-opening contacts and mechanical latch on the actual device. Both NC channels feed the hardwired safety monitor. |
 | Inline blade fuse holder, for the 5 A logic fuse | 1 | $6.00 | not picked | Do not buy yet | no listing picked |  |
 | 18 AWG wire, red and black | 1 | $12.00 | not picked | Do not buy yet | no listing picked | Coil and logic wiring here and in stage 7. |
 | 8 AWG lugs to fit the contactor's studs | 2 |  | not picked | Do not buy yet | not settled | Size known only when the contactor is in hand. |
-| Diodes 1N4007 and resistors 100 k and 10 k, small pack | 1 | $10.00 | not picked | Do not buy yet | no listing picked | One diode across the contactor coil. |
+| Diodes 1N4007 and resistors 100 k and 10 k, small pack | 1 | $10.00 | not picked | Do not buy yet | no listing picked | Resistors are candidate diagnostic bus-divider values. Use each selected coil manufacturer's suppression arrangement and measure turn-off time. A plain diode can delay contact opening. |
+| Two-channel emergency-stop monitoring relay, DOLD UF6925-22-DC8-36 | 1 | $167.00 | [AutomationDirect](https://www.automationdirect.com/adc/shopping/catalog/safety/safety_relay_modules/2-channel_e-stop_-z-_safety_gate_relays/uf6925-22-dc8-36) | Do not buy yet | checked listing | Reference candidate only. 8–36 V DC, 140 g. Configure monitored manual RESET and cross-fault detection. A separate hardwired START and monitored final contactors are required. Stage 6 requires a validated circuit. |
+| Monitored RESET and separate physical START, contactor feedback and mounting parts | 1 |  | not picked | Do not buy yet | not settled | Allow for pushbuttons, anti-repeat/zero-voltage START circuit, monitored final switching devices and feedback, DIN mounting, terminals and leads. Additional hardware and price depend on the validated Stage 6 design. The mass budget carries a provisional 100 g controls allowance and must be reweighed. |
 
 ## Stage 7: Raspberry Pi on board (instructions not written yet)
 
@@ -145,11 +147,16 @@ The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Charger, Mean Well NPB-450-24 | 1 | $134.90 | DigiKey | Do not buy yet | checked listing | Set to 28.0 V. |
-| Charging connector, robot side, TE 2399991-1 | 1 | $77.18 | DigiKey | Do not buy yet | checked listing | Buy only after the charger has been tested on the bench. |
-| Charging connector, dock side, TE 2399992-1 | 1 | $74.57 | DigiKey | Do not buy yet | checked listing |  |
-| Contacts for the TE connector, power and signal | 1 | $20.00 | DigiKey | Do not buy yet | no listing picked | Sold separately. Exact part numbers and counts are settled when stage 9 is written. |
-| Crimp tool for the TE connector's contacts | 1 |  | not picked | Do not buy yet | not settled | TE's contacts may need TE's own tool. Not checked. |
+| Charger, Mean Well NPB-450-24 | 1 | $134.90 | [DigiKey](https://www.digikey.com/en/products/detail/mean-well-usa-inc/NPB-450-24/22119249) | Do not buy yet | checked listing | Bench-test pack-only at 28.8 V two-stage fixed CC/CV. Verify actual pack, output, inhibit and reverse block before integration. Drives need qualified supplies. |
+| Charging connector, robot side, TE 2399991-1 | 1 | $98.65 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2399991-1/16718087) | Do not buy yet | checked listing | Reference CAD. Defer until charger and lower-cost rear docking fixture trials. |
+| Charging connector, dock side, TE 2399992-1 | 1 | $101.02 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2399992-1/16718105) | Do not buy yet | checked listing | Floating plug. Stage 9 TE prices reviewed 2026-12-01. |
+| TE 2390328-1 robot power socket | 2 | $11.59 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2390328-1/16681003) | Do not buy yet | checked listing | 10 AWG crimp for the reference design. |
+| TE 2390329-1 station power pin | 2 | $16.89 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2390329-1/17878782) | Do not buy yet | checked listing | 10 AWG crimp for the reference design. |
+| TE 794192-1 rear signal plug housing | 2 | $2.36 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/794192-1/332860) | Do not buy yet | checked listing | One on each side of the TE assembly. |
+| TE 1-794219-0 signal crimp socket | 8 | $0.68 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-794219-0/1860732) | Do not buy yet | checked listing | Four populated signal positions per side, 22–26 AWG. |
+| Qualified crimps or borrowed tooling for the TE reference harness *(tool)* | 1 |  | [DMC](https://dmctools.com/m305) | Do not buy yet | not settled | Get a quote for four terminated power leads and eight signal crimps. Specified power tool M305 plus TP1846 positioner lists at $1900 new. Labor and tooling excluded from total. |
+| Pololu 5230 isolated 3.3 V charge-branch current sensor | 1 | $8.95 | [Pololu](https://www.pololu.com/product/5230) | Do not buy yet | checked listing | Reads actual connector current before undocking. Cross-check with a calibrated meter. |
+| D2F-01FL2-D microload SPDT roller switch for station full-seat pilot | 1 | $4.23 | [DigiKey](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2F-01FL2-D/368436) | Do not buy yet | checked listing | Separate normally open cam switch in the remote-enable circuit. Verify switching current and release timing. |
 | Ideal diode module, 50 A, 9 to 80 V | 1 | $13.99 | [Amazon](https://www.amazon.com/dp/B0DDJFBF3B) | Do not buy yet | not settled | Thinly reviewed. Needs a bench test at 15 A. |
 | Inline fuse holder for the 20 A charge fuse | 1 | $6.00 | not picked | Do not buy yet | no listing picked |  |
 | 10 AWG wire, red and black, 1 m each | 1 | $12.00 | not picked | Do not buy yet | no listing picked | The connector's power contacts take 10 or 8 AWG only. |

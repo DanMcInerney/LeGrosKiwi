@@ -1,0 +1,20 @@
+{
+  "source": "https://www.nexusrobot.com/wp-content/uploads/2016/08/14085.zip",
+  "step_sha256": "d162ae9a9f608117e871163d0ae23f073483809ba0610d88400c85cbf4c5ea15",
+  "rollers": 28,
+  "phase_step_deg": 0.07142857142857142,
+  "phase_extent_deg": 25.714285714285715,
+  "radial_mm": [
+    76.19999999999875,
+    76.20000000000003
+  ],
+  "axial_mm": [
+    -9.500001689087041,
+    9.500001689063863
+  ],
+  "tangential_mm": [
+    -1.3039638755429905e-05,
+    1.3039675000214856e-05
+  ],
+  "max_single_chassis_axis_shift_mm": 6.717523785717574
+}

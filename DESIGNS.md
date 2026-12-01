@@ -5,7 +5,7 @@ The current retail side-mast design and its calculations are in the [side-lift e
 > **A decision record, not a current document.** This is the comparison of 2026-11-24 that chose the layout. The build has moved on since; for anything current use [BUILD.md](BUILD.md) (dimensions and parts), [BOM.md](BOM.md) (what to buy and prices), [WIRING.md](WIRING.md) (electrics and charging) and [SOFTWARE.md](SOFTWARE.md). Changes since this was written:
 > - The December DM side lift uses a 2.0 N·m StepperOnline 23HS30-5004D-E1000-B280 and a four-block carriage. The original comparison below used a different axis.
 > - The current arm shelf uses aluminum plate and square tubes. The dock concept keeps the wood funnel and wall marker.
-> - The charger is set to 28.0 V; "docked" is a wire loop through the connector, not charge current; a battery monitor and a charge-stop relay were added.
+> - The current charging study uses a 28.8 V two-stage pack profile for bench qualification, a seated pilot and a separate current measurement. The proposed LiTime battery can exceed the 28 V wheel-drive maximum. [Revised charging circuit](WIRING.md#charging-dock) · [Chassis and dock review](docs/footprint/README.md)
 > - Design C's reach and balance figures are in BUILD.md; the A and B figures here are as they were.
 >
 > Statements below that would now mislead are corrected in place and marked *(corrected)*.
@@ -62,7 +62,7 @@ Same layout in both designs:
 | Fact | Value | Source |
 |---|---|---|
 | Price | $164.98, out of stock, back about 2 December 2026 | vendor page, 2026-11-24 |
-| Supply | 24 V DC, so it runs straight off the battery | vendor page |
+| Supply | 24 V DC regulated. Qualify the supply and regenerative-energy path on the actual machine | vendor page |
 | Travel | 648 mm (25.5 in) | vendor page |
 | Height | 597 mm retracted, 1,245 mm extended | vendor page |
 | Speed | 40 mm/s unloaded, 30 mm/s at full load | vendor page |
@@ -145,7 +145,7 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 
 **Magnetic connectors are the wrong tool here.** The research found three problems:
 - The well-made ones (Rosenberger RoPD) must not be connected or disconnected under load.
-- The cheap magnetic pogo connectors are rated to about 28 to 30 V. That is too low for the 48 V robot and marginal for the 24 V one, which charges at 28.0 V *(corrected)*.
+- The cheap magnetic pogo connectors are rated to about 28 to 30 V. That is too low for the 48 V robot and marginal for the 24 V one, whose proposed pack can reach 29.2 V.
 - All of them tolerate only a few millimetres of misalignment.
 
 **What works unattended is a funnel, wide contacts, and contacts that stay dead until the robot is seated.**
@@ -155,7 +155,7 @@ If the first build is A and the column wobbles too much, the mast is the fallbac
 | Contacts | TE Connectivity blind-mating AMR charging connector: receptacle 2399991-1 on the robot, plug 2399992-1 on the dock. 40 A, rated to 100 V, tolerates ±15 mm sideways, has 8 signal pins. | about $85 + $87.35 |
 | Alignment | V-funnel on the dock, 98 mm wide at the throat and 178 mm at the mouth, made of two wood blocks *(corrected; this said a printed funnel about 60 mm wide at the mouth)*. Dock screwed to the wall or floor. | about $20, estimate |
 | Finding the dock | AprilTag about 150 mm square above the dock, seen by a rear camera | $16.31 camera |
-| Charger, 24 V | Mean Well NPB-450-24, 13.5 A, set to its 28.0 V preset *(corrected)* | $134.90 |
+| Charger, 24 V | Mean Well NPB-450-24, 13.5 A model, qualify a 28.8 V two-stage profile and pack-appropriate current | $134.90 |
 | Charger, 48 V | Mean Well NPB-450-48NFC, 6.8 A, LiFePO4 preset at 58.4 V | $147.80 |
 | Dead-until-seated | Loop the charger's remote-on input through two of the connector's signal pins. The charger only turns on when the robot closes the loop. | wire |
 | Robot side | Ideal-diode controller (LTC4359 class) and fuse, so the robot's own contacts carry no battery voltage | about $25, estimate |

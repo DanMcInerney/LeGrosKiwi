@@ -1,0 +1,1036 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeGrosKiwi · Chassis footprint study</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f5;color:#1a3035;font:17px/1.58 system-ui,sans-serif}
+header{border-bottom:1px solid #bfcbc7}nav,main{max-width:1140px;margin:auto;padding:18px clamp(18px,4vw,54px)}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}nav strong{margin-right:auto}a{color:#006563;text-underline-offset:.17em}
+article{padding:16px 0 34px;border-bottom:1px solid #bfcbc7}h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(36px,5vw,65px);margin:.52em 0}
+h2{font-size:clamp(26px,3.4vw,37px);margin-top:1.5em}p,li{max-width:88ch}p:has(img){max-width:100%}
+img{width:auto;max-width:100%;height:auto;display:block}table{border-collapse:collapse;width:100%;font-size:.9em}
+.scroll,pre{overflow-x:auto}td,th{text-align:left;vertical-align:top;padding:.58em .68em;border-bottom:1px solid #ced6d0}th{background:#e6ece6}
+pre{background:#e9eeea;padding:1em}li+li{margin-top:.5em}a:focus-visible{outline:2px solid #006563}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><header><nav aria-label="Engineering chapters"><strong>LeGrosKiwi</strong><a href="#README">Decision</a> <a href="#fit">CAD layouts</a> <a href="#mass">Mass ledger</a> <a href="#balance">Wheel loads</a> <a href="#arm">Arm torques</a> <a href="#chassis">Chassis wiring</a> <a href="#docking">Charging dock</a></nav></header><main><article id="README"><h1>How small can LeGrosKiwi get?</h1>
+<p><strong>I would build the first chassis at 24 × 24 inches. If 2 inches of doorway clearance matters, I would prototype 24 inches front to back by 22 inches wide.</strong> Both keep the ordered wheels, motors and the 45° corner cuts. The rectangle saves 50.8 mm of width. Moving the mast left and rearranging the battery and electronics also puts more weight on its lightest wheel than the serviced 24-inch square during a modeled stop. Cutting 2 inches from <em>both</em> sides produced a robot that can unload a wheel while parked.</p>
+<p>The rectangle also answers a less obvious workshop question. With the arm folded forward, the original robot is <strong>770 × 610 mm</strong>. The rectangle is <strong>771 × 559 mm</strong>. The 22-inch square is <strong>770 × 559 mm</strong> too. Shortening the plywood pushes the arm mount forward to clear everything behind it. The square then needs <strong>983 mm</strong> to spin about its center, versus <strong>934 mm</strong> for the rectangle and <strong>931 mm</strong> for the original. You gain more in a doorway by keeping the extra length. Allow clearance for steering, protruding plugs and objects in the gripper. <a href="#fit">Layout and dock fit</a> · <a href="fit.json">CAD placements</a> · <a href="balance-headlines.csv">Wheel loads for each configuration</a></p>
+<p><img alt="Folded 24 × 22 in LeGrosKiwi rendered from the compact mechanical STEP and Seeed's DM arm meshes" src="compact-folded.png" /></p>
+<p>The compact render shows the model in its parking pose and the space reserved for the electronics. The rear station uses the mechanically modeled TE reference mount. The proposed Anderson unit needs its own adapter and a clearance check. <a href="robot-24x22-folded.FCStd">Folded compact robot in FreeCAD</a> · <a href="concept-24x22.step">24 × 22 mechanical STEP</a> · <a href="concept-24x24-serviced.step">24 × 24 STEP with battery runners</a> · <a href="fit-plan.png">Dimensioned plan</a></p>
+<h2>What happens with a weight at arm's length?</h2>
+<p>We raised the mounting face to <strong>900 mm</strong> and extended Seeed's actual DM model until the gripper tool frame was 794 mm from its yaw axis. We applied <strong>1.5 kg at that point</strong>, turned the arm through different headings, and separately turned the simulated braking force. A front-right pick leaves the rear-left wheel very lightly loaded. The rotor direction, roller row and even how much the plywood twists now matter.</p>
+<p><img alt="Full-reach engineering render of LeGrosKiwi with the gripper load and joint torques" src="full-reach.png" /></p>
+<p>The shoulder demands <strong>28.7 N·m</strong> including the wrist camera, bracket and lead. Uniformly reducing the modeled arm mass to Seeed's approximate catalogue weight yields <strong>26.8 N·m</strong>. The motor is rated for 9 N·m and peaks at 27 N·m. Seeed quotes 1.5 kg <strong>without the gripper</strong> and recommends 70% reach. Use restrained surrogate weights to test this chassis load. For a useful counter pick, bringing the robot 62 mm closer and changing the wrist angle took the simulated shoulder from 9.59 to <strong>8.16 N·m</strong> holding 0.5 kg at the same height. <a href="#arm">Arm poses and torque calculations</a> · <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed arm</a> · <a href="https://wiki.seeedstudio.com/damiao_series/">Damiao motor ratings</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Deck, length × width</th>
+<th style="text-align: right;">Nominal parked margin to tipping edge</th>
+<th style="text-align: right;">Lightest parked wheel, nominal / adverse</th>
+<th style="text-align: right;">First wheel unload in a level stop, nominal</th>
+<th style="text-align: right;">Lightest wheel at 0.5 m/s², nominal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 × 24 in, supported battery</td>
+<td style="text-align: right;">116 mm</td>
+<td style="text-align: right;">29.2 / 12.8 N</td>
+<td style="text-align: right;">0.635 m/s²</td>
+<td style="text-align: right;">6.2 N</td>
+</tr>
+<tr>
+<td>23.5 × 23.5 in</td>
+<td style="text-align: right;">112 mm</td>
+<td style="text-align: right;">23.9 / 7.4 N</td>
+<td style="text-align: right;">0.506 m/s²</td>
+<td style="text-align: right;">0.3 N</td>
+</tr>
+<tr>
+<td>23 × 23 in</td>
+<td style="text-align: right;">112 mm</td>
+<td style="text-align: right;">19.9 / 3.4 N</td>
+<td style="text-align: right;">0.411 m/s²</td>
+<td style="text-align: right;">0.0 N</td>
+</tr>
+<tr>
+<td>22.5 × 22.5 in</td>
+<td style="text-align: right;">108 mm</td>
+<td style="text-align: right;">20.1 / 3.3 N</td>
+<td style="text-align: right;">0.399 m/s²</td>
+<td style="text-align: right;">0.0 N</td>
+</tr>
+<tr>
+<td>22 × 22 in</td>
+<td style="text-align: right;">96 mm</td>
+<td style="text-align: right;">15.2 / 0.0 N</td>
+<td style="text-align: right;">0.293 m/s²</td>
+<td style="text-align: right;">0.0 N</td>
+</tr>
+<tr>
+<td><strong>24 × 22 in</strong></td>
+<td style="text-align: right;"><strong>108 mm</strong></td>
+<td style="text-align: right;"><strong>35.0 / 18.5 N</strong></td>
+<td style="text-align: right;"><strong>0.713 m/s²</strong></td>
+<td style="text-align: right;"><strong>10.5 N</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The table includes candidate-specific runners, retention and tray hardware at their proposed locations. The 23.5-inch square's 0.3 N at the stop corresponds to less than 30 g on a scale. Adverse means the least favorable combination of the two actual Nexus roller rows on each wheel and an assumed diagonal preload of ±2% of robot weight. This allows for imperfect contact on four wheels. In that sensitivity, <strong>every candidate can lose a contact in a 0.5 m/s² level stop</strong>. The serviced square and the rectangle fall to <strong>0.30 and 0.32 m/s²</strong>, respectively, of available braking on a 3° downhill with the arm extended, assuming friction 0.30 and 3 N·m per wheel. Park for raised work and fold and lower the arm before traveling. <a href="#balance">All eight layouts, gradients, roller geometry and hardware sensitivities</a></p>
+<p><img alt="Lightest wheel while parked and braking across five squares and three rectangles" src="wheel-loads.png" /></p>
+<p>A gentle vertical pickup is easier on the base than pulling sideways on something stuck. With the proposed mounts included, accelerating the 1.5 kg object upward at 1 m/s², with the other masses still, takes the parked rectangle's minimum nominal wheel load from 35.0 to <strong>33.2 N</strong>. At the same 1,041 mm tool height, about <strong>21 N of side force</strong> in the most unfavorable direction can unload a wheel on the rectangle. On the 22-inch square that figure is only <strong>8.7 N</strong>. These are moment-balance estimates before accounting for slip, yaw, moving-link inertia or impact. <a href="balance.json">Pickup and horizontal-force calculations</a></p>
+<p><strong>How far could the outline shrink on paper?</strong> Holding the serviced 24-inch robot's mass distribution fixed, a square loses nominal four-wheel contact when parked at about <strong>511 mm</strong> and reaches ideal static tip at <strong>378 mm</strong>. The corresponding four-contact size for a 0.5 m/s² level stop is <strong>589 mm</strong> nominal, or <strong>648 mm</strong> in the roller and preload sensitivity. Real smaller layouts move the mast and battery. In the CAD packaging search with the existing corner hardware, the electronics stacked and the guides narrowed, about <strong>552 mm</strong> was the lower square packaging bound. That leaves essentially no room for fabrication tolerance. The 22.5-inch square has only 3.3 N of parked wheel reserve with the proposed mounting hardware. Putting the supplier's 2.6 kg guide-kit discrepancy on the mast takes that reserve to about 1.0 N. Weigh the guide kit before relying on it. <a href="#balance">Wheel-load thresholds</a> · <a href="#fit">Physical clearances and the required changes</a></p>
+<h2>Follow the weight through the machine</h2>
+<p>The part-by-part estimate for the original base is <strong>56.05 kg empty in the original component positions</strong>. Folded low, its center is <strong>35.1 mm forward, 70.9 mm right and 388.8 mm above the floor</strong>. The fixed mast and its drive weigh nearly 20 kg. Even the 9.6 kg battery, shifted 60 mm left, cannot center the load. With the full-reach test weight, the serviced square weighs 57.63 kg and the center rises to <strong>536 mm above the floor</strong>. The register covers 342 CAD entries, 11 articulated body entries, 184 signed corrections and all 163 procurement lines, including which spares, tools and station components stay off the robot. <a href="#mass">Mass and assumptions</a> · <a href="mass-ledger.csv">Every mass and position</a> · <a href="mass-bom.csv">Purchase lines mapped to installed quantities</a></p>
+<p><img alt="Plan view of component masses, the folded center of gravity and its raised full-reach orbit, alongside masses of the assemblies" src="mass-distribution.png" /></p>
+<p><strong>Check the original deck before bolting the pack down.</strong> Its modeled case and some wheel-pod bolt heads share space. Support the pack on runners that clear the installed washers and bolt heads, and leave room for the dock connector leads. On the serviced 24-inch STEP the pack sits 3.0 mm above the modeled head stack, with 30.7 mm for the connector tail.</p>
+<p><strong>The compact layout requires a fresh deck and physical fit checks.</strong> It moves the mast and battery, stacks the two service trays, lifts the pack off wheel-pod bolt heads and relieves the outer tips of the dock guides. The two 230 × 120 × 60 mm electronics volumes remain packaging reservations. The proposed Blue Sea 6006 switch is about 75 × 75 × 84 mm and needs its own accessible panel beside the pack. The lift drive is 116 × 69.2 × 26.5 mm and its manufacturer recommends a vertical mount for cooling. Its 69.2 mm face alone exceeds one tier's 60 mm height. The 500 A SmartShunt is 120 × 54 × 46 mm before lugs and cables. Lay out terminals, cable bends, fuse-cover removal and vents on the real deck before releasing hole patterns. The 1.6 kg Victron 24/24-17 converter checked in the chassis review measures 131 × 187 × 71 mm. It already exceeds the nominal tray in two dimensions, before adding a braking-energy sink. Allow for a separate mount or choose and qualify a smaller solution before cutting compact hardware. <a href="#chassis">Converter comparison</a> <a href="https://d2pyqm2yd3fw2i.cloudfront.net/files/resources/dimensioned_drawing/M_Switch_Knob.pdf">Blue Sea drawing</a> · <a href="https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf#page=4">CL57T manual</a> · <a href="https://www.victronenergy.com/media/pg/SmartShunt/en/technical-data.html">Victron dimensions</a></p>
+<h2>The wheels you ordered</h2>
+<p>Keep the four Damiao drives, four Nexus wheels, separate support bearings and 24 V bench supply. The order record also covers the CAN adapter and three 500 mm inter-wheel cables plus a spare. The first wheel is the place to check hub engagement, bearing fit, the wheel's 33 mm overhang, bolt-head clearance and room for both motor plugs. Confirm the part numbers on arrival. The build manual now distinguishes bench-powered Stages 1–4 from the stationary battery-distribution test in Stage 5. <a href="#chassis">Mechanical fit, cable pinout, protection and commissioning notes</a> · <a href="../../instructions/index.html">Revised build manual</a></p>
+<p><strong>Keep the raw LiTime pack off the wheel motor bus.</strong> The planned battery can reach 29.2 V. Damiao's V1.1 and V1.2 24 V wheel-drive manuals give 28 V maximum. A charger setting cannot resolve the motor's regenerative voltage rise when braking or when the BMS stops accepting current. A mobile supply needs both a qualified motor voltage over the pack's range and a way to absorb the returned energy. The first connector in the daisy chain carries all four drives. Verify current, voltage drop, connector temperature and peak rail voltage before driving on the floor. The stop design also needs a monitored hardware reset and a separate physical start. Releasing the mushroom must leave the contactor open even with a stuck Pico enable. <a href="https://github.com/dmBots/DM-J4310-2EC/tree/master/manual">Damiao drawings and manuals</a> · <a href="#chassis">Wheel electrical review</a> · <a href="../../WIRING.md">System wiring</a></p>
+<h2>How I would dock it</h2>
+<p><strong>Back into the station with the arm stowed.</strong> The rear already has the camera, the guide keel and a place for a passive wooden funnel. Try the geometry first with an unpowered <strong>$8.99</strong> preterminated PP30 cable and a floating fixture. For the autonomous prototype the Anderson blind-mate shells, power leads, guide hardware and pilot contacts total <strong>$81.44</strong> before the charger, current sensor, interlock, brackets, wiring and freight. Build a new adapter plate for the selected connector. Measure insertion and extraction forces, disable charge until fully seated, confirm charge current has stopped before separation and demonstrate repeatable capture on the actual floor. The checkout BOM retains the TE reference option from the released CAD. <a href="#docking">Dock comparison and priced parts</a> · <a href="../../WIRING.md#charging-dock">Charging circuit</a></p>
+<p>A front socket that the arm plugs itself into is within reach in both the original and 24 × 22 layouts. The sample arm path cleared the modeled neighbors. The problem is unplugging. With a 250 g cable handle and a 26 N extraction load, the 24 × 22 example calls for about <strong>13.0 N·m at the elbow</strong>, above its 9 N·m rating. A mechanical ejector, cable cradle and force-limited approach could make that a good arm experiment. With a base-driven dock, the robot could still recharge while the arm is off for servicing. <a href="#docking">Socket locations, extraction test and commercial dock precedents</a></p>
+<h2>What I would measure before cutting a smaller deck</h2>
+<ol>
+<li>Assemble one ordered wheel module. Weigh it with its printed parts, leads and all its hardware. Then weigh the actual rails, carriage, battery and electrical panels. Replace the corresponding allowances in the mass ledger.</li>
+<li>Put the chassis on four level, equal-height scales at the wheel contacts. Start stowed. Record front-left, front-right, rear-left and rear-right loads and repeat at several roller phases. Compare the sum against total mass and the fore/aft and left/right sums against the predicted center. With the surrogate fully extended front-right, the serviced 24-inch square predicts about 127 / 253 / 29 / 156 N on those four scales in that order. A scale that reads nearly zero is the important disagreement even if total mass matches.</li>
+<li>Use secured ballast and a restraint to reproduce the raised load moments. Measure the corner reactions before attempting a powered pick. Commission transport stowed and low. Log speed, stop distance, rail voltage and wheel slip on the intended floor before setting travel limits. A bench supply and the brake-energy path both need qualification for the requested maneuver.</li>
+<li>Clamp the dock mock-up at the real connector height. Test an offset approach and a deliberately partial seat with power disabled. Trace charge enable, pilot timing, branch current, release force and seating after removing drive torque. Those measurements decide whether the lower-cost Anderson interface earns a permanent bracket.</li>
+</ol></article><article id="fit"><h1>How small can the side-lift chassis be?</h1>
+<p><strong>A 22 × 22 in deck (558.8 mm per side) fits the repacked CAD model. Its wheel contact centers span 424.17 mm per side. A 24 × 22 in rectangle uses the same opening and retains 50.8 mm more front-to-rear wheel spacing.</strong> Both are about 771 mm long with the arm folded forward. On the rectangle, the full carrier and cable chain fit within the deck's bounding box and the folded center-pivot turning diameter is 934 mm. The square's chain bracket projects 36 mm ahead of its front edge and its folded turning diameter is 983 mm. These are prospective layouts for a fresh deck. <a href="balance.json">Raised-arm balance</a> · <a href="#arm">Maximum reach</a> · <a href="#docking">Dock designs</a></p>
+<p><img alt="Repacked 24 × 22 in footprint with the folded arm outline and rear dock guide detail" src="fit-plan.png" /></p>
+<h2>What the dimensions include</h2>
+<p>The 342-component side-lift assembly supplies the physical geometry. The tire, bearing, hub, motor and pod move as one unit at each corner. The two rail uprights, both stays, backers, carriage, shelf, arm, cameras, chain clips and cable bend move as one assembly. The arm is folded at the released zero-yaw park pose. The turning diameter is twice the farthest point from the deck center for a full in-place turn. The doorway column is the projected width of the entire folded robot at either sign of 3° yaw, before adding localization error, bumpers, panel tolerance or a driving margin. <a href="../../cad/out/consumer-lift/assembly-low.step">Source assembly</a> · <a href="../../cad/out/consumer-lift/robot-folded.FCStd">Folded reference model</a> · <a href="fit.json">Exact transforms and hull dimensions</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Deck and wheels, length × width (in)</th>
+<th style="text-align: right;">Upper carrier plus wheels, L × W (mm)</th>
+<th style="text-align: right;">Complete folded robot, L × W (mm)</th>
+<th style="text-align: right;">Folded turn Ø (mm)</th>
+<th style="text-align: right;">Doorway at 3° (mm)</th>
+<th>Packaging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 × 24</td>
+<td style="text-align: right;">610 × 610</td>
+<td style="text-align: right;">770 × 610</td>
+<td style="text-align: right;">931</td>
+<td style="text-align: right;">633</td>
+<td>Released coordinates</td>
+</tr>
+<tr>
+<td>23½ × 23½</td>
+<td style="text-align: right;">597 × 597</td>
+<td style="text-align: right;">770 × 597</td>
+<td style="text-align: right;">944</td>
+<td style="text-align: right;">621</td>
+<td>Single tier</td>
+</tr>
+<tr>
+<td>23 × 23</td>
+<td style="text-align: right;">597 × 584</td>
+<td style="text-align: right;">773 × 584</td>
+<td style="text-align: right;">962</td>
+<td style="text-align: right;">604</td>
+<td>Single tier</td>
+</tr>
+<tr>
+<td>22½ × 22½</td>
+<td style="text-align: right;">596 × 572</td>
+<td style="text-align: right;">771 × 572</td>
+<td style="text-align: right;">971</td>
+<td style="text-align: right;">595</td>
+<td>Stacked</td>
+</tr>
+<tr>
+<td>22 × 22</td>
+<td style="text-align: right;">595 × 559</td>
+<td style="text-align: right;">770 × 559</td>
+<td style="text-align: right;">983</td>
+<td style="text-align: right;">583</td>
+<td>Stacked</td>
+</tr>
+<tr>
+<td>24 × 23</td>
+<td style="text-align: right;">610 × 584</td>
+<td style="text-align: right;">777 × 584</td>
+<td style="text-align: right;">944</td>
+<td style="text-align: right;">608</td>
+<td>Single tier</td>
+</tr>
+<tr>
+<td>24 × 22</td>
+<td style="text-align: right;">610 × 559</td>
+<td style="text-align: right;">771 × 559</td>
+<td style="text-align: right;">934</td>
+<td style="text-align: right;">583</td>
+<td>Stacked</td>
+</tr>
+<tr>
+<td>23 × 22</td>
+<td style="text-align: right;">596 × 559</td>
+<td style="text-align: right;">771 × 559</td>
+<td style="text-align: right;">959</td>
+<td style="text-align: right;">583</td>
+<td>Stacked</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 22-inch square saves 16.0% of the original rectangular wheel footprint and 19.8% of the original chamfered plywood area. The 24 × 22 saves 8.3% of the wheel footprint and 10.3% of the plywood area. The backward shift of the front wheel axle on shorter decks is offset by having to move the mast forward to clear the rear pod and backer. This explains the nearly constant folded length.</p>
+<p><strong>Frozen wheel centers.</strong> With the released ±237.48 mm wheel contacts, the real tire tips still span 609.6 mm. Cutting only wood gives zero reduction in wheel-to-wheel width or length. The exported plate already has four 45° corner cuts. At each corner, each leg is 188.66 mm, the diagonal cut is 266.8 mm, the pod's outer face is flush with that cut, and the outer M5 hole row lies 18 mm inboard perpendicular to it. Its 5.5 mm hole leaves about 15.25 mm of plywood to the cut. Cutting farther along the pod face would remove flange support. When the whole wheel module moves, this local pattern stays the same. The half contact spacings are the half deck dimensions minus 67.32 mm. <a href="../../cad/params.py">Wheel dimensions</a> · <a href="../../cad/parts.py">Pod and corner geometry</a> · <a href="../../BOM.md">Ordered module hardware</a></p>
+<h2>Serviced 24 × 24 in reference</h2>
+<p>The service comparison uses a fresh 609.6 mm square blank with the same four corner cuts, wheel centers, lift, arm mounting axis and complete dock as the released square. Its folded envelope is <strong>770.1 × 609.6 mm</strong>, with a <strong>930.6 mm</strong> center-pivot turning diameter. This is the same footprint as the first row above. Its pack supports and connector clearance are the changes to compare against the narrower layouts. <a href="concept-24x24-serviced.step">Serviced 24-inch STEP</a> · <a href="fit.json">Serviced reference transforms</a> · <a href="step-check.json">Reimport and drill checks</a></p>
+<p>All positions below are millimeters relative to the wheelbase center, with x forward, y left and z above the floor.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Installed position and interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery</td>
+<td>Center (−130, +60), x −214 to −46, y −70 to +190, z 140 to 351. This retains the released +60 mm lateral offset. Moving the case 26 mm forward gives 30.7 mm behind the charge connector. The reserved straight tail uses 30.0 mm. Verify the delivered crimp body, insulated boot and bend.</td>
+</tr>
+<tr>
+<td>Two runners</td>
+<td>130 × 20 × 10 each. Right runner x −200 to −70, y −35 to −15. Left runner x −190 to −60, y +135 to +155. Both bear on z130 and support the case at z140. Each has 2,600 mm² contact at both ends of the load path. The nearest runner clears a wheel-bolt head gauge by 5.10 mm. The case clears the top of the 7 mm head-and-washer allowance by 3.00 mm. Secure the runners against migration and fit the strap and stops before moving the base.</td>
+</tr>
+<tr>
+<td>Front and side wood stops</td>
+<td>The front stop shifts 26 mm forward to x −46 to −16, y ±44.5. Both side stops shift 11.54 mm forward to x −142.96 to −53.96. Their lateral spans are −100 to −70 and +190 to +220. All run from deck z130 to 168, leaving 28 mm of case height restrained. The strap eyes sit on the side stops centered at x −98.46 and y −80/+200, bottom z168. Use dedicated strap fastenings with sufficient pullout capacity.</td>
+</tr>
+<tr>
+<td>Rear stop before the dock is fitted</td>
+<td>In Stage 5, the fourth wood block is a temporary rear retainer. Use x −244 to −214, y +15.5 to +104.5, z 130 to 168. Temporary pilot centers are (−229, +35) and (−229, +85). The block contacts the case, clears the nearest wheel head by 47.0 mm and leaves at least 21.53 mm of plywood between a temporary pilot rim and the final active holes. Remove this block when fitting the charging stand.</td>
+</tr>
+<tr>
+<td>Rear stop with the dock fitted</td>
+<td>Two 26 × 6 × 28 mm extensions of the stand occupy x −240 to −214, y −65 to −59 and +59 to +65, z 140 to 168. Both touch the stand and the battery's rear wall. This leaves the center open for the charging leads. The STEP shows their finished envelopes. Detail firm attachment or incorporate them into the stand before relying on them under braking.</td>
+</tr>
+<tr>
+<td>Electronics and lidar</td>
+<td>Both unrotated single-tier reservations rise 10 mm, giving z140 to 200. The left bay shifts 14 mm forward to (19,181), leaving 5 mm from the case. The right bay retains (173,−10). The lidar and riser center moves to (162.1,162.1), clearing the wheel fasteners. Actual device bodies, cooling, boot access and cable routes need equipment-level layout.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reimported model contains the 342 source components with a new drilled deck, two runners, two inserts and 16 circular keep-out gauges for the Stage 4 screw heads. All 38 active hole gauges cleared the wood. The two 12 mm-deep lidar pilots retained 6 mm of plywood beneath them. The nearest pair of active drill rims is 22.5 mm apart. The outer M5 and lift M8 rims have minimum edge distances of 15.24 and 38.79 mm respectively. The retained rear pod to inner stay backer gap is <strong>1.69 mm</strong>, and the tested worst skewed approach leaves <strong>7.31 mm</strong> to the original dock guides. Measure the as-built pod, backer, wheel runout and deflected deck before powered travel. <a href="../../tools/footprint_fit.py">Dimensioned source</a> · <a href="../../tools/footprint_check_step.py">STEP gauges and test method</a></p>
+<h2>Conditional lower limits</h2>
+<p>With the electronics bays in the single-tier orientations used here, the size search first found complete carrier/chain containment at about <strong>593 mm square (23.35 in)</strong>. Admitting forward chain-bracket overhang gave <strong>581 mm (22.87 in)</strong>. Stacking the two electronics bays, retaining the lateral chain envelope, and fitting 19 mm dock guides gave <strong>552 mm (21.73 in)</strong>. At 21½ inches the original connector stand tabs already cross the chamfer, and the untapered 19 mm dock guides crowd the pods. The stand width and rear-tab position alone require about 547.3 mm for full tab seating with these cuts. The stock 38 mm offboard guides meet the pods around 569 mm width with the robot centered. About 575 mm is needed for even 2 mm centered clearance.</p>
+<p>These are 0.1 mm numerical search brackets for a particular arrangement, followed by sensible round-up sizes. Dimensions on the delivered parts and jig errors matter at the millimeter level. The solver searches multiple local arrangements with fixed deck orientation and bolt interfaces. Rotating the battery, changing mount geometry or developing a different enclosure opens other possibilities. <a href="fit.json">Search results and active constraints</a></p>
+<h2>What moves on the 24 × 22</h2>
+<p>Coordinates use +x forward, +y left and floor z=0. The deck remains 18 mm thick, its top 130 mm above the floor. The wheel contact centers are (±237.48, ±212.08) mm. All four bearings, adapters and printed pods retain their original alignment. The nominal clearances under the pods and rear docking keel stay at 41.5 and 72 mm respectively. The drive wheels retain their 152 mm diameter, 38.4 mm width and 45° angles. <a href="../../cad/out/consumer-lift/geometry.json">Individual CAD shapes</a></p>
+<ul>
+<li><strong>Lift and arm.</strong> Move the entire mechanism 1.0 mm forward and 25.4 mm left. The arm axis becomes (206.0, 25.4) mm at 300 or 900 mm height. Both backers and all eight M8 deck holes follow. The least M8 drill-rim distance to the new perimeter is 39.5 mm. The closest pair of active deck drill rims is 22.5 mm apart. An original drilled sheet would leave only 1.42 mm between a new hole and a different existing hole. The fit uses fresh correctly placed holes. The R38 drag chain keeps its travel, clips and bend. Its rightmost edge has only 0.8 mm nominal inset from the wheel envelope, so an external cover, dress-out or tie head can set the final width.</li>
+<li><strong>Pack.</strong> The source already includes the 60 mm leftward shift. Keep that offset and move the case another 26 mm forward, to (−130, 60) mm. Two 130 × 20 × 10 mm runners support the case above the 7 mm reserved pod head/washer stack. The fit file gives their positions and clearance. The side stops and strap eyes move together along the sides. The eyes mount to the tops of the 38 mm side stops, with separate hardware for the strap pull. Two 26 mm extensions on the stand engage the rear face of the case. The original stand body left just 4.7 mm behind the illustrated connector. This arrangement leaves 30.7 mm for its wire exit. The modeled terminal/tool reservation covers the full battery top and 40 mm vertically. Match those allowances to the insulated lugs, actual connector tails and cable manufacturer's minimum bend radii. Position and proof-load the stops, runners and strap attachments on the real panel.</li>
+<li><strong>Electronics and lidar.</strong> The original two 120 × 230 × 60 mm allowances become one stack centered near (69,109) mm. The lower envelope spans z140–200, the upper z215–275. An open, removable tray and standoffs occupy the intervening 15 mm. The right bay rotates 90°. The lidar moves to (180,44) mm with its original scan height. The individual power devices, drive heat sink, boots and plug bodies require an equipment-level layout, cooling and cable-access check. Place the power terminals at the forward side of the accessible tray to retain the Stage 5 spanner access, and verify the lidar's actual blind sectors with the tray and wiring fitted. The new tray, runners, guide machining, retention hardware and dressed wiring have no individually weighed mass in the existing CAD ledger. <a href="#mass">Mass assumptions</a></li>
+<li><strong>Wiring.</strong> Existing modules and pockets preserve the motor socket mounting orientation. Adjacent motor separations shorten or stay the same. Lay the 500 mm Stage 4 leads along the underside, tie the extra length clear of the hubs and preserve strain relief at each plug. The swept tray and arm envelopes exclude rigid obstacles. The individual cable paths from the main fuse, drive and battery lugs, the plug's bend at full float and the cable-chain fill still need a physical mock-up. <a href="../../WIRING.md">Base wiring</a> · <a href="../../instructions/stage-04-deck-and-first-drive/index.html">Wheel cable routing</a></li>
+</ul>
+<h2>Dock capture</h2>
+<p>The stock guide is 38 mm thick. On the compact versions retain the original 89 mm height and the complete 117.05 mm inner guide face. Reduce the guide to 19 mm thick, then taper only its <strong>outer</strong> face to 8 mm at the mouth over the final 45 mm. Set the two original inner faces, keel and contact datum from the same jig. The straight clearance test translates the complete rear wheel assemblies through the final 140 mm against the dock baseboard and guides, with fixed yaw about the chassis center. Keel-to-guide contact serves alignment. The rear pod must clear the <em>outer</em> face independently.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Width and guide</th>
+<th style="text-align: right;">Minimum gap, centered and straight</th>
+<th style="text-align: right;">Minimum gap at either ±1° yaw and ±4 mm offset</th>
+<th style="text-align: right;">Lateral offset retaining 2 mm gap at ±1°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 in, released guides</td>
+<td style="text-align: right;">14.4 mm</td>
+<td style="text-align: right;">7.3 mm</td>
+<td style="text-align: right;">11.4 mm</td>
+</tr>
+<tr>
+<td>23½ in square, released guides</td>
+<td style="text-align: right;">9.9 mm</td>
+<td style="text-align: right;">2.9 mm</td>
+<td style="text-align: right;">5.2 mm</td>
+</tr>
+<tr>
+<td>23 in square, released guides</td>
+<td style="text-align: right;">5.4 mm</td>
+<td style="text-align: right;">0 in projection</td>
+<td style="text-align: right;">Centered gap under 2 mm</td>
+</tr>
+<tr>
+<td>22 in wide, 24 in long, constant 19 mm guides</td>
+<td style="text-align: right;">4.5 mm</td>
+<td style="text-align: right;">0 in projection</td>
+<td style="text-align: right;">Centered gap under 2 mm</td>
+</tr>
+<tr>
+<td>22 in wide, 24 in long, tapered guides</td>
+<td style="text-align: right;">13.7 mm</td>
+<td style="text-align: right;">6.1 mm</td>
+<td style="text-align: right;">8.1 mm</td>
+</tr>
+<tr>
+<td>22 in square, tapered guides</td>
+<td style="text-align: right;">13.7 mm</td>
+<td style="text-align: right;">6.6 mm</td>
+<td style="text-align: right;">8.6 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open CASCADE returned zero unexpected intersections in the nominally seated, repacked STEP assemblies. A separate test sampled five axial positions from seated to 140 mm out at 0° and ±1° yaw and 0 or ±4 mm offset. The smallest sampled <strong>three-dimensional</strong> pod-to-guide gaps were 5.36 mm on the 24 × 22 and 5.73 mm on the 22-inch square with tapered tips. With the released 38 mm guides they were 2.90 mm on the 23½-inch square and zero on the skewed 23-inch square and 24 × 23. These two skew poses intersect by 37.54 and 46.11 mm³, respectively. The horizontal table measures separation in the height band shared by the guide and the moving hardware. In 3D the closest pair can sit just above and below the guide's top edge.</p>
+<p>On the 24 × 22, the rear pod is 2.69 mm from the inner stay backer, and the front-right tread is 47.02 mm from the lower steel lift stop. The 22-inch square brings those gaps down to 2.03 mm and <strong>1.69 mm</strong>. Tread runout, deck twist and assembly tolerance could close either of the square's gaps. The practical fit depends on checking those loaded clearances before powered motion. <a href="concept-24x22.step">Round-tripped 24 × 22 concept STEP</a> · <a href="step-check.json">Named B-rep checks and docking offsets</a></p>
+<p>The rigid keel contacts an inner guide around ±11.3 mm at the fully seated axial position in the centered-yaw drawing. The bare pair of 38 mm guides intersects each rear pod by about 295 mm³ at 22 inches width. The revised tip's strength, screws and station hard stop need to withstand docking forces. The electrical connector's allowable offset and yaw, resilient capture, self-centering under drive friction, floor-induced pitch, and safe charge enable still require testing with the actual dock. <a href="#docking">Charge interface and bench acceptance</a> · <a href="step-check.json">Open CASCADE checks</a></p>
+<h2>How the fit was checked</h2>
+<p>The parametric screen projects the source triangulations into bounded horizontal height bands and looks for separating planes in eight directions. New cross-group pairs with interacting heights require 2 mm horizontal separation, or 5 mm around the electronics reservations. Rigid moving members also occupy the bands up to the top of travel. Eight M8 anchors, all sixteen pod holes, active battery stops, stand, keel and lidar pilots are checked against the new chamfered polygon. The solver accounts for the top-mounted M5 screws and broad washers from Stage 4. The baseline battery box overlaps their plan and starts at the released deck top. The 10 mm runners remove that contact in the repacked layouts. Deck constraints allow original hardware interfaces such as the stand sitting flush at the rear. The fold uses the actual reference triangles at the released park pose. Full extension and stability have separate models. <a href="fit.json">Fit and envelope data</a> · <a href="../../tools/footprint_fit.py">Part checks and source</a> · <a href="#arm">Raised-arm study</a></p>
+<p>From the repository, run these with the project Python environment. The folded pose uses the reference arm meshes exported by the existing consumer-lift CAD builder with its private-arm option. The optional STEP export carries the mechanical assembly and native arm mounting plate. A checkout with only the public files can recover the same 35 mesh objects from the native folded model. Open <code>cad/out/consumer-lift/robot-folded.FCStd</code> in FreeCAD and run the following in its Python console. Set the shell environment variable <code>KIWI_FOLDED_REFERENCE</code> to the resulting NPZ when running the project scripts.</p>
+<pre><code class="language-python">from pathlib import Path
+import numpy as np
+import tempfile
+mesh_file = Path(tempfile.gettempdir()) / &quot;kiwi-folded-reference.npz&quot;
+arms = [o for o in App.ActiveDocument.Objects if o.isDerivedFrom(&quot;Mesh::Feature&quot;)]
+assert len(arms) == 35
+arrays = {o.Label+&quot;__vertices&quot;: np.asarray([[v.x, v.y, v.z] for v in o.Mesh.Topology[0]]) for o in arms}
+arrays.update({o.Label+&quot;__faces&quot;: np.asarray(o.Mesh.Topology[1], dtype=int) for o in arms})
+np.savez_compressed(mesh_file, **arrays)
+print(mesh_file)
+</code></pre>
+<pre><code class="language-powershell">.venv/Scripts/python tools/footprint_fit.py
+.venv/Scripts/python tools/footprint_fit_plot.py
+.venv/Scripts/python tools/footprint_check_step.py
+.venv/Scripts/python tools/footprint_check_step.py --export docs/footprint/concept-24x22.step
+# Use FreeCAD's bundled Python and the arm arrays from cad/consumer_lift.py --private-arm.
+&amp; &quot;&lt;FreeCAD&gt;/bin/python.exe&quot; cad/freecad_export.py docs/footprint/concept-24x22.step --manifest cad/out/consumer-lift/geometry.json --arm-reference cad/out/consumer-lift/private/arm-low.npz --arm-offset-mm 1 25.4 0 --output docs/footprint/robot-24x22-folded.FCStd
+</code></pre></article><article id="mass"><h1>What the robot carries</h1>
+<p>The released 24 × 24 in side-mast model weighs <strong>52.32 kg</strong> with the mount down, arm folded and empty gripper. Replacing the electrical and cable estimates and accounting for omitted hardware gives <strong>56.05 kg</strong> in the reference configuration. Its estimated center of gravity is <strong>35.1 mm forward, 70.9 mm right and 388.8 mm above the floor</strong>. These coordinates use the floor point beneath the deck center as the origin, with positive y to the robot’s left. The mobile supply design and final packaging are open. A separate wheel supply and braking-energy assembly would increase the mass. <a href="mass-ledger.csv">Per-component ledger</a> · <a href="mass-groups.csv">Assembly totals</a> · <a href="mass-adjustments.csv">Signed changes</a> · <a href="mass-bom.csv">All 163 procurement lines</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Assembly, folded at 300 mm</th>
+<th style="text-align: right;">Released kg</th>
+<th style="text-align: right;">Adjusted kg</th>
+<th>Adjusted center x, y, z in mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed mast, drive, brackets, stationary cables and carrier</td>
+<td style="text-align: right;">19.26</td>
+<td style="text-align: right;">19.98</td>
+<td>65, −188, 664</td>
+</tr>
+<tr>
+<td>Battery, wood stops, strap, loops and their fasteners</td>
+<td style="text-align: right;">9.77</td>
+<td style="text-align: right;">9.86</td>
+<td>−155, +60, 234</td>
+</tr>
+<tr>
+<td>Moving shelf, trucks, crossbeams, overview camera and shelf electronics</td>
+<td style="text-align: right;">7.06</td>
+<td style="text-align: right;">7.30</td>
+<td>153, −116, 303</td>
+</tr>
+<tr>
+<td>Articulated arm, gripper, wrist camera, mount and distal lead</td>
+<td style="text-align: right;">5.10</td>
+<td style="text-align: right;">5.15</td>
+<td>203, 0, 456</td>
+</tr>
+<tr>
+<td>Four wheel modules, cables, wheel CAN and splitter</td>
+<td style="text-align: right;">4.40</td>
+<td style="text-align: right;">5.02</td>
+<td>2, 0, 79</td>
+</tr>
+<tr>
+<td>Deck electrical installation and distributed fixings</td>
+<td style="text-align: right;">2.20</td>
+<td style="text-align: right;">3.98</td>
+<td>56, −1, 161</td>
+</tr>
+<tr>
+<td>Cut 18 mm plywood deck</td>
+<td style="text-align: right;">3.66</td>
+<td style="text-align: right;">3.66</td>
+<td>0, 0, 121</td>
+</tr>
+<tr>
+<td>Onboard rear dock hardware and camera</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">0.86</td>
+<td>−270, −3, 166</td>
+</tr>
+<tr>
+<td>Lidar, riser and fitted interface</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.24</td>
+<td>154, +181, 185</td>
+</tr>
+<tr>
+<td><strong>Total before payload</strong></td>
+<td style="text-align: right;"><strong>52.32</strong></td>
+<td style="text-align: right;"><strong>56.05</strong></td>
+<td><strong>35, −71, 389</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed mast is more than twice the mass of the battery. At the folded pose it contributes about <strong>−3.75 kg·m</strong> of lateral first moment, while the pack and its restraints contribute <strong>+0.59 kg·m</strong>. Sliding the 9.6 kg pack left by another 10 mm would move the whole-robot center only 1.7 mm left, assuming clearance for the case, restraints and leads. The shelf group and articulated arm together carry about <strong>12.44 kg</strong> through the stroke before payload. Some of the carrier and flexible leads also change height with the lift. Their change in position is calculated from the two exported chain shapes. <a href="mass-groups.csv">Assembly totals</a> · <a href="balance.json">Pose and footprint calculations</a></p>
+<h2>Major purchased components</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: right;">Installed mass carried in the estimate</th>
+<th>Evidence and remaining uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LiTime Group 24 Bluetooth 24 V / 50 Ah</td>
+<td style="text-align: right;">9.60 kg</td>
+<td>BOM status is buy. LiTime specifies 21.15 lb and 260 × 168 × 211 mm. The 9.6 kg estimate uses the geometric center of the case. The cell layout and assembled balance point require measurement. <a href="https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery">LiTime US specifications</a></td>
+</tr>
+<tr>
+<td>Nexus omni wheels</td>
+<td style="text-align: right;">4 × 0.630 kg</td>
+<td>RobotShop identifies the ordered RB-Nex-10 as manufacturer number 14085. Seller and maker both list 630 g. The manufacturer specifies 29 mm axial width. <a href="https://www.robotshop.com/products/152mm-omnidirectional-wheel">RobotShop</a> · <a href="https://www.nexusrobot.com/product/6-inch152mm-double-aluminium-omni-wheel-basic-14085.html">Nexus 14085</a></td>
+</tr>
+<tr>
+<td>Damiao wheel actuators</td>
+<td style="text-align: right;">4 × 0.300 kg</td>
+<td>Ordered 24 V DM-J4310-2EC, consistent with Seeed’s v1.1. The quoted assembly includes gearbox, output, encoders and built-in driver. Remove the four 10 g CAD motor-output disks. Verify the revision on the boxes. <a href="https://wiki.seeedstudio.com/damiao_series/">Seeed actuator table</a></td>
+</tr>
+<tr>
+<td>Outboard pod bearings</td>
+<td style="text-align: right;">4 × ~0.080 kg</td>
+<td>Same-size SKF 61907-2RS1 is 80 g versus 39 g in the CAD. This is a dimensional analogue for the ordered 6907-2RS pack. Weigh four unpacked bearings. <a href="https://cdn.skfmediahub.skf.com/api/public/0901d19680416953/pdf_preview_medium/0901d19680416953_pdf_preview_medium.pdf#page=276">SKF bearing table</a></td>
+</tr>
+<tr>
+<td>VEVOR kit ZXDGTZHGR20-10001V0</td>
+<td style="text-align: right;">8.39 kg in CAD</td>
+<td>Includes two rails, four guide trucks, screw, flanged nut, nut housing and both bearing supports. VEVOR gives 11 kg net for its kit including a spare plum coupling and does not clearly identify a separate DSG16H. The <strong>~2.6 kg</strong> difference belongs in a right-mast sensitivity until unpacked components are weighed. Its distribution between fixed and moving parts also matters. <a href="https://www.vevor.com/linear-guide-rail-c_10531/2x-linear-rail-hgr20-1000mm-4x-blocks-ballscrew-rm1605-1000mm-bf12-bk12-cnc-set-p_010531549953">Selected VEVOR kit</a></td>
+</tr>
+<tr>
+<td>Lift motor, coupling, driver and regulator</td>
+<td style="text-align: right;">1.610 / 0.030 / 0.280 / ~0.180 kg</td>
+<td>Motor weight includes its brake, encoder and shaft. Cancel the separate 8.3 g CAD shaft. Replace the estimated coupling with the supplier mass. The CL57T mounts down at the deck, while the motor is over 1.2 m high. Mean Well lists 0.18 kg per unit under packing. <a href="https://www.omc-stepperonline.com/s-series-nema-23-closed-loop-stepper-motor-2-0nm-283-28oz-in-with-2-8nm-396-51oz-in-electromagnetic-brake-23hs30-5004d-e1000-b280">StepperOnline motor</a> · <a href="https://www.omc-stepperonline.com/8mm-10mm-flexible-jaw-coupling-25x30mm-cnc-stepper-motor-shaft-coupler-mh2530-8-10">Coupling</a> · <a href="https://www.omc-stepperonline.com/download/CL57T-V41_user_manual.pdf#page=3">CL57T manual</a> · <a href="https://www.meanwell.com/Upload/PDF/SD-15/SD-15-SPEC.PDF">Mean Well</a></td>
+</tr>
+<tr>
+<td>Seeed B601-DM arm and gripper</td>
+<td style="text-align: right;">5.079 kg before wrist camera</td>
+<td>Eight explicit link inertials sum to 4.9291 kg. The two finger links omit inertials. The released MuJoCo model infers 74.7 and 75.1 g from geometry. The manufacturer quotes about 4.5 kg for the arm. Keep link positions and masses for the pose calculations and weigh the actual arm with its mounted tool. The 25 g camera is already in the release. Add only a 42 g wrist bracket, screws and short lead allowance. <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed DM listing</a> · <a href="../../tools/check_consumer_lift.py">Articulated model</a> · <a href="mass-ledger.csv">Link ledger</a></td>
+</tr>
+<tr>
+<td>Pi 5 starter kit, DC converter and powered USB hub</td>
+<td style="text-align: right;">0.150 / 0.080 / 0.095 kg</td>
+<td>Ordered CanaKit PRO 8 GB with 128 GB card. The installed estimate covers the board, card, case, fan and heatsink. The kit AC adapter, HDMI cables and card reader stay with the bench. Fitted kit, converter and hub have separate assumed ranges of 0.10–0.24, 0.035–0.15 and 0.04–0.20 kg. <a href="https://www.canakit.com/canakit-raspberry-pi-5-starter-kit-turbine-black.html">CanaKit kit contents</a></td>
+</tr>
+<tr>
+<td>Fuse block, main switch, shunt and contactor</td>
+<td style="text-align: right;">0.25 / 0.29 / ~0.32 / ~0.18 kg</td>
+<td>Blue Sea gives unit weights for 5025 and 6006. The original SmartShunt 500 A product is budgeted from a distributor’s 0.324 kg net figure. The proposed Hiitio contactor family lists about 180 g. Contact hardware and installed terminations add mass. <a href="https://www.bluesea.com/products/5025">Blue Sea 5025</a> · <a href="https://www.bluesea.com/products/6006">6006</a> · <a href="https://www.victronenergy.com/meters-and-sensors/smart-battery-shunt">Victron</a> · <a href="https://www.bimblesolar.com/index.php?route=catalog%2Fvictron%2Fproduct&amp;sku=SHU050150050">Distributor net mass</a> · <a href="https://www.hiitio.com/wp-content/uploads/2023/10/HCZ02-100-Specification-V2.pdf">Hiitio</a></td>
+</tr>
+<tr>
+<td>Wheel jumpers and shelf carrier</td>
+<td style="text-align: right;">0.0525 / ~0.296 kg bare</td>
+<td>Three of four purchased 0.5 m PwrCAN cables are installed, at 35 g per pair. The carrier listing gives 0.31 kg per metre including ends. The released path is about 0.955 m. Add the three USB cables and arm supply pair by fixed, carrier and shelf segments. <a href="https://docs.m5stack.com/en/products/sku/A146">M5Stack</a> · <a href="https://makerstore.cc/product/us-hard-dragchain-1530/">Maker Store</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Electrical and mechanical omissions</h2>
+<p>Stage 6 carries a <strong>140 g DOLD UF6925-22-DC8-36</strong> monitoring relay and a provisional <strong>100 g</strong> for manual RESET, separate physical START, contactor-feedback wiring, interface and mounting hardware. Both centroids are provisionally at x +173, y −10, z 160 mm. The 180 g main contactor is budgeted separately. If the final feedback and load-interruption design requires a different contactor, extra contactors, or dedicated energy sinks, weigh the complete installed assembly and enter its actual location. The new relay and controls are planned purchases. <a href="https://cdn.automationdirect.com/static/manuals/safetyrelays/uf6925.pdf#page=17">DOLD net mass</a> · <a href="mass-bom.csv">Stage 6 BOM entries</a></p>
+<p>The two CAD electronics blocks were 1.0 and 1.2 kg. The audit first removes both. Individual entries cover the Pi, Pico, hub, two USB–CAN interfaces, arm and wheel separation boards, shunt, switch, contactor, fuses, brake electronics, cables and terminal hardware. The 5025 already contains a negative bus. A second 70 g bar is a provisional option near the battery. The separate 250 g Seeed braking-energy/stop module belongs to the arm branch. It is distinct from the 100 g chassis stop already on the mast. <a href="mass-adjustments.csv">Signed changes with coordinates and assumptions</a> · <a href="../../WIRING.md">Electrical layout</a></p>
+<p>The front electrical bay carries a <strong>0.60 kg mobile arm-supply provision</strong>. An actual 24 V/15 A buck-boost product weighs 0.6 kg, and a 24/24-17 A product weighs 1.6 kg. Those comparisons establish the scale of the enclosure, terminals and magnetics. The choice still depends on current, full-pack voltage and braking energy. A <strong>dedicated qualified wheel rail and braking-energy sink</strong> beyond the reference allowances could add roughly <strong>0.6–2.0 kg</strong>, with +1.0 kg at the front electrical bay used as a separate sensitivity. If the rails share qualified equipment, count that equipment once. The exact parts, fitted mass, location and price for wheel conditioning remain open. The purchased AC bench supply is external. <a href="https://www.victronenergy.com/upload/documents/Manual-Buck-Boost-DC-DC-converter-EN-ES-IT-PT-TR.pdf#page=13">Victron 15 A mass analogue</a> · <a href="https://www.victronenergy.com/media/pg/Orion-Tr_Smart_DC-DC_Charger_-_Non-Isolated/en/specifications--non-isolated-.html">24/24-17 A mass analogue</a> · <a href="../../WIRING.md">Wheel and arm power paths</a></p>
+<p>The 0.30 kg CAD carrier entry already included a moving loom. The audit removes it once, then adds the bare carrier and routed USB and power portions. The model also carries the two fixed 1.7 m motor and encoder leads, fixed limit and stop harness, battery and branch wire, VE.Direct cable, scanner interface, and rear camera lead. Loom positions use path or end-point averages. A spare cable or the remainder of a wire reel contributes zero operating mass. <a href="mass-adjustments.csv">Cable and electronics detail</a></p>
+<p>Each wheel gets six M3 motor-face screws, six M3 adapter screws, six M5 rim screws with inserts and four M5 deck joints with nuts and washers. The release represents the lift’s fasteners as solid head/shank and, for through bolts, simplified nut envelopes. Count missing washers and four chain-end joints separately. The special M2 and slotted M3 switch fastener solids already include washers. Six spare/fit-dependent M6 washers and two spare M3 washers stay out of the nominal total. Plywood, plate, tube, PETG and stud entries use the cut or printed component, with the three battery stops shown in the released side mast. A fourth loose stop, two spare lumber stands, a spool and full fastener boxes would all distort the result. <a href="mass-bom.csv">Installed quantity for each BOM row</a> · <a href="../../cad/consumer_lift.py">Lift fastener construction</a></p>
+<p>Rear camera, robot receptacle, its stand, contacts, current sensor, charge holder and diode, and the keel underneath the deck travel with the robot. The station’s base, funnels, floating plug, full-seat switch and charger stay behind. The leader arm and table clamps remain at the bench. The service pin and keeper are hand-inserted at high park. Add roughly 30 g wherever they are stored if carried. The normal finger gripper is included. Swapping in the soft gripper requires the installed change in tool mass and CG. <a href="mass-bom.csv">Dock and service hardware dispositions</a></p>
+<h2>Independent CAD mass check</h2>
+<p>For 274 rows with an explicit material density, an independent signed-tetrahedron integration of the released triangle meshes gives a combined mass <strong>12.7 g below</strong> the mass CSV. The largest individual difference is <strong>2.9 g</strong> at one upright. Faceting and holes cut after a part’s mass was assigned can account for differences on this scale. The ledger retains the released solid masses. Its final column shows the independent mesh result for each applicable row. This checks geometry bookkeeping; the wood density, print infill, actuator mass and copper routing still need physical measurements. <a href="mass-ledger.csv">Mass ledger</a> · <a href="../../cad/consumer_lift_export.py">Mesh export</a></p>
+<h2>How to replace an estimate</h2>
+<p>The ledger covers <strong>342 CAD rows</strong>, including five zero-mass dock references and the zero-mass Seeed base plate proxy. It adds ten articulated arm links and the wrist camera, then applies <strong>184 signed adjustments</strong>. The source column identifies each basis. A procurement link on an estimated row identifies the intended product. Its basis field says when the weight is an engineering assumption. The per-assembly table uses signed first moments. For each coordinate, multiply every included mass by its coordinate, sum and divide by the total mass. The released rows and arm reproducing 52.32069 kg and the original folded CG is a regeneration check. Run <code>python tools/footprint_mass.py</code> using the project environment. <a href="../../tools/footprint_mass.py">Generator</a> · <a href="../lift/analysis.json">Released analysis</a></p>
+<p>For another footprint, apply the candidate transformation of each row’s anchor. For a different pose, translate moving parts by the lift stroke, transform arm links with the published joints, put the 42 g distal allowance at the tool point, and use the exported high/low chain-centroid change. The CAD source does not establish individual battery-cell, assembled module, or copper routing centroids. Electronic and cable centroids are proposed mounting locations. They do not certify available clearance. Printed part mass also depends on slicer settings. At this mass, moving 1 kg sideways by 100 mm shifts the vehicle CG by about 1.8 mm. <a href="fit.json">Candidate transforms</a> · <a href="../../tools/footprint_balance.py">Balance solver</a></p>
+<p>The most valuable measurements are the loose rail-kit components, actual arm with fitted tool, cut deck, printed parts, and fully wired battery/drive/compute trays. Record kg and installed xyz for each. For the deck, the assumed density is 680 kg/m³. As a screening interval, 550–750 kg/m³ would give <strong>2.96–4.04 kg</strong> at this exact geometry. Then weigh all four wheels simultaneously on equal-height level pads, with final harnesses, guards and normal accessories installed. Their sum checks gross mass; the known contact coordinates and wheel loads give the measured planar CG. Repeat with arm down and raised in known poses. A level scale reading alone cannot determine CG height or dynamic grip. <a href="../../cad/out/consumer-lift/mass.csv">Released mass coordinates</a></p></article><article id="balance"><h1>How much wheel contact does the raised robot have?</h1>
+<p>The <strong>24 × 22 in</strong> robot carries <strong>10.46 N</strong> on its lightest wheel during a nominal 0.5 m/s² level stop with the arm raised and extended. The serviced <strong>24 × 24 in</strong> square carries <strong>6.20 N</strong> there. While parked, the two shapes retain <strong>18.5 and 12.8 N</strong> respectively across the tested roller positions and diagonal preloads. The square has more distance to its outer tipping edge, <strong>116 versus 108 mm</strong>. By comparison, the <strong>22 × 22 in</strong> square has 96 mm to a tipping edge yet can unload a wheel while parked. The rectangle saves 50.8 mm of width and requires the stacked electronics and revised dock guides. <a href="#fit">Fitted layouts</a> · <a href="balance-headlines.csv">Headline results by mass and geometry</a></p>
+<p>These are chassis stress tests with the mounting face at 900 mm and an additional 1.5 kg centered at the extended gripper tool frame. Seeed specifies 1.5 kg with the gripper removed and recommends 70% reach. At the modeled extension the shoulder needs <strong>28.7 N·m</strong> to hold the load. Its rated and peak torques are <strong>9 and 27 N·m</strong>. A wider base cannot make that pick sustainable. A 0.5 kg full-extension comparison is included below. <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed B601-DM specifications</a> · <a href="#arm">Arm joint loads and clearances</a></p>
+<h2>Which 24-inch square is being compared?</h2>
+<p>The original CAD ledger gives <strong>52.32 kg folded and empty</strong>, or 53.82 kg with the stress payload. The revised common equipment ledger, including the 0.24 kg allowance for hardwired restart hardware, gives <strong>56.05 kg empty</strong> in those same positions. Both numbers omit the new battery support and retention pieces. With the corrected ledger, the original positions give <strong>9.04 N</strong> on the lightest wheel during the level stop. The released mass estimates under the same optimized reach give <strong>5.52 N</strong>. The machine-readable results retain both reference cases. <a href="#mass">Audited installed masses</a> · <a href="balance-released.json">Release-only analysis</a></p>
+<p>The <strong>serviced 24 × 24</strong> keeps the wheel, mast and arm locations. Its battery moves 26 mm forward and 10 mm up to clear the wiring and fixings. The battery supports, rear stop extensions, strap eyes, electronics and lidar follow the serviced layout. At the new positions the common equipment alone gives <strong>5.85 N</strong> during the stop. Installing the runners and retention hardware takes that to <strong>6.20 N</strong>. The complete empty serviced estimate is <strong>56.12 kg</strong>. <a href="fit.json">Serviced fit and pack supports</a></p>
+<p>All redesign rows below include the hardware they need. Two 130 × 20 × 10 mm birch runners, two 26 × 6 × 28 mm aluminum rear-stop extensions and 20 g of retention fixings add 79 g. The stacked layouts also carry a 120 × 230 × 6 mm birch tray and 60 g in feet and fixings, for a total addition of 252 g. The density inputs are 680 kg/m³ for birch and 2,700 kg/m³ for aluminum. Station-side guides add no onboard mass. On <strong>24 × 22</strong>, including the mounts takes the common-ledger stop result from <strong>9.62 to 10.46 N</strong>. On the 23.5-inch square it changes zero to <strong>0.29 N</strong>. <a href="#fit">CAD packaging</a> · <a href="balance-headlines.csv">Common-ledger and fitted variants</a></p>
+<h2>Parked on a level floor</h2>
+<p>Dimensions are deck length × width, with forward along length and left along width. Mass includes the robot, gripper, camera, wiring allowances and 1.5 kg test load. The nominal calculation puts all four floor contacts under the wheel centres with equal vertical stiffness. The second parked wheel-load figure is the minimum across 16 independent roller-row choices and both signs of the preload. Each value is the worst across arm headings. Results for a specific physical orientation can be better.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Deck, in</th>
+<th style="text-align: right;">Plywood, kg</th>
+<th style="text-align: right;">Loaded mass, kg</th>
+<th style="text-align: right;">Nearest nominal tipping edge, mm</th>
+<th style="text-align: right;">Lightest parked wheel, nominal / sensitivity, N</th>
+<th style="text-align: right;">Nominal tip angle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 × 24, original positions</td>
+<td style="text-align: right;">3.66</td>
+<td style="text-align: right;">57.55</td>
+<td style="text-align: right;">115.5</td>
+<td style="text-align: right;">31.9 / 15.5</td>
+<td style="text-align: right;">12.2°</td>
+</tr>
+<tr>
+<td>24 × 24, serviced</td>
+<td style="text-align: right;">3.66</td>
+<td style="text-align: right;">57.62</td>
+<td style="text-align: right;">115.6</td>
+<td style="text-align: right;">29.2 / 12.8</td>
+<td style="text-align: right;">12.2°</td>
+</tr>
+<tr>
+<td>23.5 × 23.5</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">57.44</td>
+<td style="text-align: right;">112.4</td>
+<td style="text-align: right;">23.9 / 7.4</td>
+<td style="text-align: right;">11.8°</td>
+</tr>
+<tr>
+<td>23 × 23</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: right;">57.25</td>
+<td style="text-align: right;">112.1</td>
+<td style="text-align: right;">19.9 / 3.4</td>
+<td style="text-align: right;">11.7°</td>
+</tr>
+<tr>
+<td>22.5 × 22.5</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">57.25</td>
+<td style="text-align: right;">107.5</td>
+<td style="text-align: right;">20.1 / 3.3</td>
+<td style="text-align: right;">11.2°</td>
+</tr>
+<tr>
+<td>22 × 22</td>
+<td style="text-align: right;">2.93</td>
+<td style="text-align: right;">57.07</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">15.2 / 0.0</td>
+<td style="text-align: right;">10.0°</td>
+</tr>
+<tr>
+<td>24 × 23</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">57.44</td>
+<td style="text-align: right;">110.0</td>
+<td style="text-align: right;">26.9 / 10.4</td>
+<td style="text-align: right;">11.6°</td>
+</tr>
+<tr>
+<td>24 × 22</td>
+<td style="text-align: right;">3.28</td>
+<td style="text-align: right;">57.42</td>
+<td style="text-align: right;">108.4</td>
+<td style="text-align: right;">35.0 / 18.5</td>
+<td style="text-align: right;">11.3°</td>
+</tr>
+<tr>
+<td>23 × 22</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">57.24</td>
+<td style="text-align: right;">108.1</td>
+<td style="text-align: right;">25.5 / 8.8</td>
+<td style="text-align: right;">11.3°</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 22.5-inch square is the smallest tested square retaining a positive parked load across these roller/preload cases. Its <strong>3.3 N</strong> corresponds to about 340 g on a scale. Adding the full guide-kit mass uncertainty at the mast brings that down to <strong>1.0 N</strong>. The 22-inch square has <strong>15.2 N</strong> on its lightest wheel with nominal contact centres, falling to zero in the adverse case. Remaining inside the four-corner polygon permits a three-contact equilibrium. The changed contact pattern affects available drive thrust and how much the chassis rocks as the arm changes direction.</p>
+<h2>Four scale readings at the governing parked arm yaw</h2>
+<p>Support the four wheels on equal-height scales with the base level and the gripper load represented at the tool frame. These predictions use nominal contact centres and zero diagonal preload. The rear-left wheel is lightest. Read all four scales at the same arm heading. Forces are in newtons, with equivalent scale kilograms in parentheses.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fitted layout and arm yaw</th>
+<th style="text-align: right;">Front-left</th>
+<th style="text-align: right;">Front-right</th>
+<th style="text-align: right;">Rear-left</th>
+<th style="text-align: right;">Rear-right</th>
+<th style="text-align: right;">Total mass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serviced 24 × 24, −45.03°</td>
+<td style="text-align: right;">126.8 (12.93)</td>
+<td style="text-align: right;">253.4 (25.84)</td>
+<td style="text-align: right;">29.2 (2.98)</td>
+<td style="text-align: right;">155.8 (15.89)</td>
+<td style="text-align: right;">57.62 kg</td>
+</tr>
+<tr>
+<td>24 × 22, −48.26°</td>
+<td style="text-align: right;">126.9 (12.93)</td>
+<td style="text-align: right;">246.6 (25.14)</td>
+<td style="text-align: right;">35.0 (3.57)</td>
+<td style="text-align: right;">154.8 (15.78)</td>
+<td style="text-align: right;">57.42 kg</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rear-left scale sees about 0.6 kg more on the rectangle during this parked test. Gross mass and the left/right and front/rear sums constrain the actual planar CG. Roller phase and clamp or deck preload can change individual readings even with a correct total. <a href="balance.json">Individual loads, poses and CGs</a></p>
+<h2>Stops, grades and a lost contact</h2>
+<p>First unload is the acceleration at which a corner first reaches zero normal force. Ideal tip is the acceleration at which the required centre of pressure crosses the outer polygon. The braking columns use an assumed along-wheel friction coefficient of 0.30, 3 N·m per driven wheel and zero passive roller traction. They allow redistribution to three contacts and an optimal motor-force split with zero yaw acceleration. A given speed controller may achieve less. <a href="../../tools/traction_check.py">Drive force solver</a> · <a href="https://wiki.seeedstudio.com/damiao_series/">Motor ratings</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Deck, in</th>
+<th style="text-align: right;">First unload on level, nominal / sensitivity, m/s²</th>
+<th style="text-align: right;">Ideal tip on level, m/s²</th>
+<th style="text-align: right;">Lightest wheel at 0.5 m/s² on level, nominal, N</th>
+<th style="text-align: right;">Brake ceiling on level / down 3°, nominal, m/s²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 × 24, original positions</td>
+<td style="text-align: right;">0.698 / 0.335</td>
+<td style="text-align: right;">2.12</td>
+<td style="text-align: right;">9.04</td>
+<td style="text-align: right;">0.829 / 0.316</td>
+</tr>
+<tr>
+<td>24 × 24, serviced</td>
+<td style="text-align: right;">0.635 / 0.274</td>
+<td style="text-align: right;">2.12</td>
+<td style="text-align: right;">6.20</td>
+<td style="text-align: right;">0.814 / 0.300</td>
+</tr>
+<tr>
+<td>23.5 × 23.5</td>
+<td style="text-align: right;">0.506 / 0.155</td>
+<td style="text-align: right;">2.05</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.788 / 0.275</td>
+</tr>
+<tr>
+<td>23 × 23</td>
+<td style="text-align: right;">0.411 / 0.068</td>
+<td style="text-align: right;">2.04</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.769 / 0.256</td>
+</tr>
+<tr>
+<td>22.5 × 22.5</td>
+<td style="text-align: right;">0.399 / 0.065</td>
+<td style="text-align: right;">1.95</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.768 / 0.255</td>
+</tr>
+<tr>
+<td>22 × 22</td>
+<td style="text-align: right;">0.293 / 0.000</td>
+<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.744 / 0.231</td>
+</tr>
+<tr>
+<td>24 × 23</td>
+<td style="text-align: right;">0.568 / 0.217</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">3.22</td>
+<td style="text-align: right;">0.798 / 0.285</td>
+</tr>
+<tr>
+<td>24 × 22</td>
+<td style="text-align: right;">0.713 / 0.372</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">10.46</td>
+<td style="text-align: right;">0.832 / 0.318</td>
+</tr>
+<tr>
+<td>23 × 22</td>
+<td style="text-align: right;">0.507 / 0.173</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.790 / 0.277</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every layout has a roller/preload case with a wheel clear during the 0.5 m/s² level stop. At that nominal demand the 23.5-inch square carries <strong>0.29 N</strong> on the lightest wheel and 23 × 22 carries <strong>0.33 N</strong>, equivalent to 30–34 g on a scale. On a 3° downhill the serviced 24-inch square falls short of the 0.5 m/s² brake demand by <strong>0.200 m/s²</strong>, the 24 × 22 rectangle by <strong>0.182 m/s²</strong> and the 22-inch square by <strong>0.269 m/s²</strong>. From 0.30 m/s the rectangle needs about <strong>141 mm</strong> to stop at its calculated downhill ceiling after braking starts. Control delay, wheel slip and yaw can add distance.</p>
+<p>With 0.5 kg at the same full extension, the nominal 0.5 m/s² level-stop wheel minima for serviced 24 square, 24 × 22 and 22 square are <strong>18.2, 23.0 and 3.1 N</strong>. Their worst downhill brake ceilings on 3° are <strong>0.374, 0.393 and 0.312 m/s²</strong>. The pose used for a real pick changes these numbers. The horizontal stress pose places more demand on the arm than the demonstrated counter approach. <a href="#arm">Reach and torque study</a> · <a href="../lift/traction.md">Released counter and floor pickup poses</a></p>
+<p>A hard 0.30 g deceleration would move the centre of pressure <strong>45 mm beyond</strong> the nearest edge on the serviced 24-inch square, <strong>54 mm beyond</strong> on 24 × 22 and <strong>67 mm beyond</strong> on 22 square in their worst headings. The assumed smooth-floor wheel grip cannot deliver that commanded acceleration. A roller hitting an obstruction introduces a different pivot and can deliver a short impulse. These equivalents describe the fixed-posture force balance. Actual impact and arm-slew dynamics need measurements.</p>
+<p>If one contact is physically held clear by uneven flooring, use the triangle of the three available contacts. Over the full arm-heading sweep, the 24 × 22 rectangle has a minimum signed parked margin of <strong>+13 mm</strong> with rear-left absent. The corresponding results for front-left, front-right and rear-right absent are <strong>−43, −119 and −63 mm</strong>. A negative value means some arm headings would rock the robot onto another support. Each triangle has its own worst arm heading.</p>
+<h2>Pickup and contact with the tool</h2>
+<p>Accelerating only the 1.5 kg object upward at 1 m/s² on a parked chassis changes the nominal minimum wheel load on the serviced 24-inch square from <strong>29.2 to 27.5 N</strong>, and on the 24 × 22 rectangle from <strong>35.0 to 33.2 N</strong>. For a separate horizontal pull at the 1,041 mm-high tool frame, the worst-direction wheel unloads at <strong>18.8 N</strong> on the serviced square, <strong>21.3 N</strong> on 24 × 22 and <strong>8.7 N</strong> on 22 square. The corresponding ideal-tip forces are <strong>62.8, 58.7 and 51.7 N</strong>. These equivalent moments omit link acceleration, yaw, floor slip and impact. <a href="balance.json">Payload-acceleration and tool-force trials</a></p>
+<h2>Pure support thresholds</h2>
+<p>Hold the serviced 24-inch robot's fitted mass, horizontal mass distribution and CG height fixed and move only the wheels. The following square sides put the indicated quantity exactly at zero. The sides include the 67.3 mm wheel-centre setback per side. Packaging and the change in mass distribution caused by an actual redesign are excluded from these limits.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>All-heading condition, 1.5 kg stress</th>
+<th style="text-align: right;">Square side for ideal tip, mm</th>
+<th style="text-align: right;">Square side for nominal first unload, mm</th>
+<th style="text-align: right;">Square side for first unload with roller rows and ±2% preload, mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parked on level</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">511</td>
+<td style="text-align: right;">564</td>
+</tr>
+<tr>
+<td>0.5 m/s² level stop</td>
+<td style="text-align: right;">433</td>
+<td style="text-align: right;">589</td>
+<td style="text-align: right;">648</td>
+</tr>
+<tr>
+<td>0.5 m/s² stop downhill on 3°</td>
+<td style="text-align: right;">489</td>
+<td style="text-align: right;">668</td>
+<td style="text-align: right;">734</td>
+</tr>
+</tbody>
+</table></div>
+<p>For reference, freezing the corrected <strong>original</strong> positions instead gives 579 mm for first nominal unload at the 0.5 m/s² level stop. On the separately fitted <strong>23-inch square</strong>, the same equality occurs at <strong>598 mm</strong>, greater than its actual 584.2 mm. The battery and lift had to move. Moving the mast toward the centreline improves side loading in the 24 × 22 layout. An equality leaves no allowance for measurement error and says nothing about motor grip. <a href="balance.json">Per-candidate frozen-mass thresholds</a></p>
+<h2>Mass, geometry and independent checks</h2>
+<ul>
+<li>The original wheel centres form a 475.0 mm square. They form a 424.2 mm square on the 22-inch deck, or a 475.0 × 424.2 mm rectangle on 24 × 22. The 152 mm diameter, 38.4 mm wide wheels keep their 45° axles and corner setback as each deck changes. The four 45° corner cutouts remove a constant 71,182 mm². An 18 mm deck at 680 kg/m³ loses 0.73 kg between 24 square and 22 square. The calculation retains the released deck's small first moment from its holes. New hole details have sub-gram effects on the exposed deck comparison. The material density and actual mass of tray, runners, spacers and screws still need checking. <a href="../../cad/params.py">CAD dimensions</a> · <a href="fit.json">Fit transforms and clipped areas</a></li>
+<li>All installed CAD parts and signed BOM adjustments follow their own translated or rotated placement, including the battery, dock hardware on the robot, wheel assemblies and reoriented electrical bay. The wall-side dock stays offboard. The moving shelf group rises 600 mm. The chain centre shifts about 24 mm forward and 151 mm up between end poses, measured from the two exported meshes. The arm uses the pinned link inertias with gripper and 25 g camera, totaling <strong>5.104 kg</strong>. The ledger adds 42 g at the wrist and applies the test load at the tool. The corrected reference empty mass is <strong>56.05 kg</strong> in the released positions, compared with <strong>52.32 kg</strong> using the earlier mass estimates. <a href="mass-adjustments.csv">Mass adjustments</a> · <a href="balance-released.json">Release-only calculation</a></li>
+<li>Optimizing joints 2–6 from two independent differential-evolution seeds gives a maximum horizontal distance of <strong>794.34 mm from the vertical yaw axis</strong>, or <strong>774.90 mm in plan from the joint-2 anchor</strong>. The released end-stop pose reaches 788.39 mm from yaw. With base yaw zero, the maximum-reach tool is 794.25 mm forward and 140.62 mm above the mounting face. The arm's own CG is only 356.13 mm forward and 130.19 mm above it. The model's gripper frame and vendor's 767 mm catalog reach have different stated references. The published 607 mm applies without the gripper. <a href="https://github.com/Seeed-Projects/reBotArm_control_py/blob/131dcf2c252802be54903e3f14c3222e16ce4125/urdf/DM/urdf/ReBot_Arm_DM.urdf">Pinned arm model</a> · <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed specifications</a></li>
+<li>At fixed extension the full robot's horizontal CG traces a circle. For the serviced 24-inch square its centre is <strong>(+44.7, −69.1) mm</strong>, radius <strong>52.8 mm</strong>, height <strong>536.2 mm</strong>. On 24 × 22 those figures become <strong>(+42.2, −50.7), 53.0 and 540.8 mm</strong>. For 22 square they become <strong>(+62.7, −51.0), 53.3 and 543.4 mm</strong>. At its weakest nominal contact heading, the rectangle's CG is <strong>(+77.5, −90.2, 540.8) mm</strong>. A separate joint search maximizes horizontal moment plus the height contribution for each stop. Compared with maximum reach, this consumes less than 0.02 mm more parked margin and about 0.2 mm more margin during the 3° stop. <a href="balance.json">Stress poses and CGs</a></li>
+<li>The full circle gives a conservative chassis envelope. Seeed lists ±150° for yaw. The released interference check found a clear 50.4 mm minimum along the checked path to −45° and a 46.6 mm overlap with the reserved cable-chain volume at the −90° endpoint. The latter heading contributes to the theoretical edge bound. Cable routing, arm capability and clear paths on a particular build determine its usable headings. <a href="arm.json">Raised full-reach path checks</a></li>
+<li>The Nexus 14085 STEP contains 28 rubber rollers in two rows. A plane-contact calculation sampled a full two-row period at 0.0714° increments. The undeformed model puts contact <strong>9.50 mm either side of the wheel midplane</strong>, with tangential displacement below 0.001 mm. The shift projects to <strong>6.72 mm</strong> on each chassis axis. The roller model radius is 76.2 mm and the drive calculation uses the released 76 mm nominal radius. Rubber deflection, roller wear, floor height, wheel mounting and deck warp require measurements on the built chassis. <a href="https://www.nexusrobot.com/product/6-inch152mm-double-aluminium-omni-wheel-basic-14085.html">Nexus wheel and STEP download</a> · <a href="roller.json">Contact measurements</a></li>
+</ul>
+<h2>What can change the result</h2>
+<p>The VEVOR guide and screw kit's quoted net mass exceeds the identifiable CAD items by about 2.6 kg before accounting for uninstalled pieces. Adding the full difference at the shifted mast position, initially (+90, −180, 630) mm, takes the nominal 0.5 m/s² level-stop wheel load from <strong>6.20 to 4.11 N</strong> on serviced 24 square and <strong>10.46 to 8.45 N</strong> on 24 × 22. In the parked roller/preload sensitivity the 22.5-inch square drops from <strong>3.32 to 0.99 N</strong>, with no physical margin for unmeasured installation variation implied by this result. Replacing the provisional 0.6 kg arm supply with 0 or 1.6 kg gives <strong>8.78 to 13.27 N</strong> in the 24 × 22 nominal level stop. Independently adding 1 kg of wheel-supply and energy-sink hardware to the same bay gives <strong>13.27 N</strong>. Those components must physically fit the bay and deliver the specified braking current. These are one-at-a-time mass trials in the fitted layouts. <a href="mass-adjustments.csv">Installed mass inputs</a> · <a href="balance.json">Sensitivity cases</a></p>
+<p>For an assembled prototype, match scale heights and weigh all four corners with the battery, routed cables and a secured dummy load in the intended poses. Repeat as the rollers change rows. On a nominal rectangle the measured diagonal bias is (FL + RR − FR − RL) divided by four times total weight. Fit that value and the measured CG to the wheel model, then measure actual braking force and stopping distance on the intended floor and grade. A powered hold and power-cut coast require separate tests. <a href="../lift/traction.md#measure-the-running-chassis">Wheel weighing and braking protocol</a></p>
+<h2>Reproduction</h2>
+<p>Run the commands from the repository root in its Python environment. The first command uses the manufacturer’s wheel archive. The next two use the checked-in roller result, fit transforms, CAD mass/geometry and signed BOM adjustments. Each pose reserves the whole arm mass and tool-load moment. Whole-robot equilibrium is evaluated in floor coordinates.</p>
+<pre><code class="language-console">python tools/footprint_roller.py path/to/14085.zip
+python tools/footprint_balance.py --release-only
+python tools/footprint_balance.py
+</code></pre>
+<p>For a floor slope θ and downhill brake acceleration a, the required tangential-to-normal force ratio is q = (a + g sin θ)/(g cos θ). The centre of pressure moves by hq, with h the CG height. The edge test minimizes the signed perpendicular distance from that point to the four support edges. Equal-stiffness corner reactions are the affine equilibrium solution for the four contact coordinates. An independent diagonal preload is applied along the single zero-force, zero-moment mode, up to 0.02 times total weight at the most affected corner. The heading yielding the minimum of each affine reaction on the CG circle has a closed-form solution. Each hypothetical row state uses its own support edges and reaction equations.</p>
+<p>The traction calculation sweeps arm yaw and force bearing independently at 3° and 2° respectively, then refines both around the weakest pair to 0.25°. Each motor can apply thrust up to the lesser of its friction capacity and its torque divided by wheel radius. Reactions and available traction change after first unload. A motor fault, commanded yaw, arm acceleration, impacts and power-off coasting each change the forces. <a href="../../tools/footprint_balance.py">Footprint calculation</a> · <a href="../../tools/traction_check.py">Drive allocator</a> · <a href="../../tools/footprint_roller.py">Roller contact calculation</a></p></article><article id="arm"><h1>What happens at the arm before the chassis tips?</h1>
+<p>The DM shoulder is the first problem in a fully horizontal, 1.5 kg pick. With the gripper fitted, the model calls for <strong>28.7 N·m at the shoulder just to hold still</strong>. Seeed specifies 9 N·m rated and 27 N·m peak for that joint. It rates the arm for 1.5 kg <strong>without the gripper</strong> and recommends 70% reach. A larger chassis can protect the wheels from unloading. It cannot reduce the torque required to hold the arm in this pose. <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Arm specifications</a> · <a href="https://github.com/Seeed-Studio/wiki-documents/blob/docusaurus-version/sites/en/docs/Robotics/Robot_Kits/reBot_Arm/B601_DM/reBot_Arm_B601_DM_Getting_Started.md">Joint-to-motor assignment</a> · <a href="https://wiki.seeedstudio.com/damiao_series/">Actuator ratings</a></p>
+<p><img alt="CAD elevation of the complete robot with its arm extended, dimension from the yaw axis to the gripper, and gravity torque at the three loaded pitch joints" src="full-reach.png" /></p>
+<h2>The point we loaded</h2>
+<p>We raised the mount to 900 mm and searched the pinned Seeed model for the greatest horizontal distance from the first joint's vertical axis to the gripper's tool frame. This gives <strong>794.3 mm</strong>, with the tool <strong>1,040.6 mm above the floor</strong>. Seeed's catalogue lists 767 mm with the gripper and 607 mm without it. Use the catalogue figures when comparing arms. Use the model's joint axis and tool frame when reproducing these moments. A payload whose center is another 50 mm out along the arm adds approximately 0.74 N·m at the shoulder at 1.5 kg. <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/Rebot_Arm_description/DM">Seeed's DM model</a> · <a href="arm.json">Machine-readable pose and results</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Joint</th>
+<th>Motor</th>
+<th style="text-align: right;">Empty gripper and camera, N·m</th>
+<th style="text-align: right;">With 1.5 kg at tool, N·m</th>
+<th style="text-align: right;">Rated / peak, N·m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Base yaw</td>
+<td>J4340P</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">9 / 27</td>
+</tr>
+<tr>
+<td>2 · Shoulder</td>
+<td>J4340P</td>
+<td style="text-align: right;">17.34</td>
+<td style="text-align: right;">28.74</td>
+<td style="text-align: right;">9 / 27</td>
+</tr>
+<tr>
+<td>3 · Elbow</td>
+<td>J4340P</td>
+<td style="text-align: right;">8.32</td>
+<td style="text-align: right;">15.83</td>
+<td style="text-align: right;">9 / 27</td>
+</tr>
+<tr>
+<td>4 · Wrist pitch</td>
+<td>J4310</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">6.26</td>
+<td style="text-align: right;">3 / 7</td>
+</tr>
+<tr>
+<td>5 · Wrist</td>
+<td>J4310</td>
+<td style="text-align: right;">&lt;0.01</td>
+<td style="text-align: right;">&lt;0.01</td>
+<td style="text-align: right;">3 / 7</td>
+</tr>
+<tr>
+<td>6 · Tool roll</td>
+<td>J4310</td>
+<td style="text-align: right;">&lt;0.01</td>
+<td style="text-align: right;">&lt;0.01</td>
+<td style="text-align: right;">3 / 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table gives torque magnitudes at zero speed on a level floor. MuJoCo calculates robot gravity torque from the link masses and positions. We add the upward force needed to support the payload through the translational Jacobian of the tool. Differentiating gravitational potential energy at each of the six joints independently reproduces the answer within 0.000001 N·m. Joint acceleration, cable forces, a hand pushing on the robot and impact at grasp would change the load. <a href="../../tools/footprint_arm.py">Reproduce the calculation</a></p>
+<p>For scale, a 1.5 kg object alone creates 8.93 N·m about a horizontal axis 607 mm from its line of gravity, or 6.25 N·m at 70% of that distance. Those lever-arm figures omit the moving links. A flange-only payload rating would require the actual tool mass, center and manufacturer load curve. Seeed's retail data gives a recommended reach fraction and a payload figure for the arm with its gripper removed. <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Seeed specifications</a></p>
+<p><strong>Can the arm actually get there?</strong> The most demanding direction for the four wheel loads is front-right, about 45° from straight ahead. Starting folded, extending forward and turning to −45° gave at least 50 mm clearance to the release chassis across 102 sampled positions. A fully extended arm turned directly right strikes the cable carrier in the model. Open CASCADE found a vertex of Seeed's upper-arm collision mesh inside the carrier at its actual raised position. The all-heading support calculation includes that direction as an outer bound. A stationary external load could also pull in that direction. <a href="arm.json">Endpoint and path checks</a></p>
+<p><strong>How close is 28.7 to reality?</strong> The simulated arm is 5.079 kg before the 25 g wrist camera and 42 g bracket, screws and lead allowance. Seeed describes the arm as about 4.5 kg. Scaling every arm link uniformly to that figure and preserving the payload and wrist accessories gives <strong>26.82 N·m</strong> at the shoulder. The real distribution could differ from either one. That uncertainty matters when comparing against 27 N·m peak. Both estimates are about three times rated torque. Peak torque is a short-duration motor specification and supplies no dwell-time rating for a pick. <a href="https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html">Arm specification</a> · <a href="https://wiki.seeedstudio.com/damiao_series/">Motor specifications</a></p>
+<h2>What moving closer buys</h2>
+<p>For a more useful comparison we kept the pickup height and a 0.5 kg point load, and tried closer grasps with the parked chassis. Coordinates below use the original 609.6 mm deck, with its front edge 304.8 mm ahead of center. Counter height is 914 mm. The tool height leaves space for an object between the surface and the grasp.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stationary endpoint</th>
+<th style="text-align: right;">Reach beyond front edge</th>
+<th style="text-align: right;">Tool height from floor</th>
+<th style="text-align: right;">Shoulder / elbow / wrist pitch</th>
+<th style="text-align: right;">Smallest modeled clearance to robot or task surfaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original counter pose</td>
+<td style="text-align: right;">287 mm</td>
+<td style="text-align: right;">982 mm</td>
+<td style="text-align: right;">9.59 / 8.55 / 1.75 N·m</td>
+<td style="text-align: right;">62 mm</td>
+</tr>
+<tr>
+<td>Counter, 62 mm closer and steeper approach</td>
+<td style="text-align: right;">225 mm</td>
+<td style="text-align: right;">982 mm</td>
+<td style="text-align: right;">8.16 / 8.09 / 1.18 N·m</td>
+<td style="text-align: right;">62 mm</td>
+</tr>
+<tr>
+<td>Original floor pose</td>
+<td style="text-align: right;">200 mm</td>
+<td style="text-align: right;">44 mm</td>
+<td style="text-align: right;">9.55 / 0.32 / 1.76 N·m</td>
+<td style="text-align: right;">44 mm</td>
+</tr>
+<tr>
+<td>Floor, 50 mm closer</td>
+<td style="text-align: right;">150 mm</td>
+<td style="text-align: right;">44 mm</td>
+<td style="text-align: right;">8.15 / 2.00 / 1.77 N·m</td>
+<td style="text-align: right;">35 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are endpoint calculations on the released lift geometry. They leave modest motor headroom even with the closer grasps. A loaded motion needs collision-checked approach and retreat, measured joint current and temperature, and enough stopping margin. To validate the chassis at the extreme moment, use secured surrogate masses on a restrained fixture with the same mass and center of gravity. Keep the real arm inside its verified load envelope. <a href="arm.json">Joint angles, signed torques and closest parts</a> · <a href="#README">Footprint decision</a></p></article><article id="chassis"><h1>Keep the ordered wheels and drives</h1>
+<p>Engineering review, 1 December 2026. Keep the four 152 mm Nexus omni wheels, four Damiao drives and the separate support bearings. The published wheel and motor drawings support the proposed bolt patterns. A first printed module, the current capacity of the assembled wheel circuit and a braking-energy test are still needed. <strong>Stages 1–4 can use the ordered Seeed 24 V bench supply. Stage 5 can test stationary battery distribution with the wheels disconnected. Battery-powered motion needs a different wheel power circuit.</strong> The proposed LiTime pack can reach 29.2 V. Both common revisions of the 24 V drive specify a 28 V maximum. No physical fit, voltage waveform, stopping distance or loaded test is recorded here. <a href="../../instructions/index.html">Stage manual</a> · <a href="../../WIRING.md">Wiring and protection</a></p>
+<h2>What the purchase record covers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Status in the project BOM</th>
+<th>What it means for the chassis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bought or ordered</td>
+<td>Four Seeed DM-J4310-2EC drives with short breakout leads, a Damiao USB-CAN adapter for the wheels, the Seeed AC supply kit, 16 AWG XT30 leads, Wago connectors, and two packs of two 500 mm M5Stack PwrCAN cables. Three cables form the wheel chain and the fourth is a spare. The ordered arm has its own adapter.</td>
+</tr>
+<tr>
+<td>Bought or ordered</td>
+<td>Four RobotShop RB-Nex-10 wheels, ten 6907-2RS bearings (four used), six M3 × 10 countersunk, six M3 × 25 socket-head, six M5 × 35 and six short RX-M5Sx5.8 inserts per module. Sixteen further M5 × 35 attach the four mounts to the deck. PETG, printer, clamp, thread-locker and a hardware assortment are in the order.</td>
+</tr>
+<tr>
+<td>On hand or conditional</td>
+<td>The builder reports a multimeter, USB data lead, switched power strip, laptop and soldering iron. Check the first motor lead's actual 2-pin termination against the adapter before choosing a GH1.25 cable. Check both side sockets clear the ribs with the plugs and wires fitted. Verify which components came with the arm before allocating a discharge module to a wheel test.</td>
+</tr>
+<tr>
+<td>Listed to buy for a stage</td>
+<td>Measuring/finishing tools if needed, Stage 4 wood and hardware, then Stage 5 LiTime pack, switch, shunt, fuse hardware, wire, restraint and terminals. These are planned purchases. The Scosche fuse and holder still need an adequate DC voltage and short-circuit interrupt rating.</td>
+</tr>
+<tr>
+<td>Listed to wait</td>
+<td>The Stage 6 contactor and dual-contact emergency stop, the optional GH lead and the later lift/dock hardware. The current inventory has no separate in-cart status. The proposed mobile converter, braking path and any revised power distribution have no confirmed order.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The source of purchase status is the current stage BOM. The older base proposal includes a prospective shopping list and different wheel-harness assumptions. <a href="../../bom.csv">Source inventory</a> · <a href="../../BOM.md">Stage BOM</a> · <a href="../../BASE.md">Earlier base proposal</a></p>
+<h2>One module before four</h2>
+<p>RobotShop identifies <strong>RB-Nex-10 as Nexus 14085</strong>. The Nexus drawing gives 152 mm OD, 38.4 mm overall width across the rollers, 28 mm grip across the mounting body, a 25 mm bore and six Ø5.2 mm holes on a Ø47.5 mm pitch circle. The listing's 29 mm width conflicts with the drawing. The 14085 is the double aluminium basic wheel with 28 rubber rollers running on brass tubes. The maker lists 630 g and 40 kg capacity per wheel. That rating covers the wheel product. The printed adapter, bearing retention, gearbox, fasteners and deck need independent load checks. <a href="https://www.nexusrobot.com/product/6-inch152mm-double-aluminium-omni-wheel-basic-14085.html">Nexus specification and dimension drawing</a> · <a href="https://www.robotshop.com/products/152mm-omnidirectional-wheel">Ordered RobotShop SKU</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Check on the actual first module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stator to printed mount</td>
+<td>Compare the delivered motor to the drawing. The V1.1 housing is Ø57 × 45 mm, 46 mm including the output face. The six housing holes sit on Ø50 mm and take M3 to 5 mm nominal depth. Dry-fit all six M3 × 10. The current CAD has cylindrical head pockets for conical screw heads. Inspect the contact witness and remaining material under each head. If a head bears on a thin rim, crushes PETG or comes proud under the bearing, correct and test the printed seat (matching the delivered head angle) before applying load.</td>
+</tr>
+<tr>
+<td>Rotor to printed hub</td>
+<td>Six M3 holes on Ø27 mm, nominal 5 mm depth. The CAD grip under the M3 × 25 heads is 20.7 mm, leaving approximately 4.3 mm engagement and 0.7 mm before nominal bottoming. Measure both screw protrusion and usable threaded depth at each face, account for screw-tip chamfer, and confirm the hub actually clamps. Apply 243 only to the metal threads after a successful dry fit.</td>
+</tr>
+<tr>
+<td>Bearing and pilot</td>
+<td>6907-2RS is 35 × 55 × 10 mm. Nominally the CAD gives the outer race 0.1 mm diametral seat clearance, a 35 mm journal, a 24.8 mm pilot in the 25 mm wheel bore, and 1 mm axial running clearance. Print one mount and hub first. Check actual fits, square seating, rotation, any creep or axial walk and the roughly 2.3 mm of journal wall outside the rotor screw bores. Press only on the race being fitted.</td>
+</tr>
+<tr>
+<td>Wheel and deck</td>
+<td>M5 × 35 through 28 mm of wheel leaves 7 mm into the 8 mm flange carrying a 5.8 mm long insert. Check actual seated head position, insert grip and clearance behind the flange. Rotate a full turn. Fit the deck mounts with through bolts, suitable washers and retained nuts, checking engagement against actual plywood thickness. Recheck clamp, looseness, rubbing and insert movement after a restrained load trial.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the bolt circles and screw depths from the manual matching the delivered motor revision. <a href="../../cad/parts.py">Printed parts and fit calculations</a> · <a href="../../cad/params.py">CAD dimensions</a> · <a href="https://github.com/dmBots/DM-J4310-2EC/blob/master/manual/DM-J4310-2EC%20V1.1%20Geared%20Motor%20User%20Manual%20V1.3%202026-09-14.pdf">Damiao V1.1 manual, mechanical drawing</a> · <a href="../../instructions/stage-02-one-wheel/index.html">One-wheel build</a></p>
+<p>The wheel contact is 33.2 mm outboard of the single external bearing's centre plane. In the existing raised 1.5 kg payload study a corner reaches about 297 N in a modeled 1 m/s² stop. That produces about 9.9 N·m about that plane. The actual reaction split depends on the spacing and stiffness of the gearbox support, bearing and printed mount. Record runout with the wheel cold and loaded, then witness-mark screws, bearing and inserts. Start on a restrained chassis with ballast, load each corner progressively and inspect the prints and deck after impacts representative of the intended floor. Check the four real contact loads on scales for each arm pose. The contact-centre square on the current 609.6 mm deck is 475 mm. The same wheel and arm can give different loads and motor speeds on a changed footprint. <a href="../lift/traction.md">Prior chassis loading study</a> · <a href="../../cad/parts.py">CAD overhang definition</a></p>
+<h2>Make the 24 V bench circuit first</h2>
+<ol>
+<li><strong>Supply.</strong> The ordered B601-DM kit, SKU 100029903, is rated 350.4 W, 24 V and 14.6 A maximum. With the mains cord unplugged, check the input selector against the local supply and the delivered label. The 115 V position covers 90–132 VAC, including US 110–120 V service. The 230 V position covers 180–264 VAC. Inspect the enclosure and cord, then measure signed DC at the kit's XT60-to-XT30 adapter with the motor disconnected. Keep AC conductors covered. Switch power off before changing connectors. <a href="https://www.seeedstudio.com/Power-Adapter-Kit-for-reBot-Arm-B601-DM-p-6874.html">Seeed adapter kit</a> · <a href="https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/">Seeed input selector instructions</a></li>
+<li><strong>Four contacts.</strong> Use the ordered XT30 pigtail and two separate lever connectors for positive and negative on the motor breakout. Route the breakout's two signal conductors to the dedicated wheel USB adapter. Damiao's motor-side connector drawing, in its depicted orientation, shows the left large contact as VCC, the next large contact as GND, and the two small contacts on their right as CAN_L above CAN_H. A mating face viewed from the other side is mirrored. M5Stack calls its cable red VCC, black GND, white L and green H. With every source and USB removed, check continuity end-to-end for all four pins on each lead, absence of cross-shorts and actual mating orientation. Check H/L against the adapter labels. With the motor still removed, reapply bench power and measure signed voltage at the intended drive contacts. Do this before connecting the first motor. <a href="https://github.com/dmBots/DM-J4310-2EC/tree/master/manual">Damiao motor drawings</a> · <a href="https://docs.m5stack.com/en/accessory/PwrCAN_Cable">M5Stack pinout</a></li>
+<li><strong>CAN.</strong> Check each motor singly at 1 Mbit/s. Assign wheel CAN IDs 0x01–0x04 and feedback IDs 0x11–0x14, mark actual corners and retain the separate arm adapter. Connect the H/L pair as a linear bus. Identify built-in terminators before adding any resistors. With all equipment disconnected from power and USB and capacitors discharged, measure across H and L with all nodes including the adapter on the bus. Two 120 Ω end terminations give about 60 Ω. About 120 Ω suggests one and about 40 Ω suggests three, assuming ordinary parallel termination. A resistance reading alone cannot locate the resistors. <a href="https://www.ti.com/lit/an/slla270/slla270.pdf">TI CAN physical-layer guide</a> · <a href="../../instructions/scripts/README.md">Motor setup and ID tools</a></li>
+<li><strong>Shared power.</strong> The motor DC inputs are parallel. The feed and first connector carry all four motor currents. Successive inter-motor links carry three, two and one. The 500 mm A146-B uses 18 AWG power and a 26 AWG twisted data pair. Amass specifies 15 A rated with 18 AWG test wire for the connector and 30 A momentary. Neither number establishes the continuous rating of the assembled first motor port, its internal pass-through, the factory lead, the 16 AWG pigtail or the cable as installed. M5Stack specifies its own M139 module as the intended mate. Confirm keying, full insertion, strain relief and actual pin map. <a href="https://docs.m5stack.com/en/accessory/PwrCAN_Cable">M5Stack A146-B specification</a> · <a href="https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/accessory/PwrCAN%20Cable/XT30%282%2B2%29-F.pdf">Amass connector sheet</a></li>
+<li><strong>Measure before a floor drive.</strong> Start with one restrained free-running motor, then one wheel, then four wheels on stands. Record source current, signed voltage at the first and last drive and any current limiting, resets or CAN faults. Use a DC current probe or correctly rated series instrument. For reversal and stops capture peak voltage at the drive with a suitably rated differential or isolated measurement. A multimeter can miss a short excursion. Compare voltage drop and plug/lead temperatures under a slow sustained trial and simultaneous acceleration, turning and braking with the intended ballast. Obtain current limits for every shared component or use individual protected feeds. A 14 AWG upstream feeder or a 15 A time-delay characteristic cannot qualify an unknown downstream contact. Keep the AC supply, tether and an independently reachable power cut under operator control.</li>
+</ol>
+<p>If four motors exceed a verified shared limit, retain the motors, their four breakout leads and the wheel adapter. Run a protected DC pair to each motor from a distribution point rated for the total. Keep a short continuous twisted CAN pair between nodes with an appropriate signal reference. Isolate the inter-module power contacts when using individual feeds so a second route cannot bypass a branch fuse. Give motor current a suitably rated return to its source and verify it cannot flow through the Pi or USB. Recheck termination and polarity after changing the loom. The bench kit's 14.6 A total and the drive voltage maximum still apply.</p>
+<h2>What the motors and battery allow</h2>
+<p>Seeed lists its 24 V SKU 100033983 at 3 N·m rated, 7 N·m peak and 2.5/7.5 A rated/peak motor current, consistent with Damiao V1.1. Read the model, hardware revision and firmware of every delivered unit. Both Damiao September 2026 revision manuals give 24–28 V operating and 20 V minimum / <strong>28 V maximum</strong> under supply limits. Their recommended programmable overvoltage trip of 32 V does not extend that rating. V1.2 lists 3.5/12.5 N·m, 4.9/20 A motor phase current and <strong>3.1/16.5 A power-supply current</strong> per motor at 24 V. Four at the V1.2 rated test point would draw 12.4 A. A single V1.2 peak exceeds the connector's 15 A continuous figure. The V1.2 figures illustrate why the supply, fuse curve and harness need their own measured duty cycle. They cannot establish the V1.1 input current or a required simultaneous peak. <a href="https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html">Seeed drive SKU</a> · <a href="https://github.com/dmBots/DM-J4310-2EC/blob/master/manual/DM-J4310-2EC%20V1.1%20Geared%20Motor%20User%20Manual%20V1.3%202026-09-14.pdf">Damiao V1.1 data</a> · <a href="https://github.com/dmBots/DM-J4310-2EC/blob/master/manual/DM-J4310-2EC%20V1.2%20Geared%20Motor%20User%20Manual%20V1.4%202026-09-14.pdf">Damiao V1.2 data</a></p>
+<p>The planned LiTime 24 V 50 Ah pack is nominally 25.6 V and 1,280 Wh. LiTime calls for 28.8 ± 0.4 V charging, a 28.4–29.2 V range that already exceeds the wheel limit. The BMS allows up to 50 A continuous charge or discharge and lists 250 A discharge for 1 s. LiTime recommends 10 A charging and blocks charging below 0 °C until recovery at 5 °C. The BMS can also prevent charging when full. Treat pack charge acceptance, wire fault current, motor input current and braking pulse current as separate quantities. The discharge surge rating does not establish the maximum short-circuit current or fuse interrupt capacity. <a href="https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery">LiTime pack specification</a></p>
+<p><strong>Retaining the pack and motors.</strong> During powered motion the pack feeds a protected contactor input, then a converter able to hold an approved wheel voltage through the measured loaded pack range, then the protected motor distribution. During braking the drives can deliver power in the opposite direction into their local DC link. A conventional buck and the ordered AC supply have no documented braking-energy sink. A bidirectional converter can return energy only while the battery path is connected and accepts charge. Give the motor side a qualified path that still absorbs its braking energy with a full or charge-blocked battery, on loss of upstream supply or when the stop opens. This can be a controlled brake chopper/resistor sized for the pulse and repeated heating. Its placement must allow drive torque to decay on a stop and leave the wheel bus discharged for service. <a href="https://www.seeedstudio.com/Rebotic-Power-Discharge-Module-for-reBot-Arm-B601-DM-p-6988.html">Seeed discharge-module description</a> · <a href="../../WIRING.md">System circuit</a></p>
+<p>Two real parts bound the decision. The Victron Orion-Tr isolated 24/24-17 is specified for 16–35 V input and 17 A continuous output at 40 °C. It weighs 1.6 kg and measures 131 × 187 × 71 mm. It exceeds both the 120 mm tray width in its normal mounting plane and the 60 mm single-tier height in the compact proposal. Reserve a different mount, ventilation and terminal access if pursuing this option. Coordinate both input and output protection. At 24 V/12 A, an example 22 V input and 89% efficiency implies about 14.7 A on the input. The AC bench supply specifies overvoltage shutdown at 28.8–33.6 V, above the motor limit. The mobile converter rating does not clear four unrestricted motor peaks, establish reverse-power tolerance or solve the 15 A shared connector. Seeed's 24 V reBot discharge module offers a candidate for a controlled <strong>bench</strong> evaluation if physically on hand. Its listing gives no verified clamp threshold, transient response, resistor pulse energy or repeated dissipation rating. Keep the arm's eventual protection allocation separate. Neither item is a qualified purchase for this chassis yet. <a href="https://www.seeedstudio.com/Power-Adapter-Kit-for-reBot-Arm-B601-DM-p-6874.html">Seeed AC supply protections</a> · <a href="#README">Compact deck reservations</a> · <a href="https://www.victronenergy.com/upload/documents/Datasheet-Orion-Tr-DC-DC-converters-isolated-100-250-400W-EN.pdf#page=2">Victron isolated converter specifications, 400 W table</a> · <a href="https://www.seeedstudio.com/Rebotic-Power-Discharge-Module-for-reBot-Arm-B601-DM-p-6988.html">Seeed discharge module</a></p>
+<p>Bench-test the candidate voltage clamp on an energy-limited source before exposing motors to transients. Log its turn-on, overshoot at the most distant drive, time above threshold and current through the braking element. Integrate voltage × current over the stop and check both pulse energy and average dissipation for repeated stops and sustained downhill loading. Repeat on the restrained assembly with increasing speed, inertia and temperature, including source removal, before any loaded mobile test. Record operation inside the specified drive range and below the 28 V maximum including tolerance and measurement uncertainty. A lower pack state of charge, software acceleration limit, fuse or BMS trip alone cannot provide this guarantee.</p>
+<h2>Fuse, stop and control checks</h2>
+<p><strong>Support the case before wiring.</strong> On the serviced 609.6 mm deck the case centre is at (−130, +60) mm from deck centre, x forward and y left. Set the battery on two fixed 130 × 20 × 10 mm birch runners at (−135, −25) and (−125, +145) mm. The serviced STEP gives 2,600 mm² of contact per runner with case and deck, 5.1 mm minimum lateral runner-to-pod-hardware clearance and 3.0 mm vertical clearance from case to the highest 7 mm pod head/washer allowance. Check the delivered case's load-bearing surface, actual head heights, runner stability and continuous support on both strips under strap load. Check terminal boots, insulated-tool access, strap path, cable bend and backshell access. Reposition or enlarge runners if any point load remains. Centre the temporary 30 × 89 × 38 mm rear stop at (−229, +60). When installing the dock, remove it and use the two 26 × 6 × 28 mm rear stop inserts with the stand. Recheck all-direction retention and the cable tail. <a href="../../instructions/stage-05-battery-power/img/battery-support.svg">Stage 5 drawing</a> · <a href="#README">Serviced CAD fit</a></p>
+<ul>
+<li><strong>First stationary battery test.</strong> Keep AC, charger and all actuators disconnected. Verify polarity with branch fuses removed and protect test terminals from contact. The proposed 40 A fuse sits within 150 mm of battery positive, before the 8 AWG supply cable and switch. Obtain the fuse/holder DC voltage, fuse interrupt capacity at the available pack fault current and cable/termination compatibility. Coordinate continuous current, startup inrush and time-current curves for the weakest protected conductor. The Blue Sea 5025 block lists 32 V DC, 30 A per circuit, 100 A total. The 6006 switch is a 48 V DC, 300 A continuous service disconnect. Its instructions call for switching loads off before opening it. Use an appropriately rated contactor for a loaded stop. Put all battery-side load returns through the shunt's load side. <a href="https://www.bluesea.com/products/5025">Blue Sea 5025</a> · <a href="https://www.bluesea.com/products/6006">Blue Sea 6006 and instructions</a> · <a href="../../instructions/stage-05-battery-power/index.html">Stage 5 procedure</a></li>
+<li><strong>Before untethered motion.</strong> Stage 6 still needs a validated two-channel circuit. Both NC mushroom contacts go to the safety monitor. A monitored manual RESET after the final devices prove open arms its safety outputs. The motor bus remains off until a separate hardwired anti-repeat START circuit sees the physical button released and deliberately pressed. Opening either safety channel or losing power/permission drops that run latch. A stuck-high Pico or welded run-permission relay cannot reset or restart it. Use redundant DC-rated final elements and monitor their linked mirror contacts. Check DC break direction, inrush, coil supply and suppression. TE's LEV100A5ANG has a 24 V, 96 Ω coil (28 V maximum) and no auxiliary feedback. The HCZ02 data and final contactor arrangement remain open. Keep wheel braking protection and brake release coordinated with a stop. Verify recovery with a held RESET/START, stuck Pico, one welded final contact, interchannel fault, lost power and bus backfeed on a dummy load before restrained motion. The 140 g DOLD UF6925-22-DC8-36 is a $167 reference candidate, the separate physical control/feedback group has a provisional 100 g allowance and awaits pricing. <a href="https://cdn.automationdirect.com/static/manuals/safetyrelays/uf6925.pdf#page=15">DOLD manual and EDM example</a> · <a href="https://www.te.com/en/product-9-1618389-8.html">TE contactor</a> · <a href="../../WIRING.md#emergency-stop">Stop and restart circuit</a></li>
+<li><strong>Controls.</strong> The drive tool sends velocity at 50 Hz, checks feedback status, writes and reads back the firmware timeout (RID 9, default 4,000 × 50 µs = 200 ms) and aborts on stale feedback after 0.5 s. On stands verify CAN IDs, direction signs and actual coast after a timeout or physical cut, one wheel at a time. Keyboard release can leave 0.7 s before the 0.3 m/s² ramp starts. At a measured 0.3 m/s that is about 0.21 m before deceleration plus 0.15 m under an ideal ramp, excluding controller delay and slip. Space starts the ramp immediately. Measure the real loaded stop and stopping distance on the intended floor with the arm folded and low. The present script does not sense arm posture, battery state, wheel feed current or base motion after motor torque drops. Keep high/extended-arm drive locked out pending measured limits and interlocks. <a href="../../instructions/scripts/drive_base.py">Drive code</a> · <a href="../../instructions/scripts/kiwi_motors.py">CAN safety behavior</a> · <a href="../../SOFTWARE.md">Operating limits</a></li>
+</ul></article><article id="docking"><h1>How should LeGrosKiwi recharge itself?</h1>
+<p><strong>Back into an anchored dock with the arm folded.</strong> Start with a de-energized $8.99 connector on a bench jig. For the first powered autonomous prototype, use a factory floating Anderson Powerpole Pak, a separate pilot switch and measured charge-branch current. It preserves the rear camera, the existing wooden funnel and the unobstructed arm workspace. The orderable power and alignment parts cost <strong>$69.66</strong>. Four signal contacts and their targets bring that to <strong>$81.44</strong>, versus <strong>$266.79</strong> for the TE interface drawn in the current CAD. The charger, controls, guards, fabrication and testing are additional. All Stage 9 purchases are deferred. <a href="../../bom.csv">Parts ledger</a> · <a href="../../WIRING.md#charging-dock">Charging circuit</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What aligns the contacts</th>
+<th>What decides whether to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rear, base driven</strong></td>
+<td>A rear AprilTag, the under-deck keel, two wooden guides and a floating plug</td>
+<td>First autonomous candidate. Only the base has to move. A hardware seat switch can operate even with the main switch off. Keep the TE pair as the higher-cycle reference if the Anderson station misses, binds or wears too quickly.</td>
+</tr>
+<tr>
+<td><strong>Front, base driven</strong></td>
+<td>The same guides and plug moved to the front, with a fixed forward camera or a new calibration for the moving overview camera</td>
+<td>The parked gripper sticks about 160 mm beyond the original deck. The arm can reach the wall before the base seats. A low station needs open space <strong>behind and above it</strong> for that overhang throughout approach. There is no front funnel or verified front tag view in the original CAD. Moving the rear stand also removes a battery stop.</td>
+</tr>
+<tr>
+<td><strong>Front, plug picked up by the arm</strong></td>
+<td>The base parks within an arm workspace. A keyed handle, wrist camera, floating socket and lead-in guide the plug</td>
+<td>A credible manipulation project. The original arm model reaches a station cradle and a front-left socket. It needs a second docking sequence, cable management and a way to recover a dropped or stuck plug. Charging with the arm or lift unavailable is a separate recovery problem.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Two plan details of the 24 by 22 inch chassis. Rear guides catch the keel between wheel modules. At the front-left, a socket and an offset cradle fall within the modeled arm path." src="images/dock-layout.png" /></p>
+<p><em>Two alternative station locations on the 24 × 22 in repack, viewed from above. The dashed line joins the tool targets. The arm lifts the plug before crossing between them.</em></p>
+<p>The iRobot Create 3 has underside contacts and a home base. The MiR100 tracks a V-marker to a front charging plate. Its station checks both spring pins and the battery before supplying up to 20 A. These products show why a guide, a physical seat test and charge authorization belong in a home dock. Their chargers and contacts have no established electrical compatibility with this robot. <a href="https://iroboteducation.github.io/create3_docs/hw/overview/">iRobot hardware overview</a> · <a href="https://jk.de/media/6a/68/b4/1718317431/DockingStation_MiR100-200_Anleitung.pdf#page=3">MiRCharge technical manual, p. 3</a></p>
+<h2>How much alignment the rear dock needs</h2>
+<p>On the original 609.6 mm square deck, the TE receptacle center is 190 mm above the floor. A 90 mm-wide keel enters a 178 mm mouth that narrows to 98 mm over 110 mm. That leaves 4 mm on each side at the throat. The baseboard is 220 × 259 mm. The rear camera is centered near 278 mm high, looking up 15° toward a 150 mm tag centered at 346 mm. The prior straight-path check reported ±40 mm lateral clearance in the last 150 mm. It did not measure how far a real guide will pull a skewed robot into alignment. The modeled 28 mm TE panel separation is a drawing interpretation. Measure each purchased pair fully seated with the charger disconnected before setting the station stop. <a href="../../cad/params.py">Chassis parameters</a> · <a href="../../cad/parts.py">Keel and funnel</a> · <a href="../../BUILD.md#rear-camera-and-docking">Rear camera</a> · <a href="../../SOFTWARE.md">Approach plan</a></p>
+<p>Anchor the station to a wall or floor and use a hard stop that carries chassis thrust independently of the contacts. Retain the rear battery restraint when cutting a new faceplate. Mount the plug on its factory springs with enough cable slack to float and a separate strain relief. Keep electrical pilots on the same registered faces as the power connector. For a narrower base, overlay the <strong>full dock board, blocks and rear wheel/pod sweep</strong> through the last 150 mm at each offset and yaw. A narrower track can crowd the guides even if the connector itself fits. Check ride height across a floor seam and across the candidate deck's loaded deflection. <a href="../../BUILD.md#layout">Original dock build dimensions</a> · <a href="https://www.andersonpower.com/content/dam/app/ecommerce/product-tooling/1S6364.pdf">Anderson assembly drawing</a></p>
+<p>On the 24 × 22 in repack, the narrower 19 mm guide blocks still fouled a rear pod in the swept plan test at ±4 mm lateral and 1° yaw. Keep the 89 mm guide height and the inner guiding face. Taper the <strong>outside</strong> of each block from 19 mm to 8 mm over the final 45 mm toward the mouth. The revised 140 mm straight sweep predicts 6.11 mm minimum pod-to-guide plan clearance at ±4 mm/1°, and only 0.11 mm at ±10 mm/1°. These are clearance predictions before contact-guided correction. They bound the camera's entry task. The Anderson drawing shows a floating plug about 88.6 mm wide and 30.2 mm deep, and a receptacle about 29.1 mm deep. These bodies are smaller than the reference TE reservations in several directions, but their fastening pattern, flexing leads, additional pilot board and actuation cam have not been fitted. Overlay both purchased faces, full float, mated stop and tail bend space with battery restraint and service access on each candidate. <a href="fit.json">Repack and dock sweep</a> · <a href="https://cdn.powerwerx.com/productattachments/ds-pp1545.pdf#page=6">Anderson shell drawings, p. 6</a></p>
+<p>Use the rear camera at 1080p from the planned staging pose about 0.7 m out. Steer laterally and in yaw before creeping through the last 100–150 mm. If the tag is lost outside the validated mechanical capture zone, stop and reacquire. Inside it, creep a bounded distance with a low thrust limit and require the independent seated loop. Establish the close-in field of view with the actual lens, tag size and wall offset. After three misses, stop and alert. The repository has keyboard drive and simulated wheel tests. Return-to-station localisation and the docking controller are proposed software. <a href="../../SOFTWARE.md">Software status and sequence</a></p>
+<h2>Parts for a one-off build</h2>
+<p>US listings checked 1 December 2026. Prices exclude shipping, tax, stock cutoffs and labor. The lowest landed cost depends on shipping and access to tooling.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>First autonomous prototype</th>
+<th style="text-align: right;">Quantity and subtotal</th>
+<th>Assembly detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anderson BMPP10-45P floating plug kit and BMPP10-45R receptacle kit</td>
+<td style="text-align: right;">1 each, $29.43 + $20.43</td>
+<td>Both include hardware and retaining pins. The manufacturer's compensation figure is “up to” 11.43 mm in either axis. Establish the allowable offsets in both directions on the assembly. <a href="https://www.digikey.com/en/products/detail/anderson-power-products-inc/BMPP10-45P/13150588">Plug</a> · <a href="https://www.digikey.com/en/products/detail/anderson-power-products-inc/BMPP10-45R/10650317">Receptacle</a> · <a href="https://www.andersonpower.com/product/2x4-blindmate-receptacle-shell-hardware-pins/">Manufacturer ratings</a></td>
+</tr>
+<tr>
+<td>Anderson 1399G1 short spacers with holes</td>
+<td style="text-align: right;">12 × $0.901, $10.81</td>
+<td>Anderson requires a complete 2 × 4 block in each half. Two positions per side carry power. Use six short spacers per side, orient the retaining passages correctly, and verify they clear on mating. <a href="https://www.digikey.com/en/products/detail/anderson-power-products-inc/1399G1/10650505">Spacer</a> · <a href="https://www.andersonpower.com/content/dam/app/ecommerce/product-tooling/1S6364.pdf">Stack and retaining-pin instructions</a></td>
+</tr>
+<tr>
+<td>Powerwerx EX-12-1, one foot, 12 AWG with two Powerpole ends</td>
+<td style="text-align: right;">1, $8.99</td>
+<td>Cut the cable in the middle for two preterminated leads. Confirm the supplied standard housings, matched plating and terminals are appropriate for the Pak and fit its retaining pins. The explicitly identified 30 A, one-foot PP-2-Bare leads cost $15.98 for two if a longer tail is needed on each side. <a href="https://powerwerx.com/powerpole-extension-cable-12-awg-1-ft">EX-12-1</a> · <a href="https://powerwerx.com/powerpole-connector-to-bare-wire">PP-2-Bare</a></td>
+</tr>
+<tr>
+<td>Low-current enable and seated loops alongside the power shells</td>
+<td style="text-align: right;">1 pack of Adafruit 394 probes $7.50 + 4 Mill-Max 2036-0-57-15-00-00-03-0 gold targets at $1.07 = $11.78</td>
+<td>Four isolated signals. Fit a guarded, replaceable pilot board to each registered face. The pins have about 2 mm total stroke. The 6 mm targets require the final face to repeat within a few mm. Budget for two fabricated mounting boards, recesses and wiring. Measure contact wear and pilot timing. <a href="https://www.adafruit.com/product/394">Signal probes</a> · <a href="https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/2036-0-57-15-00-00-03-0/14307094">6 mm targets</a></td>
+</tr>
+<tr>
+<td><strong>Power, guide and pilots</strong></td>
+<td style="text-align: right;"><strong>$81.44</strong></td>
+<td><strong>$69.66 of this is the power/float assembly.</strong> The floating assembly attaches to new adapter plates. Keep guide loads off the probe tips.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Force and cycle life.</strong> Anderson rates the PP15/45 family at 600 V AC/DC. Its 12–16 AWG silver 1331 contact is a low-force version. The catalog gives 13 N average per low-force wire pole or 22 N for the high-force type. A two-pole pair therefore suggests approximately 26 N or 44 N respectively, before float springs, friction and angular error. The catalog gives 10,000 unloaded mating cycles for silver wire-to-wire and 1,500 for tin. The prewired cable page does not identify plating or contact SKU. Verify both ends and measure the <strong>assembled</strong> push/pull on a scale before treating a catalogue value as a control limit. Four ordinary Powerpole contacts just for signalling would add substantial insertion force. The separate low-force pilot board preserves room in the thrust budget. <a href="https://www.andersonpower.com/product/powerpole-15-45-silver-plated-power-contacts-16-12-awg-bk/">Anderson contact identification</a> · <a href="https://stage.andersonpower.com/content/dam/app/ecommerce/product-pdfs/pp/ds-pp1545.pdf#page=7">Anderson force and durability table, p. 7</a></p>
+<p>For scale, the earlier folded, 52.32 kg robot model predicts 1.15 m/s² of level-ground braking in its weakest direction with assumed μ = 0.30 and 3 N·m per wheel. That is about <strong>60 N total horizontal force</strong>. At 3° the gravity component alone is about 27 N. Static dock push, guide friction, motor current limits, caster-roller angle and floor condition change the result. Use all four wheels, park the arm low and lead with a measurement of slow rearward force on the intended floor. Set the maximum permitted thrust below wheel slip and the measured structural limit, then require a repeatable margin over the worst measured mating force. <a href="../lift/traction.md">Traction model and assumptions</a></p>
+<p><strong>Costs shared by both connectors.</strong> Stage 9 retains the NPB-450-24 at $134.90, the $13.99 reverse-blocking candidate, $6 fuse-holder allowance, rear camera at $18.99, $12 plywood and $23.99 inserts. The 20 A fuse, relay and deck/funnel stock come from shared packs. The 50 Ah LiTime pack is listed to buy, the B601-DM and five pairs of generic XT30 pigtails are listed as ordered, and the entire charging stage is on hold. The <strong>extra seat cam switch</strong> (Omron D2F-01FL2-D, $4.23) and <strong>actual charge-current sensor</strong> (Pololu 5230, $8.95) cost $13.18 together and serve either interface. A retained diode, fuse and charger are still costs for a new build. <a href="../../bom.csv">Bill of materials and status</a> · <a href="https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2F-01FL2-D/368436">Seat switch</a> · <a href="https://www.pololu.com/product/5230">Charge-current sensor</a></p>
+<p>The original TE geometry is a sensible fallback. TE specifies 40 N maximum to mate and 30 N to withdraw its two-power/eight-signal connector, with a design life of 12,000 cycles, X/Y accommodation of ±15/±10 mm and about 5° angular accommodation. The 10 AWG terminals are rated 35 A and 8 AWG terminals 40 A. The product brief specifies up to 100 V at 40 A. At 13.5 A both wire sizes have contact-current margin. The actual two-pole connector provides no guaranteed sequencing pilot. Buy one housing of each type, two pins, two sockets and both rear signal harnesses. They total <strong>$266.79</strong> at the linked US prices, including the four signal positions used on each side. The original allowance had been $171.75 for all of this. TE specifies a DMC M305 and TP1846 for the power crimps, listed at <strong>$1,500 + $400</strong> new. Get a harness quote or borrow the specified tooling. <a href="https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&amp;DocFormat=pdf&amp;DocLang=English&amp;DocNm=108-160493&amp;DocType=Specification+Or+Standard&amp;PartCntxt=2399991-1">TE product specification, p. 3</a> · <a href="https://www.te.com/en/products/connectors/pcb-connectors/wire-to-board-connectors/intersection/blind-mating-mobile-charging-connector.html">TE connector brief</a> · <a href="https://www.digikey.com/en/product-highlight/t/te-connectivity-amp/blind-mating-mobile-charging-connectors">DigiKey parts</a> · <a href="https://dmctools.com/m305">M305</a> · <a href="https://dmctools.com/tp1846">TP1846</a></p>
+<p>The revised <strong>TE Stage 9 subtotal is $501.84</strong>, with crimp service or tool rental unpriced. Substituting the $81.44 Anderson interface and removing the TE-only $12 wire allowance gives <strong>$304.49</strong> in comparable priced rows, a difference of $197.35. The Anderson estimate still needs properly terminated wiring beyond the short tails, faceplates, pilot-board fabrication and any additional protection required by bench tests. The staged BOM retains its original TE hardware until the replacement earns its place. <a href="../../bom.csv">Stage 9 ledger</a></p>
+<p><strong>A better-documented option for the blocking diode</strong> is Pololu 5389 at $8.49, a $5.50 saving against the staged generic module. It specifies 4–60 V input, 25 A and output-to-input blocking, with less than 1.5 mΩ MOSFET on-resistance. At 13.5 A that resistance alone corresponds to about 0.27 W. Use heavy soldered conductors and measure leakage and steady operating temperature in the intended enclosure. The manufacturer accepts backorders. Confirm availability and battery detection before replacing the BOM candidate. <a href="https://www.pololu.com/product/5389/specs">Pololu 5389 specifications</a></p>
+<h2>Can simple flat pads cost less?</h2>
+<p>Broad pads and two spring-loaded power contacts can tolerate lateral error and need modest holding force. INGUN's HSS-118-0022 test probe is rated 20 A with 1.5 N force at its 4 mm working stroke, 5.3 mm maximum travel and 10 mΩ typical resistance. One pin per pole would dissipate about <strong>3.65 W across the pair at 13.5 A</strong> before pads, receptacles and wiring. The quoted number is a test-probe rating. Long-duration charging, a suitable voltage-rated carrier, replaceable plated pads, heat rejection, cycle life under contamination, pricing of two probes plus KS-112 receptacles, and a means to maintain compression on free-rolling omni wheels all remain open. Test this alternative if the keyed connectors need too much thrust. Roboteq's commercial 100 A RoboPad proves the magnetic collector principle, but its robot-side collector alone lists at $340. <a href="https://ingun.com/en/products/HSS-118-series/HSS-118-0022">INGUN specification</a> · <a href="https://www.robotshop.com/products/robopad-extendable-collector-contacts-90mm-wide-100a">RoboPad collector</a></p>
+<p>The ordered XT30 pigtails give a <strong>$0 incremental unpowered handling test</strong> if a spare pair is available. Amass rates its genuine XT30U at 15 A continuous, 30 A momentary and 1,000 recommended uses. The project's generic leads have no verified manufacturer or endurance. With only 1.5 A between the genuine connector rating and charger output, use the ordered leads to learn alignment and force without assigning them a place in the powered autonomous dock. <a href="../../bom.csv">BOM inventory</a> · <a href="https://www.marutsu.co.jp/contents/shop/marutsu/datasheet/XT30U_SPEC.pdf">Amass XT30U specification</a></p>
+<h2>Can the arm plug into its own chassis?</h2>
+<p><strong>The arm reaches the cradle and chassis socket on the released 24 × 24 in deck and the 24 × 22 in repack.</strong> The serviced 24 × 24 in packing is a separate layout and still needs its own sweep. Coordinates below are gripper tool-frame positions at the handle, in mm from the floor below the deck center. Forward is +x, left is +y, fingers point down and the jaws open along y at the target poses. The arm mount is at (205, 0, 300) on the released deck and (206, 25.4, 300) on the rectangular repack. Both tests use the same station and socket targets. <a href="../../cad/out/consumer-lift/geometry.json">Source geometry</a> · <a href="fit.json">Part placements</a> · <a href="../../tools/check_consumer_lift.py">Robot collision model</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool frame</th>
+<th>Joint angles 1–6, degrees, 24 × 22 in</th>
+<th style="text-align: right;">Closest arm clearance at that point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cradle approach (475, 165, 420)</td>
+<td>27.42, −98.23, −81.12, 72.89, 0, 27.43</td>
+<td style="text-align: right;">70.05 mm</td>
+</tr>
+<tr>
+<td>Cradle pickup (475, 165, 375)</td>
+<td>27.42, −99.88, −72.51, 62.63, 0, 27.43</td>
+<td style="text-align: right;">65.00 mm to cradle</td>
+</tr>
+<tr>
+<td>Socket approach (210, 170, 420)</td>
+<td>88.38, −62.63, −51.71, 79.08, 0, 88.39</td>
+<td style="text-align: right;">42.38 mm to camera head</td>
+</tr>
+<tr>
+<td>Socket seat (210, 170, 375)</td>
+<td>88.38, −63.38, −41.68, 68.31, 0, 88.39</td>
+<td style="text-align: right;">49.62 mm to camera post</td>
+</tr>
+</tbody>
+</table></div>
+<p>Starting at the forward work pose with the lift at 300 mm, the check samples six joint-space segments through cradle approach, pickup, lift, socket approach, seat and retract. The smallest arm-to-obstacle clearance among 41 samples per segment was <strong>39.39 mm</strong> on the released square and <strong>42.38 mm</strong> on the repack. The fixtures occupy an 18 × 18 mm chassis pedestal from deck top to z310 and a 34 × 34 mm cradle from floor to z310. At this lift height the pedestal clears the square robot's lidar riser by <strong>5.0 mm</strong> and the repack's shelf plate by <strong>5.6 mm</strong>. Its mounting foot must turn inward from the chamfer. The repack sweep keeps the larger released deck mesh as a conservative envelope. Both sweeps use closed fingers. Open fingers, plug and cable volume, arm self-contact, fasteners, camera visibility, connector contact and lift travel past the installed socket need separate checks. Clearance between sampled poses also needs verification. <a href="../../tools/footprint_dock.py">Model and fixture definitions</a> · <a href="dock-arm.json">Trajectory samples and closest pairs</a></p>
+<p><strong>A 26 N pull exceeds the elbow's 9 N·m continuous rating at either socket.</strong> The static model includes the 5.079 kg arm and gripper, the modeled 25 g wrist camera, 42 g for its bracket and distal lead at the tool frame, and a 250 g handle at the same point. The 24 × 22 in elbow demand is <strong>6.69 N·m holding and 13.01 N·m extracting</strong> against a 26 N downward reaction. The corresponding values on the released square are 6.64 and 12.90 N·m. If the station cradle also retains the plug with 26 N, pickup demands <strong>15.65 N·m at the repack's shoulder</strong>, which also has a 9 N·m continuous rating. The 26 N scenario approximates two low-force Anderson poles. The delivered plug, wiring and cradle require a force-gauge test. A lightly retained cradle and a low-force keyed plug or ejector would reduce those loads. <a href="#arm">Arm weights and torque ratings</a> · <a href="dock-arm.json">Static wrench results</a> · <a href="https://stage.andersonpower.com/content/dam/app/ecommerce/product-pdfs/pp/ds-pp1545.pdf#page=7">Powerpole force table</a></p>
+<p>To replay both layouts from the repository root with its Python environment, run <code>.venv/Scripts/python tools/footprint_dock.py</code>. Use <code>--samples-per-segment 81 --output dock-refined.json</code> for a finer run, or add <code>--candidate 24x22</code> for the rectangle alone. The 81-sample rerun gave the same minimum clearance on both decks. The JSON records joint and tool positions, sampled horizontal reach from J1, clearances and gravity torque throughout each segment. At pickup and socket seat it also records the world-frame translational Jacobian, gravity bias, wrist accessory correction and six signed joint torques for hold, insertion and extraction. A separate potential-energy calculation reproduces those torques to within 0.000001 N·m. The force acts at the tool frame with zero applied moment, upward during insertion and downward during extraction. The model uses the full handle mass during transfer. It excludes acceleration and cable drag. <a href="../../tools/footprint_dock.py">Replay tool</a> · <a href="dock-arm.json">Published inputs and results</a> · <a href="mass-adjustments.csv">Wrist mass ledger</a></p>
+<p>For the arm trial, shape the plug handle with a shoulder so insertion and extraction forces bear against its geometry. Start with the unpowered spare lead, clamp the socket firmly, support cable weight with an overhead loop, and keep the tail out of the wheels and lift chain. Use a tapered guide and independent seat indication. Put a small fiducial beside each socket/cradle and check that the fingers and handle do not hide both during insertion. The moving overview camera has pose-dependent occlusion. Measure reachable force with a gauge along the insertion axis and test the wrist/gripper under cable drag. Prove that the arm can release the plug while charging and recover it for undocking without continuous motor torque. After any failed extraction, dropped cable or missing return-to-cradle confirmation, keep the base stationary and allow manual recovery with charging inhibited. Only the isolated charger output belongs in the gripper. <a href="https://wiki.seeedstudio.com/rebot_arm_b601_dm_grasping_demo/">Seeed hand-eye calibration and grasping</a></p>
+<h2>Bench and floor tests</h2>
+<ol>
+<li><strong>Start with the pack and charger, off the robot.</strong> Verify the fixed two-stage 28.8 V curve against the installed LiTime revision, cool/warm charge permissions and actual termination. The nominal 13.5 A charge is 0.27 C. Record pack voltage and current during CC, CV and termination. MEAN WELL checks for a battery within five seconds of power-on and requires restart or remote off/on after an absent battery is connected. Its 24 V model also provides low-battery protection at 16 V. A sleeping LiTime pack may show only 3–5 V. Verify cold AC start, a station left powered before arrival, actual BMS sleep, full pack and AC restoration. Keep protected wheel/arm power isolated through charging and the return to drive. <a href="https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery">LiTime pack data</a> · <a href="https://www.meanwellusa.com/Upload/PDF/NPB%2CNPP-E.pdf#page=38">Mean Well protections, §8.1</a></li>
+<li><strong>Measure both sides of the interface.</strong> Guard opposite polarities, verify keying, and fit a DC-rated 20 A branch fuse close to the battery node. Qualify the proposed ideal diode under reverse voltage and at operating current with the robot switched off. Record temperature and voltage drop at each contact, the blocking module, terminations and fuse until readings settle during a full-current run. Recheck after repeated mating. With the station inhibited or AC removed, measure residual voltage and discharge into a known test load. The NPB's isolated 7–8 loop controls charge enable. It has no specified promise of an immediately de-energized face. If detection needs a path past the diode, make it mechanically seated, switched and current-limited. A fixed bypass resistor makes battery voltage measurable on the undocked robot. <a href="../../WIRING.md#charging-dock">Charging circuit and current measurement</a></li>
+<li><strong>Prove low-energy connection before full current.</strong> On a fused, current-limited supply, use a scope and calibrated meter to log power contact continuity, pilot, remote state and connector current versus insertion depth/time. Size any switched precharge resistor from measured capacitance and worst voltage difference, including pulse energy and timeout. Confirm both poles engage before enable and remain engaged until current falls. Under normal undock, open the inhibit while stationary and confirm fresh <strong>branch</strong> current, for example below 0.2 A for 0.5 s <strong>if</strong> calibration, noise and measurements support that band. Use a longer measured interval as needed. A net battery shunt can read zero with the charger supplying onboard loads. Verify with one pilot open/shorted, switch stuck, controller reboot, unexpected retreat, lost telemetry, and a full pack. A forced pull is an electrical failure case; qualify shutdown against measured contact overlap and the fastest credible separation, or hold the connector mechanically until shutdown. <a href="https://www.meanwell.com/Upload/PDF/NPB-450/NPB-450-spec.pdf#page=13">Mean Well remote interface</a> · <a href="https://www.pololu.com/product/5230">Branch sensor</a></li>
+<li><strong>Map the capture envelope with power disabled.</strong> Record peak insertion and extraction force, guide loads, actual seating, force at wheel slip and face height on the floor in use. Test either sign of offset and yaw, alone and together. A starting grid is lateral 0/±10/±20/±40 mm, yaw 0/±2/±5°, and representative height changes from a floor joint. Reject partial seats and excessive thrust. Try a moved dock, loose cable, dirty target and obscured tag. Power down the wheels after engagement and verify the robot stays seated on the intended floor with motors limp. Never depend on continuous wheel stall to hold spring contacts closed. <a href="../../SOFTWARE.md">Mechanical approach study</a></li>
+<li><strong>Demonstrate recovery.</strong> Run at least 100 supervised docking/undocking trials across the intended starting poses before enabling unattended return. Record first-attempt results, retries, electrical failures and manual rescues. Treat any energized exposed face, polarity mix-up, under-load separation or ambiguous seat as a failure requiring a hardware change. Provide manual charger inhibit, accessible pack-side fuse/disconnect and manual release. After an inhibit, press, obstruction or unlatching failure, limit force, hold still and alert. An alert after three geometric misses is appropriate only when each retry can first separate without current. Prototype evidence at 100 cycles establishes a working capture window. It does not establish the end of service life.</li>
+</ol></article></main></body></html>

@@ -62,7 +62,7 @@ def markdown():
     rs = rows()
     md = ["# LeGrosKiwi-24M: the parts list", "",
           "The [source CSV](bom.csv) lists the parts and tools for the LeGrosKiwi prototype. Each stage of the [build manual](instructions/index.html) uses the same list. Edit the CSV to update the generated lists.", "",
-          "The 1 December 2026 side-lift retail basket is in Stage 10. Other stages use the 24–25 November 2026 prices. Totals include priced rows, before shipping, taxes and fabrication. [Side-lift CAD, alternatives and checks](docs/lift/README.md)", "",
+          "The stage 6 stop-control allowances, stage 9 dock basket, stage 10 side-lift basket and mobile-power notes were reviewed on 1 December 2026. Other prices are from 24–25 November 2026. Totals include priced rows, before shipping, taxes and fabrication. [Side-lift CAD and checks](docs/lift/README.md) · [Wheel and battery compatibility](docs/footprint/chassis.md)", "",
           "## How to read it", "",
           "- **Status** records the prototype builder's inventory and buying plans. When planning your own build, count the parts and tools you already have against the quantities for each stage.",
           "- **How sure** says how far to trust the row: a *checked listing* is a specific product whose page was read; *no listing picked* means what to get is known but no product has been chosen; *not settled* means it depends on a choice or a measurement that has not been made.",

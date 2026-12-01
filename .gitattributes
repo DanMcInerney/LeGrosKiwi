@@ -2,3 +2,4 @@
 cad/out/consumer-lift/** -text whitespace=cr-at-eol
 cad/out/consumer-lift/*.step -diff
 cad/out/consumer-lift/parts/*.step -diff
+docs/footprint/*.step -text -diff whitespace=cr-at-eol

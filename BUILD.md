@@ -74,8 +74,8 @@ Top view, front of the robot at the bottom:
 - **Lift stage** stands on the deck behind the arm. It bolts through its back face, so a foot bracket holds it from behind and two struts brace it back and out to the deck, one each side of the battery.
 - **Emergency-stop button** on a printed bracket on the stage's rear face, 880 mm above the floor and 85 mm right of centre, facing backwards. The same bracket holds the drag chain's fixed end.
 - **Drag chain** hangs in a U to the right of the stage, from the bracket (834 mm above the floor) to the underside of the shelf plate. It carries the arm's 24 V lead and three USB cables ([WIRING.md](WIRING.md#cables-that-ride-the-lift)).
-- **Battery** at the rear, long side across the robot, held by three wood blocks, the connector stand behind it, and a strap.
-- **Charging connector** on a stand at the rear edge, which also stops the battery sliding back. A guide block (the keel) hangs under the rear edge.
+- **Battery.** On the serviced 24-inch side-mast layout the case centre is 130 mm aft and 60 mm left of deck centre, with its long side across the robot. Two fixed, flat 130 × 20 × 10 mm birch runners carry the case above the wheel-pod bolt heads and washers. Secure the front and both sides, add the temporary rear stop, and strap the case clear of its terminals. Verify positive clearance under strap load, terminal tool access and case removal. [Stage 5 support detail](instructions/stage-05-battery-power/img/battery-support.svg) · [Serviced footprint](docs/footprint/README.md)
+- **Charging connector.** When the dock is fitted, replace the temporary rear block with the connector stand and its two 26 × 6 × 28 mm rear stop inserts. The inserts meet the case rear at x = −214 mm and leave the connector back and cable bend free. Check actual contact, cable clearance and retention. A guide keel hangs below the rear edge.
 - **Two electronics zones**, one each side of the lift, each 120 × 230 mm and kept clear to 60 mm high. Boards screw straight to the deck on standoffs. What goes in each is in [WIRING.md](WIRING.md#where-things-go).
 - **Wheel mounts** under each cut-off corner.
 - **Sensors:** lidar on a short riser at the front-left corner, an overview camera on a post that rides the lift, a wrist camera, and a rear camera on the connector stand. See below.
@@ -98,7 +98,7 @@ Tilt the floor could lean before the robot tips, with the lift up, the arm at fu
 - **The wheels are 67 mm inside the footprint's edge**, because each sits at 45°. So the wheel contact points are 237 mm from centre in both directions, 475 mm apart.
 - **Drive maths.** The wheels are on a square, so the usual four-wheel formula applies. Each wheel is 336 mm from the robot's centre (the radius at which a turn moves it). For a wheel whose axle points along angle θ (45°, 135°, 225°, 315°), wheel rim speed = −sin θ × forward speed + cos θ × leftward speed + 336 mm × turn rate. Wheel radius is 76 mm. Signs depend on which way each motor faces; check them on the bench. The code for this is listed in [SOFTWARE.md](SOFTWARE.md).
 - **A policy does not see any of this** as long as it commands the base in forward, sideways and turn speeds, the way LeKiwi does, and the conversion to wheel speeds happens underneath.
-- **The dock funnel catches a sideways error of 40 mm.** The rear wheels pass either side of it, which is what limits its width.
+- **The dock narrows as the keel approaches the power contacts.** The updated analysis checks combined lateral error and yaw against the wheel pods, including a tapered guide for the narrower deck. Measure the real capture range with the connector unpowered. [Dock clearances](docs/footprint/fit.md) · [Dock commissioning](docs/footprint/docking.md)
 
 ## Known limits of the chassis
 
@@ -201,7 +201,7 @@ All fit a 256 mm bed. PETG or better; PLA creeps under steady load. Files are in
 | `estop_bracket` | 1 | 58 × 166 × 98 | On the stage's rear face: the 22 mm stop button and the drag chain's fixed end |
 | `clamp_bar` | 2 | 140 × 33 × 20 | Hold the arm's base plate; bolted through the shelf plate |
 | `camera_socket` | 1 | 57 × 61 × 49 | Holds the camera post on the shelf plate's rear-left ear |
-| `connector_stand` | 1 | 61 × 190 × 162 | Robot's charging connector; rear battery stop; rear camera pad |
+| `connector_stand` | 1 | 61 × 190 × 162 | Carries charging connector and rear camera. The two added rear stop inserts reach the serviced battery position. |
 | `lidar_riser` | 1 | 84 × 84 × 60 | Lifts the lidar above the wheels and electronics |
 | `camera_head` | 1 | 58 × 61 × 97 | Caps the camera post and holds the overview camera |
 | `UVC32_mount` (Seeed's file) | 1 | 38 × 102 × 61 | Wrist camera mount. Not in `cad/out/`; see Sensors |
@@ -219,7 +219,7 @@ All fit a 256 mm bed. PETG or better; PLA creeps under steady load. Files are in
 - **Shelf plate:** 12 mm plywood, 215 × 250 mm overall: a 170 × 250 mm main area plus a 45 × 61 mm ear at the rear left for the camera post. Corners and 15 holes are in `cad/out/shelf_plate_holes.csv`, measured from the arm's axis. Countersink the four bracket holes and the two drag chain holes from the top.
 - **Stop strip:** 12 mm plywood, 18 × 120 mm, screwed to the plate behind the arm's base plate so the arm cannot slide back.
 - **Shelf brackets:** two bought gusseted steel shelf brackets, assumed about 150 × 125 mm legs, 30 mm wide and 4 mm thick. Drill the 125 mm legs to match the carriage's M6 holes and the 150 mm legs for the plate's M5 countersunk bolts. The top carriage bolt's head clears the gusset by 4 mm in the model.
-- **Battery blocks:** three 30 mm slices of 2 × 4 stud (38 × 89 mm), laid flat.
+- **Battery support.** Two 130 × 20 × 10 mm birch runners carry the case. Three wood stops restrain the front and sides. Before the dock installation, a fourth 30 × 89 × 38 mm block restrains the rear. Centre it 229 mm aft and 60 mm left of deck centre. Remove it when fitting the final dock stand and rear stop inserts.
 - **Funnel blocks:** two 117 mm pieces of the same stud, standing on edge at 20° to the dock's centreline.
 - **Struts:** two pieces of 20 × 20 extrusion, 490 mm long. Drill a 5.5 mm cross hole 21 mm from each end.
 - **Camera post:** one piece of 20 × 20 extrusion, 436 mm long. Drill a 5.5 mm cross hole 21 mm from each end. The fourth 500 mm length of the pack is spare.
@@ -270,7 +270,7 @@ The [illustrated base manual](instructions/pdf/00-overview.pdf) and [staged part
 7. **Cut and drill the deck.** Fit the wheel mounts, motors, bearings, hub adapters and wheels.
 8. **Fit the stage:** foot, then crown and struts, then the e-stop bracket. Check the stage is square to the deck before tightening.
 9. **Fit the shelf:** brackets to the carriage, plate to the brackets, then the arm with its clamp bars, the stop strip, the camera socket and post. Fit the drag chain and the soft bumper under the brackets.
-10. **Fit the battery blocks, battery and strap, then the connector stand and keel.**
+10. **Fit the two runners, stops and strap.** Verify support and clearance before electrical connection. Fit the dock stand with both rear inserts in place of the temporary rear stop, then fit the keel.
 11. **Wire it** following [WIRING.md](WIRING.md), one branch at a time, testing each before the next.
 12. **Build the dock**, set the charger's switches, and run the charger bench test in [WIRING.md](WIRING.md#charging-dock) before buying the connector pair.
 

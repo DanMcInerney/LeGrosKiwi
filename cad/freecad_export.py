@@ -35,7 +35,7 @@ def components(document):
     return sorted(records)
 
 
-def add_arm_reference(document, reference, manifest):
+def add_arm_reference(document, reference, manifest, offset):
     import Mesh
     import numpy as np
 
@@ -70,7 +70,7 @@ def add_arm_reference(document, reference, manifest):
             if not key.endswith("__vertices"):
                 continue
             label = key.removesuffix("__vertices")
-            vertices = arrays[key]
+            vertices = arrays[key] + np.asarray(offset, dtype=float)
             faces = arrays[label + "__faces"]
             color = arrays[label + "__color"]
             obj = document.addObject("Mesh::Feature", label)
@@ -97,7 +97,7 @@ def reference_signature(document):
     return sorted(records)
 
 
-def convert(source, reference, output, app, gui, importer):
+def convert(source, reference, output, app, gui, importer, manifest=None, offset=(0, 0, 0)):
     if not source.is_file() or source.suffix.lower() not in (".step", ".stp"):
         raise ValueError(f"Expected a STEP file: {source}")
     target_dir = reference.parent if reference else source.parent
@@ -112,10 +112,12 @@ def convert(source, reference, output, app, gui, importer):
             metadata = {"MechanicalSource": source.name,
                         "MechanicalSourceSHA256": hashlib.sha256(source.read_bytes()).hexdigest()}
             if reference:
-                add_arm_reference(document, reference, source.with_name("geometry.json"))
+                add_arm_reference(document, reference, manifest or source.with_name("geometry.json"), offset)
                 metadata["ArmReferenceSHA256"] = hashlib.sha256(reference.read_bytes()).hexdigest()
                 metadata["ArmCredit"] = "Seeed Studio reBot-DevArm B601-DM, CERN-OHL-W-2.0"
                 metadata["ArmSource"] = "https://github.com/Seeed-Projects/reBot-DevArm"
+                if any(offset):
+                    metadata["ArmReferenceOffset_mm"] = ", ".join(map(str, offset))
             document.Meta = metadata
             document.recompute()
             expected = components(document)
@@ -144,6 +146,9 @@ def main():
     parser.add_argument("step", type=Path)
     parser.add_argument("--arm-reference", type=Path, help="Private arm mesh array for this pose")
     parser.add_argument("--output", type=Path, help="Named destination FCStd document")
+    parser.add_argument("--manifest", type=Path, help="Component classifications from a shared parent assembly")
+    parser.add_argument("--arm-offset-mm", nargs=3, type=float, default=(0, 0, 0),
+                        metavar=("X", "Y", "Z"), help="Translate the arm to a repacked mount")
     args = parser.parse_args()
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
@@ -157,7 +162,7 @@ def main():
 
         reference = args.arm_reference.resolve() if args.arm_reference else None
         output = args.output.resolve() if args.output else None
-        convert(args.step.resolve(), reference, output, app, gui, importer)
+        convert(args.step.resolve(), reference, output, app, gui, importer, args.manifest, args.arm_offset_mm)
 
 
 if __name__ == "__main__":

@@ -329,6 +329,20 @@ def render(path):
 
 
 def complete_poses(floor):
+    if "footprint-stress" in CFG["views"]:
+        pose(True)
+        for ob in ENV:
+            ob.hide_render = True
+        floor.hide_render = True
+        camera((0, -4, .48), (.335, 0, .670), 1.67, (1320, 1220), True)
+        SCENE.view_settings.view_transform = "AgX"
+        SCENE.view_settings.exposure = .3
+        datums = {}
+        for name, xyz in CFG["datums_m"].items():
+            hit = world_to_camera_view(SCENE, SCENE.camera, Vector(xyz))
+            datums[name] = [hit.x, 1-hit.y]
+        (WORK / "projection.json").write_text(json.dumps(datums))
+        render(WORK / "side.png")
     if "folded-at-dock" in CFG["views"]:
         pose(False)
         floor.hide_render = False

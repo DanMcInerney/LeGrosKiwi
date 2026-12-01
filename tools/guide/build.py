@@ -94,6 +94,7 @@ ol.stages .t { font-weight: 800; font-size: 1.15rem; display: block; }
 .actual img { max-width: none; }
 @media (max-width: 600px) { body { font-size: 16px; padding: 10px; } .step .n { min-width: 3rem; font-size: 1.8rem; } .tray .part { width: 104px; } .tray .part img { width: 96px; height: 80px; } }
 @media print { body { max-width: none; font-size: 12.5pt; padding: 0; } .step, .box, figure, table { break-inside: avoid; }
+               .shopping .box { break-inside: auto; } .shopping li { break-inside: avoid; }
                h2 { break-after: avoid; margin-top: .65rem; } .step { margin: .65rem 0; }
                .step .pic img { max-height: 90mm; } .hero img { max-height: 95mm; } .nav, .noprint { display: none; } a { color: inherit; text-decoration: none; } }
 @page { size: letter; margin: 12mm; }
@@ -148,7 +149,7 @@ def shopping_page():
     for n, name in make_bom.STAGES.items():
         if any(r["stage"] == n for r in rs):
             b += f"<h2>Stage {n}: {e(name)}</h2>" + shopping_html(n)
-    return page("Shopping list - LeGrosKiwi", b)
+    return page("Shopping list - LeGrosKiwi", f'<div class="shopping">{b}</div>')
 
 
 def tray_html(tray, tools, up, big=False):

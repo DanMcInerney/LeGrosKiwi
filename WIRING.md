@@ -2,41 +2,48 @@
 
 For the 24 V build: B601-DM arm, four DM-J4310 wheel motors, ball-screw lift with a brake stepper, Raspberry Pi 5, and the charging dock. This document owns the electrical design: power, the emergency stop, fuses and wire, CAN, the lift's electrics, the computer's connections and the dock's charging. Mechanical layout is in [BUILD.md](BUILD.md), parts and prices in [BOM.md](BOM.md), and the limits software enforces in [SOFTWARE.md](SOFTWARE.md).
 
-Status: a plan drawn from manuals and datasheets on 2026-11-24. Nothing has been wired or powered. Items marked **check** are things the documents do not settle; confirm them on the real part with a meter before applying power.
+The wheel circuit was reviewed on 2026-12-01. The ordered Seeed supply is suitable for a nominal 24 V bench setup. The proposed LiTime battery can reach 29.2 V. Damiao gives **28 V maximum** for both common 24 V wheel-drive revisions. Leave the raw battery disconnected from the wheels. The [chassis review](docs/footprint/chassis.md) lists the checks before the first motor, first floor drive and battery drive. No physical test result is recorded here.
 
 ## Power, in one picture
 
 ```mermaid
 flowchart LR
-  BAT["Battery<br/>24 V 50 Ah LiFePO4<br/>28.0 V when charging"] --> F0["Main fuse 40 A"]
+  BAT["Battery<br/>25.6 V 50 Ah LiFePO4<br/>up to 29.2 V at the pack"] --> F0["Main fuse 40 A"]
   F0 --> NB(("battery<br/>node"))
   NB --> SW["Main switch"]
   SW --> NA(("switched<br/>node"))
 
   NA --> FL["Fuse 5 A"] --> REG["5 V regulator"] --> PI["Raspberry Pi 5<br/>+ powered USB hub<br/>+ Pico"]
-  FL --> ES1["Stop button<br/>contact 1 (NC)"] --> EN["Enable relay<br/>(Pico)"] --> KC["Contactor coil<br/>24 V"]
+  FL --> CTRL["Qualified control supplies"]
+  CTRL --> SAFE["Two-channel safety monitor<br/>manual RESET and EDM"]
+  ES["Stop button<br/>two independent NC channels"] --> SAFE
+  SAFE --> RUN["Hardwired run latch<br/>fresh physical START after RESET"]
+  PICO -.->|veto only| RUN
+  RUN --> COILS["Separate protected coil paths<br/>K1 and K2"]
 
-  NA --> K["Contactor contacts<br/>100 A rated"] --> MB(("motor<br/>bus"))
+  NA --> K["DC load contacts<br/>K1 and K2 in series"] --> MB(("motor<br/>bus"))
+  COILS -.-> K
+  K -.->|mirror feedback from both| SAFE
   MB --> FB["Fuse block"]
   FB -->|fused arm branch| AS["Qualified 24 V arm supply<br/>verify regen and peak current"] --> PDM["Seeed discharge<br/>module"] -->|drag chain| SBA["Separation board<br/>on the shelf"] --> ARM["Arm<br/>7 motors"]
-  FB -->|15 A| SBW["Separation board"] --> WH["4 wheel motors"]
+  FB -->|protected wheel branch| SBW["Qualified 24 V wheel rail<br/>with braking-energy path"] --> WH["4 wheel motors"]
   FB -->|10 A| DRV["Stepper driver"] --> LM["Lift motor"]
   FB -->|same fused lift branch| BC["18–36 V input DC/DC<br/>24 V brake rail"] --> BR["Normally open relay contact"] --> BK["Power-off lift brake"]
 
-  ES2["Stop button<br/>contact 2 (NC)"] -.-> PICO["Pico inputs"]
+  SAFE -.->|diagnostic indication| PICO["Pico inputs"]
   MB -.->|divider| PICO
 
-  DOCK["Dock charger<br/>28.0 V 13.5 A"] -. connector .-> CF["Fuse 20 A"] --> ID["Ideal diode"] --> NB
+  DOCK["NPB-450-24<br/>two-stage pack profile"] -. connector .-> CS["Charge-branch current sensor"] --> ID["Reverse block"] --> CF["20 A fuse at battery node"] --> NB
 
   NEG["Negative bus bar"] --> SH["Battery monitor shunt"] --> BATN["Battery negative"]
 ```
 
-Every negative (motors, driver, regulator, Pi, charge input) returns to the one negative bus bar, which is the only thing connected to the shunt. Nothing else connects to the battery's negative terminal.
+Return all pack-side branches, including converter inputs and the charge input, to the load side of the shunt via the negative bus bar. Only the shunt's battery side connects to pack negative. For an isolated converter, return its loads to its output negative and define the CAN reference and bonding deliberately.
 
 What this layout does on purpose:
 
-- **The stop cuts motor power only.** The Pi, the Pico and the regulator stay on, so the robot can report what happened, and the Pico can read the button's second contact.
-- **Software can open the contactor, but cannot close it past the button.** The enable relay is in series with the button's first contact, so a pressed button wins whatever the software does.
+- **The stop cuts motor power.** Logic stays alive to record the monitor indication and bus voltage. Both mushroom contacts go to the safety monitor.
+- **RESET and START are separate physical actions.** The monitor releases the safety outputs after manual reset. The hardwired run latch remains dropped until a fresh START. Software can veto or drop run permission.
 - **The lift brake is fed from motor power.** Pressing the stop, or losing the battery, drops the brake's supply and the brake clamps. The lift stays where it is.
 - **The charger connects on the battery side of the main switch.** The robot charges on the dock with the switch off.
 
@@ -46,44 +53,39 @@ What this layout does on purpose:
 
 | Run | Fuse | Wire | Why this size |
 |---|---|---|---|
-| Battery to main switch | 40 A, within 150 mm of the battery's positive terminal | 8 AWG | Protects the battery lead, under the BMS's 50 A continuous limit (LiTime's figure; not verified). It is deliberately below the 45 A sum of the branch fuses: the arm, wheels and lift do not all draw their fuse rating at once |
-| Arm | 15 A | 14 AWG | The arm's chain passes through one XT30(2+2) connector, commonly rated 15 A continuous (**not verified**), and Seeed's own arm supply is 15 A |
-| Wheel motors | 15 A | 14 AWG | Same XT30(2+2) limit. Seeed's table gives each motor 3.7 A rated and 7.2 A peak *phase* current (read 2026-11-24); the supply current is lower and has not been measured |
+| Battery to main switch | Proposed 40 A, within 150 mm of the battery's positive terminal | 8 AWG | Match the fuse and holder to maximum DC voltage and prospective short-circuit current. Check cable ampacity, inrush and simultaneous loads against the fuse curve. The pack has a 50 A continuous BMS rating. |
+| Arm | Proposed 15 A | 14 AWG | The ordered Seeed arm supply is 14.6 A. Confirm the rating of each lead, mated connector and drive pass-through in the arm's chain, then coordinate the arm branch fuse. |
+| Wheel motors | 15 A is a design ceiling pending coordination | 14 AWG feeder, ordered 16 AWG bench pigtail, motor lead of unknown gauge, 18 AWG PwrCAN links | Protect the weakest shared positive and return, connector and motor pass-through. The first feed carries four motors. Measure current, temperatures and voltage drop before loading the chain. |
 | Lift driver and brake | 10 A | 16 AWG | 4 A motor; the brake draws about 0.19 A |
-| Logic (regulator, Pi, contactor coil) | 5 A | 18 AWG | The regulator draws about 1.5 A at 24 V. The contactor coil's current is **not checked** |
+| Logic (regulator, Pi, contactor coil supply) | 5 A | 18 AWG | The regulator draws about 1.5 A at 24 V. Add the selected coil supply and verify input current at startup and low pack voltage. |
 | Charge input | 20 A | 12 AWG up to the connector's crimp, 10 AWG at the crimp | 13.5 A continuous; the connector's power contacts take 10 or 8 AWG only |
 | Arm lead through the drag chain | (arm fuse) | 14 AWG flexible silicone | Bends 600 mm of travel thousands of times |
 
 These sizes are my calculation from the published currents, not a manufacturer's table.
 
-The Blue Sea 5025 fuse block and ATO/ATC blade fuses are rated 32 V DC. The battery reaches 28.0 V while charging at the setting below, so they are inside their rating with 4 V to spare. The Blue Sea m-Series switch is rated 48 V DC.
+The Blue Sea 5025 is rated 32 V DC, 30 A per circuit and 100 A total. Check each fitted fuse separately. The 6006 m-Series switch is a 48 V DC service disconnect. Its instructions call for loads off before opening it. Specify a separate load-breaking contactor for the battery-powered stop. [5025 ratings](https://www.bluesea.com/products/5025) · [6006 installation instructions](https://www.bluesea.com/products/6006)
 
-**Ground.** The two USB-CAN adapters join the Pi's ground to the motor bus's negative. If a motor's negative lead came loose, its current would look for a way home through the USB cables and the Pi. So: one negative bus bar, every motor and driver negative returned to it by a crimped and bolted lead, nothing returning through a connector you unplug for maintenance. Isolated USB-CAN adapters are the belt-and-braces option.
+**Ground.** Trace continuity between each USB-CAN board's signal ground, USB shield/ground and motor power return with power removed. Give each motor circuit a return to its own supply rated for the full branch current. Size the common return on the wheel chain for the sum of its loads. A loose return on a non-isolated adapter can send motor current through the USB cable and Pi. Resolve that path and establish a CAN reference before powered tests.
 
 **Thread-locker** on every metal-to-metal fastener, including terminal studs where the maker allows it.
 
 ## Emergency stop
 
-This circuit was drawn around a TE Kilovac LEV100A5ANG contactor and an IDEC XW1E-BV402MR button. The stage 6 parts list proposes a different contactor and button. Check the actual coil, suppression and contact ratings before applying the component-specific details below. The proposed button sits 880 mm above the floor on a rear-facing bracket on the robot’s right-side upright. Verify access from the operator position. [Stage 6 parts](BOM.md#stage-6-stop-button-instructions-not-written-yet) · [Side-mast layout](docs/lift/README.md#where-the-steel-goes)
+**Stage 6 is a design to validate before battery-powered motion.** The mushroom has two independent normally closed safety contacts, both wired to a dual-channel monitor. The proposed operator position is the rear-facing bracket 880 mm above the floor. Place separate RESET and START buttons where the operator can see the hazard area and reach the stop. Check access with the mast, arm and charging dock in place. [Stage 6 parts](BOM.md#stage-6-stop-button-instructions-not-written-yet) · [Side-mast layout](docs/lift/README.md#where-the-steel-goes)
 
-A generic automotive relay is not acceptable here. Many are 12 V coil, 14 V contacts, and the ones that claim 40 A rarely state a DC voltage rating. A relay whose contacts weld or cannot break a 28 V arc fails silently: the button does nothing.
+1. **Monitor both stop channels.** The DOLD UF6925-22-DC8-36 example has two safety NO outputs and an NC monitoring output. Configure cross-fault detection (S1) and manual restart (S2) before energizing. Wire the two channels and monitored momentary RESET according to the applicable DOLD drawing. On manual start the S33–S34 closing circuit requires a press and release. Monitor external devices through their mechanically linked NC mirror/feedback contacts in the reset circuit. Its 8–36 V DC range covers the pack nominal range. Confirm SELV/PELV supply, actual order suffix, contact loads and DC inductive coil ratings. The relay is listed at $167 and weighs 140 g. [DOLD manual, pp. 15–19](https://cdn.automationdirect.com/static/manuals/safetyrelays/uf6925.pdf#page=15) · [AutomationDirect price list](https://cdn.automationdirect.com/static/full_pl.pdf#page=1307)
+2. **RESET only permits a new START.** Pressing the stop, loss of power, a channel fault or loss of the host run permission drops the hardwired run latch. After both channels recover and the final devices prove open, a fresh manual RESET arms the safety outputs. Their closure alone must leave motor power off, brake applied and start latch clear. Use an independently monitored, zero-voltage-release START circuit: it must observe the physical START button released after RESET, then require a fresh press. A held or shorted START at reset or power restoration must keep the latch dropped. A Pico output may withhold run permission and drop that latch. A stuck-high output or welded permissive relay cannot supply RESET, START or the start edge. Keep the anti-repeat function and contactor coil path independent of firmware. Clear all pending axis commands before a separate deliberate motion command.
+3. **Open the load even with one welded power contact.** Use two independently dropped, appropriately DC-rated final switching elements in series in the traction/arm/lift power path, or a documented equivalent validated for that fault. Route each coil through its safety output and validated start circuit. Check external-device monitoring (EDM) on both elements and on start interposing contacts where their welding could bypass restart inhibition. A suitable NC mirror contact must prove a main contact has opened. Route only isolated diagnostics to the Pico. The DOLD NC indicator reports the monitor's state. It does not report an external main contact's position. Select inductive suppression and measure release time, including at maximum rail voltage and worst load. Keep the lift brake release downstream and the wheel braking-energy path on the motor side.
+4. **Select and test the final parts.** The TE LEV100A5ANG has a 24 V, 96 Ω coil (approximately 0.25 A), a 28 V maximum coil supply, and no auxiliary contact. It cannot furnish the required mirror feedback by itself. The listed HCZ02 has unverified DC breaking, polarity, coil and feedback data. The Adafruit Pico relay's resistive rating does not establish its suitability for a contactor coil. The final contactor pair, supervised START logic and validated schematic are open Stage 6 items. The separate BOM control allowance includes controls, feedback and mounting hardware with price pending. [TE part data](https://www.te.com/en/product-9-1618389-8.html) · [Stage 6 BOM](BOM.md#stage-6-stop-button-instructions-not-written-yet)
+5. **Prove the sequence first with a dummy load.** Record coil voltage, the actual final-device feedback and downstream voltage for normal stop, one open/shorted/crossed stop channel, held RESET or START, stuck-high Pico, welded permissive, one simulated welded final contact, bus backfeed, power loss/recovery, host reboot and a contactor that fails to close. Simulate faults on an energy-limited test fixture. Releasing the mushroom or clearing a fault must leave the power path open. RESET alone must leave it open. START held through RESET or supply return must leave it open. A single welded final power contact must leave the second element able to cut power and EDM must inhibit reset. DOLD warns clearing a line fault with its supply on can activate its outputs. Isolate power before repairing faults and verify the independent START blocks recovery. On the restrained machine, confirm a new START and neutral commands are required after each case, and measure contactor break, bus discharge, brake-apply and wheel-coast times.
 
-1. **Coil circuit:** 5 A logic fuse, then the button's contact 1, then the enable relay's normally open contact, then the contactor coil, then the negative bus bar. Fit a 1N4007 flyback diode across the coil unless TE's datasheet says the coil has suppression built in (**check**; some LEV100 versions are polarity-sensitive).
-2. **Contacts:** the contactor carries all motor power from the switched node to the fuse block: arm, wheels, lift driver and lift brake.
-3. **Enable relay:** an Adafruit 4409 relay board driven by a Pico pin. The Pico holds it off until the host asks for motor power, and drops it if the host stops talking. Its contact is rated 2 A at 30 V DC resistive; the contactor coil is inductive and its current is not checked, so measure the coil current first.
-4. **Second contact to software:** the button's contact 2 runs from a Pico input (internal pull-up to 3.3 V) to ground. Closed reads low: released. Open reads high: pressed, or a broken wire, which is treated the same way.
+Require the monitored hardware to return to its RESET-required state on every drop of the run latch, including host veto with the mushroom released. Check both final elements have opened within the validated drop-out interval before accepting the next RESET. A START with the safety relay left armed from the previous run must not bypass this new feedback check.
 
-**Check: coil voltage.** TE's datasheet, seen only through a search snippet, gives the 24 V coil a 28 V maximum. The battery sits at 28.0 V while charging, which is at that limit. Measure the coil's resistance; if 28 V is confirmed as the maximum, add a series resistor that drops about 2 V at 28 V, then confirm the contactor still pulls in at the lowest battery voltage you will run at (about 24 V).
-
-**Start-up check, every time.** The host presses nothing; the Pico measures. A divider from the motor bus (the fuse block's input) to a Pico ADC pin, 100 kΩ above and 10 kΩ below, turns 28 V into 2.55 V and 32 V into 2.91 V.
-1. With the enable relay off, read the motor bus. It must fall below about 2 V within a few seconds (the drives' capacitors may still hold charge from a previous run; set the wait after measuring). If it does not, the contactor has welded or something bypasses it: refuse to enable motors and report it.
-2. Read the button's contact 2. If it says pressed, report it and wait.
-3. Turn the enable relay on. The bus must rise to the battery voltage reported by the battery monitor within about half a second.
-4. Only then let the host talk to the motors.
+For software diagnostics, a 100 kΩ / 10 kΩ divider at the common motor bus input gives 2.55 V at 28 V. Isolate or scale for the actual Pico circuit and supply state. Record motor-bus decay and compare it to the selected threshold (provisionally below 2 V after the measured discharge interval). On deliberate physical START check that bus voltage reaches the expected pack-side value. If either test fails, keep commands disabled, drop run permission, and isolate for inspection. The ADC is an additional diagnostic. It cannot replace hardwired anti-restart or EDM.
 
 The Victron SmartShunt also has an auxiliary voltage input that might measure the bus instead of the divider. That use has not been checked.
 
-**No pre-charge circuit is specified.** Closing the contactor puts the battery straight onto the input capacitors of eleven motor drives and the stepper driver, whose capacitance nobody publishes. On the bench, watch the first closures with a scope if one is available, and look at the contacts' behaviour over a few hundred cycles. If the inrush is severe, add a pre-charge resistor and a second relay.
+Determine bus capacitance and current at startup on an energy-limited setup before connecting the full drive bank to the battery. If measured or calculated inrush exceeds the contactor make rating, provide controlled precharge and a bus-voltage check before closing the main contacts. Verify the precharge path cannot sustain motion after a stop.
 
 Seeed's "power discharge module" (sold as the arm's protection and emergency-stop module) goes in the arm's branch. It soaks up energy the arm's motors push back onto the bus. Seeed does not document what its red button does to the bus, so the contactor above is the stop this plan relies on.
 
@@ -94,13 +96,13 @@ Use **two USB-CAN adapters**, one per chain. The software expects one Damiao ada
 | Chain | Adapter | Where it sits | Motors | CAN IDs | Master IDs |
 |---|---|---|---|---|---|
 | Arm | The Damiao USB-CAN board that comes with the arm | On the shelf plate, with the arm's separation board | 3 × DM-J4340P, 4 × DM-J4310 | 0x01 to 0x07 (as shipped) | 0x11 to 0x17 |
-| Wheels | A second Damiao USB-CAN board | Right electronics zone, with the second separation board | 4 × DM-J4310 | 0x01 to 0x04 | 0x11 to 0x14 |
+| Wheels | Ordered Damiao USB-CAN board | At the wheel harness entry | 4 × DM-J4310 | 0x01 to 0x04 | 0x11 to 0x14 |
 
-- **Cabling.** Each motor has two XT30(2+2) sockets carrying power and CAN together. Chain the motors socket to socket with ready-made XT30(2+2) cables. Each chain starts at a signal-power separation board, which splits the cable into a power input and a 2-pin CAN lead for the adapter. The arm comes with one; the second, for the wheels, is on the parts list. The cable in each motor's box has a plug on one end only (bare power wires and a 2-pin CAN plug on the other, per Seeed's product photo), so motor-to-motor links need separate double-ended XT30(2+2) cables. On the deck the sockets of neighbouring motors are about 320 mm apart: use 500 mm cables, and check each is wired straight through before use.
+- **Wheel harness.** The ordered factory breakout lead takes wheel power from two separate lever connectors and CAN from the wheel USB adapter. Confirm its 2-pin termination and pin order on arrival. There is no second separation board in the wheel order. For a linear bus, fit three checked 500 mm links between adjacent motors and leave the fourth cable spare. The supplies are electrically in parallel. A single power feed puts the sum of the motor currents through the first lead and connector. If the assembled path lacks sufficient current capacity, use separately fused power pairs with a continuous CAN trunk and isolate inter-module power conductors to prevent backfeeds. [Damiao drawings](https://github.com/dmBots/DM-J4310-2EC/tree/master/manual) · [M5Stack cable and Amass datasheet](https://docs.m5stack.com/en/accessory/PwrCAN_Cable)
 - **Do not make your own XT30(2+2) cables** unless you have checked the pin order on a motor. Damiao shows it only as a picture, and Seeed warns that at least one of its own boards has CAN high and low swapped relative to the motors.
 - **Bit rate** is 1 Mbit/s. Do not raise it: above 1 Mbit/s the motors switch to CAN-FD and stop answering an ordinary adapter.
 - **Setting IDs.** Set them over the CAN cable with `motorbridge-cli scan` and `motorbridge-cli id-set` (motorbridge's own command line; see instructions/stage-01-one-motor), one motor connected at a time. The fallback is Seeed's documented route: Damiao's DM_Tools (Windows) through the 3-pin debug lead that comes with the arm. In DM_Tools the "Set" button beside the CAN ID field writes the same ID to every motor on the bus. Never set a master ID of 0x00.
-- **Termination. Check:** no Damiao or Seeed document says whether the motors or the adapter include the 120 Ω terminator. Measure between CAN high and low with power off; a healthy bus reads about 60 Ω.
+- **Termination.** With power and USB removed and voltage at zero, identify any integral terminators in the adapter and motors. Provide one 120 Ω across H/L at each physical end. With all nodes, including the adapter, connected, measure about 60 Ω between H and L. A DMM alone cannot locate the resistors. [TI CAN physical-layer guide](https://www.ti.com/lit/an/slla270/slla270.pdf)
 - **Adapters appear as serial ports** (`/dev/ttyACM*`), not as `can0`. Give each a fixed name with a udev rule so the arm and the wheels cannot swap.
 - **Never plug or unplug motor cables with power on.**
 
@@ -158,8 +160,8 @@ Boards screw to the deck on standoffs in the two electronics zones ([BUILD.md](B
 
 | Place | What |
 |---|---|
-| Left zone | Pi 5, regulator, powered USB hub, Pico with its buffer, enable relay, charge-loop relay |
-| Right zone | Fuse block, contactor, stepper driver, brake relay and resistor, wheels' separation board and USB-CAN adapter, discharge module |
+| Left zone | Pi 5, regulator, powered USB hub, Pico with its buffer, run-permission interface, charge-loop relay |
+| Right zone | Allocate the safety monitor, START circuit and monitored final switching hardware with fuse block, stepper driver, brake relay and resistor, wheel harness and USB-CAN entry, and discharge module. Check space and terminal service access before selecting the hardware. |
 | Shelf plate | Arm's separation board and USB-CAN adapter |
 | Beside the battery | Main fuse, main switch, shunt, negative bus bar, charge fuse and ideal diode |
 
@@ -167,51 +169,29 @@ Boards screw to the deck on standoffs in the two electronics zones ([BUILD.md](B
 
 ## Charging dock
 
-The connector is TE's blind-mating pair. **The robot carries the receptacle, 2399991-1. The dock carries the floating plug, 2399992-1.** Each has 2 power contacts (40 A) and 8 small signal contacts (0.5 A). The power contacts are bought separately: sockets 2390328-1 for the robot, pins 2390329-1 for the dock.
+The original rear dock carries the floating TE 2399992-1 plug. The robot carries the TE 2399991-1 receptacle. The first lower-cost autonomous prototype uses Anderson blind-mate shells on the same approach. Both need the power and control functions below. The original CAD panel cutouts fit the TE parts only. [Mechanisms, parts, cost and acceptance tests](docs/footprint/docking.md)
+
+**Charger profile.** The LiTime 25.6 V, 50 Ah pack calls for 28.8 ±0.4 V CC/CV. Its manual recommends 10 A, with a 50 A continuous charge maximum. The fixed, two-stage 28.8 V program on a factory-programmed **NPB-450-24 without NFC** supplies 13.5 A. A starting bench configuration is DIP 1 on, 2 off and 3 off, with auto-ranging disabled. Verify the actual pack label, stored curve, temperature limits, termination and measured battery voltage. Use the documented programmer or CAN settings if qualifying 10 A. The 28.0 V gel preset falls below the published charge range. Test the charger and pack with the wheel and arm branches disconnected. The wheel drives have a 28 V maximum and must remain within rating after undocking as well. [LiTime pack](https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery) · [NPB profiles and controls, pp. 6–13](https://www.meanwell.com/Upload/PDF/NPB-450/NPB-450-spec.pdf) · [Motor supply qualification](#voltage-headroom)
 
 ```mermaid
 flowchart LR
-  subgraph Dock
-    CH["Mean Well NPB-450-24<br/>DIP 2 on, DIP 3 off"] -->|V+ and V-| P["Plug 2399992-1<br/>power pins"]
-    CH -->|"control pins 7 and 8"| PS12["Plug signal pins 1 and 2"]
-    L34["Wire link"] --- PS34["Plug signal pins 3 and 4"]
-  end
-  subgraph Robot
-    R["Receptacle 2399991-1<br/>power sockets"] --> CF["Fuse 20 A"] --> ID["Ideal diode"] --> B["Battery node"]
-    RS12["Receptacle signal pins 1 and 2"] --- NC["Charge-loop relay<br/>NC contact (Pico)"]
-    RS34["Receptacle signal pins 3 and 4"] --> SEAT["Pico input: seated"]
-  end
-  P -. mates .-> R
-  PS12 -. mates .-> RS12
-  PS34 -. mates .-> RS34
+  CH["NPB-450-24 output +"] --> CP["Dock + and robot +"] --> S["Charge-branch current sensor"] --> RB["Qualified reverse-current block"] --> F["20 A DC fuse near battery node"] --> B["Battery node upstream of main switch"]
+  CN["NPB output −"] --> CM["Dock − and robot −"] --> N["Negative bus on load side of SmartShunt"]
+  C8["Charger pin 8, auxiliary +12 V"] --> SW["Dock cam switch, NO, late close"] --> P1["Pilot contact 1"] --> R["Isolated charge-inhibit relay, NC on robot"] --> P2["Pilot contact 2"] --> C7["Charger pin 7, enable"]
+  GP["Pico 3.3 V input with pull-up"] --> P3["Seat sense 3"] --> L["Independent jumper on station"] --> P4["Seat sense 4"] --> G["Pico ground"]
 ```
 
-How it works:
-
-1. **The dock's contacts are dead until the robot is seated.** The charger only runs while its control pins 7 (remote on-off) and 8 (+12 V auxiliary) are joined. It ships with a jumper across them. Remove the jumper and run the two pins to the plug's signal pins 1 and 2. On the robot, receptacle pins 1 and 2 are joined through the normally closed contact of a small relay. The loop closes only when the connector is mated.
-2. **The robot can stop the charge.** The Pico energises that relay to open the loop. Before driving off the dock, the robot opens the loop and waits for the battery monitor to show the charge current has fallen to near zero, so the power contacts do not break under load. TE states first-make-last-break only for the three-power-contact version of this connector, not the two-contact parts used here, so the signal pins cannot be relied on to open first. Because the contact is normally closed, the robot still charges with the main switch off.
-3. **"Seated" is a wire loop, not charge current.** On the dock, plug signal pins 3 and 4 are joined by a wire. On the robot, receptacle pin 3 goes to a Pico input with a pull-up and pin 4 to ground. Seated reads low. This works with a full battery, which draws little or no charge current.
-4. **The robot's contacts are never live.** The ideal diode lets current flow from the dock into the battery and blocks it the other way, so a coin across the robot's contacts does nothing.
-5. **The 20 A fuse** protects the charge lead if the diode fails.
-
-**Charger settings.** In the NPB-450's DIP table (datasheet dated 2026-07-06) the 24 V row "ON, OFF: Pre-defined, gel battery" gives 28.0 V boost and 27.2 V float. Set **DIP 2 on and DIP 3 off**, and leave DIP 1 off for three-stage charging. Do not use "ON, ON" (29.2 V boost, 28.0 V float). 28.0 V is 3.5 V per cell, close to full for LiFePO4, and leaves 4 V under the motors' 32 V limit. The factory default (both off) is 28.8 V.
-
-**State of charge.** The Victron SmartShunt sits between the battery's negative terminal and the negative bus bar, so every amp in and out, charge included, passes through it. It reports state of charge, current and voltage over VE.Direct ([Computer](#computer)), which is how the robot decides when to go and charge and confirms the charge has stopped. The battery's own Bluetooth app is a second opinion.
-
-**Check:**
-- **Charger behaviour with the loop open.** The datasheet says open means "stop". Measure the plug's power pins with the loop open before trusting them to be dead.
-- **Whether the charger starts through the diode.** The ideal diode hides the battery from the charger, and the datasheet is silent on whether the normal mode needs to see a battery before it starts. **Bench-test the charger into the ideal diode with a discharged battery before buying the connector pair.** If it will not start, a 10 kΩ resistor across the diode lets it see the battery while passing only about 3 mA.
-- **The ideal diode.** The listed module (50 A, 80 V, Amazon) is thinly reviewed; test it at 15 A on the bench before it goes on the robot. A plain Schottky diode (Vishay VS-60CTQ045) works but makes about 6 W of heat and stops the battery about half a volt short of full.
-- **Which way up the connector goes.** TE's drawing gives the tolerance as ±15 mm on one axis and ±10 on the other. Mount it so the ±15 mm axis is sideways.
+1. **Seat and enable.** Remove the factory jumper between NPB pins 7 and 8. Use its isolated auxiliary circuit through the station cam and robot relay dry contact. Keep the charger's auxiliary wiring separate from Pico ground. The normally open station switch closes only after both power poles engage and opens early on departure. Measure its current against the switch's microload limits and adjust the cam with the actual connector. The independent seat loop on signals 3–4 works with a full pack. The NC robot inhibit retains the ability to charge with the main switch off after mechanical seating. On reset, inhibit motion and re-establish state before any release. A stuck switch or incomplete insertion must not enable a departure under load. [MEAN WELL remote control](https://www.meanwell.com/Upload/PDF/NPB-450/NPB-450-spec.pdf#page=13) · [Omron switch specification](https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf)
+2. **Stop before withdrawing.** Energize the inhibit relay while mechanically seated. Confirm actual branch current has fallen below a calibrated release threshold for the measured settling time. A Pololu 5230 on the robot charge lead gives a 3.3 V-compatible analog output centered at 1.65 V. Wire its current path with appropriate heavy conductors and reserve a Pico ADC input. Check zero offset and polarity at known current. VE.Direct on the SmartShunt supplies battery state of charge and **net** current. A running computer can consume current supplied by the charger even when the shunt reads zero. Hold position on missing data, pilot bounce or timeout. [Pololu 5230](https://www.pololu.com/product/5230) · [Victron SmartShunt operation](https://www.victronenergy.com/media/pg/SmartShunt/en/operation.html)
+3. **Protect both faces.** Cover or recess opposite polarities and mechanically key them. The battery-side 20 A fuse protects the charge branch against a battery-fed fault and belongs close to its source. Route the charger negative to the load side of the shunt. Bench-test the proposed reverse-blocking module for polarity, reverse leakage, hot soak and drop at 13.5 A. Pololu 5389 (4–60 V, 25 A) is a documented, lower-cost candidate. Check its assembled behavior and battery detection before substitution. With the remote loop open, record station open-circuit voltage, loaded voltage, available energy and decay after inhibit and AC restoration. “Stop charging” defines the control input. The terminal energy needs separate measurement. [Charger specification](https://www.meanwell.com/Upload/PDF/NPB-450/NPB-450-spec.pdf) · [Pololu 5389](https://www.pololu.com/product/5389/specs)
+4. **Prove startup and separation.** Test cold plug, AC return, partly charged and full packs, BMS asleep, and charge-temperature lockout using the battery maker's procedures. MEAN WELL specifies a battery-presence check within five seconds of power-on. An absent battery stops output. After connection the manual calls for restart or a remote off/on cycle. The 24 V model also has 16 V low-battery protection. A blocking diode can hide a healthy pack and a sleeping BMS may present only a few volts. A permanent resistor across it exposes battery voltage on the robot face. Keep any required sensing or precharge path **switched after mechanical seating** and current-limited. Size it from measured capacitance, voltage difference, detect-current threshold, pulse energy and resistor rating. If the charger cannot start or inhibit reliably, keep unattended charging deferred. Measure how far the robot can retreat between pilot opening and loss of power contact under the fastest credible separation. Add a station-side rated DC disconnect or captive release if the measured shutdown time exceeds that window. [MEAN WELL NPB/NPP manual, §8.1](https://www.meanwellusa.com/Upload/PDF/NPB%2CNPP-E.pdf#page=38) · [Dock test plan](docs/footprint/docking.md#bench-and-floor-tests)
+5. **Terminate the reference connector.** TE rates the two power poles at 35 A on 10 AWG or 40 A on 8 AWG. The reference harness uses two 2390328-1 sockets and two 2390329-1 pins on 10 AWG. Both kits include the signal mating faces. Use one 794192-1 rear housing and four 1-794219-0 22–26 AWG harness contacts on each side for the four signal wires. TE specifies DMC M305 with TP1846 positioner for the power crimps. The two-pole version has no guaranteed first-make/last-break power pole. The cam supplies the mechanical sequencing. [TE application and tooling](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=114-160271&DocType=Specification+Or+Standard&PartCntxt=2399991-1) · [TE electrical and mechanical specification](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=108-160493&DocType=Specification+Or+Standard&PartCntxt=2399991-1)
 
 ## Voltage headroom
 
-The Damiao motors accept 15 to 32 V. Charging to 28.0 V leaves 4 V. Two things eat into that:
+The 24 V DM-J4310-2EC V1.1 and V1.2 manuals specify 24–28 V operation, 20 V minimum and 28 V maximum. The configurable 32 V fault threshold cannot extend that rating. The proposed pack's charge specification reaches 29.2 V. Stage 5 checks the battery distribution with the wheel feed capped. Leave the battery-powered drive on hold until its supply and return-energy path are qualified. [Damiao revision manuals, pp. 7–8](https://github.com/dmBots/DM-J4310-2EC/tree/master/manual) · [LiTime charging and BMS limits](https://www.litime.com/products/litime-24v-50ah-tm-bluetooth-lifepo4-battery)
 
-- **Braking pushes energy back onto the bus.** Just after undocking with a full battery, the BMS may refuse charge, and that energy has nowhere to go. The discharge module covers the arm; the wheels have nothing equivalent.
-- **Seeed notes the motors check for over-voltage only once, at start-up.** A spike later is not caught by the motor's own protection.
-
-The speed caps in [SOFTWARE.md](SOFTWARE.md#limits-the-host-enforces) limit the energy to absorb. **Bench test:** with a fully charged battery, drive at the speed cap and brake hard, and measure the motor bus with a scope or a fast-sampling meter. If it rises past about 31 V, the proposed remedy is a second discharge module on the wheel branch.
+Braking sends energy from the wheel drives back onto their local DC rail. A full or cold pack, an open contactor and a source-only converter can all remove the return path. With the load supported, verify the downstream energy sink and transient margin on a current-limited source or dummy load before increasing kinetic energy. Capture the peak at the motor terminals on starts, decels and power removal. Include wiring overshoot and meter uncertainty in the margin below 28 V. [Bench and mobile power paths](docs/footprint/chassis.md)
 
 ## Mistakes that damage hardware
 
@@ -220,15 +200,15 @@ The speed caps in [SOFTWARE.md](SOFTWARE.md#limits-the-host-enforces) limit the 
 3. The stepper driver's signal switch on 5 V while a 24 V signal is connected.
 4. Driving the brake coil straight from the driver's BRK output, leaving out the series resistor, or leaving out the flyback diodes.
 5. Pressing "Set" in DM_Tools with more than one motor connected.
-6. Leaving the charger's DIP switches at the default, setting them to the 29.2 V row, or forgetting that removing the pin 7 to 8 jumper turns the charger off.
+6. Enabling charging before checking the measured pack profile, the remote-stop circuit and isolation of the 24 V drive loads.
 7. A wiring slip on the Pi's 5 V header pins, or 5 V logic on the Pi's UART pin.
-8. Motor current sharing the Pi's supply wiring, or a motor negative that returns anywhere but the bus bar. Keep motor power and logic power as separate branches from the switched node.
+8. Motor current sharing the Pi's supply wiring. Keep motor and logic branches separate, provide a full-current return to each supply and establish how an isolated output references the signal bus.
 
 ## Sources
 
-- Damiao DM-J4310-2EC manual: https://f.foxtech.com/manual/DM-J4310-2EC%20V1.1-V1.0.pdf
+- [Damiao DM-J4310-2EC revision-specific manuals](https://github.com/dmBots/DM-J4310-2EC/tree/master/manual)
 - Damiao DM-J4340P-2EC manual: https://f.foxtech.com/manual/DM-J4340P-2EC.pdf
-- Seeed Damiao guide (DM-J4310 3.7 A rated, 7.2 A peak phase current, 15 to 32 V; over-voltage check at start-up): https://wiki.seeedstudio.com/damiao_series/
+- [Seeed Damiao setup guide](https://wiki.seeedstudio.com/damiao_series/) · [Revision-specific supply limits used for this chassis](docs/footprint/chassis.md)
 - Seeed B601-DM getting started: https://wiki.seeedstudio.com/rebot_b601_dm_getting_started/
 - Seeed B601-DM with LeRobot: https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/
 - Seeed arm hardware and parts list: https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/readme.md
@@ -238,7 +218,7 @@ The speed caps in [SOFTWARE.md](SOFTWARE.md#limits-the-host-enforces) limit the 
 - StepperOnline CL57T-V41 (24 to 48 V in its title): https://www.omc-stepperonline.com/closed-loop-stepper-driver-v4-1-0-8-0a-24-48vdc-for-nema-17-23-24-stepper-motor-cl57t-v41
 - CL57T kit manual (label and connector pins): https://manuals.plus/asin/B0C693HJTL.pdf
 - CL42T V4.1 manual (input levels, brake output): https://forum.linuxcnc.org/media/kunena/attachments/36700/CL42T-V41Manual2.pdf
-- TE Kilovac LEV100 (100 A, 900 V DC, 24 V coil maximum 28 V): TE datasheet 6-1773450-9, seen through search snippets only
+- [TE Kilovac LEV100A5ANG and series sheet](https://www.te.com/en/product-9-1618389-8.html)
 - IDEC XW1E-BV402MR (two normally closed contacts): https://findchips.com/detail/xw1e-bv402mr/IDEC-Corporation
 - AhaRobot's e-stop with two normally closed contacts: https://aharobot.readthedocs.io/en/latest/get_parts.html
 - Adafruit mini relay 4409 (2 A at 30 V DC, normally closed contact, 3 V logic): https://www.adafruit.com/product/4409

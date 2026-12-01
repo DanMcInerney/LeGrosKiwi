@@ -65,12 +65,12 @@ def detailed_base(path):
     np.savez_compressed(path, **packed)
 
 
-def arm_meshes():
+def arm_meshes(high_pose=COUNTER_POSE):
     """Preserve each URDF visual's origin, file, finish and joint-chain transform."""
     arm_dir = Path(ARM_DIR) / "urdf"
     materials = {}
     root, low = arm_links(pose=(0,) * 6, grip=0)
-    _, high = arm_links(pose=COUNTER_POSE, grip=0)
+    _, high = arm_links(pose=high_pose, grip=0)
     for material in root.findall("material"):
         rgba = list(map(float, material.find("color").get("rgba").split()))
         materials[material.get("name")] = "#" + "".join(f"{round(c * 255):02x}" for c in rgba[:3])
