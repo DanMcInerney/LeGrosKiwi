@@ -1,15 +1,15 @@
 # LeGrosKiwi-24M: the parts list
 
-**This is the only parts list.** It is written from `bom.csv` by `tools/make_bom.py`, and the shopping list in each stage of `instructions/` is written from the same file. Edit `bom.csv`, never this page.
+The [source CSV](bom.csv) lists the parts and tools for the LeGrosKiwi prototype. Each stage of the [build manual](instructions/index.html) uses the same list. Edit the CSV to update the generated lists.
 
-Prices were read on 24 and 25 November 2026. A blank price means no listing has been picked.
+Prices were read on 24 and 25 November 2026. The totals include only rows with a price.
 
 ## How to read it
 
-- **Status** says where each part stands: you have it, you bought or ordered it, buy it for this stage, or do not buy it yet. The bought-or-ordered rows were checked against your Amazon and Seeed order pages on 25 November 2026, except where the note says otherwise.
+- **Status** records the prototype builder's inventory and buying plans. When planning your own build, count the parts and tools you already have against the quantities for each stage.
 - **How sure** says how far to trust the row: a *checked listing* is a specific product whose page was read; *no listing picked* means what to get is known but no product has been chosen; *not settled* means it depends on a choice or a measurement that has not been made.
 - **Stages 1 to 5 have written instructions**, and their rows cover every part, wire, connector and tool those instructions use.
-- **Stages 6 to 12 are not written yet.** Their rows list the main parts from the design. The small wiring parts for those stages (lugs, terminals, short leads) are only known once each stage is designed joint by joint, so every one of those rows says *do not buy yet*.
+- **Stages 6 to 12 are not written yet.** Their rows list the main parts from the design, including items already bought for the prototype. Defer new purchases until each stage specifies its wiring, connectors and fit checks.
 
 ## Money
 
@@ -40,48 +40,48 @@ Prices were read on 24 and 25 November 2026. A blank price means no listing has 
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Wheel motor, Damiao DM-J4310-2EC, 24 V (each box has a short cable: motor plug, two thick power wires, two thin signal wires) | 4 | $133.99 | [Seeed, US warehouse](https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html) | Bought or ordered | checked listing | Seen in your Seeed order 4000625847 (25 Nov, processing, US warehouse). Stage 1 uses one; stages 2 and 3 use all four. |
-| 24 V power supply, Seeed Power Adapter Kit for B601-DM, with mains cord and XT60-to-XT30 cable | 1 | $65.99 | [Seeed, US warehouse](https://www.seeedstudio.com/Power-Adapter-Kit-for-reBot-Arm-B601-DM-p-6874.html) | Bought or ordered | checked listing | Seen in your Seeed order 4000625602 (24 Nov, processing, US warehouse). Runs the wheels in stages 1 to 4, then goes to the arm. |
-| USB-CAN board, Damiao (Seeed USB2CAN driver board) | 1 | $15.00 | [Seeed, China warehouse](https://www.seeedstudio.com/DM-CAN-USB-Driver-Borad-p-6706.html) | Bought or ordered | checked listing | Seen in your Seeed order 4000625954 (25 Nov, processing, China warehouse, plus $7.82 shipping). This one stays with the wheels; the arm brings its own. |
-| XT30 leads, 5 pairs, 16 AWG, 10 cm, tinned ends | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B09LYHHS9J) | Bought or ordered | checked listing | Seen in your Amazon orders (24 Nov, arriving Friday). One lead joins the supply's yellow cable to the motor's short cable. |
-| Lever connectors, Wago 221, 28-piece set | 1 | $21.45 | [Amazon](https://www.amazon.com/dp/B0CJ5QF3VX) | Bought or ordered | checked listing | Seen in your Amazon orders (24 Nov, arriving 6 to 13 Dec). A spare now that the 36-piece set is bought; cancel it from your Amazon orders page if you do not want both. |
-| Lever connectors, Wago 221, 36-piece set (sixteen 2-way, twelve 3-way, eight 5-way) | 1 | $26.45 | [Amazon](https://www.amazon.com/dp/B08W3QXN9B) | Bought or ordered | checked listing | You told me you bought it on 25 Nov; delivery was showing Friday 27 Nov. Two 2-way connectors are used in stages 1 to 5. |
-| USB-C data cable with a USB-A plug | 1 |  |  | You have it | checked listing | You told me you have one. It must carry data, not only charge. |
+| Wheel motor, Damiao DM-J4310-2EC, 24 V (each box has a short cable: motor plug, two thick power wires, two thin signal wires) | 4 | $133.99 | [Seeed, US warehouse](https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html) | Bought or ordered | checked listing | Stage 1 uses one; stages 2 and 3 use all four. |
+| 24 V power supply, Seeed Power Adapter Kit for B601-DM, with mains cord and XT60-to-XT30 cable | 1 | $65.99 | [Seeed, US warehouse](https://www.seeedstudio.com/Power-Adapter-Kit-for-reBot-Arm-B601-DM-p-6874.html) | Bought or ordered | checked listing | Runs the wheels in stages 1 to 4, then goes to the arm. |
+| USB-CAN board, Damiao (Seeed USB2CAN driver board) | 1 | $15.00 | [Seeed, China warehouse](https://www.seeedstudio.com/DM-CAN-USB-Driver-Borad-p-6706.html) | Bought or ordered | checked listing | Allow for shipping from China. This one stays with the wheels; the arm brings its own. |
+| XT30 leads, 5 pairs, 16 AWG, 10 cm, tinned ends | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B09LYHHS9J) | Bought or ordered | checked listing | One lead joins the supply's yellow cable to the motor's short cable. |
+| Lever connectors, Wago 221, 28-piece set | 1 | $21.45 | [Amazon](https://www.amazon.com/dp/B0CJ5QF3VX) | Bought or ordered | checked listing | Spare set. The 36-piece set also covers the build. |
+| Lever connectors, Wago 221, 36-piece set (sixteen 2-way, twelve 3-way, eight 5-way) | 1 | $26.45 | [Amazon](https://www.amazon.com/dp/B08W3QXN9B) | Bought or ordered | checked listing | Two 2-way connectors are used in stages 1 to 5. |
+| USB-C data cable with a USB-A plug | 1 |  |  | On hand | checked listing | Use a USB cable that carries data. |
 | Thin 2-pin lead, GH1.25, for the USB-CAN board's signal socket | 1 | $2.00 | [Foxtech](https://store.foxtech.com/damiao-joint-motor-cables/) | Do not buy yet | not settled | Only needed if the motor's short cable does not already end in this plug. Decide from a photo of that cable. Foxtech sells two kinds, 'reverse' and 'same-side'; which is right is not confirmed. |
-| Power strip with its own on/off switch *(tool)* | 1 |  |  | You have it | checked listing | A TESSAN tower power strip is in your Amazon orders (delivered 12 Nov). Check it has its own on/off switch; if not, buy one that does. |
-| Painter's tape *(tool)* | 1 |  |  | You have it | checked listing | You told me you have it. Flags and labels. |
-| Laptop (Windows or Linux) or the Raspberry Pi 5 *(tool)* | 1 |  |  | You have it | checked listing | Linux is the motor software's main platform. The Raspberry Pi 5 is in stage 7's list. |
+| Power strip with its own on/off switch *(tool)* | 1 |  |  | On hand | checked listing | The builder has a TESSAN tower power strip. Check that the strip has its own on/off switch. |
+| Painter's tape *(tool)* | 1 |  |  | On hand | checked listing | Flags and labels. |
+| Laptop (Windows or Linux) or the Raspberry Pi 5 *(tool)* | 1 |  |  | On hand | checked listing | Linux is the motor software's main platform. The Raspberry Pi 5 is in stage 7's list. |
 
 ## Stage 2: One wheel module
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Omni wheel, Nexus 152 mm double aluminium, 14085 | 4 | $83.47 | [RobotShop](https://www.robotshop.com/products/152mm-omnidirectional-wheel) | Bought or ordered | checked listing | You told me you bought them from RobotShop (RB-Nex-10); I could not see that order. RobotShop's listing looks like the Nexus 14085 but does not say so, which is why stage 2 starts by measuring one wheel before anything is printed. |
+| Omni wheel, Nexus 152 mm double aluminium, 14085 | 4 | $83.47 | [RobotShop](https://www.robotshop.com/products/152mm-omnidirectional-wheel) | Bought or ordered | checked listing | The builder reports buying RobotShop part RB-Nex-10. RobotShop's listing looks like the Nexus 14085 but does not say so, which is why stage 2 starts by measuring one wheel before anything is printed. |
 | Bearings 6907-2RS, pack of 10 | 1 | $21.99 | [Amazon](https://www.amazon.com/dp/B09D2DRQ88) | Bought or ordered | checked listing | Four used. |
-| M3 x 10 countersunk screws, 160 | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B0GDWC5T1D) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. 24 used: motor to wheel mount. |
-| M3 x 25 socket head screws, 60 | 1 | $7.19 | [Amazon](https://www.amazon.com/dp/B0DJQGF665) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. 24 used: hub adapter to motor. |
-| M5 x 35 socket head screws, 60 | 1 | $8.55 | [Amazon](https://www.amazon.com/dp/B0GHN7JPL8) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. 40 used: 24 for the wheels, 16 for the deck. |
-| M5 heat-set inserts, short, ruthex RX-M5Sx5.8, 50 | 1 | $7.99 | [Amazon](https://www.amazon.com/dp/B09MTRT9T7) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. 24 used. The standard 9.5 mm insert is too long for the hub. |
-| Thread-locker, Loctite 243, 6 ml | 1 | $10.49 | [Amazon](https://www.amazon.com/dp/B004L439FE) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. On the M3 screws into the motors. |
-| Screw kit M2 to M6, Hapric, 2,160 pieces | 1 | $24.99 | [Amazon](https://www.amazon.com/dp/B0FK9THQ3D) | Bought or ordered | checked listing | Seen in your Amazon orders (27 Oct). Supplies the M5 nuts, flat washers and lock washers for stage 4, and hex keys. |
-| PETG filament, Bambu Lab, 1 kg with spool, black | 2 | $20.99 | [Amazon, Bambu Lab Store](https://www.amazon.com/dp/B0GS568LQ1) | Bought or ordered | checked listing | You told me you bought it on 25 Nov; delivery was showing 2 Dec. Bambu's own PETG has a tag the printer's spool holder reads, so the print settings load by themselves. About 1.5 kg covers every printed part. |
-| 3D printer, Bambu Lab P2S Combo *(tool)* | 1 | $649.99 | [Amazon](https://www.amazon.com/dp/B0FT818HCH) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. |
-| Soldering iron, for the heat-set inserts *(tool)* | 1 |  |  | You have it | checked listing | A Hakko FX888DX soldering station is in your Amazon orders (27 Oct). A heat-set insert tip for it is optional. |
+| M3 x 10 countersunk screws, 160 | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B0GDWC5T1D) | Bought or ordered | checked listing | 24 used: motor to wheel mount. |
+| M3 x 25 socket head screws, 60 | 1 | $7.19 | [Amazon](https://www.amazon.com/dp/B0DJQGF665) | Bought or ordered | checked listing | 24 used: hub adapter to motor. |
+| M5 x 35 socket head screws, 60 | 1 | $8.55 | [Amazon](https://www.amazon.com/dp/B0GHN7JPL8) | Bought or ordered | checked listing | 40 used: 24 for the wheels, 16 for the deck. |
+| M5 heat-set inserts, short, ruthex RX-M5Sx5.8, 50 | 1 | $7.99 | [Amazon](https://www.amazon.com/dp/B09MTRT9T7) | Bought or ordered | checked listing | 24 used. The standard 9.5 mm insert is too long for the hub. |
+| Thread-locker, Loctite 243, 6 ml | 1 | $10.49 | [Amazon](https://www.amazon.com/dp/B004L439FE) | Bought or ordered | checked listing | On the M3 screws into the motors. |
+| Screw kit M2 to M6, Hapric, 2,160 pieces | 1 | $24.99 | [Amazon](https://www.amazon.com/dp/B0FK9THQ3D) | Bought or ordered | checked listing | Supplies the M5 nuts, flat washers and lock washers for stage 4, and hex keys. |
+| PETG filament, Bambu Lab, 1 kg with spool, black | 2 | $20.99 | [Amazon, Bambu Lab Store](https://www.amazon.com/dp/B0GS568LQ1) | Bought or ordered | checked listing | Bambu's own PETG has a tag the printer's spool holder reads, so the print settings load by themselves. About 1.5 kg covers every printed part. |
+| 3D printer, Bambu Lab P2S Combo *(tool)* | 1 | $649.99 | [Amazon](https://www.amazon.com/dp/B0FT818HCH) | Bought or ordered | checked listing |  |
+| Soldering iron, for the heat-set inserts *(tool)* | 1 |  |  | On hand | checked listing | The prototype has a Hakko FX888DX soldering station. A heat-set insert tip is optional. |
 | Calipers, or a steel rule that reads millimetres *(tool)* | 1 | $15.00 | any | Buy for this stage | no listing picked | Skip if you have one. |
-| C-clamp, 6 in *(tool)* | 1 | $14.28 | [Amazon](https://www.amazon.com/dp/B0000CCXVU) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. Holds a wheel module to the bench for its powered test. |
+| C-clamp, 6 in *(tool)* | 1 | $14.28 | [Amazon](https://www.amazon.com/dp/B0000CCXVU) | Bought or ordered | checked listing | Holds a wheel module to the bench for its powered test. |
 | Craft knife and flush cutters *(tool)* | 1 | $10.00 | hardware store | Buy for this stage | no listing picked | Removing print supports. Skip if you have them. |
 
 ## Stage 3: Four wheel modules
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Motor-to-motor cables, 50 cm, an XT30(2+2) plug on both ends: M5Stack PwrCAN Cable A146-B, pack of 2 | 2 | $12.50 | [M5Stack store](https://shop.m5stack.com/products/pwrcan-cable-for-module) | Bought or ordered | checked listing | You told me on 25 Nov that you bought two packs; I have not seen the order. Two packs give four cables: three for the chain and one spare. Ships from China. 18 AWG power wires and a twisted 26 AWG signal pair. Made for M5Stack's own module, so the fit on these motors is not confirmed until one is in hand; stage 3 checks each cable with the multimeter before use. On the deck the sockets are about 320 mm apart and the routed run is about 400 mm. |
+| Motor-to-motor cables, 50 cm, an XT30(2+2) plug on both ends: M5Stack PwrCAN Cable A146-B, pack of 2 | 2 | $12.50 | [M5Stack store](https://shop.m5stack.com/products/pwrcan-cable-for-module) | Bought or ordered | checked listing | The builder reports buying two packs. Two packs give four cables: three for the chain and one spare. 18 AWG power wires and a twisted 26 AWG signal pair. Made for M5Stack's own module, so the fit on these motors is not confirmed until one is in hand; stage 3 checks each cable with the multimeter before use. On the deck the sockets are about 320 mm apart and the routed run is about 400 mm. |
 
 ## Stage 4: Deck and first drive
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Plywood, 18 mm (3/4 in), 24 x 24 in | 1 | $15.89 | hardware store | Buy for this stage | no listing picked | The deck. You told me you are getting it from a hardware store. Measure the thickness: the wheel mounts assume 18 mm. |
+| Plywood, 18 mm (3/4 in), 24 x 24 in | 1 | $15.89 | hardware store | Buy for this stage | no listing picked | Hardware-store plywood for the deck. Measure the thickness before fitting the wheel mounts, which assume 18 mm. |
 | 2 x 4 stud, 8 ft | 2 | $5.00 | hardware store | Buy for this stage | no listing picked | Stage 4's two long blocks, stage 5's stands and four battery blocks, stage 9's dock blocks. One 8 ft stud is not quite enough. |
 | Cable ties, small | 1 | $5.00 | hardware store | Buy for this stage | no listing picked |  |
 | Drill and a 5.5 mm bit (7/32 in is the nearest inch size) *(tool)* | 1 |  |  | Buy for this stage | no listing picked | Skip if you have them. |
@@ -107,8 +107,8 @@ Prices were read on 24 and 25 November 2026. A blank price means no listing has 
 | Wood screws, 4 x 50 mm | 1 | $6.00 | hardware store | Buy for this stage | no listing picked | Eight for the battery blocks, plus the strap loops and the three power parts. |
 | Lug crimper with 78 lugs and heat-shrink, for 10 to 1/0 AWG *(tool)* | 1 | $23.79 | [Amazon](https://www.amazon.com/dp/B0BCDSNWKS) | Buy for this stage | checked listing |  |
 | Ratchet crimper for insulated terminals *(tool)* | 1 | $20.00 | not picked | Buy for this stage | no listing picked |  |
-| Multimeter *(tool)* | 1 |  |  | You have it | checked listing | You told me you have one. |
-| Wire cutters and strippers; heat gun or lighter; adjustable spanner; screwdriver *(tool)* | 1 |  |  | Buy for this stage | no listing picked | A Wera screwdriver set and an electric screwdriver are in your Amazon orders. Skip what you have. |
+| Multimeter *(tool)* | 1 |  |  | On hand | checked listing |  |
+| Wire cutters and strippers; heat gun or lighter; adjustable spanner; screwdriver *(tool)* | 1 |  |  | Buy for this stage | no listing picked | The prototype already has a Wera screwdriver set and an electric screwdriver. Check which other tools you need. |
 
 ## Stage 6: Stop button (instructions not written yet)
 
@@ -125,7 +125,7 @@ Prices were read on 24 and 25 November 2026. A blank price means no listing has 
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Raspberry Pi 5, CanaKit Starter Kit PRO (8 GB, 128 GB card, case, power supply) | 1 | $259.99 | [Amazon](https://www.amazon.com/dp/B0CRSNCJ6Y) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. |
+| Raspberry Pi 5, CanaKit Starter Kit PRO (8 GB, 128 GB card, case, power supply) | 1 | $259.99 | [Amazon](https://www.amazon.com/dp/B0CRSNCJ6Y) | Bought or ordered | checked listing |  |
 | 5 V supply for the Pi from the battery, 8 to 32 V in, 5 A, USB-C | 1 | $8.99 | [Amazon](https://www.amazon.com/dp/B0CRVW7N2J) | Do not buy yet | not settled | A generic part that needs a load test. The alternative is Pololu's D36V50F5 at $44.95. |
 | Raspberry Pi Pico with headers | 1 | $12.19 | [Amazon](https://www.amazon.com/dp/B08X7HN2VG) | Do not buy yet | checked listing | Reads the stop button and, later, runs the lift. |
 | Relay modules, 3.3 V drive, 10 A at 30 V DC, pack of 10 | 1 | $12.99 | [Amazon](https://www.amazon.com/dp/B09SZ71K4L) | Do not buy yet | checked listing | One here, one at the dock, one for the lift brake. |
@@ -178,9 +178,9 @@ Prices were read on 24 and 25 November 2026. A blank price means no listing has 
 
 | Part | Qty | Each | Where | Status | How sure | Note |
 |---|---|---|---|---|---|---|
-| Arm, Seeed reBot B601-DM, assembled, with gripper (includes a USB-CAN board, a splitter board and cables) | 1 | $1,899.00 | [Amazon](https://www.amazon.com/dp/B0H2TWVFSW) | Bought or ordered | checked listing | Seen in your Amazon order of 24 Nov. Arriving Friday when I looked. An earlier order for the same arm, placed 23 Nov, shows as cancelled. |
-| Stop and braking-energy module, Seeed, for the B601-DM | 1 | $61.99 | Seeed, US warehouse | Bought or ordered | checked listing | Seen in your Seeed order 4000625602 (24 Nov, processing). |
-| Soft gripper, Seeed | 1 | $11.99 | Seeed, US warehouse | Bought or ordered | checked listing | Seen in your Seeed order 4000625602 (24 Nov, processing). An accessory; the build does not depend on it. |
+| Arm, Seeed reBot B601-DM, assembled, with gripper (includes a USB-CAN board, a splitter board and cables) | 1 | $1,899.00 | [Amazon](https://www.amazon.com/dp/B0H2TWVFSW) | Bought or ordered | checked listing |  |
+| Stop and braking-energy module, Seeed, for the B601-DM | 1 | $61.99 | Seeed, US warehouse | Bought or ordered | checked listing |  |
+| Soft gripper, Seeed | 1 | $11.99 | Seeed, US warehouse | Bought or ordered | checked listing | An accessory; the build does not depend on it. |
 | Leader arm, Seeed Star Arm 102, with its 12 V 2 A adapter | 1 | $209.90 | Seeed | Do not buy yet | checked listing | Needed to record demonstrations for the arm. |
 | Steel shelf brackets, gusseted, about 150 x 125 mm legs | 2 | $12.50 | hardware store | Do not buy yet | not settled | Carry the arm's shelf. Choose in the store against the drawing in stage 11. |
 | Cameras, innoMaker 1080p USB, 32 x 32 mm board | 2 | $18.99 | [Amazon](https://www.amazon.com/dp/B0CNCSFQC1) | Do not buy yet | checked listing | Overview and wrist. |

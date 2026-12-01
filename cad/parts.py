@@ -35,7 +35,7 @@ def prism_xy(points, z0, z1):
 def prism_xz(points, y0, y1):
     """Extrude an (x, z) outline from y0 to y1."""
     plane = Plane(origin=(0, y1, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
-    return extrude(plane * Polygon(*points, align=None), y1 - y0)
+    return extrude(plane * Polygon(*points, align=None), y1 - y0, dir=(0, -1, 0))
 
 
 def prism_yz(points, x0, x1):
@@ -513,7 +513,7 @@ def camera_head():
     turned in toward the work area. The origin is the top of the post; axes
     match the robot's."""
     part = _socket((0, 0, -1), (1, 0, 0))                      # cap over the post, cross bolt through it
-    part += box(-8, CAM_PAD[0] - 16, CAM_PAD[1] - 12, CAM_PAD[1] + 12, 0, CAM_PAD[2] - 17)   # stalk from the cap to the pad's lower edge
+    part += box(-8, CAM_PAD[0] - 16, CAM_PAD[1] - 12, CAM_PAD[1] + 12, 0, CAM_PAD[2] - 12)   # stalk overlaps the tilted pad's lower edge
     part += Pos(*CAM_PAD) * (Rot(0, 0, head_cam_yaw()) * (Rot(0, P.HEAD_CAM_TILT, 0) * camera_pad()))
     return part
 

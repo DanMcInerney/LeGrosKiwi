@@ -8,8 +8,9 @@ import sys
 import tempfile
 
 # MuJoCo picks its graphics backend at import time. EGL renders on the GPU
-# without a display, which is what a headless machine needs.
-os.environ.setdefault("MUJOCO_GL", "egl")
+# without a display on Linux. Other platforms use MuJoCo's native default.
+if sys.platform.startswith("linux"):
+    os.environ.setdefault("MUJOCO_GL", "egl")
 
 out = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix="lgk_smoke_")
 os.makedirs(out, exist_ok=True)
@@ -57,6 +58,6 @@ from PIL import Image
 renderer = mujoco.Renderer(model, 480, 640)
 renderer.update_scene(data)
 Image.fromarray(renderer.render()).save(os.path.join(out, "mujoco.png"))
-print(f"mujoco render ({os.environ['MUJOCO_GL']}): ok")
+print(f"mujoco render ({os.environ.get('MUJOCO_GL') or 'platform default'}): ok")
 
 print("output:", out)

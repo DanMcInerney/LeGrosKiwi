@@ -1,8 +1,9 @@
 PRINTED PARTS
+All 14 printable designs are single valid solids.
 part                     qty   size x*y*z mm        solid cm3   fits 256 mm bed
 wheel_pod                  4      70 x   100 x    70       99.2     yes
 hub_adapter                4      30 x    62 x    62       38.6     yes
-mast_foot                  1      75 x   119 x   160      267.2     yes
+mast_foot                  1      75 x   112 x   160      267.2     yes
 strut_crown                1      55 x   114 x   144      204.7     yes
 strut_foot_left            1      80 x    70 x    63       74.6     yes
 strut_foot_right           1      80 x    70 x    63       74.6     yes
@@ -11,10 +12,10 @@ clamp_bar                  2     140 x    33 x    20       79.2     yes
 camera_socket              1      57 x    61 x    49       56.3     yes
 connector_stand            1      61 x   190 x   162      146.0     yes
 lidar_riser                1      84 x    84 x    60       63.3     yes
-camera_head                1      58 x    61 x    97       55.0     yes
+camera_head                1      58 x    61 x    97       56.9     yes
 dock_keel                  1      45 x    90 x    40      156.4     yes
-dock_holder                1      75 x   146 x   240      370.5     yes
-21 pieces in 14 designs; 2312 cm3 if printed solid, about 1.5 kg of PETG at roughly half density (walls plus infill)
+dock_holder                1      75 x   140 x   240      370.5     yes
+21 pieces in 14 designs; 2314 cm3 if printed solid, about 1.5 kg of PETG at roughly half density (walls plus infill)
 
 DECK: 610 mm long x 610 mm wide; each corner cut runs from 189 mm along the end to 189 mm along the side; 40 holes through it and 6 pilot holes (cad/out/deck_holes.csv)
 closest through-hole to a deck edge: 15 mm from the hole's edge (wheel pod; at least 15 required)

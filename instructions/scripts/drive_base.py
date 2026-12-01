@@ -16,7 +16,9 @@ Settings and safety limits are here and in kiwi_motors.py. Untested on real moto
 """
 import argparse
 import os
+import queue
 import sys
+import threading
 import time
 
 import kinematics as kin
@@ -38,7 +40,11 @@ class Keys:
         self.fd = sys.stdin.fileno()
         self.windows = os.name == "nt"
         self.saved = None
-        if not self.windows and sys.stdin.isatty():
+        self.piped = None
+        if not sys.stdin.isatty():
+            self.piped = queue.SimpleQueue()
+            threading.Thread(target=self._read_pipe, daemon=True).start()
+        elif not self.windows:
             import termios
             import tty
             self.saved = termios.tcgetattr(self.fd)
@@ -51,8 +57,31 @@ class Keys:
             termios.tcsetattr(self.fd, termios.TCSADRAIN, self.saved)
         return False
 
+    def _read_pipe(self):
+        # Use the same text stream as the startup prompt, which may have
+        # already buffered keys following Enter. An idle pipe must never
+        # block the motor command loop.
+        try:
+            while True:
+                ch = sys.stdin.read(1) or "x"
+                self.piped.put(ch)
+                if ch.lower() == "x":
+                    return
+        except (OSError, UnicodeError) as error:
+            self.piped.put(error)
+
     def read(self) -> str:
         """Every key pressed since the last call ('' if none). 'x' at end of input."""
+        if self.piped is not None:
+            out = []
+            while True:
+                try:
+                    ch = self.piped.get_nowait()
+                except queue.Empty:
+                    return "".join(out)
+                if isinstance(ch, Exception):
+                    raise ch
+                out.append(ch)
         if self.windows:
             import msvcrt
             out = ""

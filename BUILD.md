@@ -8,7 +8,7 @@ This document owns the robot's dimensions, printed and cut parts, fasteners and 
 - Software, and the speed and arm limits the host must enforce: [SOFTWARE.md](SOFTWARE.md).
 - Why this lift and layout: [DESIGNS.md](DESIGNS.md) (an earlier comparison, kept as a record).
 
-**Status.** Modelled in CAD and checked in simulation. Nothing has been bought, printed or built. Of 57 vendor dimensions in the model, 35 come from the vendors' drawings or 3D models, 7 from listings, and 15 are still assumed (listed below). **Do not print or drill anything that touches an assumed dimension until the real part is on the bench.**
+**Build status, December 2026.** The base is under construction. The lift, arm installation and dock shown below are proposed layouts. The checks cover geometry, reach and static balance. Of 57 vendor dimensions in the model, 35 come from drawings or 3D models, 7 from listings, and 15 are still assumed (listed below). **Measure the real part before printing or drilling anything that touches an assumed dimension.**
 
 ![The robot from the front](docs/img/cad_front.png)
 ![The robot on its dock, from behind](docs/img/cad_rear.png)
@@ -28,7 +28,7 @@ All from `cad/out/report.txt` and `tools/check_designs.py` unless marked.
 | Gap under the lowest moving part | 33 mm, under the shelf brackets, with the lift down. **A pinch point**; see [Lift safety](#lift-safety) |
 | Lift speed | 50 mm/s at 600 rpm, so 12 s for full travel |
 | Load on the lift carriage | 8.4 kg with 1.5 kg in the gripper, including the carriage, against the stage's only published rating of 10 kg vertical. 35 N·m in pitch at full stretch ahead; the stage has no published moment rating (review's calculation, 2026-11-24) |
-| Printed parts | 21 pieces in 14 designs, 2,312 cm³ solid, about 1.5 kg of PETG |
+| Printed parts | 21 pieces in 14 designs, 2,314 cm³ solid, about 1.5 kg of PETG |
 
 ## What the checks cover
 
@@ -102,7 +102,7 @@ Tilt the floor could lean before the robot tips, with the lift up, the arm at fu
 
 - **Four rigid wheels.** On an uneven floor one wheel can lift and lose drive. An earlier draft suggested a rocker pivot on one wheel pair; it was dropped to keep the deck simple. Expect this on rugs and thresholds.
 - **The wheels roll freely with power cut.** The motors do not hold the robot when the stop is pressed or the battery is off. Acceptable on level floors; do not park it on a slope.
-- **Nothing senses stairs or bumps.** The lidar's scan plane is 220 mm up. Add downward range sensors at the leading edges ([BOM.md](BOM.md#phase-2)) before any unattended driving in a house with stairs.
+- **Nothing senses stairs or bumps.** The lidar's scan plane is 220 mm up. Add downward range sensors at the leading edges before any unattended driving in a house with stairs.
 - **Thresholds.** Omni rollers cannot climb a 15 mm edge at an angle. Plan on rubber threshold ramps.
 
 ## Lift safety
@@ -193,7 +193,7 @@ All fit a 256 mm bed. PETG or better; PLA creeps under steady load. Files are in
 |---|---|---|---|
 | `wheel_pod` | 4 | 70 × 100 × 70 | Holds a wheel motor and a 6907 bearing under the deck |
 | `hub_adapter` | 4 | 30 × 62 × 62 | Motor to wheel; runs in the bearing. Print it dense. Aluminium is the upgrade if it wears or cracks |
-| `mast_foot` | 1 | 75 × 119 × 160 | Lift stage to deck |
+| `mast_foot` | 1 | 75 × 112 × 160 | Lift stage to deck |
 | `strut_crown` | 1 | 55 × 114 × 144 | Top of both struts, on the back of the stage |
 | `strut_foot_left`, `strut_foot_right` | 1 each | 80 × 70 × 63 | Bottom of each strut |
 | `estop_bracket` | 1 | 58 × 166 × 98 | On the stage's rear face: the 22 mm stop button and the drag chain's fixed end |
@@ -204,7 +204,7 @@ All fit a 256 mm bed. PETG or better; PLA creeps under steady load. Files are in
 | `camera_head` | 1 | 58 × 61 × 97 | Caps the camera post and holds the overview camera |
 | `UVC32_mount` (Seeed's file) | 1 | 38 × 102 × 61 | Wrist camera mount. Not in `cad/out/`; see Sensors |
 | `dock_keel` | 1 | 45 × 90 × 40 | Guide block under the rear edge |
-| `dock_holder` | 1 | 75 × 146 × 240 | Dock's connector upright |
+| `dock_holder` | 1 | 75 × 140 × 240 | Dock's connector upright |
 
 **How the wheel mount works.** The motor bolts to the inside of the mount. The hub adapter passes through a 6907 bearing pressed into the mount, then bolts to the wheel. The wheel's centre is 33.2 mm outboard of the bearing's centre, so the bearing does not take the load off the motor: it shares it with the motor's own bearings, which still carry part of the wheel load. That is better than no bearing, but Damiao publishes no radial load rating for this motor, so how much margin is left is unknown. The six M3 screws that hold the adapter to the motor have their heads in the adapter's flange, and 2.3 mm of plastic surrounds their holes through the bearing journal. **Printed PETG hubs are the first build; turned aluminium hubs are the upgrade if they wear or crack.** HEI ReBot Lift lists the same bearing for the same motor.
 
@@ -256,6 +256,8 @@ Thread-locker on every metal-to-metal fastener. The exception is a screw into a 
 | Dock holder to baseboard; dock to wall or floor | wood screws |
 
 ## Order of work
+
+The [illustrated base manual](instructions/pdf/00-overview.pdf) and [staged parts list](BOM.md) give the current build and buying order. The sequence below records the proposed integration checks for the full robot, including the lift and dock.
 
 1. **Buy the stage, the arm, one wheel motor and one wheel.** Measure the assumed dimensions below and edit `cad/params.py`. Rerun `cad/build.py`; it rebuilds every part and repeats every check.
 2. **Test the stage.** Count the carriage blocks. Hang 8 kg at 400 mm from the carriage and measure how far the tip moves at both ends of travel. Find the carriage's real lowest position.

@@ -10,6 +10,7 @@ Every call is appended as one JSON line to the file named by FAKE_MB_LOG.
 FAKE_MB (JSON) sets the scenario:
   present          motor IDs that answer (default [1, 2, 3, 4])
   fail_after       raise CallError from the Nth send_vel
+  interrupt_after  deliver SIGINT while sending the Nth velocity command
   hang_after       block forever in the Nth send_vel
   fault_after      from the Nth send_vel, every motor reports fault_code
   fault_code       default 0xA (over-current)
@@ -17,6 +18,7 @@ FAKE_MB (JSON) sets the scenario:
 """
 import json
 import os
+import signal
 import threading
 import time
 from dataclasses import dataclass
@@ -106,6 +108,8 @@ class Motor:
             _sends += 1
             n = _sends
         _log("send_vel", id=self.id, value=vel, n=n)
+        if n == _CFG.get("interrupt_after"):
+            signal.raise_signal(signal.SIGINT)
         if _CFG.get("hang_after") and n >= _CFG["hang_after"]:
             threading.Event().wait()
         if _CFG.get("fail_after") and n >= _CFG["fail_after"]:

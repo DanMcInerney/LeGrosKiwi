@@ -23,14 +23,14 @@ STAGES = {1: "One motor on the bench", 2: "One wheel module", 3: "Four wheel mod
           5: "Battery power", 6: "Stop button", 7: "Raspberry Pi on board", 8: "Lidar", 9: "Charging dock",
           10: "Lift", 11: "Arm and cameras", 12: "Whole-robot checks"}
 WRITTEN = (1, 2, 3, 4, 5)        # stages whose instructions exist
-STATUS = {"have": "You have it", "ordered": "Bought or ordered", "in cart": "In your Amazon cart",
+STATUS = {"have": "On hand", "ordered": "Bought or ordered", "in cart": "In the cart",
           "buy": "Buy for this stage", "wait": "Do not buy yet"}
 SURE = {"exact": "checked listing", "spec": "no listing picked", "open": "not settled"}
 
 
 def rows():
     out = []
-    with open(ROOT / "bom.csv", newline="") as f:
+    with open(ROOT / "bom.csv", newline="", encoding="utf-8") as f:
         for n, r in enumerate(csv.DictReader(f), 2):
             try:
                 r["stage"] = int(r["stage"])
@@ -61,13 +61,13 @@ def where(r):
 def markdown():
     rs = rows()
     md = ["# LeGrosKiwi-24M: the parts list", "",
-          "**This is the only parts list.** It is written from `bom.csv` by `tools/make_bom.py`, and the shopping list in each stage of `instructions/` is written from the same file. Edit `bom.csv`, never this page.", "",
-          "Prices were read on 24 and 25 November 2026. A blank price means no listing has been picked.", "",
+          "The [source CSV](bom.csv) lists the parts and tools for the LeGrosKiwi prototype. Each stage of the [build manual](instructions/index.html) uses the same list. Edit the CSV to update the generated lists.", "",
+          "Prices were read on 24 and 25 November 2026. The totals include only rows with a price.", "",
           "## How to read it", "",
-          "- **Status** says where each part stands: you have it, you bought or ordered it, buy it for this stage, or do not buy it yet. The bought-or-ordered rows were checked against your Amazon and Seeed order pages on 25 November 2026, except where the note says otherwise.",
+          "- **Status** records the prototype builder's inventory and buying plans. When planning your own build, count the parts and tools you already have against the quantities for each stage.",
           "- **How sure** says how far to trust the row: a *checked listing* is a specific product whose page was read; *no listing picked* means what to get is known but no product has been chosen; *not settled* means it depends on a choice or a measurement that has not been made.",
           f"- **Stages {WRITTEN[0]} to {WRITTEN[-1]} have written instructions**, and their rows cover every part, wire, connector and tool those instructions use.",
-          f"- **Stages {WRITTEN[-1] + 1} to 12 are not written yet.** Their rows list the main parts from the design. The small wiring parts for those stages (lugs, terminals, short leads) are only known once each stage is designed joint by joint, so every one of those rows says *do not buy yet*.", ""]
+          f"- **Stages {WRITTEN[-1] + 1} to 12 are not written yet.** Their rows list the main parts from the design, including items already bought for the prototype. Defer new purchases until each stage specifies its wiring, connectors and fit checks.", ""]
     md += ["## Money", "", "| | Parts and tools |", "|---|---|"]
     for key, label in STATUS.items():
         if any(r["status"] == key for r in rs) and key != "have":
@@ -102,13 +102,13 @@ def markdown():
 
 
 def stage_lists(n):
-    """For the manual: (to buy now, wait, already yours) as lists of rows."""
+    """For the manual: rows to buy now, deferred rows, and the builder's inventory or cart."""
     rs = [r for r in rows() if r["stage"] == n]
     return ([r for r in rs if r["status"] == "buy"], [r for r in rs if r["status"] == "wait"],
             [r for r in rs if r["status"] in ("have", "ordered", "in cart")])
 
 
 if __name__ == "__main__":
-    (ROOT / "BOM.md").write_text(markdown())
+    (ROOT / "BOM.md").write_text(markdown(), encoding="utf-8")
     rs = rows()
     print(f"BOM.md: {len(rs)} rows from bom.csv")

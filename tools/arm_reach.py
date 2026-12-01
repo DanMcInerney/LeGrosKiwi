@@ -18,7 +18,8 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-os.environ.setdefault("MUJOCO_GL", "egl")
+if sys.platform.startswith("linux"):
+    os.environ.setdefault("MUJOCO_GL", "egl")
 import mujoco
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

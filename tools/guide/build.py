@@ -12,6 +12,7 @@ import html
 import os
 import re
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -19,7 +20,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import content  # noqa: E402
 import make_bom  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "instructions")
+ROOT = Path(HERE).parents[1] / "instructions"
 
 CSS = r"""
 :root { --ink:#1a1a1a; --blue:#1f4e9c; --orange:#f08a24; --red:#c62828; --green:#2e7d32;
@@ -92,8 +93,9 @@ ol.stages .t { font-weight: 800; font-size: 1.15rem; display: block; }
 .nav { display: flex; justify-content: space-between; margin: 2rem 0 1rem; font-weight: 700; }
 .actual img { max-width: none; }
 @media (max-width: 600px) { body { font-size: 16px; padding: 10px; } .step .n { min-width: 3rem; font-size: 1.8rem; } .tray .part { width: 104px; } .tray .part img { width: 96px; height: 80px; } }
-@media print { body { max-width: none; font-size: 12.5pt; padding: 0; } .step, .box, figure, table { break-inside: avoid; } h2 { break-after: avoid; }
-               .step .pic img { max-height: 105mm; } .hero img { max-height: 95mm; } .nav, .noprint { display: none; } a { color: inherit; text-decoration: none; } }
+@media print { body { max-width: none; font-size: 12.5pt; padding: 0; } .step, .box, figure, table { break-inside: avoid; }
+               h2 { break-after: avoid; margin-top: .65rem; } .step { margin: .65rem 0; }
+               .step .pic img { max-height: 90mm; } .hero img { max-height: 95mm; } .nav, .noprint { display: none; } a { color: inherit; text-decoration: none; } }
 @page { size: letter; margin: 12mm; }
 """
 
@@ -123,24 +125,23 @@ def shop_row(r):
 
 def shopping_html(n):
     """The three shopping boxes for stage n, written from bom.csv."""
-    buy, wait, yours = make_bom.stage_lists(n)
+    buy, wait, inventory = make_bom.stage_lists(n)
     h = ""
     if buy:
         total = sum(make_bom.line_total(r) for r in buy)
         h += f'<div class="box buy"><h3>Buy before this stage ({make_bom.money(total)} for the rows with a price)</h3><ul>' + "".join(shop_row(r) for r in buy) + "</ul></div>"
     if wait:
         h += '<div class="box unconfirmed"><h3>Do not buy yet</h3><ul>' + "".join(shop_row(r) for r in wait) + "</ul></div>"
-    if yours:
-        label = {"have": "you have it", "ordered": "bought or ordered", "in cart": "in your Amazon cart"}
-        h += '<div class="box yours"><h3>Already yours</h3><ul>' + "".join(
-            f"<li><b>{r['qty']} ×</b> {e(r['part'])} <i>({label[r['status']]})</i></li>" for r in yours) + "</ul></div>"
+    if inventory:
+        h += '<div class="box yours"><h3>Prototype inventory and orders</h3><ul>' + "".join(
+            f"<li><b>{r['qty']} ×</b> {e(r['part'])} <i>({make_bom.STATUS[r['status']].lower()})</i></li>" for r in inventory) + "</ul></div>"
     return h
 
 
 def shopping_page():
     rs = make_bom.rows()
     b = '<p class="crumbs"><a href="index.html">LeGrosKiwi build manual</a> / Shopping list</p><h1>Shopping list</h1>'
-    b += '<p class="goal">Every part, wire, connector and tool, stage by stage. This page and each stage\'s own shopping boxes are written from one file, <code>bom.csv</code>, so they always agree.</p>'
+    b += '<p class="goal">Every part, wire, connector and tool, stage by stage, from <code>bom.csv</code>. Purchase status and totals describe the prototype build. For your own build, compare the quantities with what you already have.</p>'
     b += "<table><tr><th></th><th>Total</th></tr>" + "".join(
         f"<tr><td>{e(label)}</td><td>{make_bom.money(sum(make_bom.line_total(r) for r in rs if r['status'] == k))}</td></tr>" for k, label in make_bom.STATUS.items() if k != "have" and any(r["status"] == k for r in rs)) + "</table>"
     b += f"<p>Stages 1 to {make_bom.WRITTEN[-1]} have written instructions and their lists are complete. Stages after that are not written: their rows are the main parts from the design, and the small wiring parts are added when each stage is written. Buy nothing from those stages yet.</p>"
@@ -252,19 +253,19 @@ def index_page():
     b += "</ol>"
     b += "<h2>How to read a step</h2>" + "".join(f"<p>{fmt(x)}</p>" for x in o["how"])
     b += box("safety", "Safety, for the whole build", o["safety"])
-    b += '<div class="box buy"><h3>Shopping</h3><ul><li>Each stage starts with its own shopping boxes: what to buy, what to hold off on, and what you already have.</li><li>The <a href="shopping-list.html">full shopping list</a> has every stage on one page.</li></ul></div>'
+    b += '<div class="box buy"><h3>Shopping</h3><ul><li>Each stage lists what the prototype builder still needs, what can wait, and which parts are on hand or ordered. Check the quantities against your own inventory.</li><li>The <a href="shopping-list.html">full shopping list</a> has every stage on one page.</li></ul></div>'
     b += "<h2>Tools for stages 1 to 4</h2><ul>" + "".join(f"<li>{fmt(x)}</li>" for x in o["tools"]) + "</ul>"
     return page(o["title"], b)
 
 
 def main():
-    open(os.path.join(ROOT, "style.css"), "w").write(CSS)
-    open(os.path.join(ROOT, "index.html"), "w").write(index_page())
-    open(os.path.join(ROOT, "shopping-list.html"), "w").write(shopping_page())
+    (ROOT / "style.css").write_text(CSS, encoding="utf-8")
+    (ROOT / "index.html").write_text(index_page(), encoding="utf-8")
+    (ROOT / "shopping-list.html").write_text(shopping_page(), encoding="utf-8")
     for i, st in enumerate(content.STAGES):
-        d = os.path.join(ROOT, st["dir"])
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w").write(stage_page(i, st))
+        d = ROOT / st["dir"]
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(stage_page(i, st), encoding="utf-8")
         print(st["dir"], sum(len(g["steps"]) for g in st["groups"]), "steps")
 
 

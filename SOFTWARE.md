@@ -2,7 +2,7 @@
 
 What runs the robot, what already exists, what still has to be written, and the limits the host process must enforce. This document owns the software plan and those limits. Dimensions are in [BUILD.md](BUILD.md), wiring in [WIRING.md](WIRING.md), parts in [BOM.md](BOM.md).
 
-**Status, 2026-11-24.** A plan only. Nothing in software has been written or run. The Raspberry Pi 5's load with three cameras has not been measured.
+**Status, December 2026.** The base has [motor bring-up, wheel kinematics and keyboard-driving scripts](instructions/scripts/README.md) with tests using a simulated motor interface. Whole-robot control, lift firmware and autonomous docking are planned. The Pi 5's load with three cameras still needs to be measured.
 
 ## The shape of it
 
@@ -28,13 +28,13 @@ HEI ReBot Lift's LeRobot fork (https://github.com/lipengdong/hei-rebot-lift, LeR
 ## What still has to be written, in order
 
 1. **Lift firmware on the Pico**, and a lift class in the fork to replace HEI's. See [below](#lift-firmware-on-the-pico). YOR publishes a MicroPython lift controller for a Pico, written for a different actuator, that is a starting point: https://build.yourownrobot.ai/6.-pico-lift-controller-setup.md
-2. **Wheel maths for this robot.** Four wheels at 45°, each 336 mm from the robot's centre, wheel radius 76 mm; the formula is in [BUILD.md](BUILD.md#footprint-24-inches-square). LeKiwi's code builds its matrix from a list of wheel angles; HEI's base has its own. Replace the positions and check each motor's sign on the bench.
+2. **Integrate the wheel maths into the host.** The [base scripts](instructions/scripts/kinematics.py) implement the four-wheel geometry. Each wheel sits 336 mm from the robot's centre and has a 76 mm radius. Use this mapping in the host and check each motor's sign on the bench. [Chassis geometry](BUILD.md#footprint-24-inches-square)
 3. **The host limits** listed below.
 4. **Battery monitor reading:** the Victron SmartShunt's VE.Direct text output on the Pi's UART ([WIRING.md](WIRING.md#computer)). State of charge decides when to go and charge.
 5. **Docking, teleoperated first,** then **tag-guided**: drive to a staging point about 0.7 m in front of the dock, detect the tag with the rear camera at 1080p (OpenCV or pupil-apriltags), and close three proportional loops: sideways speed from lateral offset, turn rate from yaw, reverse speed from distance. Creep the last 100 to 150 mm. Docked means the "seated" loop reads closed, not that charge current flows. Before leaving, open the charge loop and wait for the charge current to fall ([WIRING.md](WIRING.md#charging-dock)). After three failed attempts, stop and raise an alert.
 6. **A second project: localisation and navigation.** Getting to the staging point from elsewhere in the house needs the robot to know where it is. LeRobot has none of this. That is what the phase 2 lidar is for. The approach (a ROS 2 navigation stack or something lighter) is not chosen.
 
-**What to expect from docking.** Teleoperated docking should work at once: the funnel clears every robot part with up to 40 mm of sideways error over the last 150 mm (review's check; yaw error was not tested). Unattended docking will take weeks, because it needs the localisation in item 6. Hello Robot still describes its own auto-docking software as under development (search snippet, page not opened).
+**First docking test.** A geometry check found clearance for up to 40 mm of sideways error over the last 150 mm of a straight approach. Teleoperated trials still need to establish how much yaw the funnel can tolerate and whether the connector seats reliably. Returning to the dock from elsewhere also needs the localisation in item 6.
 
 ## Lift firmware on the Pico
 
@@ -74,7 +74,7 @@ Camera names and settings for policies are in [BUILD.md](BUILD.md#recording-for-
 
 ## Not checked
 
-- Nothing in this plan has been run.
+- The integrated host, lift and docking sequence still need hardware tests.
 - The Pi 5's CPU and USB load with three cameras and two motor buses.
 - Whether HEI's fork runs as described with one arm; the review read its source but did not run it.
 - What the Damiao motors do on a CAN timeout.

@@ -11,7 +11,6 @@ import math
 import os
 import py_compile
 import random
-import signal
 import subprocess
 import sys
 import tempfile
@@ -170,12 +169,9 @@ class SpinOne(unittest.TestCase):
         self.assertEqual(r.calls(), [])
 
     def test_ctrl_c_disables(self):
-        r = Run("spin_one.py", ["--port", "/dev/ttyACM0", "--id", "1", "--seconds", "20"])
-        r.send("\n")
-        r.wait_for(">>> POSITIVE")
-        r.wait_for(lambda c: sum(x["op"] == "send_vel" for x in c) > 5)
-        r.p.send_signal(signal.SIGINT)
-        self.assertEqual(r.finish(), 130, r.out)
+        r, code = run_to_end("spin_one.py", ["--port", "/dev/ttyACM0", "--id", "1", "--seconds", "20"],
+                             {"interrupt_after": 6})
+        self.assertEqual(code, 130, r.out)
         o = ops(r.calls())
         self.assertEqual(o[-3:], ["disable_all", "shutdown", "close"])
 
@@ -267,6 +263,12 @@ class DriveBase(unittest.TestCase):
         r, code, fwd = self.drive("cw")
         self.assertEqual(code, 0, r.out)
         self.assertEqual([fwd[i] > 0 for i in (1, 2, 3, 4)], [False, False, True, True])
+
+    def test_piped_keys_after_enter_and_eof(self):
+        r, code = run_to_end("drive_base.py", ["--port", "COM5", "--positive-turns", "ccw"], stdin="\n+")
+        self.assertEqual(code, 0, r.out)
+        self.assertIn("speed 0.15 m/s", r.out)
+        self.assertEqual(ops(r.calls())[-3:], ["disable_all", "shutdown", "close"])
 
     def test_positive_turns_is_required(self):
         r, code = run_to_end("drive_base.py", ["--port", "/dev/ttyACM0"])

@@ -84,11 +84,6 @@ def outside_deck(items):
 
 
 def main():
-    for sub in ("print", "step", "assembly_stl"):          # start empty, so no stale part survives
-        d = os.path.join(OUT, sub)
-        os.makedirs(d, exist_ok=True)
-        for old in os.listdir(d):
-            os.remove(os.path.join(d, old))
     lines, failures = [], []
 
     def say(s=""):
@@ -98,6 +93,15 @@ def main():
     def check(ok, what):
         if not ok:
             failures.append(what)
+
+    def finish_report():
+        say()
+        say("CHECKS: " + ("all passed" if not failures else "FAILED: " + "; ".join(failures)))
+        os.makedirs(OUT, exist_ok=True)
+        with open(os.path.join(OUT, "report.txt"), "w") as f:
+            f.write("\n".join(lines) + "\n")
+        if failures:
+            sys.exit(1)
 
     zt = P.DECK_TOP
     rear = -P.DECK_X / 2
@@ -125,6 +129,16 @@ def main():
         "dock_holder": (K.dock_holder(dock_conn_h), 1),
     }
     say("PRINTED PARTS")
+    for name, (part, _) in printed.items():
+        check(len(part.solids()) == 1 and part.is_valid, f"{name} must be one valid solid")
+    if failures:
+        finish_report()
+    say(f"All {len(printed)} printable designs are single valid solids.")
+    for sub in ("print", "step", "assembly_stl"):          # start empty, so no stale part survives
+        d = os.path.join(OUT, sub)
+        os.makedirs(d, exist_ok=True)
+        for old in os.listdir(d):
+            os.remove(os.path.join(d, old))
     say(f"{'part':24s} qty   size x*y*z mm        solid cm3   fits {BED:.0f} mm bed")
     total_cm3, count = 0.0, 0
     for name, (part, qty) in printed.items():
@@ -407,12 +421,7 @@ def main():
     counts = {s: sum(1 for x in P.STATUS.values() if x[1] == s) for s in ("sheet", "listing", "assumed")}
     say(f"vendor dimensions: {counts['sheet']} from drawings or models, {counts['listing']} from listings, {counts['assumed']} assumed")
 
-    say()
-    say("CHECKS: " + ("all passed" if not failures else "FAILED: " + "; ".join(failures)))
-    with open(os.path.join(OUT, "report.txt"), "w") as f:
-        f.write("\n".join(lines) + "\n")
-    if failures:
-        sys.exit(1)
+    finish_report()
 
 
 if __name__ == "__main__":

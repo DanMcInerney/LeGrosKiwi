@@ -3,7 +3,7 @@
 > **Superseded for buying (2026-11-25).** This page is kept as a record of the research. The only parts list is [BOM.md](BOM.md), written from `bom.csv`; the build steps are in [instructions/](instructions/index.html). Where this page disagrees with them, they are right.
 
 
-Checked on amazon.com on 2026-11-24, for the 24 V build in [BUILD.md](BUILD.md). Prices, ratings and "bought in past month" figures are what the search results showed that day and will move. Nothing was added to a cart or ordered.
+Checked on amazon.com on 2026-11-24, for the 24 V build in [BUILD.md](BUILD.md). Prices, ratings and "bought in past month" figures are what the search results showed that day and will move.
 
 "Ratings" is the number of customer ratings. "Monthly" is Amazon's "bought in past month" badge, where it showed one. Links go to the listing.
 
@@ -112,4 +112,4 @@ Either way the stage's own motor has no brake, so the brake motor from StepperOn
 
 ## How this was checked
 
-Searched in the owner's Chrome through the Claude extension, read-only. For each part I recorded the top results' price, star rating, number of ratings and the "bought in past month" badge. I opened two listings to confirm details: the FBX100 stage and the innoMaker camera. I did not read individual reviews, check sellers' histories, or confirm stock beyond what the listing showed.
+For each part I recorded the top results' price, star rating, number of ratings and the "bought in past month" badge. I opened two listings to confirm details: the FBX100 stage and the innoMaker camera. I did not read individual reviews, check sellers' histories, or confirm stock beyond what the listing showed.

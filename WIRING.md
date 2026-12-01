@@ -64,7 +64,7 @@ The Blue Sea 5025 fuse block and ATO/ATC blade fuses are rated 32 V DC. The batt
 
 ## Emergency stop
 
-The parts are in [BOM.md](BOM.md#power-and-safety): a TE Kilovac LEV100A5ANG contactor (24 V coil, 100 A continuous, contacts rated to 900 V DC) and an IDEC XW1E-BV402MR button (22 mm, two normally closed contacts, twist to release). The button mounts on `estop_bracket` at the top of the lift stage's rear face, 880 mm above the floor, where a standing person can reach it ([BUILD.md](BUILD.md#layout)).
+This circuit was drawn around a TE Kilovac LEV100A5ANG contactor and an IDEC XW1E-BV402MR button. The stage 6 parts list proposes a different contactor and button. Check the actual coil, suppression and contact ratings before applying the component-specific details below. The proposed button mount is 880 mm above the floor on the rear of the lift. [Stage 6 parts](BOM.md#stage-6-stop-button-instructions-not-written-yet) · [Mechanical layout](BUILD.md#layout)
 
 A generic automotive relay is not acceptable here. Many are 12 V coil, 14 V contacts, and the ones that claim 40 A rarely state a DC voltage rating. A relay whose contacts weld or cannot break a 28 V arc fails silently: the button does nothing.
 
@@ -219,7 +219,7 @@ The Damiao motors accept 15 to 32 V. Charging to 28.0 V leaves 4 V. Two things e
 - **Braking pushes energy back onto the bus.** Just after undocking with a full battery, the BMS may refuse charge, and that energy has nowhere to go. The discharge module covers the arm; the wheels have nothing equivalent.
 - **Seeed notes the motors check for over-voltage only once, at start-up.** A spike later is not caught by the motor's own protection.
 
-The speed caps in [SOFTWARE.md](SOFTWARE.md#limits-the-host-enforces) limit the energy to absorb. **Bench test:** with a fully charged battery, drive at the speed cap and brake hard, and measure the motor bus with a scope or a fast-sampling meter. If it rises past about 31 V, add a second discharge module on the wheel branch ([BOM.md](BOM.md#phase-2)).
+The speed caps in [SOFTWARE.md](SOFTWARE.md#limits-the-host-enforces) limit the energy to absorb. **Bench test:** with a fully charged battery, drive at the speed cap and brake hard, and measure the motor bus with a scope or a fast-sampling meter. If it rises past about 31 V, the proposed remedy is a second discharge module on the wheel branch.
 
 ## Mistakes that damage hardware
 

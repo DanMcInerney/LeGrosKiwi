@@ -34,7 +34,7 @@ section.stage { border-top: 4px solid #222; margin-top: 3rem; padding-top: 1rem;
 
 
 def body_of(page: Path) -> str:
-    text = page.read_text()
+    text = page.read_text(encoding="utf-8")
     return text[text.index("<body>") + 6:text.index("</body>")]
 
 
@@ -43,7 +43,7 @@ def stage_dirs():
 
 
 def ready(stage: Path) -> bool:
-    return 'class="step"' in (stage / "index.html").read_text()
+    return 'class="step"' in (stage / "index.html").read_text(encoding="utf-8")
 
 
 def rewrite(html: str, here: str) -> str:
@@ -56,7 +56,7 @@ def rewrite(html: str, here: str) -> str:
 
     def fix(match):
         attr, url = match.group(1), match.group(2)
-        if url.startswith(("#", "data:")):
+        if url.startswith(("#", "data:", "https://", "http://")):
             return match.group(0)
         path = (Path(prefix) / url).as_posix()
         parts = []
@@ -94,7 +94,7 @@ def one_page() -> Path:
         nav.append(f'<a href="#{key}">Stage {int(key[-2:])}</a>')
         sections.append(f'<section class="stage" id="{key}">\n'
                         f'{rewrite(body_of(stage / "index.html"), stage.name)}\n</section>')
-    css = (ROOT / "style.css").read_text() + EXTRA_CSS
+    css = (ROOT / "style.css").read_text(encoding="utf-8") + EXTRA_CSS
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,7 +113,7 @@ def one_page() -> Path:
 </html>
 """
     out = ROOT / "all-stages.html"
-    out.write_text(page)
+    out.write_text(page, encoding="utf-8")
     return out
 
 
@@ -124,16 +124,24 @@ def pdfs():
     made = []
     pages = [(ROOT / "index.html", "00-overview"), (ROOT / "shopping-list.html", "00-shopping-list")]
     pages += [(s / "index.html", s.name[6:]) for s in stage_dirs() if ready(s)]
+    pdf_names = {page.as_uri(): f"{name}.pdf" for page, name in pages}
     for page, name in pages:
         target = out / f"{name}.pdf"
-        HTML(filename=str(page)).write_pdf(str(target))
+        document = HTML(filename=str(page)).render()
+        for sheet in document.pages:
+            for index, (kind, url, *area) in enumerate(sheet.links):
+                if kind == "external" and url.startswith("file:"):
+                    # WeasyPrint resolves manual links against the build machine.
+                    # The PDF copies of these pages all live beside one another.
+                    sheet.links[index] = (kind, pdf_names[url], *area)
+        document.write_pdf(str(target))
         made.append(target)
     return made
 
 
 if __name__ == "__main__":
     page = one_page()
-    used = sorted(set(re.findall(r'src="([^"]+)"', page.read_text())))
+    used = sorted(set(re.findall(r'src="([^"]+)"', page.read_text(encoding="utf-8"))))
     missing = [u for u in used if not (ROOT / u).exists()]
     print(f"{page.relative_to(ROOT.parent)}: {len(used)} pictures, {len(missing)} missing")
     for m in missing:

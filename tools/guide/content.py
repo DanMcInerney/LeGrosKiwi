@@ -58,10 +58,10 @@ OVERVIEW = dict(
         "**Orange note:** a fact nobody has checked on the real parts yet, and how you check it.",
     ],
     safety=[
-        "**Switch off at the power strip before you plug or unplug anything.** Seeed says the same for the arm's cables.",
+        "**Stages 1 to 4 use the mains power strip as the stop.** Keep its switch within reach at the keyboard. Switch it off before plugging or unplugging motor cables.",
+        "**Stage 5 uses the battery main switch to stop the wheels.** The battery terminals and the wiring between the battery and the switch stay live with the switch off. Before wiring, follow stage 5's battery disconnection instructions and keep the terminals covered.",
         "**Wheels in the air** for every powered test until the manual says the floor is next.",
         "Hair tied back, no loose sleeves, cables away from anything that turns.",
-        "The power strip's switch is your stop. Keep it beside the keyboard, and one person keeps a hand near it.",
         "The arm is not connected to anything in stages 1 to 5. The wheels have their own two small boards.",
     ],
     tools=[
@@ -586,7 +586,7 @@ STAGE5 = dict(
     parts=[("battery", 1), ("fuseholder", 1), ("fuse40", 1), ("mainswitch", 1), ("fuseblock", 1), ("fuse15", 1), ("shunt", 1), ("lug", 8), ("ring", 2)],
     also="8 AWG wire, red and black; 14 AWG wire, red and black; heat-shrink; a battery strap and two strap loops; four 30 mm slices of 2 × 4; wood screws. The two lever connectors are the ones already on motor 1's short cable.",
     tools="lug crimper, ratchet crimper, wire cutters and strippers, heat gun or lighter, an adjustable spanner (the studs are a mix of inch and metric sizes), screwdriver, drill, multimeter, tape, a piece of string.",
-    extras=['<div class="pic"><img src="img/cables.png" alt="The five heavy leads A to E, each with the lug it needs at each end and its rough length."></div>'],
+    extras=['<figure><img src="img/cables.png" alt="The five heavy leads A to E, each with the lug it needs at each end and its rough length."></figure>'],
     groups=[
         dict(title="Place the parts on the deck", intro="The base is the right way up, on the floor or a low table. Nothing is wired yet.", steps=[
             dict(do="Stand the battery on the deck and fence it in with four wood blocks and a strap.",

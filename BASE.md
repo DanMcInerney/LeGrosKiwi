@@ -3,11 +3,11 @@
 > **Superseded for buying (2026-11-25).** This page is kept as a record of the research. The only parts list is [BOM.md](BOM.md), written from `bom.csv`; the build steps are in [instructions/](instructions/index.html). Where this page disagrees with them, they are right.
 
 
-The first thing to build: a base that drives, stops safely and charges itself on a dock, with everything in place for the lift and arm to bolt on later. Checked on amazon.com on 2026-11-24 in the owner's Chrome. Nothing was added to a cart or ordered.
+The first thing to build: a base that drives, stops safely and charges itself on a dock, with everything in place for the lift and arm to bolt on later. Amazon listings were checked on 2026-11-24.
 
-This document covers phase 1 only. The whole robot is in [BUILD.md](BUILD.md), [WIRING.md](WIRING.md) and [BOM.md](BOM.md); where a part here differs from BOM.md, this is the newer choice for the base and BOM.md has not yet been updated to match.
+This document covers phase 1 only. The whole robot is in [BUILD.md](BUILD.md), [WIRING.md](WIRING.md) and [BOM.md](BOM.md).
 
-**Already owned, so not listed:** the Raspberry Pi, the arm, the arm's power supply, and Seeed's emergency-stop and discharge module.
+**The prototype already had these parts when this estimate was made:** the Raspberry Pi, the arm, the arm's power supply, and Seeed's emergency-stop and discharge module.
 
 ## Summary
 
@@ -175,7 +175,7 @@ Battery negative goes through the battery monitor's shunt to the bus bar, and ev
 | Charger and dock | Unchanged by the lift and arm |
 | Deck holes | Drill all of them now from `cad/out/deck_holes.csv`. The lift's foot and struts then bolt on without taking the base apart |
 
-**A use for the Seeed module you already own.** It absorbs energy that motors push back onto the bus when they brake. Until the arm goes on, put it in the wheel branch. That covers the review's worry about wheel braking raising the bus voltage, at no cost, and lets you measure whether the wheels need one of their own before the arm claims it.
+**A use for the prototype's Seeed module.** It absorbs energy that motors push back onto the bus when they brake. Until the arm goes on, put it in the wheel branch. That covers the review's worry about wheel braking raising the bus voltage, at no cost, and lets you measure whether the wheels need one of their own before the arm claims it.
 
 **Wiring points to get right on the base:**
 
