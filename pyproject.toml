@@ -1,0 +1,16 @@
+[project]
+name = "legroskiwi"
+version = "0.1.0"
+description = "CAD and simulation checks for the LeGrosKiwi mobile base"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "build123d>=0.13,<0.14",
+    "matplotlib>=3.11.2",
+    "mujoco>=4.0,<5",
+    "networkx>=3.7",
+    "shapely>=2.2.0",
+    "trimesh>=5",
+]
+
+[tool.uv]
+package = false

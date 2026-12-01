@@ -1,0 +1,22 @@
+x_mm_from_arm_axis_forward,y_mm_from_arm_axis_left,drill_mm,for
+80.0,-125.0,,outline corner 1
+80.0,125.0,,outline corner 2
+-135.0,125.0,,outline corner 3
+-135.0,64.0,,outline corner 4
+-90.0,64.0,,outline corner 5
+-90.0,-125.0,,outline corner 6
+-120.0,90.0,5.5,camera post socket
+-120.0,112.0,5.5,camera post socket
+-90.0,77.0,5.5,camera post socket
+-45.0,-112.5,5.5,clamp bar bolt
+-45.0,112.5,5.5,clamp bar bolt
+45.0,-112.5,5.5,clamp bar bolt
+45.0,112.5,5.5,clamp bar bolt
+-54.0,-95.0,4.5,drag chain moving end (countersink from the top)
+-54.0,-71.0,4.5,drag chain moving end (countersink from the top)
+-65.0,-45.0,5.5,shelf bracket (countersink from the top)
+-65.0,45.0,5.5,shelf bracket (countersink from the top)
+35.0,-45.0,5.5,shelf bracket (countersink from the top)
+35.0,45.0,5.5,shelf bracket (countersink from the top)
+-80.0,-20.0,4.5,stop strip (wood screw from below)
+-80.0,20.0,4.5,stop strip (wood screw from below)

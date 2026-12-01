@@ -1,0 +1,54 @@
+LeGrosKiwi
+Copyright (c) 2026 Dan McInerney
+Project source: https://github.com/DanMcInerney/LeGrosKiwi
+
+The following licenses apply to original LeGrosKiwi material.
+
+Hardware design — CERN Open Hardware Licence Version 2 - Permissive
+
+The parametric CAD source in cad/, including the Python definitions of parts,
+dimensions and assemblies, is licensed under CERN-OHL-P-2.0. The same license
+covers the project's original design geometry in STEP assemblies, STEP and STL
+parts, hole tables and full-size drilling templates.
+
+Full text: LICENSES/CERN-OHL-P-2.0.txt
+https://ohwr.org/licences/
+
+Software — MIT License
+
+The MIT License covers the project's robot-control scripts, tests, simulation
+and rendering tools, and build and documentation utilities. When a tool embeds
+manual text or a hardware design, that content carries the documentation or
+hardware license described here.
+
+Full text: LICENSES/MIT.txt
+https://opensource.org/license/mit
+
+Documentation and illustrations — Creative Commons Attribution 4.0 International
+
+CC BY 4.0 covers the project's guides, bill of materials, explanatory drawings,
+wiring diagrams, and original contributions to rendered images. A credit for
+reuse is “LeGrosKiwi by Dan McInerney, CC BY 4.0” with links to the project
+and license. Indicate changes when sharing an adaptation.
+
+Full text: LICENSES/CC-BY-4.0.txt
+https://creativecommons.org/licenses/by/4.0/
+
+Third-party material
+
+Third-party models, meshes, vendor drawings, logos and dependencies retain
+their respective owners' rights. This also applies to third-party geometry
+shown in a LeGrosKiwi drawing, render or assembly. Consult the source and
+license for the specific asset before reusing it.
+
+The reBot B601-DM arm shown in the project renders uses Seeed Studio's URDF
+and arm meshes. Seeed also publishes the visual meshes in its hardware
+repository under CERN-OHL-W-2.0.
+https://github.com/Seeed-Projects/reBotArm_control_py/tree/main/urdf
+https://github.com/Seeed-Projects/reBot-DevArm/tree/main/Rebot_Arm_description/DM/meshes/visual
+https://github.com/Seeed-Projects/reBot-DevArm/blob/main/LICENSE
+
+Seeed identifies the UVC32 wrist-camera bracket CAD and its derived bracket
+geometry as CERN-OHL-W-2.0. Its camera documentation lists the source and
+license for each asset.
+https://github.com/Seeed-Projects/reBot-DevArm/blob/main/Rebot_Arm_description/Camera/README.md

@@ -1,0 +1,47 @@
+x_mm_from_centre_forward,y_mm_from_centre_left,drill_mm,for
+-135.0,-145.0,4.5,battery block (wood screw from below)
+-135.0,145.0,4.5,battery block (wood screw from below)
+-85.0,-145.0,4.5,battery block (wood screw from below)
+-85.0,145.0,4.5,battery block (wood screw from below)
+-57.0,-25.0,4.5,battery block (wood screw from below)
+-57.0,25.0,4.5,battery block (wood screw from below)
+-282.8,-80,5.5,connector stand
+-282.8,80,5.5,connector stand
+-254.8,-80,5.5,connector stand
+-254.8,80,5.5,connector stand
+-279.8,-28,5.5,dock keel
+-279.8,28,5.5,dock keel
+120.0,185.0,2.5,"lidar riser (pilot hole, 12 mm deep, not through)"
+165.0,140.0,2.5,"lidar riser (pilot hole, 12 mm deep, not through)"
+-18.0,-40,6.6,mast foot
+-18.0,40,6.6,mast foot
+10.0,-40,6.6,mast foot
+10.0,40,6.6,mast foot
+-199.0,-140.0,2.5,"strap loop (pilot hole, 12 mm deep, not through)"
+-199.0,140.0,2.5,"strap loop (pilot hole, 12 mm deep, not through)"
+-173.0,-140.0,2.5,"strap loop (pilot hole, 12 mm deep, not through)"
+-173.0,140.0,2.5,"strap loop (pilot hole, 12 mm deep, not through)"
+-131.0,-226.0,5.5,strut foot
+-131.0,-174.0,5.5,strut foot
+-131.0,174.0,5.5,strut foot
+-131.0,226.0,5.5,strut foot
+-69.0,-226.0,5.5,strut foot
+-69.0,-174.0,5.5,strut foot
+-69.0,174.0,5.5,strut foot
+-69.0,226.0,5.5,strut foot
+-220.4,175.1,5.5,wheel pod
+-220.4,-175.1,5.5,wheel pod
+-200.6,-155.3,5.5,wheel pod
+-200.6,155.3,5.5,wheel pod
+-175.1,220.4,5.5,wheel pod
+-175.1,-220.4,5.5,wheel pod
+-155.3,-200.6,5.5,wheel pod
+-155.3,200.6,5.5,wheel pod
+155.3,-200.6,5.5,wheel pod
+155.3,200.6,5.5,wheel pod
+175.1,-220.4,5.5,wheel pod
+175.1,220.4,5.5,wheel pod
+200.6,-155.3,5.5,wheel pod
+200.6,155.3,5.5,wheel pod
+220.4,175.1,5.5,wheel pod
+220.4,-175.1,5.5,wheel pod
