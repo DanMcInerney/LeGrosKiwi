@@ -14,8 +14,8 @@ The default temporary mesh cache is rebuilt on every invocation.
 
 All four chapters use the final lowered STEP and the manual's dimensioned
 wheel assemblies. The lift
-carries Seeed's 34 URDF visuals on its separate base plate and the four UVC32
-wrist-camera elements registered to the gripper. The dock cutaway uses the TE
+carries Seeed's 34 URDF visuals on its separate base plate and the Gemini 305
+wrist camera and its printed mount registered to the gripper. The dock cutaway uses the TE
 reference envelope. The arrows mark available directions of float. Shot timing,
 explode displacements and labels are defined below. Wheel reactions and the
 contact-center spacing are read from the selected balance-24x22.json.
@@ -282,7 +282,7 @@ def frame(studio, chapter, shot, t, scores):
     if annot:
         annot(draw)
     if chapter == 'lift' and shot in (0,2):
-        name,label,dx,dy,align = ('overview_camera','Fixed overview camera',-59,-21,'right') if shot==0 else ('wrist_camera_glass','Wrist camera',31,-33,'left')
+        name,label,dx,dy,align = ('overview_camera','Fixed overview camera',-59,-21,'right') if shot==0 else ('wrist_camera_lens_left','Wrist camera',31,-33,'left')
         part = next(r for r in studio.rows if r['name']==name)
         center = np.mean([part['lo'],part['hi']],axis=0)
         legend(draw,cam.project(center,*VIEW),label,dx,dy,align)

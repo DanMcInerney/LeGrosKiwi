@@ -7,7 +7,7 @@ import numpy as np
 from scipy.optimize import differential_evolution
 
 from check_consumer_lift import COUNTER, FLOOR
-from footprint_camera_mass import InstalledArm
+from footprint_camera_mass import InstalledArm, P
 from footprint_motion import COUNTER_NEAR, FLOOR_NEAR, HOME, at_yaw, segment, solid_witness, yaw_map
 from footprint_motion_geometry import DOC, HIGH, LOW, MOUNT, Scene
 
@@ -64,7 +64,7 @@ def clearance(scene, deg):
 
 
 def main():
-    installed=InstalledArm(MOUNT,.025,.042)
+    installed=InstalledArm(MOUNT)
     q,radius=full_reach(installed)
     scene=Scene()
     scene.set_height(900)
@@ -91,10 +91,10 @@ def main():
     datums.update(mount=[MOUNT[0]/1000,MOUNT[1]/1000,.9],tcp=(tcp/1000).tolist())
     cases,sweeps=clearance(scene,deg)
     result=dict(frame="+X forward, +Y left, +Z up. TCP is the pinned Seeed end_link",
-        chassis="selected 24 x 22 in with fixed overview and registered UVC32 wrist",mount_origin_low_mm=MOUNT.tolist(),
+        chassis="selected 24 x 22 in with fixed overview and registered Gemini 305 wrist",mount_origin_low_mm=MOUNT.tolist(),
         step_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (LOW,HIGH)},
         description="1.5 kg point load at TCP is an off-rating chassis stress case",
-        wrist_board_kg=.025,wrist_bracket_and_lead_kg=.042,assembly="Camera mass at registered board centroid; bracket/fasteners/lead at registered printed-bracket centroid.",
+        wrist_camera_kg=P.WRIST_CAM_KG,wrist_mount_and_lead_kg=P.WRIST_KIT_KG,assembly="Gemini 305 mass at its registered envelope center; printed mount, fasteners and lead at the registered mount centroid.",
         lift_mount_height_mm=900,max_horizontal_TCP_radius_from_J1_mm=radius,TCP_height_above_floor_mm=float(tcp[2]),
         joint_degrees=deg.round(5).tolist(),datums_m=datums,unloaded_signed_Nm=zero.round(4).tolist(),
         signed_demand_per_kg_Nm=((demand-zero)/1.5).round(4).tolist(),loaded_signed_Nm=demand.round(4).tolist(),

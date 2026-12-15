@@ -1,23 +1,23 @@
 # Wheel loads on the 24 × 22 in chassis
 
-The selected chassis with the fixed mast overview camera, wrist camera and registered UVC32 bracket weighs **55.54 kg empty in the model**. With the arm mounting face raised to 900 mm and a 1.5 kg surrogate at the extended tool it weighs **57.04 kg**. At the weakest parked corner, the center of gravity is (+77.1, −91.9, 536.9) mm in x-forward, y-left, floor-height coordinates. Pending measured installed hardware, the dock retains the TE mass allowance. [Installed masses](mass.md) · [Current robot calculation](balance-24x22.json)
+The selected chassis with the fixed mast overview camera and the Gemini 305 wrist camera in its registered printed mount weighs **55.61 kg empty in the model**. With the arm mounting face raised to 900 mm and a 1.5 kg surrogate at the extended tool it weighs **57.11 kg**. At the weakest parked corner, the center of gravity is (+77.8, −92.4, 537.6) mm in x-forward, y-left, floor-height coordinates. Pending measured installed hardware, the dock retains the TE mass allowance. [Installed masses](mass.md) · [Current robot calculation](balance-24x22.json)
 
 | Raised, fully extended surrogate | Level floor | Scope |
 |---|---:|---|
-| Lightest wheel while parked | 32.07 N nominal, 15.57 N adverse | Rear-left is lightest nominally at arm yaw −48.31°. The adverse case searches roller rows and ±2% diagonal preload. |
-| Lightest wheel during a 0.5 m/s² level stop | 7.46 N nominal, zero adverse | The first nominal wheel unload is at 0.652 m/s². Some tested adverse configurations reach first unload at 0.312 m/s². |
-| Distance to outer tipping edge, parked | 103.0 mm nominal | The result assumes all available contacts on level ground. It does not specify traction or controller performance. |
-| Modeled braking ceiling | 0.822 m/s² level, 0.308 m/s² downhill on 3° | Assumes μ = 0.30, up to 3 N·m per wheel and an optimized force split. |
+| Lightest wheel while parked | 31.35 N nominal, 14.82 N adverse | Rear-left is lightest nominally at arm yaw −48.31°. The adverse case searches roller rows and ±2% diagonal preload. |
+| Lightest wheel during a 0.5 m/s² level stop | 6.68 N nominal, zero adverse | The first nominal wheel unload is at 0.635 m/s². Some tested adverse configurations reach first unload at 0.296 m/s². |
+| Distance to outer tipping edge, parked | 102.3 mm nominal | The result assumes all available contacts on level ground. It does not specify traction or controller performance. |
+| Modeled braking ceiling | 0.817 m/s² level, 0.304 m/s² downhill on 3° | Assumes μ = 0.30, up to 3 N·m per wheel and an optimized force split. |
 
-For a four-scale check at the governing −48.31° arm yaw, the nominal readings are **124.3 N front-left, 247.7 N front-right, 32.07 N rear-left and 155.4 N rear-right**. Restrain against a fall and use a secured surrogate to reproduce that moment. With a gripper fitted, the modeled shoulder demand at full reach exceeds its continuous rating. Fold into the low transport pose for driving and park the base during raised work. [Arm torque](arm.md) · [Park and transfer motion](motion.md)
+For a four-scale check at the governing −48.31° arm yaw, the nominal readings are **124.6 N front-left, 248.8 N front-right, 31.35 N rear-left and 155.5 N rear-right**. Restrain against a fall and use a secured surrogate to reproduce that moment. With a gripper fitted, the modeled shoulder demand at full reach exceeds its continuous rating. Fold into the low transport pose for driving and park the base during raised work. [Arm torque](arm.md) · [Park and transfer motion](motion.md)
 
-At the lowered travel park the robot carries 55.54 kg with an empty gripper and its center at (+33.7, −55.1, 404.1) mm. Moving the same wrist camera and bracket mass to the registered board and bracket centroids changes vehicle CG by less than 0.1 mm per axis in this pose. At the raised 1.5 kg full-reach test it reduces the modeled shoulder gravity demand from 28.74 to 28.69 N·m. The shoulder’s peak rating is 27 N·m. [Current pose and load calculations](balance-24x22.json) · [Wrist mass assumptions](mass.md)
+At the lowered travel park the robot carries 55.61 kg with an empty gripper and its center at (+33.9, −55.0, 404.5) mm. Moving the same 68 g camera and 70 g mount and lead from the older wrist proxy and tool point to their registered centroids changes vehicle CG by less than 0.2 mm per axis in this pose. At the raised 1.5 kg full-reach test, replacing the released 25 g reference camera and 42 g tool allowance with the Gemini 305 and its mount raises the modeled shoulder gravity demand from 28.74 to 29.15 N·m. The shoulder’s peak rating is 27 N·m. [Current pose and load calculations](balance-24x22.json) · [Wrist mass assumptions](mass.md)
 
 ## Comparing deck shapes with the Nexus hub measurement
 
 The 28 mm Nexus hub clamps against the adapter flange. The 38.4 mm roller envelope overhangs each face by 5.2 mm. Registering the hub moves the wheel center 5.2 mm inward along its 45° axle at each existing pod. On the selected rectangle the nominal floor contacts are (±233.8065, ±208.4065) mm, a **467.613 × 416.813 mm** rectangle. Roller phase changes contact by up to another 6.72 mm on each chassis axis. [CAD datum checks](../../cad/out/24x22/cad-validation.json) · [Roller-row sweep](roller.json)
 
-With the earlier shelf camera in both models, the serviced 24 × 24 in square carries 4.08 N at the nominal 0.5 m/s² stop and the 24 × 22 in rectangle carries 8.27 N. Installing the fixed mast overview and registered wrist on the rectangle gives 7.46 N. These cases all locate the wheel midplane from the 28 mm mounting grip. The serviced square retains a larger distance to the tipping edge, 111.9 mm versus 103.0 mm on the selected rectangle. Its adverse parked reserve is 10.91 N versus 15.57 N. Both can unload a wheel during the adverse stop. [All deck sizes under the same wheel datum](README.md) · [Machine-readable cases](balance-nexus.json)
+With the earlier shelf camera in both models, the serviced 24 × 24 in square carries 4.08 N at the nominal 0.5 m/s² stop and the 24 × 22 in rectangle carries 8.27 N. Installing the fixed mast overview and the Gemini 305 wrist on the rectangle gives 6.68 N. These cases all locate the wheel midplane from the 28 mm mounting grip. The serviced square retains a larger distance to the tipping edge, 111.9 mm versus 102.3 mm on the selected rectangle. Its adverse parked reserve is 10.91 N versus 14.82 N. Both can unload a wheel during the adverse stop. [All deck sizes under the same wheel datum](README.md) · [Machine-readable cases](balance-nexus.json)
 
 The same-datum serviced square’s weakest parked heading is −45.03°. Its nominal front-left, front-right, rear-left and rear-right readings are 126.58, 255.21, 27.44 and 156.07 N. The tighter 22-inch square can unload a corner while stationary in the adverse case. All tested layouts unload a corner in at least one adverse 0.5 m/s² level stop. [Corner loads by camera, deck and wheel datum](balance-headlines.csv)
 
@@ -25,17 +25,17 @@ The same-datum serviced square’s weakest parked heading is −45.03°. Its nom
 
 | Case | Model result |
 |---|---|
-| Empty gripper in the low transport park | Front-left 119.86 N, front-right 191.84 N, rear-left 80.58 N, rear-right 152.56 N on level scales |
-| Fully extended 1.5 kg load, parked on 3° | Nominal minimum 6.76 N and 74.9 mm to the downhill tipping edge |
-| 0.5 m/s² stop downhill on 3° | A corner unloads, with 47.5 mm to the nominal tipping edge and 40.8 mm in the adverse test. The modeled traction ceiling is 0.308 m/s². |
-| 0.30 g level stop | The required center of pressure passes the nominal edge by 58.0 mm and the adverse edge by 64.8 mm |
-| Three contacts, parked | Worst signed edge clearance with one wheel held clear is −42.1 mm for front-left, −119.9 mm for front-right, +13.4 mm for rear-left and −64.4 mm for rear-right |
-| Accelerate only the 1.5 kg payload upward by 1 m/s² | Minimum parked wheel load falls from 32.07 to 30.24 N |
-| Horizontal tool force at 1,041 mm height | Wheel unload at 19.18 N and ideal tipping at 55.39 N in the governing directions |
-| Replace the surrogate with 0.5 kg at the same extension | Nominal 0.5 m/s² level-stop minimum rises to 20.23 N. Modeled downhill braking on 3° reaches 0.385 m/s². |
-| Change installed allowances individually | Adding 2.6 kg at the guide kit gives 5.31 N in the nominal level stop. Removing the 0.6 kg arm supply gives 5.77 N. Fitting a 1.6 kg supply or adding a separate 1 kg wheel supply gives 10.28 N. |
+| Empty gripper in the low transport park | Front-left 120.14 N, front-right 192.13 N, rear-left 80.64 N, rear-right 152.63 N on level scales |
+| Fully extended 1.5 kg load, parked on 3° | Nominal minimum 5.97 N and 74.2 mm to the downhill tipping edge |
+| 0.5 m/s² stop downhill on 3° | A corner unloads, with 46.7 mm to the nominal tipping edge and 40.0 mm in the adverse test. The modeled traction ceiling is 0.304 m/s². |
+| 0.30 g level stop | The required center of pressure passes the nominal edge by 59.0 mm and the adverse edge by 65.7 mm |
+| Three contacts, parked | Worst signed edge clearance with one wheel held clear is −43.1 mm for front-left, −120.8 mm for front-right, +12.7 mm for rear-left and −65.0 mm for rear-right |
+| Accelerate only the 1.5 kg payload upward by 1 m/s² | Minimum parked wheel load falls from 31.35 to 29.52 N |
+| Horizontal tool force at 1,041 mm height | Wheel unload at 18.75 N and ideal tipping at 55.09 N in the governing directions |
+| Replace the surrogate with 0.5 kg at the same extension | Nominal 0.5 m/s² level-stop minimum rises to 19.45 N. Modeled downhill braking on 3° reaches 0.380 m/s². |
+| Change installed allowances individually | Adding 2.6 kg at the guide kit gives 4.53 N in the nominal level stop. Removing the 0.6 kg arm supply gives 4.99 N. Fitting a 1.6 kg supply or adding a separate 1 kg wheel supply gives 9.49 N. |
 
-Across the separate arm pose search for worst level-stop moment, the lightest nominal wheel reaches **7.43 N**, compared with **7.46 N** at maximum horizontal reach. The adverse roller and preload cases allow a corner to unload at this demand in either pose. Ground clearance, structural deflection, usable arm torque and a collision-free arm path further limit a physical test. [Selected full solver output](balance-24x22.json) · [Arm travel and collision checks](motion.md)
+Across the separate arm pose search for worst level-stop moment, the lightest nominal wheel reaches **6.64 N**, compared with **6.68 N** at maximum horizontal reach. The adverse roller and preload cases allow a corner to unload at this demand in either pose. Ground clearance, structural deflection, usable arm torque and a collision-free arm path further limit a physical test. [Selected full solver output](balance-24x22.json) · [Arm travel and collision checks](motion.md)
 
 ## Archived eight-layout comparison using the roller-width proxy
 

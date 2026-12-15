@@ -82,7 +82,7 @@ LATER = [
     ("08", "Lidar", "Fit the lidar and see a scan."),
     ("09", "Charging dock", "Charge by hand, then drive onto the dock."),
     ("10", "Lift", "The lift column stands on the base and moves under control."),
-    ("11", "Arm and cameras", "Fit the overview camera on the fixed upper frame and the Seeed UVC32 assembly at the wrist. Check both views through the lift and arm travel."),
+    ("11", "Arm and cameras", "Fit the overview camera on the fixed upper frame and the Gemini 305 in Seeed's printed mount at the wrist. Check both views through the lift and arm travel."),
     ("12", "Whole-robot checks", "Stop paths, speed limits, tip test, first pick from the floor."),
 ]
 

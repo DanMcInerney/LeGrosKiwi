@@ -5,28 +5,27 @@ import numpy as np
 from build123d import CenterOf
 from check_consumer_lift import Machine
 import compact_camera as camera
-from wrist_camera import camera_meshes_mm
+import params as P
+from wrist_camera import camera_envelope_mm, camera_meshes_mm
 
 
 XYZ = ("cx_mm", "cy_mm", "cz_mm")
+REFERENCE_TCP_KG = .042  # the square parent's wrist bracket and lead allowance at the TCP
 
 
 def wrist_centers():
-    """Geometric centers in the DM end_link frame, millimetres."""
-    meshes = camera_meshes_mm()
-    result = []
-    for role in ("board", "bracket"):
-        mesh = meshes[f"wrist_camera_{role}"]
-        mesh.merge_vertices()
-        if not mesh.is_volume:
-            raise ValueError(f"Invalid signed volume for wrist {role}")
-        result.append(mesh.center_mass)
-    return np.array(result)
+    """Camera and mount centers in the DM end_link frame, millimetres."""
+    # Orbbec's visual meshes are open shells, so the camera uses its datasheet envelope.
+    mount = camera_meshes_mm()["wrist_camera_bracket"]
+    mount.merge_vertices()
+    if not mount.is_volume:
+        raise ValueError("Invalid signed volume for the wrist mount")
+    return np.array([camera_envelope_mm()[1][:3, 3], mount.center_mass])
 
 
 class InstalledArm(Machine):
     """Apply two measured-position estimates to the arm moment at every FK pose."""
-    def __init__(self, origin, board_mass, bracket_mass):
+    def __init__(self, origin, board_mass=P.WRIST_CAM_KG, bracket_mass=P.WRIST_KIT_KG):
         super().__init__(origin)
         self.reference_mass = self.arm_mass
         self.reference_camera = self.model.body("dm_wrist_camera").id
@@ -47,12 +46,12 @@ class InstalledArm(Machine):
 
 
     def gravity_comparison(self, q, height, payload):
-        """Static joint demands from the potential-energy gradient (N m)."""
+        """Static joint demands from the potential-energy gradient (N m), installed and as in the square parent."""
         def energies(angles):
             installed, tip = self.pose(angles, height)
             original = self.data.subtree_com[self.base]
             moment = [self.arm_mass*installed[2] + payload*tip[2],
-                      self.reference_mass*original[2] + (payload+self.camera_weights[1])*tip[2]]
+                      self.reference_mass*original[2] + (payload+REFERENCE_TCP_KG)*tip[2]]
             return -self.model.opt.gravity[2] * np.array(moment)
         step = 1.e-5
         fitted, proxy = np.array([(energies(q+d)-energies(q-d))/(2*step) for d in step*np.eye(6)]).T
@@ -64,14 +63,18 @@ def install(ledger, mount_xyz):
     """Replace the old moving camera hardware and cable portions in the selected ledger."""
     rows = {r["label"]:r for r in ledger if r["anchor"] not in camera.HISTORICAL}
     board, bracket = rows["dm_wrist_camera"], rows["wrist_bracket_tail"]
+    overview_kg = board["mass_kg"]  # the reference 25 g camera allowance also serves the overview board
+    board["mass_kg"], bracket["mass_kg"] = P.WRIST_CAM_KG, P.WRIST_KIT_KG
     machine = InstalledArm(mount_xyz, board["mass_kg"], bracket["mass_kg"])
     machine.pose(np.zeros(6), mount_xyz[2])
     for row, pos, basis in zip((board, bracket), machine.camera_world_m()*1000, (
-            "25 g complete camera allowance at the generic UVC32 board centroid. Actual lens and board mass distribution unknown.",
-            "42 g total for Seeed UVC32 clamp, fitted hardware and distal lead at the bracket centroid. Weigh the printed assembly and dressed wrist loop.")):
+            "Orbbec Gemini 305, 68 g (datasheet, +/- 10 g), at the center of its 42 x 42 x 23 mm envelope.",
+            "70 g at the printed mount centroid: Seeed D405/305 mount 49 g as sliced, 6 g of M3 screws and nuts, "
+            "15 g for the locking USB-C plug and wrist lead. Weigh the printed assembly and dressed wrist loop.")):
         row.update(zip(XYZ, np.round(pos, 5)))
         row.update(basis=basis, source="cad/wrist_camera.py")
-    bracket["bom_rows"] = "19 20 29 81 159 160"
+    board["bom_rows"] = "176"
+    bracket["bom_rows"] = "19 20 29 177"
 
     def add(label, mass, pos, ids, basis, anchor=None):
         rows[label] = dict(entry="selected camera", label=label, group="fixed", assembly="Fixed mast, drive and loom",
@@ -84,7 +87,7 @@ def install(ledger, mount_xyz):
         if name == camera.MOUNT:
             add(name, shape.volume*1270/1e9, center, "20", "Print at 1270 kg/m3 solid PETG equivalent. Replace with actual sliced or measured mass.")
         elif name == camera.CAMERA:
-            add(name, board["mass_kg"], center, "159", "One installed overview board and lens, 25 g allowance at camera body centroid.")
+            add(name, overview_kg, center, "159", "One installed overview board and lens, 25 g allowance at camera body centroid.")
         else:
             role = name.split("_")[2]
             add(name, shape.volume*7850/1e9, center, {"screw":"116", "nut":"123", "washer":"124"}[role],

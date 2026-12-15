@@ -46,8 +46,10 @@ class Machine:
         spec = mj.MjSpec()
         shelf = spec.worldbody.add_body(name='mount', mocap=True, pos=self.origin)
         arm = arm_spec('DM')
-        # Same link6 envelope and transform as consumer_lift_export.arm_visuals.
-        # The camera mass is an allowance pending the wired camera measurement.
+        # Same link6 envelope and transform as consumer_lift_export.arm_visuals: the
+        # released 25 g reference camera of the square-chassis studies. The selected
+        # robot replaces it with the registered Gemini 305 and its mount
+        # (tools/footprint_camera_mass.py).
         wrist = arm.body('link6').add_body(name='wrist_camera', pos=[.056, 0, .045])
         wrist.add_geom(name='wrist_camera_box', type=mj.mjtGeom.mjGEOM_BOX,
                        size=[.011, .017, .017], mass=.025)

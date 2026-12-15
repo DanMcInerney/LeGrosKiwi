@@ -1,6 +1,6 @@
 # Fit of the 24 × 22 in chassis
 
-In the selected transport park, the arm fits inside the **609.6 × 558.8 mm** chassis. The centered turning diameter is **805.7 mm**. In the zero-joint reference fold, the robot is 771.1 mm long and sweeps 934.0 mm. In the raised counter pose, it is 964.1 mm long and sweeps 1,321.3 mm. All three native models project 565.0, 578.9 and 594.4 mm across an opening at ±1°, ±3° and ±5° yaw. [Reopened CAD measurements](../../cad/out/24x22/native-validation.json) · [Park and transfer study](motion.md)
+In the selected transport park, the arm fits inside the **609.6 × 558.8 mm** chassis. The centered turning diameter is **805.7 mm**. In the zero-joint reference fold, the robot is 771.1 mm long and sweeps 934.0 mm. In the raised counter pose, it is 975.8 mm long and sweeps 1,344.4 mm. All three native models project 565.0, 578.9 and 594.4 mm across an opening at ±1°, ±3° and ±5° yaw. [Reopened CAD measurements](../../cad/out/24x22/native-validation.json) · [Park and transfer study](motion.md)
 
 The lift carrier and cable chain fit inside the wheel and deck envelope in the modeled arrangement. The chain approaches the right edge to within 0.8 mm. Fit cable boots, covers and guards before measuring the finished width. [Build guide](../../BUILD.md) · [Lowered assembly STEP](../../cad/out/24x22/assembly-lowered.step) · [Parked robot](../../cad/out/24x22/robot-parked.FCStd) · [Zero-joint fold](../../cad/out/24x22/robot-folded.FCStd) · [Raised robot](../../cad/out/24x22/robot-raised.FCStd) · [Balance](balance.md)
 

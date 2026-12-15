@@ -50,7 +50,7 @@ The notes below reflect the parts under consideration on that date.
 | 20 × 20 extrusion, 500 mm, 4 | [B08Y8KCJW4](https://www.amazon.com/dp/B08Y8KCJW4) | $24.79 | 4.6 | 1K | 50+ | All four are used |
 | Heat-set inserts, ruthex M2 to M5 | [B08K1BVGN9](https://www.amazon.com/dp/B08K1BVGN9) | $23.99 | 4.7 | 883 | 500+ | |
 | PETG filament, ELEGOO, 1 kg | [B0D41Y3WWZ](https://www.amazon.com/dp/B0D41Y3WWZ) | $11.04 | 4.6 | 2.5K | 4K+ | Three needed |
-| Cameras, innoMaker 1080p USB, 130° | [B0CNCSFQC1](https://www.amazon.com/dp/B0CNCSFQC1) | $18.99 | 4.4 | 179 | 400+ | 32 × 32 mm board, four M2 holes, M12 lens thread. This is the board the camera pads and Seeed's wrist mount are made for. Three or four needed |
+| Cameras, innoMaker 1080p USB, 130° | [B0CNCSFQC1](https://www.amazon.com/dp/B0CNCSFQC1) | $18.99 | 4.4 | 179 | 400+ | 32 × 32 mm board, four M2 holes, M12 lens thread. This is the board the camera pads are made for. The wrist camera is now an Orbbec Gemini 305 from the Orbbec store, so two or three are needed |
 | Lidar, RPLIDAR C1, WayPonDEV | [B0CMTXV5RC](https://www.amazon.com/dp/B0CMTXV5RC) | $74.99 | 4.7 | 19 | 50+ | Slamtec's own listing is [B0FRM8KHZF](https://www.amazon.com/dp/B0FRM8KHZF) at $69, 4.2 from 5 ratings |
 | 5 V supply for the Pi, 24 V to 5 V 5 A, USB-C | [B0CRVW7N2J](https://www.amazon.com/dp/B0CRVW7N2J) | $8.99 | 4.6 | 244 | 300+ | Replaces the $44.95 Pololu. A generic part: check it holds 5.1 V under load before trusting it |
 | Stepper driver with motor, StepperOnline closed-loop kit, 2 N·m | [B0C694KQQP](https://www.amazon.com/dp/B0C694KQQP) | $81.00 | 5.0 | 11 | | Includes the CL57T driver. **The motor has no brake**; see below |
@@ -80,7 +80,7 @@ The notes below reflect the parts under consideration on that date.
 | Charging connector pair, TE 2399991-1 and 2399992-1, and their contacts | DigiKey or Mouser. A search for the part number found nothing relevant, and nothing equivalent for robot charging contacts |
 | Brake stepper motor, StepperOnline 23HS30-5004D-E1000-B280 | StepperOnline's own site. Amazon has their closed-loop motors, but none with a brake |
 | Seeed power discharge module, and a second XT30(2+2) separation board | Seeed |
-| Seeed's wrist camera mount | Print it from Seeed's file, or buy Seeed's bracket kit |
+| Wrist camera, Orbbec Gemini 305, and Seeed's D405/305 mount | The camera from the Orbbec store. Print the mount from Seeed's file |
 
 Not searched, because any listing will do: screws and nuts, T-nuts, wood screws, limit switches, a small 24 V relay, diodes, a microSD card, the Pi's cooler, and a battery strap.
 

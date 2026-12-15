@@ -61,9 +61,14 @@ source apply to this component in the STEP, FreeCAD and mesh exports.
 Full vendor license: LICENSES/CERN-OHL-W-2.0-Seeed.txt
 https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/hardware/reBot_B601_DM/3D_Printed_Parts/01_BASE_Plate.step
 
-Seeed identifies the UVC32 wrist-camera bracket CAD and its derived bracket
-geometry as CERN-OHL-W-2.0. The current wrist camera depicts that bracket
-and Seeed's schematic board, lens and glass, transformed from the camera
-assembly URDF onto the DM gripper. The board and optics are visualization
-models. Their source, provenance and licensing details accompany the bracket.
-https://github.com/Seeed-Projects/reBot-DevArm/tree/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera
+The wrist camera mount is Seeed Studio's unmodified D405/305 mount STEP,
+CERN-OHL-W-2.0, tessellated and placed on the DM gripper in the FreeCAD
+documents, motion checks and renders.
+Full vendor license: LICENSES/CERN-OHL-W-2.0-Seeed.txt
+https://github.com/Seeed-Projects/reBot-DevArm/tree/9b530bbfd3150d4383e1dadb7fce864c2f64c638/hardware/camera-mounts/b601-camera-mounts
+
+The Orbbec Gemini 305 camera meshes and frames come from Orbbec's ROS 2
+camera description, Apache-2.0. The FreeCAD documents and renders place the
+unmodified housing, rear cover and lens meshes in the mount.
+Full vendor license: LICENSES/Apache-2.0-Orbbec.txt
+https://github.com/orbbec/OrbbecSDK_ROS2/tree/95549d55840211dd1f3e5d8ccf6e2115b08dbb41/orbbec_description

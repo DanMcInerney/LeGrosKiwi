@@ -99,7 +99,7 @@ def arm_rows():
         link = name.removeprefix("dm_")
         mass = float(machine.model.body_mass[i])
         if link == "wrist_camera":
-            bom, source, basis = "154", "tools/check_consumer_lift.py", "25 g wrist camera on link6"
+            bom, source, basis = "154", "tools/check_consumer_lift.py", "25 g reference wrist camera on link6"
         else:
             inertial = links[link].find("inertial")
             source = str(URDF.relative_to(ROOT)).replace("\\", "/")
@@ -308,7 +308,7 @@ def adjustments(cad, bom, tip):
     estimate("shelf_power_tails", "shelf_plate", .034, [40,149], "About 0.4 m power pair plus connectors", (160,-70,320))
     estimate("shelf_can_and_split", "shelf_plate", .048, [149], "One arm kit USB-CAN and one separation board, including standoffs; at proposed shelf location", (155,-70,323))
     estimate("overview_post_fixings", "camera_post_2020_down", .018, [19,76,154], "Two M5 post cross-bolts and nuts plus camera screws")
-    estimate("wrist_bracket_tail", "arm_end", .042, [20,76,154,155], "Printed UVC32 bracket, board screws and distal lead; 25 g wrist camera already in arm model", tip)
+    estimate("wrist_bracket_tail", "arm_end", .042, [20,76,154,155], "Reference wrist bracket, board screws and distal lead; 25 g reference camera already in arm model", tip)
     estimate("arm_discharge_module", right, .250, [150], "One purchased Seeed stop/discharge assembly, estimated 0.12–0.45 kg; chassis safety E-stop separate")
     estimate("arm_dc_supply_allowance", right, .600, [], "Unselected mobile 24 V/15 A regulated arm branch if needed (0–1.6 kg screening); provisional. 0.6 kg mass analog only", url="https://www.victronenergy.com/upload/documents/Manual-Buck-Boost-DC-DC-converter-EN-ES-IT-PT-TR.pdf#page=13")
     estimate("additional_electrical_mounts", "deck", .150, [], "Unplaced mounting plates, cable glands, insulating covers and small fixings, 0–0.35 kg", (0,0,170))
@@ -434,11 +434,11 @@ def export():
         raise ValueError("Component lists differ between release geometry and mass")
     current = read(ROOT / "bom.csv")
     identity = sha256("\n".join(r["part"] for r in current).encode()).hexdigest()
-    if identity != "30e2d6c07ad20c7a34e5c11f05b02e7c6fa8a57ba4e70143abb913e379244e63":
+    if identity != "2177c7faeba2eaf5090a8c7f96f04b5ff200cfed50ddafdd284c26b898675645":
         raise ValueError("BOM lines or order changed; review item-number mapping before rebuilding")
     # The dock revision itemized five additional lines between pre-existing entries.
     # Keep the installation decisions stable; export actual current 1-based BOM rows.
-    keys = [*range(1,70),157,158,159,70,160,161,*range(71,157),*range(162,176)]
+    keys = [*range(1,70),157,158,159,70,160,161,*range(71,157),*range(162,178)]
     bom = dict(zip(keys, current, strict=True))
     line_number = {key:n for n,key in enumerate(keys,1)}
     out = []
@@ -503,8 +503,8 @@ def export():
         116: ("46", "44 rail/motor/service screws and two fixed overview bracket screws."),
         123: ("12", "Ten motor/clip/tang nuts and two fixed overview mounting nuts."),
         124: ("28", "Remove six shelf-socket washers, add two below the fixed overview bracket."),
-        159: ("2 sensors and fitted board hardware", "One fixed upper overview, one gripper wrist. Rear docking board already covered at Stage 9."),
-        160: ("3 USB runs", "A stationary overview lead and two moving runs for wrist and arm CAN."),
+        159: ("1 sensor and fitted board hardware", "Fixed upper overview. The wrist camera is a separate line. Rear docking board already covered at Stage 9."),
+        160: ("2 USB runs", "A stationary overview lead and the moving arm USB-CAN run. The wrist camera lead is a separate line."),
         164: ("1 fitted set", "Runner fixings share one 20 g allowance with the rear insert fixings. The two strap-eye screw pairs already appear separately."),
         165: ("1 tray plus supports", "6 mm upper tray and its feet, with device mounts in the board-fixing allowance. The component packaging volumes have no additional installed mass."),
         166: ("2 inserts + fixings", "Two aluminum inserts and a share of the runner/extension hardware allowance. Temporary rear stop removed."),
@@ -517,6 +517,8 @@ def export():
         173: ("Robot-side fittings only", "Replace the reference stand, connector, contact and cable allowances with the weighed finished installation. Station fixtures, hard stop and anchors stay behind."),
         174: ("1 provisional arm supply; wheel hardware open", "0.6 kg arm supply provision. Further wheel conditioning and braking hardware is a separate balance sensitivity. Weigh shared equipment once."),
         175: ("1 planned", "The arm rest and its fixings have no mass or position in the current model. Add the fitted assembly at its measured center before recalculating wheel loads."),
+        176: ("1", "Gemini 305 at the datasheet envelope center in Seeed's D405/305 mount on the gripper."),
+        177: ("1 moving run", "Wrist USB 3 lead. The plug and wrist portion travel with the mount. The fixed rise, carrier and shelf portions use the existing cable allowances."),
     }
     use = bom_use()
     reconciled = []

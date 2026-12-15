@@ -1,4 +1,4 @@
-"""Build the 24 × 22 parked, home and raised FreeCAD documents with the pinned Seeed wrist kit."""
+"""Build the 24 × 22 parked, home and raised FreeCAD documents with the pinned wrist camera and mount."""
 import argparse
 import hashlib
 import json
@@ -18,20 +18,13 @@ def wrist_sidecar(path, q_deg, origin, meshes, revision):
     _, frames = arm_frames(q_deg)
     wrist_pose = frames["end_link"].copy()
     wrist_pose[:3, 3] = wrist_pose[:3, 3] * 1000 + origin
-    source = json.loads((wrist.SOURCE / "source.json").read_text(encoding="utf-8"))
-    bracket_record = next(asset for asset in source["assets"] if asset["file"].endswith("/UVC32_mount.step"))
-    source_step = wrist.SOURCE / bracket_record["file"]
-    # Seeed's diagram aligns the bracket STL to the clamp centre on the source STEP drawing.
-    clamp = np.eye(4)
-    clamp[:3, 3] = -np.asarray(source["uvc32"]["cad_clamp_center_mm"])
-    _, camera_frames = wrist.assembly()
-    mount = camera_frames["camera_mount_link"].copy()
-    mount[:3, 3] *= 1000
-    data = dict(bracket_step=str(source_step), bracket_sha256=bracket_record["sha256"],
-                bracket_to_world_mm=(wrist_pose @ mount @ clamp).tolist(),
+    # The mount's STEP axes carry straight through to the posed gripper.
+    data = dict(bracket_step=str(wrist.MOUNT_STEP), bracket_sha256=wrist.MOUNT_SHA256,
+                bracket_to_world_mm=(wrist_pose @ wrist.mount_frame_mm()).tolist(),
                 bracket_color=(hex_to_rgba(wrist.COLORS["bracket"])[:3] / 255).tolist(),
                 optical_to_world_mm=(wrist_pose @ wrist.camera_optical_frame_mm()).round(7).tolist(),
-                source_url=f"https://github.com/Seeed-Projects/reBot-DevArm/tree/{revision}/Rebot_Arm_description/Camera")
+                source_url=f"https://github.com/Seeed-Projects/reBot-DevArm/tree/{revision}/hardware/camera-mounts/b601-camera-mounts",
+                camera_source_url=f"https://github.com/orbbec/OrbbecSDK_ROS2/tree/{wrist.CAMERA_REVISION}/orbbec_description")
     arrays = {}
     for name, local in meshes.items():
         mesh = local.copy().apply_transform(wrist_pose)

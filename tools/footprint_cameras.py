@@ -16,6 +16,10 @@ from footprint_dock import transform
 
 
 FOV = (102., 68.)  # horizontal published for the family; vertical is an uncalibrated assumption
+NARROW = (90., 54.)
+# Gemini 305 colour at the recorded 640 x 480 (4:3) mode, and the datasheet's -3 degree tolerance.
+WRIST_FOV = (82., 68.)
+WRIST_NARROW = (79., 65.)
 FRONT = 304.8
 INNER_SHIFT = np.array([0.,118.,0.])
 
@@ -87,8 +91,8 @@ def scene(meshes):
 def wrist_scene():
     spec = mj.MjSpec()
     for name,mesh in camera_meshes_mm().items():
-        # Optical rays emitted by the wrist should not intersect the sensor's own glass.
-        group = int(name.endswith(("lens", "glass")))
+        # The optical origin lies inside the camera body, so wrist rays ignore the camera itself.
+        group = int(name != "wrist_camera_bracket")
         add_mesh(spec, name, mesh.vertices, mesh.faces, group)
     model = spec.compile()
     data = mj.MjData(model)
@@ -173,7 +177,8 @@ def compare(scenes):
             surface = 914 if task_name=="counter" else 0
             angles,los,first = sample(points,eye,view,name,scenes[z],arm,wrist,tcp,surface)
             scores = {}
-            for label, field in [("nominal",FOV), ("narrow",(90.,54.))]:
+            fields = (WRIST_FOV, WRIST_NARROW) if name=="wrist" else (FOV, NARROW)
+            for label, field in zip(("nominal","narrow"), fields):
                 inside = np.all(angles<=np.array(field)/2, axis=1)
                 good = inside & los
                 # Grid cells: 0 outside frame, 1 in frame but blocked, 2 visible.
@@ -296,7 +301,7 @@ def figure(output):
              zip(palette,["Outside assumed field","Hidden by hardware","Visible surface"])]
     fig.legend(handles=handles,loc="lower center",ncol=3,frameon=False,bbox_to_anchor=(.5,.005))
     fig.suptitle("What the cameras see ahead of the 24 × 22 chassis",x=.08,ha="left",fontsize=18)
-    fig.text(.08,.927,"Same 99 points per scene  ·  102° horizontal × 68° vertical assumed  ·  Distances from front deck edge",
+    fig.text(.08,.927,"Same 99 points per scene  ·  Overview 102° × 68° assumed, wrist 82° × 68° at 640 × 480  ·  Distances from front deck edge",
              fontsize=10,color="#344747")
     fig.subplots_adjust(top=.86,bottom=.113,hspace=.39,wspace=.26,left=.11,right=.97)
     fig.savefig(F.OUT/"camera-coverage.png",dpi=160,facecolor="white")
@@ -382,7 +387,7 @@ def main():
     output = compare(scenes)
     dest = F.OUT/"cameras.json"
     metadata=dict(units="mm, degrees",axes="+X forward, +Y left, +Z up",field_degrees=FOV,
-        narrow_field_degrees=[90,54],grid_codes={"0":"outside field","1":"occluded","2":"visible"},
+        narrow_field_degrees=NARROW,wrist_field_degrees=WRIST_FOV,wrist_narrow_field_degrees=WRIST_NARROW,grid_codes={"0":"outside field","1":"occluded","2":"visible"},
         grid_order="9 ascending forward distances from front edge, 11 ascending Y values per distance",
         horizontal_task_points_mm_from_front=[50,450],horizontal_drive_points_mm_from_front=[300,1500],
         lateral_points_mm=[-250,250],production_STEP_sha256=sources,

@@ -127,11 +127,17 @@ LIDAR_HOLES = v("lidar_holes", 43.0, "sheet", "4 x M2.5 on a 43 mm square; screw
 LIDAR_SCAN = v("lidar_scan_plane", 29.8, "sheet", "above the lidar's base")
 LIDAR_XY = (165.0, 185.0)          # lidar centre: front-left of the deck, beside the arm's shelf
 LIDAR_RISER = 60.0                 # riser height; the scan plane ends up 220 mm above the floor
-# All three cameras are the same generic 32 x 32 mm USB camera board, the size
-# Seeed's own wrist mount for this arm is made for.
-CAMERA_BOARD = v("camera_board", 32.0, "sheet", "32 x 32 mm board, per Seeed's UVC32 wrist mount")
-CAMERA_HOLES = v("camera_holes", 28.0, "sheet", "28 x 28 mm, M2, per Seeed's UVC32 wrist mount; check on the camera you buy")
+# The overview and rear cameras are the same generic 32 x 32 mm USB camera board.
+CAMERA_BOARD = v("camera_board", 32.0, "sheet", "32 x 32 mm innoMaker-style USB board")
+CAMERA_HOLES = v("camera_holes", 28.0, "sheet", "28 x 28 mm, M2; check on the camera you buy")
 CAMERA_DEPTH = v("camera_depth", 22.0, "assumed", "board plus lens; depends on the lens fitted")
+# The wrist carries an Orbbec Gemini 305 in Seeed's printed D405/305 mount, cad/wrist_camera.py.
+WRIST_CAM = (23.0, 42.0, 42.0)     # datasheet depth x width x height
+WRIST_CAM_HOLES = 20.0             # two rear M3 holes, 4.8 mm deep at most: M3 x 6 through the mount's 3 mm web
+WRIST_CAM_KG = 0.068               # datasheet, +/- 10 g
+# 49 g for the mount as sliced (P2S, PETG, 4 walls, 40% gyroid, supports removed),
+# 6 g of screws and 15 g for the locking USB-C plug and the lead on the wrist. Weigh it.
+WRIST_KIT_KG = 0.070
 # The overview camera rides the lift on a post at the shelf's rear-left corner,
 # so it sees the arm from the same place at every height.
 CAM_POST_X = CARRIAGE_FACE_X       # post centre: on a rear ear of the shelf plate, beside the lift

@@ -59,7 +59,7 @@ The planned host on the Pi will apply these limits to both policy and teleoperat
 | Base speed | Park while performing raised or extended arm work. Qualify low, folded travel first. | The heavier side lift and front overhang change clearance and braking. Tune with the actual floor and payload. [Rectangular wheel loads](docs/footprint/balance.md) |
 | Acceleration and braking | Trial inputs of 0.5 and 1.0 m/s² with a restrained load. Commissioning determines drive limits. | Grip, slope, wheel load and available wheel torque constrain a stop. The nominal raised stress case has a modeled downhill braking ceiling of 0.308 m/s² on 3° at μ = 0.30 and 3 N·m per wheel. [Results](docs/footprint/balance.md) |
 | Command watchdog | Stop the wheels if commands stop arriving; HEI's host uses 1 s, shorter is better | A crashed client or a dropped network link must not leave the robot driving |
-| Arm keep-out zones | Mast, fixed overview bracket, bridge, cable carrier, switches, operator controls and deck | Model full arm links, both jaws, the UVC32 assembly and the installed cable loop. Enforce the selected park, transfer and yaw sequence below. [Motion study](docs/footprint/motion.md) |
+| Arm keep-out zones | Mast, fixed overview bracket, bridge, cable carrier, switches, operator controls and deck | Model full arm links, both jaws, the Gemini 305 wrist camera with its printed mount and the installed cable loop. Enforce the selected park, transfer and yaw sequence below. [Motion study](docs/footprint/motion.md) |
 | Park before releasing torque | Return yaw to zero in the ready pose, then enter park on a verified support. | On power loss the arm can settle before a software maneuver. The lift brake acts on the lift screw. Check the indexed arm support or restraint with power removed. [Side-lift geometry](docs/lift/README.md) |
 | Motor temperatures | Stop and alert above a threshold for each motor | Needed before any unattended running. Damiao's feedback includes temperature (**check** the manual); thresholds are not chosen |
 | Lift | Speed and the slow zone as in [Lift firmware](#lift-firmware-on-the-pico) | Pinch point under the shelf |
@@ -70,7 +70,7 @@ On the selected geometry, low transport uses a **300 mm arm mounting height**, a
 
 1. Stop the base. With measured J1 at zero, move the other joints together from park to the checked ready pose **[0, −90, −150, −55, +30, 0]°**. The modeled empty-hand transfer used an 18 s smooth interpolation. Match the verified trajectory and joint signs when implementing it.
 2. Hold the ready joint angles when turning J1. The current proposed software limit is **±140°**. The study samples out to ±150°, with 20 s to move from center to either tested endpoint. The sampled ready sweeps kept at least 21.9 mm from the chassis at the 300 mm mount and 56.2 mm at 900 mm. During intermediate-height ready sweeps the arm hits the fixed motor plate at 375, 400, 475 and 500 mm mount heights. At 350, 425 and 525 mm the model gives less than 10 mm. Permit the ready yaw sequence only at the verified 300 or 900 mm endpoints. These clearances exclude flex and dressed cable motion. Change lift height with the arm in park and J1 at zero. Reposition the chassis for work outside the verified yaw range. Face low floor picks with the chassis. Tested off-axis floor approach trajectories at the 300 mm mount intersected the chassis.
-3. Rewind J1 in ready. Confirm measured yaw has returned to zero, then reverse the 18 s transfer and confirm park before transport. The tested 40 mm forward pickup lifts with 0.5 kg met the static motor limits, but both modeled loaded straight returns to park exceeded continuous ratings. Return empty or qualify a separate carrying path before transport. Commission the sequence at the 300 and 900 mm mounts, including stall/error handling, the real bracket, the wrist lead, wire slack and jaws. Block simultaneous lift and yaw until that complete combination has been verified. [Sampled clearances, directions and limits](docs/footprint/motion.md)
+3. Rewind J1 in ready. Confirm measured yaw has returned to zero, then reverse the 18 s transfer and confirm park before transport. The tested 40 mm forward pickup lifts with 0.5 kg met the static motor limits, but both modeled loaded straight returns to park exceeded continuous ratings. Return empty or qualify a separate carrying path before transport. Commission the sequence at the 300 and 900 mm mounts, including stall/error handling, the real camera mount, the wrist lead, wire slack and jaws. Block simultaneous lift and yaw until that complete combination has been verified. [Sampled clearances, directions and limits](docs/footprint/motion.md)
 
 **Voltage headroom** depends on the wheel supply, regeneration path and speed limits. A full pack can exceed the wheel drives’ 28 V maximum even after the charger stops. Qualify the motor rail and measure braking transients before enabling mobile drive. [Wheel-bus qualification](WIRING.md#voltage-headroom)
 
@@ -78,12 +78,13 @@ On the selected geometry, low transport uses a **300 mm arm mounting height**, a
 
 ## Recording
 
-Camera names and settings for policies are in [BUILD.md](BUILD.md#recording-for-policies): `front` and `wrist` at 640 × 480, 30 frames a second, MJPEG; the rear camera is for docking only.
+Camera names and settings for policies are in [BUILD.md](BUILD.md#recording-for-policies): `front` and `wrist` at 640 × 480, 30 frames a second, MJPEG; the rear camera is for docking only. The `wrist` camera is an Orbbec Gemini 305 (USB ID 2bc5:0840). Its depth stream needs Orbbec SDK v2, and the Pi 5 is not among Orbbec's listed hosts, so check the SDK and both streams on the Pi before writing its camera class. [Orbbec SDK v2](https://github.com/orbbec/OrbbecSDK_v2)
 
 ## Not checked
 
 - The integrated host, lift and docking sequence still need hardware tests.
 - The Pi 5's CPU and USB load with three cameras and two motor buses.
+- The Orbbec SDK v2 and the Gemini 305's colour and depth streams on the Pi 5.
 - Whether HEI's fork runs as described with one arm; the review read its source but did not run it.
 - What the Damiao motors do on a CAN timeout.
 - VE.Direct parsing on the Pi.

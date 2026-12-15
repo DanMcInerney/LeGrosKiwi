@@ -95,6 +95,8 @@ def arm_visuals(high, q_deg=None):
             mesh.apply_scale(1000)
             mesh.apply_translation((205, 0, 900 if high else 300))
             yield "arm_" + vis.get("name"), mesh, palette[vis.find("material").get("name")]
+    # Released reference camera envelope, as in tools/check_consumer_lift.py. The 24 x 22
+    # native export swaps it for the registered Gemini 305 and its mount (compact_native.py).
     camera = trimesh.creation.box((.022,.034,.034))
     camera.apply_translation((.056,0,.045))
     camera.apply_transform(world["link6"])

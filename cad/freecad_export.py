@@ -100,17 +100,17 @@ def add_arm_reference(document, reference, manifest, offset, app, wrist):
 
 
 def add_wrist_camera(document, path, app):
-    """Embed the original bracket solid and the schematic camera meshes at the DM wrist."""
+    """Embed the original mount solid and Orbbec's camera meshes at the DM wrist."""
     import numpy as np
     import Part
     with np.load(path, allow_pickle=False) as arrays:
         data = json.loads(arrays["metadata"].item())
     group = document.addObject("App::DocumentObjectGroup", "WristCamera")
-    group.Label = "UVC32 wrist camera"
+    group.Label = "Gemini 305 wrist camera"
     source = Path(data["bracket_step"])
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if digest != data["bracket_sha256"]:
-        raise ValueError("Original UVC32 STEP hash differs from the vendor manifest")
+        raise ValueError("The wrist mount STEP differs from the pinned Seeed file")
     bracket = document.addObject("Part::Feature", "wrist_camera_bracket")
     bracket.Shape = Part.read(str(source))
     bracket.Placement = app.Placement(app.Matrix(*np.asarray(data["bracket_to_world_mm"]).flat))
@@ -127,10 +127,10 @@ def add_wrist_camera(document, path, app):
         item.ViewObject.ShapeColor = color
         group.addObject(item)
         labels.add(label)
-    if labels != {"wrist_camera_board", "wrist_camera_lens", "wrist_camera_glass"}:
+    if labels != {"wrist_camera_housing", "wrist_camera_rear_cover", "wrist_camera_lens_left", "wrist_camera_lens_right"}:
         raise ValueError("Incomplete wrist camera geometry")
-    return {"WristBracketSHA256": digest, "WristCameraSource": data["source_url"],
-            "WristCameraCredit": "Seeed Studio UVC32 bracket, CERN-OHL-W-2.0; board/lens/glass are schematic",
+    return {"WristBracketSHA256": digest, "WristBracketSource": data["source_url"], "WristCameraSource": data["camera_source_url"],
+            "WristCameraCredit": "Seeed Studio D405/305 mount, CERN-OHL-W-2.0; Orbbec Gemini 305 meshes, Apache-2.0",
             "WristCameraOpticalFrame_mm": json.dumps(data["optical_to_world_mm"])}
 
 
@@ -235,7 +235,7 @@ def main():
     parser.add_argument("--arm-reference", type=Path, help="Arm meshes for this pose from a native FCStd or NPZ")
     parser.add_argument("--output", type=Path, help="Named destination FCStd document")
     parser.add_argument("--manifest", type=Path, help="Component classifications from a shared parent assembly")
-    parser.add_argument("--wrist-camera", type=Path, help="Posed UVC32 metadata and camera meshes from compact_native.py")
+    parser.add_argument("--wrist-camera", type=Path, help="Posed Gemini 305 mount metadata and camera meshes from compact_native.py")
     parser.add_argument("--report", type=Path, help="Record checked robot plan extents and native component counts")
     parser.add_argument("--arm-offset-mm", nargs=3, type=float, default=(0, 0, 0),
                         metavar=("X", "Y", "Z"), help="Translate the arm to a repacked mount")
