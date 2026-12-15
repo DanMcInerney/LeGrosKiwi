@@ -2,7 +2,7 @@
   "parked": {
     "solid_components": 358,
     "solids": 358,
-    "mesh_components": 37,
+    "mesh_components": 38,
     "envelope": {
       "xy_bounds_mm": [
         -304.8,
@@ -37,7 +37,7 @@
   "folded": {
     "solid_components": 358,
     "solids": 358,
-    "mesh_components": 37,
+    "mesh_components": 38,
     "envelope": {
       "xy_bounds_mm": [
         -304.8,
@@ -72,17 +72,17 @@
   "raised": {
     "solid_components": 358,
     "solids": 358,
-    "mesh_components": 37,
+    "mesh_components": 38,
     "envelope": {
       "xy_bounds_mm": [
         -304.8,
         -279.4,
-        659.284,
+        670.965,
         279.4
       ],
-      "length_mm": 964.084,
+      "length_mm": 975.765,
       "width_mm": 558.8,
-      "centered_turn_diameter_mm": 1321.256,
+      "centered_turn_diameter_mm": 1344.447,
       "yaw_aperture_worst_of_both_signs_mm": {
         "1": 565.021,
         "3": 578.912,

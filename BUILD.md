@@ -17,7 +17,7 @@ Read coordinates from the center of the plywood in plan. Positive x points to th
 | Service trays | Stacked near (+69, +109) mm. The reserved volumes span z = 140–200 and 215–275 mm. Mock up fuse covers, terminal tools, airflow and harness bends with the actual electronics before drilling their mounts. |
 | Transport park | At 300 mm mounting height, J1–J6 = [0, −20, −20, −80, +30, 0]° with empty, closed jaws, the arm fits inside the 609.6 × 558.8 mm wheel envelope. Centered turn 805.7 mm. Across an opening it projects 565.0 mm at ±1°, 578.9 mm at ±3° and 594.4 mm at ±5° yaw. Verify the dressed loom, support and yaw transfer on the physical robot. [Motion study](docs/footprint/motion.md) |
 | Original zero-joint fold | With the fixed overview and wrist cameras installed, this reference pose measures 771.1 × 558.8 mm and sweeps 934.0 mm in place. At ±3° yaw it projects 578.9 mm across an opening. [Reopened CAD measurements](cad/out/24x22/native-validation.json) |
-| Mass | About 55.54 kg empty, or 57.04 kg with the 1.5 kg chassis stress load, from the as-fitted rectangular mass model. Weigh the assembled robot to set operating limits. |
+| Mass | About 55.61 kg empty, or 57.11 kg with the 1.5 kg chassis stress load, from the as-fitted rectangular mass model. Weigh the assembled robot to set operating limits. |
 
 ### Files for this deck
 
@@ -40,7 +40,7 @@ Use a fresh panel. The selected drill pattern has **36 through-holes and two 12 
 
 ## Known limits of the chassis
 
-The lightest nominal wheel carries 32.07 N parked with the arm fully extended and the 1.5 kg surrogate at the tool, and 7.46 N during a modeled 0.5 m/s² level stop. The tested adverse roller positions and diagonal preload can unload one wheel during that stop. The stressed gripper pose also exceeds the shoulder's continuous torque rating. Use secured ballast for that test. Park for raised work and lower and fold before driving. Floor grip, coasting distance, cable routing, anti-drop protection and clearance over thresholds need physical checks. The current chassis has no validated stair or obstacle protection. [Wheel loads and test setup](docs/footprint/balance.md) · [Arm torque and reach](docs/footprint/arm.md) · [Host limits](SOFTWARE.md#limits-the-host-enforces)
+The lightest nominal wheel carries 31.35 N parked with the arm fully extended and the 1.5 kg surrogate at the tool, and 6.68 N during a modeled 0.5 m/s² level stop. The tested adverse roller positions and diagonal preload can unload one wheel during that stop. The stressed gripper pose also exceeds the shoulder's continuous torque rating. Use secured ballast for that test. Park for raised work and lower and fold before driving. Floor grip, coasting distance, cable routing, anti-drop protection and clearance over thresholds need physical checks. The current chassis has no validated stair or obstacle protection. [Wheel loads and test setup](docs/footprint/balance.md) · [Arm torque and reach](docs/footprint/arm.md) · [Host limits](SOFTWARE.md#limits-the-host-enforces)
 
 ## Rear camera and docking
 
@@ -48,7 +48,7 @@ The rear camera sights a wall tag as the keel enters two tapered guides. The And
 
 ## Recording for policies
 
-The overview camera bolts to the fixed motor support plate. Keep the Seeed UVC32 wrist camera beside the gripper. Record the two views as `front` and `wrist` at 640 × 480 and 30 fps MJPEG. The rear camera is dedicated to docking at 1080p. The forward overview lens is on the mast support plate, nominally (+186, −205, 1180) mm in floor coordinates. It points 22° left of forward and 49° down. The sightline model gives the overview a clear view of 99 of 99 forward-lane points in transport, 65 of 99 floor targets and 98 of 99 counter targets. The tucked wrist camera sees none of the lane grid. Use the overview for driving and the wrist image for approaches at the gripper. Verify the Pi's USB throughput, wrist service loop, cable-chain travel and counter/floor visibility on the build. [Camera positions and sightlines](docs/footprint/cameras.md) [Computer wiring](WIRING.md#computer)
+The overview camera bolts to the fixed motor support plate. The wrist camera is an Orbbec Gemini 305 in Seeed’s printed D405/305 mount beside the gripper. Fix it with two M3 × 6 screws only, USB-C port toward the mount’s side slot. Record the two views as `front` and `wrist` at 640 × 480 and 30 fps MJPEG, taking the wrist view from the Gemini’s colour stream. The rear camera is dedicated to docking at 1080p. The forward overview lens is on the mast support plate, nominally (+186, −205, 1180) mm in floor coordinates. It points 22° left of forward and 49° down. The sightline model gives the overview a clear view of 99 of 99 forward-lane points in transport, 63 of 99 floor targets and 98 of 99 counter targets. The tucked wrist camera sees none of the lane grid. Use the overview for driving and the wrist image for approaches at the gripper. The Gemini needs a USB 3 port and a certified USB 3 lead of at most 3 m; its 1 m lead does not reach. Verify the Pi's USB throughput, the Orbbec SDK on the Pi, the wrist service loop, cable-chain travel and counter/floor visibility on the build. [Camera positions and sightlines](docs/footprint/cameras.md) [Computer wiring](WIRING.md#computer)
 
 ## Rebuilding everything
 

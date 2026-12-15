@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "cad"))
 from consumer_lift import SWITCHES, chain_at
 from consumer_lift_export import URDF, transform
 from compact_camera import HISTORICAL, camera_shapes
-from wrist_camera import assembly, camera_meshes_mm
+from wrist_camera import camera_meshes_mm, usb_port_mm
 
 DOC = ROOT / "docs/footprint"
 HIGH = ROOT / "cad/out/24x22/assembly-raised.step"
@@ -100,19 +100,20 @@ class Part:
 
 def camera_geometry():
     yield from camera_meshes_mm().items()
-    # Candidate strain relief in the local PCB frame: 6 mm diameter bend ending at
-    # the rear of the bracket, both endpoints move with the hand. Verify on hardware.
-    _, frames = assembly()
-    matrix = frames["camera_link"].copy()
-    matrix[:3,3] *= 1000
-    mesh = trimesh.creation.cylinder(radius=3, segment=[[0,-16,0],[0,-35,-10]])
-    mesh.apply_transform(matrix)
+    # Candidate locking USB-C plug, 30 x 20 x 8.6 mm out of the camera's left side through
+    # the mount's slot, then a 6 mm lead bending back along the gripper. Both move with
+    # the hand. Measure the delivered plug and the dressed lead.
+    plug = trimesh.creation.box((8.6, 30, 20))
+    plug.apply_translation((0, 15, 0))
+    lead = trimesh.creation.cylinder(radius=3, segment=[[0,30,0],[-17.3,40,-10]])
+    mesh = trimesh.util.concatenate([plug, lead])
+    mesh.apply_transform(usb_port_mm())
     yield "wrist_USB_allowance",mesh
 
 
 class Scene:
     def __init__(self):
-        self.fk = InstalledArm(MOUNT,.025,.042)
+        self.fk = InstalledArm(MOUNT)
         self.arm = []
         for link in ET.parse(URDF).getroot().findall("link"):
             geom = link.find("collision/geometry/mesh")

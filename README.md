@@ -38,9 +38,9 @@ At joint zero, roughly **30° right** put the upper arm into the overview-camera
 
 Tuck the hand inward and it fits **inside the deck outline**. The turning circle drops from **934 to 806 mm**. Now a little clip on the cable chain traces the widest arc. At low lift, the tuck leaves room to turn right. A left turn still catches the upright at about 20°.
 
-I’d stop the wheels, take the tucked arm to either lift endpoint, then unfold straight ahead. This gives the empty arm **150° of modeled turn each way**. Partway up the lift, the same turn can hit the motor support plate. I’d command ±140° at the endpoints, return to center, then tuck before moving the lift. The tightest gap in the tuck is **4.4 mm** between a closed jaw and the wrist-camera bracket. The real loom and a support for the unbraked arm are the next bench checks. [Parking film](docs/story/park.mp4) · [Joint angles, clearances and route](docs/footprint/motion.md)
+I’d stop the wheels, take the tucked arm to either lift endpoint, then unfold straight ahead. This gives the empty arm **150° of modeled turn each way**. Partway up the lift, the same turn can hit the motor support plate. I’d command ±140° at the endpoints, return to center, then tuck before moving the lift. The tightest gap in the tuck is **4.6 mm** between link 4 and the wrist-camera mount. The real loom and a support for the unbraked arm are the next bench checks. [Parking film](docs/story/park.mp4) · [Joint angles, clearances and route](docs/footprint/motion.md)
 
-![Side view of Seeed’s wrist-camera bracket and gripper. The lens is 150 mm from the pinch point and the nominal optical axis passes within 6.5 degrees of it.](docs/footprint/wrist-view.png)
+![Side view of the Gemini 305 wrist camera in Seeed’s printed mount on the gripper. The lens is 150 mm from the pinch point, which sits 15.2 degrees off the nominal optical axis.](docs/footprint/wrist-view.png)
 
 Turning the wrist toward a tool and picking it up are different motions. At the low lift setting, all six sideways and diagonal floor approaches I tried hit the robot. My starting rule is to turn the wheels toward a floor pickup, then reach forward. There the hand hid most of a 50 mm block from the overview camera. The wrist camera still saw **seven of nine points on its top face**. [Camera placement and sightlines](docs/footprint/cameras.md)
 

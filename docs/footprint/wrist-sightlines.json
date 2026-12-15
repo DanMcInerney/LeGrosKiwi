@@ -1,11 +1,11 @@
 {
-  "lens_to_TCP_mm": 150.2707546375448,
-  "angle_to_TCP_deg": 6.457956346513286,
+  "lens_to_TCP_mm": 150.3804698682164,
+  "angle_to_TCP_deg": 15.224993237742428,
   "rays": {
     "0": {
       "0": {
         "part": "finger_left_body",
-        "distance_mm": 147.852
+        "distance_mm": 148.231
       },
       "30": null,
       "75": null

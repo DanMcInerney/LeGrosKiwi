@@ -7,7 +7,7 @@ Run from the repository root:
 Writes the historical front, rear, wiring and underside views in
 docs/img/reference-square/. For the selected side-lift robot, open
 cad/out/24x22/robot-folded.FCStd. Its overview camera sits on the fixed
-upper frame; the actual Seeed UVC32 wrist assembly follows the arm.
+upper frame; the registered Gemini 305 wrist camera and its mount follow the arm.
 
 What is exact and what is not:
   - The structure (deck, wheel modules, lift, shelf, struts, battery, dock
@@ -154,7 +154,7 @@ def arm_items(base_xyz):
 
 
 def wrist_camera(at=(0.056, 0.0, 0.045)):
-    """A 32 mm camera board on the gripper's wrist, looking along the gripper (a stand-in for Seeed's mount)."""
+    """A camera box on the gripper's wrist, looking along the gripper (the historical stand-in for the wrist camera)."""
     _, links = arm_links()
     t = links["link6"]
     origin = arm_point("link6", at)

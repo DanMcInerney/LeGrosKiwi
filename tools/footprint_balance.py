@@ -436,8 +436,8 @@ def study(release_only, current=False, nexus_comparison=False):
         records["fixed_mass_square_thresholds"] = frozen
         out["cases"][case["id"]] = records
     if current:
-        out["configuration"] = "Fixed upper overview, registered UVC32 wrist board and bracket. Empty gripper in reference stow; raised full-reach case carries the specified surrogate."
-        out["wrist_at_board_and_bracket_kg"] = machine.camera_weights
+        out["configuration"] = "Fixed upper overview, registered Gemini 305 wrist camera and printed mount. Empty gripper in reference stow; raised full-reach case carries the specified surrogate."
+        out["wrist_at_camera_and_mount_kg"] = machine.camera_weights
         low_mass, low_moment, _, _ = installed_loads(selected, ORIGIN[2], np.zeros(3))
         mount_shift = (transform(case, "seeed_base_plate", ORIGIN)-ORIGIN)/1000
         def lowered(q):
@@ -449,7 +449,7 @@ def study(release_only, current=False, nexus_comparison=False):
             registered = machine.camera_world_m()
             return dict(q_deg=q, height_mm=ORIGIN[2], mass_kg=mass, cg_mm=cg*1000,
                         level_wheel_loads_N=dict(zip(WHEEL_NAMES, scales*mass*G)),
-                        board_and_bracket_mm=1000*(registered+mount_shift),
+                        camera_and_mount_mm=1000*(registered+mount_shift),
                         proxy_and_tcp_mm=1000*(proxy+mount_shift),
                         wrist_relocation_cg_change_mm=1000*(machine.camera_weights @ (registered-proxy))/mass,
                         gravity=machine.gravity_comparison(np.radians(q), ORIGIN[2], 0.))

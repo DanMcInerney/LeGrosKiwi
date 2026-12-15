@@ -15,12 +15,12 @@ Prices are in US dollars. The stop controls, docking interface and side-lift bas
 
 | | Parts and tools |
 |---|---|
-| Bought or ordered | $4,062.13 |
+| Bought or ordered | $4,291.13 |
 | Buy for this stage | $637.64 |
-| Do not buy yet | $1,828.30 |
-| **Compact build, priced purchases** | **$6,528.07** |
+| Do not buy yet | $1,801.31 |
+| **Compact build, priced purchases** | **$6,730.08** |
 
-12 compact-build rows still need a price, excluding items on hand. Allow for runner and strap hardware, the removable upper tray, qualified mobile actuator power and the fitted dock adapters and wiring. Totals include the $12 allowance for loose lugs if the crimper kit lacks the required sizes.
+13 compact-build rows still need a price, excluding items on hand. Allow for runner and strap hardware, the removable upper tray, qualified mobile actuator power and the fitted dock adapters and wiring. Totals include the $12 allowance for loose lugs if the crimper kit lacks the required sizes.
 
 | Stage | Total with a price | Still to buy now |
 |---|---|---|
@@ -34,7 +34,7 @@ Prices are in US dollars. The stop controls, docking interface and side-lift bas
 | 8. Lidar | $74.99 | $0.00 |
 | 9. Charging dock | $304.49 | $0.00 |
 | 10. Lift | $814.10 | $0.00 |
-| 11. Arm and cameras | $2,259.56 | $0.00 |
+| 11. Arm and cameras | $2,461.57 | $0.00 |
 
 ## Stage 1: One motor on the bench
 
@@ -64,7 +64,7 @@ Prices are in US dollars. The stop controls, docking interface and side-lift bas
 | M5 heat-set inserts, short, ruthex RX-M5Sx5.8, 50 | 1 | $7.99 | [Amazon](https://www.amazon.com/dp/B09MTRT9T7) | Bought or ordered | checked listing | 24 used. The standard 9.5 mm insert is too long for the hub. |
 | Thread-locker, Loctite 243, 6 ml | 1 | $10.49 | [Amazon](https://www.amazon.com/dp/B004L439FE) | Bought or ordered | checked listing | On the M3 screws into the motors. |
 | Screw kit M2 to M6, Hapric, 2,160 pieces | 1 | $24.99 | [Amazon](https://www.amazon.com/dp/B0FK9THQ3D) | Bought or ordered | checked listing | Supplies 16 sets of M5 nuts, flat washers and lock washers for Stage 4 plus hex keys. Use suitable surplus fixings for the dock and camera after checking their grip. |
-| PETG filament, Bambu Lab, 1 kg with spool, black | 2 | $20.99 | [Amazon, Bambu Lab Store](https://www.amazon.com/dp/B0GS568LQ1) | Bought or ordered | checked listing | Two PETG spools ordered. Print the pods, hubs, keel, fixed overview bracket and Seeed UVC32 wrist clamp. Check the wrist clamp fit and stiffness with the chosen material. The TE dock stand and holder remain reference shapes. |
+| PETG filament, Bambu Lab, 1 kg with spool, black | 2 | $20.99 | [Amazon, Bambu Lab Store](https://www.amazon.com/dp/B0GS568LQ1) | Bought or ordered | checked listing | Two PETG spools ordered. Print the pods, hubs, keel, fixed overview bracket and Seeed's D405/305 wrist mount. Check the wrist mount's clamp fit and stiffness with the chosen material. The TE dock stand and holder remain reference shapes. |
 | 3D printer, Bambu Lab P2S Combo *(tool)* | 1 | $649.99 | [Amazon](https://www.amazon.com/dp/B0FT818HCH) | Bought or ordered | checked listing |  |
 | Soldering iron, for the heat-set inserts *(tool)* | 1 |  |  | On hand | checked listing | The prototype has a Hakko FX888DX soldering station. A heat-set insert tip is optional. |
 | Calipers, or a steel rule that reads millimetres *(tool)* | 1 | $15.00 | any | Buy for this stage | no listing picked | Skip if you have one. |
@@ -268,12 +268,14 @@ The following rows belong only to the TE comparison. They add **$278.79** to the
 | Stop and braking-energy module, Seeed, for the B601-DM | 1 | $61.99 | Seeed, US warehouse | Bought or ordered | checked listing |  |
 | Soft gripper, Seeed | 1 | $11.99 | Seeed, US warehouse | Bought or ordered | checked listing | An accessory; the build does not depend on it. |
 | Leader arm, Seeed Star Arm 102, with its 12 V 2 A adapter | 1 | $209.90 | Seeed | Do not buy yet | checked listing | Needed to record demonstrations for the arm. |
-| Cameras, innoMaker 1080p USB, 32 x 32 mm board | 2 | $18.99 | [Amazon](https://www.amazon.com/dp/B0CNCSFQC1) | Do not buy yet | checked listing | One fixed overview on the upper motor support and one on the gripper in Seeed's UVC32 bracket. The S1 manual specifies four 2.2 mm holes on a 32 mm board. Check 28 x 28 mm centers, lens height and plugged USB cable exit on the delivered boards. Fit four M2 screws per board and wrist clamp hardware from existing stock after checking grip and clearance. |
-| Flexible USB cables, length and cable-carrier bend radius to verify | 3 | $8.00 | not picked | Do not buy yet | no listing picked | One fixed overview USB run along the upright and two moving runs for wrist and arm CAN. The camera manual lists a 1 m lead. Allow for the actual hub routes and strain relief at each board. Source continuous-flex wire for the moving runs and provide a wrist service loop clear of fingers and joints. Verify plugs, bend and carrier fill. |
+| Camera, innoMaker 1080p USB, 32 x 32 mm board | 1 | $18.99 | [Amazon](https://www.amazon.com/dp/B0CNCSFQC1) | Do not buy yet | checked listing | Fixed overview on the upper motor support. The gripper carries the Gemini 305 below. The S1 manual specifies four 2.2 mm holes on a 32 mm board. Check 28 x 28 mm centers, lens height and plugged USB cable exit on the delivered board. Fit four M2 screws from existing stock after checking grip and clearance. |
+| Flexible USB cables, length and cable-carrier bend radius to verify | 2 | $8.00 | not picked | Do not buy yet | no listing picked | One fixed overview USB run along the upright and one moving run for the arm's USB-CAN board. The wrist camera has its own USB 3 lead below. The overview camera manual lists a 1 m lead. Allow for the actual hub routes and strain relief at each board. Source continuous-flex wire for the moving run. Verify plugs, bend and carrier fill. |
 | Table clamps for the arm, Seeed | 1 | $14.70 | Seeed | Do not buy yet | checked listing | Holds the arm on a bench for its first tests. |
 | Mechanical rest for the tucked arm, including retention and mounting hardware | 1 |  | Design pending | Do not buy yet | not settled | One fitted assembly for the empty arm at the 300 mm travel park. Check that it carries the arm with power off and clears the wrist camera and cable throughout deployment. Record its installed mass and position before updating the balance study. |
+| Wrist depth camera, Orbbec Gemini 305, USB | 1 | $229.00 | [Orbbec store](https://store.orbbec.com/products/gemini-305) | Bought or ordered | checked listing | Bought from the Orbbec store; tax and shipping not recorded. Stereo depth and RGB in a 42 x 42 x 23 mm, 68 g body with a screw-locking USB-C port and a 1 m USB-C to USB-A lead. Print Seeed's current D405/305 wrist mount, which clamps the gripper's camera bracket. Fix the camera with two M3 x 6 screws only: the rear holes are 4.8 mm deep and the mount's web is 3 mm. Clamp the mount with two M3 screws and nuts from stock after checking grip. Needs Orbbec SDK v2 and a USB 3 port giving at least 0.7 A. |
+| USB 3 cable for the wrist camera, USB-C with locking screws to USB-A, USB-IF certified, up to 3 m | 1 |  | not picked | Do not buy yet | no listing picked | The included 1 m lead cannot reach the Pi: about 1.9 m goes in the fixed rise and the cable carrier before the shelf and the arm. Orbbec recommends a certified cable of 3.0 m or less. Measure the dressed route first. If it needs more than 3 m, qualify an active cable or a hub on the moving shelf. Check the locking plug fits the mount's 29 x 12.5 mm side slot. |
 
-The wrist uses Seeed's printable UVC32 clamp. Its CAD has a 28 × 28 mm hole pattern. The innoMaker S1 manual specifies the board size, four Ø2.2 mm holes and a 1 m USB lead. Verify the delivered board pitch, lens and mated cable clearance before fitting eight M2 board screws across the two cameras. Check the wrist clamp and strain relief through the motion range. The shelf-post extrusion and three M5 × 25 socket fasteners remain in the source CSV for the earlier layout. [Seeed UVC32 interface](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera/README.md) · [innoMaker S1 manual](https://github.com/INNO-MAKER/U20CAM-1080P-S1/blob/main/U20CAM-1080P-S1%20UserManual-v1.1.pdf)
+The overview bracket has four M2 bosses on a 28 × 28 mm pattern. The innoMaker S1 manual specifies the board size, four Ø2.2 mm holes and a 1 m USB lead. Verify the delivered board pitch, lens and mated cable clearance before fitting four M2 board screws. The wrist carries the Orbbec Gemini 305 in Seeed's printed D405/305 mount. Fix the camera with two M3 × 6 screws only, because its rear holes are 4.8 mm deep. Its USB-C port faces the mount's side slot, so the camera fits upright only. The supplied 1 m lead cannot reach through the carrier; measure the route before choosing the USB 3 lead. Check the wrist clamp, plug and strain relief through the motion range. The shelf-post extrusion and three M5 × 25 socket fasteners remain in the source CSV for the earlier layout. [Seeed D405/305 mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) · [Gemini 305 datasheet](https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/06031142/Orbbec_Gemini-305-Datasheet-V1.0_20260105.pdf) · [innoMaker S1 manual](https://github.com/INNO-MAKER/U20CAM-1080P-S1/blob/main/U20CAM-1080P-S1%20UserManual-v1.1.pdf)
 
 ## Printed and fabricated parts
 
@@ -285,5 +287,5 @@ The [base print files](cad/out/print/) cover the wheel pods, hub adapters, lidar
 | 8 | `lidar_riser` |
 | 9 | `dock_keel`. The rear camera and battery-restraint stand uses the TE geometry as its reference. The Anderson connector needs fitted adapter faces and pilot boards. |
 | 10 | Cut the lift frame from [metal stock](docs/lift/fabrication.md). Use the [selected motor support plate](cad/out/24x22/motor_lower_plate.step) for the two fixed-camera mounting holes. |
-| 11 | Print one [fixed overview bracket](cad/out/24x22/overview_fixed_bracket.stl) and one [Seeed UVC32 wrist mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/Rebot_Arm_description/Camera/meshes/mounts/UVC32_mount.stl). The mechanical arm rest is awaiting design. The Stage 10 service pin supports the lift carriage only. [Transport pose and clearance checks](docs/footprint/motion.md) |
+| 11 | Print one [fixed overview bracket](cad/out/24x22/overview_fixed_bracket.stl) and one [Seeed D405/305 wrist mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/9b530bbfd3150d4383e1dadb7fce864c2f64c638/hardware/camera-mounts/b601-camera-mounts/D405_305_Mount.step) in PETG, about 49 g as sliced. The mechanical arm rest is awaiting design. The Stage 10 service pin supports the lift carriage only. [Transport pose and clearance checks](docs/footprint/motion.md) |
 

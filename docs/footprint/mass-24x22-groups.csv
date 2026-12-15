@@ -1,6 +1,6 @@
 assembly,estimated_kg,cx_mm,cy_mm,cz_mm
-WHOLE ROBOT,55.539996,36.827,-54.211,394.796
-Articulated arm and wrist,5.145881,203.39,25.662,457.212
+WHOLE ROBOT,55.610996,37.228,-54.11,395.054
+Articulated arm and wrist,5.216881,205.405,25.651,459.106
 Battery and retention,9.938918,-129.736,59.534,243.044
 "Fixed mast, drive and loom",20.033437,66.214,-162.554,665.183
 Lidar and mount,0.244,168.584,39.652,185.366

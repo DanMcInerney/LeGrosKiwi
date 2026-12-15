@@ -92,7 +92,7 @@ shelf_usb_tails,shelf_plate,moving,0.08,145,30,430,160,Shelf-side tails of three
 shelf_power_tails,shelf_plate,moving,0.034,160,-70,320,40 154,About 0.4 m power pair plus connectors,https://www.amazon.com/dp/B01AO7586O
 shelf_can_and_split,shelf_plate,moving,0.048,155,-70,323,154,"One arm kit USB-CAN and one separation board, including standoffs; at proposed shelf location",https://www.amazon.com/dp/B0H2TWVFSW
 overview_post_fixings,camera_post_2020_down,moving,0.018,115.0,108.0,534.0,19 81 159,Two M5 post cross-bolts and nuts plus camera screws,https://www.amazon.com/dp/B0FK9THQ3D
-wrist_bracket_tail,arm_end,arm,0.042,465.3058,0.0,491.7007,20 81 159 160,"Printed UVC32 bracket, board screws and distal lead; 25 g wrist camera already in arm model",https://www.amazon.com/dp/B0GS568LQ1
+wrist_bracket_tail,arm_end,arm,0.042,465.3058,0.0,491.7007,20 81 159 160,"Reference wrist bracket, board screws and distal lead; 25 g reference camera already in arm model",https://www.amazon.com/dp/B0GS568LQ1
 arm_discharge_module,electronics_zone_right,retained,0.25,173.0,-10.0,160.0,155,"One purchased Seeed stop/discharge assembly, estimated 0.12–0.45 kg; chassis safety E-stop separate",bom.csv
 arm_dc_supply_allowance,electronics_zone_right,retained,0.6,173.0,-10.0,160.0,,Unselected mobile 24 V/15 A regulated arm branch if needed (0–1.6 kg screening); provisional. 0.6 kg mass analog only,https://www.victronenergy.com/upload/documents/Manual-Buck-Boost-DC-DC-converter-EN-ES-IT-PT-TR.pdf#page=13
 additional_electrical_mounts,deck,retained,0.15,0,0,170,,"Unplaced mounting plates, cable glands, insulating covers and small fixings, 0–0.35 kg",WIRING.md

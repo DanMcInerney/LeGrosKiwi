@@ -81,7 +81,7 @@ class Film:
         self.origin = np.array(origin)
         self.folded = self.link_frames(NEUTRAL)
         self.inverse = {name: np.linalg.inv(tf) for name, tf in self.folded.items()}
-        glass = next(r for r in rows if r['name'] == 'wrist_camera_glass')
+        glass = next(r for r in rows if r['name'] == 'wrist_camera_lens_left')
         self.glass = np.r_[(np.asarray(glass['lo']) + glass['hi']) / 2, 1.]
         hand = next(r for r in rows if r['name'] == 'gripper_base_metal')
         self.hand = np.r_[(np.asarray(hand['lo']) + hand['hi']) / 2, 1.]
@@ -118,7 +118,7 @@ class Film:
     def hand_inset(self, q):
         end = self.transforms(q)['end_link']
         glass, hand = (end @ self.glass)[:3], (end @ self.hand)[:3]
-        # View in the end-link frame so the magnifier always sees the UVC32 face.
+        # View in the end-link frame so the magnifier always sees the camera face.
         # The main view alongside retains the chassis frame throughout the move.
         camera = Camera((glass + hand)/2, end[:3, :3] @ np.array([1.2, -1.15, .65]), 305)
         def select(r):
@@ -192,7 +192,7 @@ class Film:
         else:
             frame.paste(self.hand_inset(q), INSET[:2])
             draw.text((710, 125), 'On the wrist', font=LABEL, fill=INK)
-            draw.text((710, 422), 'UVC32 camera', font=SUB, fill=INK)
+            draw.text((710, 422), 'Gemini 305 camera', font=SUB, fill=INK)
             draw.text((710, 460), 'Fixed to the gripper', font=SMALL, fill=MUTED)
         draw.line((30, 548, 994, 548), fill=RULE, width=1)
         end = self.transforms(q)['end_link'] @ self.folded['end_link']

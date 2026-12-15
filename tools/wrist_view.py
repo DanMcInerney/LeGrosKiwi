@@ -1,4 +1,4 @@
-"""Draw the DM/UVC32 gripper and ray-test its nominal view of the pinch point."""
+"""Draw the DM gripper with its Gemini 305 and ray-test the camera's nominal view of the pinch point."""
 import json
 from pathlib import Path
 import sys
@@ -14,7 +14,7 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"cad"))
-from wrist_camera import ARM, camera_meshes_mm, camera_optical_frame_mm, origin
+from wrist_camera import ARM, COLORS, camera_meshes_mm, camera_optical_frame_mm, origin
 
 DOC = ROOT / "docs/footprint"
 PAPER, INK, LIGHT, TEAL, AMBER = "#faf8f2", "#213438", "#61716d", "#15746b", "#ad582b"
@@ -72,12 +72,12 @@ def first_hit(components, eye, target):
 def draw(components, eye, forward, results):
     fig = plt.figure(figsize=(12,6.3), facecolor=PAPER)
     fig.text(.055,.91,"Looking between the fingers",fontfamily="DejaVu Serif",size=28,color=INK)
-    fig.text(.056,.842,"Seeed UVC32 bracket on the B601-DM  ·  side view in the gripper frame",size=12,color=LIGHT)
+    fig.text(.056,.842,"Orbbec Gemini 305 in Seeed's D405/305 mount on the B601-DM  ·  side view in the gripper frame",size=12,color=LIGHT)
     ax = fig.add_axes([.04,.18,.63,.59])
     tris, colors = [], []
     for name,mesh in components.items():
-        color = "#a4ada7" if "bracket" in name else ("#2d7456" if "board" in name else
-                ("#d4b543" if "yellow" in name else ("#b2bab7" if ("metal" in name or "grey" in name) else "#39484b")))
+        color = (COLORS[name.removeprefix("wrist_camera_")] if name.startswith("wrist_camera_") else
+                 "#d4b543" if "yellow" in name else "#b2bab7" if ("metal" in name or "grey" in name) else "#39484b")
         normal = mesh.face_normals
         shade = np.clip(.64+.34*(normal@np.array([-.3,-.75,.59])),.38,1.)
         colors.extend(to_rgb(color)*shade[:,None])
@@ -96,7 +96,7 @@ def draw(components, eye, forward, results):
                 arrowprops=dict(arrowstyle="-",color=LIGHT))
     ax.annotate("Pinch point", xy=(0,0), xytext=(10,-29),fontsize=12,color=INK,
                 arrowprops=dict(arrowstyle="-",color=LIGHT))
-    ax.set(xlim=(-165,57),ylim=(-38,124),aspect="equal")
+    ax.set(xlim=(-165,57),ylim=(-38,146),aspect="equal")
     ax.axis("off")
     fig.text(.685,.64,f"{results['lens_to_TCP_mm']:.0f} mm",fontsize=29,color=INK)
     fig.text(.686,.575,"Lens to tool-frame origin",fontsize=12,color=LIGHT)
@@ -104,7 +104,7 @@ def draw(components, eye, forward, results):
     fig.text(.686,.35,"Pinch point off the nominal\noptical axis",fontsize=12,color=LIGHT)
     fig.text(.058,.105,"– –   Nominal lens axis",size=11,color=TEAL)
     fig.text(.34,.105,"―   Sightline to pinch point",size=11,color=AMBER)
-    fig.text(.058,.045,"Bracket geometry is from Seeed. The board and lens are schematic. Calibrate the installed camera.",size=11,color=LIGHT)
+    fig.text(.058,.045,"Mount geometry is from Seeed and camera geometry from Orbbec. Calibrate the installed camera.",size=11,color=LIGHT)
     fig.savefig(DOC/"wrist-view.png",dpi=150)
     plt.close(fig)
 
